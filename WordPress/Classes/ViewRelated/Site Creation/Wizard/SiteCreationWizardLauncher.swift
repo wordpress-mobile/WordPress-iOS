@@ -12,12 +12,20 @@ final class SiteCreationWizardLauncher {
     /// The WordPress app always runs the current flow and never shows the plan step.
     init(
         isJetpack: Bool = AppConfiguration.isJetpack,
-        isShortFlowEnabled: Bool = FeatureFlag.siteCreationShortFlow.enabled,
+        abTesting: @autoclosure () -> ABTesting? = ExPlat.shared,
         isPlansInSiteCreationEnabled: Bool = RemoteFeatureFlag.plansInSiteCreation.enabled()
     ) {
-        let flow: SiteCreationFlow = isJetpack && isShortFlowEnabled ? .short : .current
+        let flow = Self.flow(isJetpack: isJetpack, abTesting: abTesting)
         self.flow = flow
         self.steps = Self.steps(for: flow, includesPlan: isJetpack && isPlansInSiteCreationEnabled)
+    }
+
+    /// To stop a running experiment, disable it on ExPlat.
+    private static func flow(isJetpack: Bool, abTesting: () -> ABTesting?) -> SiteCreationFlow {
+        guard isJetpack else {
+            return .current
+        }
+        return ABTest.siteCreationShortFlow.isTreatmentVariation(in: abTesting()) ? .short : .current
     }
 
     private static func steps(for flow: SiteCreationFlow, includesPlan: Bool) -> [SiteCreationStep] {

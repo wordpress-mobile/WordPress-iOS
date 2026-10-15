@@ -24,7 +24,6 @@ public enum FeatureFlag: Int, CaseIterable {
     case statsAds
     case mediaLibraryV2
     case commentsV2
-    case siteCreationShortFlow
 
     /// Returns a boolean indicating if the feature is enabled.
     ///
@@ -78,8 +77,6 @@ public enum FeatureFlag: Int, CaseIterable {
             return BuildConfiguration.current == .debug
         case .commentsV2:
             return BuildConfiguration.current == .debug
-        case .siteCreationShortFlow:
-            return BuildConfiguration.current.isInternal
         }
     }
 
@@ -120,7 +117,6 @@ extension FeatureFlag {
         case .statsAds: "Stats Ads Tab"
         case .mediaLibraryV2: "Media Library v2"
         case .commentsV2: "Comments v2"
-        case .siteCreationShortFlow: "Short Site Creation Flow"
         }
     }
 }
