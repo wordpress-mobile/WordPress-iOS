@@ -25,7 +25,7 @@ struct WPTabBarControllerTests {
             controller.showReaderTab()
             #expect(controller.selectedTab?.viewController === controller.readerNavigationController)
             controller.showNotificationsTab()
-            #expect(controller.selectedTab?.viewController === controller.notificationsNavigationController)
+            #expect(controller.selectedTab?.viewController === controller.notificationsRootViewController)
             controller.showMeTab()
             #expect(controller.selectedTab?.viewController === controller.meNavigationController)
             controller.showMySitesTab()
@@ -85,8 +85,10 @@ struct WPTabBarControllerTests {
 
             #expect(controller.selectedAppTab == .notifications)
             #expect(zip(controller.tabs, originalTabs).allSatisfy { $0 === $1 })
+            #expect(controller.tab(forAppTab: .notifications) === controller.tabs[2])
+            #expect(controller.tabs[2].viewController === controller.notificationsRootViewController)
             #expect(controller.readerNavigationController.topViewController === detail)
-            #expect(controller.selectedTab?.viewController === controller.notificationsNavigationController)
+            #expect(controller.selectedTab?.viewController === controller.notificationsRootViewController)
             #expect(controller.notificationsViewController != nil)
         }
     }

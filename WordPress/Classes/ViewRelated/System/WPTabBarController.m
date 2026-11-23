@@ -18,6 +18,8 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 @property (nonatomic, strong) NotificationsViewController *notificationsViewController;
 
+@property (nonatomic, strong) UIViewController *notificationsRootViewController;
+
 @property (nonatomic, strong) MeViewController *meViewController;
 
 @property (nonatomic, strong, nullable) MySitesCoordinator *mySitesCoordinator;
@@ -164,6 +166,14 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [navigationController setViewControllers:@[rootViewController] animated:NO];
 }
 
+- (UIViewController *)notificationsRootViewController
+{
+    if (!_notificationsRootViewController) {
+        _notificationsRootViewController = [self makeNotificationsRootViewController];
+    }
+    return _notificationsRootViewController;
+}
+
 - (void)setShouldUseStaticNotifications:(BOOL)shouldUseStaticNotifications
 {
     if (_shouldUseStaticNotifications == shouldUseStaticNotifications) {
@@ -251,7 +261,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (void)popNotificationsTabToRoot
 {
-    [self.notificationsNavigationController popToRootViewControllerAnimated:NO];
+    [self resetNotificationsNavigation];
 }
 
 - (NSString *)currentlySelectedScreen
@@ -320,7 +330,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [self showFirstReaderScreenInNavigationController:self.readerNavigationController];
 
     if (notification.object == nil) {
-        [self.notificationsNavigationController popToRootViewControllerAnimated:NO];
+        [self resetNotificationsNavigation];
     }
 }
 
