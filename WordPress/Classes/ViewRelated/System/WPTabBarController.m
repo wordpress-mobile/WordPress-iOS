@@ -139,7 +139,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (UINavigationController *)makeNotificationsNavigationController
 {
-    UINavigationController *navigationController = [UINavigationController new];
+    UINavigationController *navigationController = [AdaptiveColumnNavigationController new];
     self.notificationsTabBarImage = [UIImage imageNamed:@"tab-bar-notifications"];
     self.notificationsTabBarImageUnread = [[UIImage imageNamed:@"tab-bar-notifications-unread"] imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
     navigationController.tabBarItem.image = self.notificationsTabBarImage;
@@ -314,6 +314,14 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [self updateAdaptiveTabBarVisibilityAnimated:NO];
 }
 
+- (void)tabBarController:(UITabBarController *)tabBarController sidebarVisibilityWillChange:(UITabBarControllerSidebar *)sidebar animator:(id<UITabBarControllerSidebarAnimating>)animator
+{
+    __weak WPTabBarController *weakSelf = self;
+    [animator addCompletion:^{
+        [weakSelf updateAdaptiveContentSafeArea];
+    }];
+}
+
 #pragma mark - Notification Activity
 
 - (void)updateIconIndicators:(NSNotification *)notification
@@ -464,6 +472,12 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     self.view.accessibilityIdentifier = @"root_vc";
     [self startObserversForTabAccessTracking];
     [self observeAdaptiveTabBarTraits];
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    [self updateAdaptiveContentSafeArea];
 }
 
 - (void)viewDidAppear:(BOOL)animated
