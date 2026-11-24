@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/wordpress-mobile/release-toolkit
-  revision: 127c7510517755ee9a6b6bd00dd8951c36f444a5
-  ref: 127c7510517755ee9a6b6bd00dd8951c36f444a5
+  revision: e3c22c5dab984ede2c0f8a8c7a38352a0a04fa6f
+  ref: e3c22c5dab984ede2c0f8a8c7a38352a0a04fa6f
   specs:
     fastlane-plugin-wpmreleasetoolkit (15.4.1)
       buildkit (~> 1.5)
