@@ -312,10 +312,20 @@ final class EditorDependencyManager: Sendable {
         let hasBlockSettings = try await client.supports(.blockEditorSettings, forSiteId: siteId)
         let supportsEditorAssets = try await client.supports(.editorAssets, forSiteId: siteId)
 
-        GutenbergSettings()
+        let settings = GutenbergSettings()
+        let previousCapabilities = settings.editorConfigurationCapabilities(for: blog)
+
+        settings
             .setSupports(.blockEditorSettings, hasBlockSettings, for: blog)
             .setSupports(.blockTheme, hasBlockTheme, for: blog)
             .setSupports(.editorAssets, supportsEditorAssets, for: blog)
+
+        // The cache ignores the configuration its dependencies were prepared with, so dependencies
+        // prepared before this probe, e.g. while a failed probe left the site unverified, would
+        // otherwise keep the editor without theme styles or third-party blocks.
+        if settings.editorConfigurationCapabilities(for: blog) != previousCapabilities {
+            await invalidate(for: TaggedManagedObjectID(blog))
+        }
     }
 
     /// Query the server for its editor capabilities, and update the local editor settings store with the result.

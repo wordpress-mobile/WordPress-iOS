@@ -337,6 +337,20 @@ class GutenbergSettings {
     func hasProbedSupport(for feature: WordPressClient.Feature, blog: Blog) -> Bool {
         database.object(forKey: Key.supports(feature, forBlog: blog)) != nil
     }
+
+    /// The stored capabilities that shape the editor configuration: theme styles and third-party
+    /// blocks. Editor dependencies prepared with different values are stale.
+    func editorConfigurationCapabilities(for blog: Blog) -> EditorConfigurationCapabilities {
+        EditorConfigurationCapabilities(
+            supportsThemeStyles: getSupports(.blockEditorSettings, for: blog),
+            supportsThirdPartyBlocks: getSupports(.editorAssets, for: blog)
+        )
+    }
+}
+
+struct EditorConfigurationCapabilities: Equatable {
+    let supportsThemeStyles: Bool
+    let supportsThirdPartyBlocks: Bool
 }
 
 @objc(GutenbergSettings)

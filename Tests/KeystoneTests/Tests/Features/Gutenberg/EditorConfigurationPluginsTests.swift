@@ -321,4 +321,54 @@ final class EditorConfigurationPluginsTests {
         #expect(resolve(for: blog, isFeatureFlagEnabled: false) == .hidden)
         #expect(resolve(for: blog, isFeatureFlagEnabled: true) == .available(false))
     }
+
+    // MARK: - Editor configuration capabilities
+
+    @Test("Confirming third-party block support changes the editor configuration capabilities")
+    func confirmingThirdPartyBlocksChangesCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.editorAssets, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) != unprobed)
+    }
+
+    @Test("Confirming theme style support changes the editor configuration capabilities")
+    func confirmingThemeStylesChangesCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.blockEditorSettings, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) != unprobed)
+    }
+
+    /// An unprobed site already prepares the editor without theme styles or third-party blocks, so
+    /// a probe that finds no support leaves the prepared dependencies valid.
+    @Test("Finding no support leaves an unprobed site's editor configuration capabilities unchanged")
+    func findingNoSupportKeepsCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings
+            .setSupports(.blockEditorSettings, false, for: blog)
+            .setSupports(.editorAssets, false, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) == unprobed)
+    }
+
+    @Test("A block theme doesn't change the editor configuration capabilities")
+    func blockThemeKeepsCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.blockTheme, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) == unprobed)
+    }
 }
