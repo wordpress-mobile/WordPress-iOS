@@ -157,16 +157,28 @@ final class EditorConfigurationPluginsTests {
         #expect(capability.shouldApplyInEditor == false)
     }
 
-    @Test("Available when the site has not been probed yet, so the setting stays reachable")
-    func availableWhenNotYetProbed() throws {
+    /// GutenbergKit fails to load the editor, rather than falling back, when a site lacks the
+    /// `editor-assets` route, so plugins wait for the probe to confirm support.
+    @Test("Unverified when the site has not been probed yet: the row stays reachable, the editor loads no plugins")
+    func unverifiedWhenNotYetProbed() throws {
         let blog = makeSimpleBlog()
 
         #expect(settings.hasProbedSupport(for: .editorAssets, blog: blog) == false)
 
         let capability = resolve(for: blog)
 
-        #expect(capability == .available(true))
+        #expect(capability == .unverified(true))
+        #expect(capability.isVisibleInSiteSettings == true)
         #expect(capability.isInteractive == true)
+        #expect(capability.shouldApplyInEditor == false)
+    }
+
+    @Test("Unverified keeps the user's opt-out")
+    func unverifiedKeepsOptOut() throws {
+        let blog = makeSimpleBlog()
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
+
+        #expect(resolve(for: blog) == .unverified(false))
     }
 
     // MARK: - User preference
