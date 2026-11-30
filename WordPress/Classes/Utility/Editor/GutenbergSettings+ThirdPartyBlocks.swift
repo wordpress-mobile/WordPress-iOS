@@ -64,8 +64,8 @@ extension GutenbergSettings {
     /// Precedence:
     /// 1. Remote flag off → `.hidden`
     /// 2. Site can't authenticate non-core block requests → `.unsupported`
-    /// 3. Site doesn't advertise the `editor-assets` route → `.unsupported`
-    /// 4. Site hasn't been probed yet → `.unverified(userPreference)`
+    /// 3. Site hasn't been probed yet → `.unverified(userPreference)`
+    /// 4. Site doesn't advertise the `editor-assets` route → `.unsupported`
     /// 5. Otherwise → `.available(userPreference)`
     ///
     /// The probe is fire-and-forget (see `EditorDependencyManager`), so it may not have completed,
