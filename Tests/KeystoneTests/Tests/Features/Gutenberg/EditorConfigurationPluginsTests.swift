@@ -303,9 +303,10 @@ final class EditorConfigurationPluginsTests {
         let blog = makeSimpleBlog()
         let settings = settings
         settings.setSupports(.editorAssets, true, for: blog)
-        settings.setThirdPartyBlocksEnabled(true, for: blog)
+        // Opt out, since an opt-in would match the default and pass even if the flag cycle erased it.
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         #expect(resolve(for: blog, isFeatureFlagEnabled: false) == .hidden)
-        #expect(resolve(for: blog, isFeatureFlagEnabled: true) == .available(true))
+        #expect(resolve(for: blog, isFeatureFlagEnabled: true) == .available(false))
     }
 }
