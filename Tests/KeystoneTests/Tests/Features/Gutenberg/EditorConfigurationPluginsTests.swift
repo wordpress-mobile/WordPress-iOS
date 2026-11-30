@@ -165,17 +165,30 @@ final class EditorConfigurationPluginsTests {
 
         let capability = resolve(for: blog)
 
-        #expect(capability == .available(false))
+        #expect(capability == .available(true))
         #expect(capability.isInteractive == true)
     }
 
     // MARK: - User preference
 
-    @Test("Defaults to off, so a capable site does not load plugins until the user opts in")
-    func defaultsToDisabled() throws {
+    @Test("Defaults to on, so a capable site loads plugins unless the user opts out")
+    func defaultsToEnabled() throws {
         let blog = makeSimpleBlog()
         let settings = settings
         settings.setSupports(.editorAssets, true, for: blog)
+
+        let capability = resolve(for: blog)
+
+        #expect(capability == .available(true))
+        #expect(capability.shouldApplyInEditor == true)
+    }
+
+    @Test("Respects an explicit opt-out")
+    func respectsExplicitOptOut() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        settings.setSupports(.editorAssets, true, for: blog)
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         let capability = resolve(for: blog)
 
@@ -211,7 +224,7 @@ final class EditorConfigurationPluginsTests {
 
     @Test("Preference is stored per site")
     func preferenceIsPerSite() throws {
-        let enabledBlog = makeSimpleBlog()
+        let disabledBlog = makeSimpleBlog()
         let otherBlog = withPermanentID(
             BlogBuilder(context)
                 .with(atomic: false)
@@ -223,12 +236,12 @@ final class EditorConfigurationPluginsTests {
         )
 
         let settings = settings
-        settings.setSupports(.editorAssets, true, for: enabledBlog)
+        settings.setSupports(.editorAssets, true, for: disabledBlog)
         settings.setSupports(.editorAssets, true, for: otherBlog)
-        settings.setThirdPartyBlocksEnabled(true, for: enabledBlog)
+        settings.setThirdPartyBlocksEnabled(false, for: disabledBlog)
 
-        #expect(resolve(for: enabledBlog) == .available(true))
-        #expect(resolve(for: otherBlog) == .available(false))
+        #expect(resolve(for: disabledBlog) == .available(false))
+        #expect(resolve(for: otherBlog) == .available(true))
     }
 
     // MARK: - Editor entry point
@@ -244,17 +257,17 @@ final class EditorConfigurationPluginsTests {
                 for: blog,
                 settings: settings,
                 isFeatureFlagEnabled: true
-            ) == false
+            ) == true
         )
 
-        settings.setThirdPartyBlocksEnabled(true, for: blog)
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         #expect(
             EditorConfiguration.shouldEnablePlugins(
                 for: blog,
                 settings: settings,
                 isFeatureFlagEnabled: true
-            ) == true
+            ) == false
         )
     }
 
