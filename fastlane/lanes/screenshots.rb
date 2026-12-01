@@ -307,14 +307,21 @@ platform :ios do
     udid = devices.values.flatten.find { |d| d['name'] == name }&.fetch('udid')
     return udid unless udid.nil?
 
-    sh('xcrun', 'simctl', 'create', name, device_type, newest_ios_runtime, log: false).strip
+    sh('xcrun', 'simctl', 'create', name, device_type, newest_runtime(for: device_type), log: false).strip
   end
 
-  # The identifier of the newest iOS simulator runtime installed.
-  def newest_ios_runtime
+  # The identifier of the newest iOS simulator runtime that can run `device_type`.
+  #
+  # Not every runtime runs every device: one released for a single new device runs only that device,
+  # and creating another on it fails with "Incompatible device".
+  # rubocop:disable-next Metrics/AbcSize
+  def newest_runtime(for:)
+    device_type = binding.local_variable_get(:for)
     runtimes = JSON.parse(sh('xcrun', 'simctl', 'list', 'runtimes', 'available', '--json', log: false))['runtimes']
-    runtime = runtimes.select { |r| r['platform'] == 'iOS' }.max_by { |r| Gem::Version.new(r['version']) }
-    UI.user_error!('No iOS simulator runtime is installed.') if runtime.nil?
+    runtime = runtimes
+              .select { |r| r['platform'] == 'iOS' && r.fetch('supportedDeviceTypes', []).any? { |t| t['identifier'] == device_type } }
+              .max_by { |r| Gem::Version.new(r['version']) }
+    UI.user_error!("No iOS simulator runtime installed can run #{device_type}.") if runtime.nil?
     runtime['identifier']
   end
 
