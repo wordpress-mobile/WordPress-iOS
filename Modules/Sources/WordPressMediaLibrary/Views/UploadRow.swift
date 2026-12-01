@@ -53,6 +53,7 @@ struct UploadRow: View {
                         .foregroundStyle(.tertiary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(Strings.uploadActionCancel)
             case .failed(_, let isRetryable):
                 HStack(spacing: 16) {
                     if isRetryable {

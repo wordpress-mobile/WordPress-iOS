@@ -280,6 +280,11 @@ enum Strings {
         value: "Keep uploading",
         comment: "Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running."
     )
+    static let uploadActionCancel = NSLocalizedString(
+        "mediaLibrary.uploads.cancel",
+        value: "Cancel upload",
+        comment: "Per-row action: cancel an in-progress upload. Read by VoiceOver."
+    )
     static let uploadActionRetry = NSLocalizedString(
         "mediaLibrary.uploads.retry",
         value: "Retry",
