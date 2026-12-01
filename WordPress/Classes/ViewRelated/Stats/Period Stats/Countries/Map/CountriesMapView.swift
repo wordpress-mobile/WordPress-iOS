@@ -1,12 +1,12 @@
-import FSInteractiveMap
+import JetpackStats
+import SwiftUI
 import WordPressShared
 import WordPressUI
 
 class CountriesMapView: UIView, NibLoadable {
-    private var map = FSInteractiveMapView(frame: CGRect(x: 0, y: 0, width: 335, height: 224))
-    private var countries: CountriesMap?
+    private let map = UIHostingController(rootView: MapContent(data: [:]))
     private lazy var colors: [UIColor] = {
-        return mapColors()
+        CountriesMapView.mapColors()
     }()
 
     @IBOutlet private var minViewsCountLabel: UILabel! {
@@ -27,17 +27,17 @@ class CountriesMapView: UIView, NibLoadable {
 
     @IBOutlet private var mapContainer: UIView! {
         didSet {
-            setBasicMapColors()
-            map.loadMap("world-map", withData: [:], colorAxis: colors)
-            mapContainer.addSubview(map)
+            map.view.backgroundColor = .clear
+            map.view.translatesAutoresizingMaskIntoConstraints = false
+            mapContainer.addSubview(map.view)
+            mapContainer.pinSubviewToAllEdges(map.view)
         }
     }
 
     override func awakeFromNib() {
         super.awakeFromNib()
         backgroundColor = .secondarySystemGroupedBackground
-        map.backgroundColor = .secondarySystemGroupedBackground
-        colors = mapColors()
+        colors = CountriesMapView.mapColors()
 
         registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _) in
             self.updateColors()
@@ -45,21 +45,35 @@ class CountriesMapView: UIView, NibLoadable {
     }
 
     private func updateColors() {
-        colors = mapColors()
+        colors = CountriesMapView.mapColors()
         setGradientColors()
-        setBasicMapColors()
         gradientView.layoutIfNeeded()
-        if let countries {
-            setData(countries)
-        }
     }
 
     func setData(_ countries: CountriesMap) {
-        self.countries = countries
-        map.frame = mapContainer.bounds
-        map.setData(countries.data, colorAxis: colors)
+        map.rootView = MapContent(data: countries.data.mapValues(\.intValue))
         minViewsCountLabel.text = String(countries.minViewsCount.abbreviatedString())
         maxViewsCountLabel.text = String(countries.maxViewsCount.abbreviatedString())
+    }
+}
+
+/// The map in this cell has never responded to taps, so hit testing is off to keep
+/// it from highlighting countries and to let touches scroll the table.
+private struct MapContent: View {
+    let data: [String: Int]
+
+    var body: some View {
+        let style = MapStyle(
+            colorAxis: CountriesMapView.mapColors(),
+            strokeColor: .secondarySystemGroupedBackground,
+            fillColor: WPStyleGuide.Stats.mapBackground
+        )
+        InteractiveMapView(
+            data: data,
+            configuration: .init(lightStyle: style, darkStyle: style),
+            selectedCountryCode: .constant(nil)
+        )
+        .allowsHitTesting(false)
     }
 }
 
@@ -69,17 +83,12 @@ private extension CountriesMapView {
         label.textColor = UIAppColor.neutral(.shade70)
     }
 
-    func mapColors() -> [UIColor] {
-        return [UIAppColor.primary(.shade5), UIAppColor.primary]
+    static func mapColors() -> [UIColor] {
+        [UIAppColor.primary(.shade5), UIAppColor.primary]
     }
 
     func setGradientColors() {
         gradientView.fromColor = colors.first ?? .white
         gradientView.toColor = colors.last ?? .black
-    }
-
-    func setBasicMapColors() {
-        map.strokeColor = .secondarySystemGroupedBackground
-        map.fillColor = WPStyleGuide.Stats.mapBackground
     }
 }

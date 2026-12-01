@@ -34,12 +34,12 @@ import WebKit
 ///     configuration: .init(tintColor: .blue)
 /// )
 /// ```
-struct InteractiveMapView: View {
-    struct Configuration {
+public struct InteractiveMapView: View {
+    public struct Configuration {
         let lightStyle: MapStyle
         let darkStyle: MapStyle
 
-        init(lightStyle: MapStyle, darkStyle: MapStyle) {
+        public init(lightStyle: MapStyle, darkStyle: MapStyle) {
             self.lightStyle = lightStyle
             self.darkStyle = darkStyle
         }
@@ -69,7 +69,7 @@ struct InteractiveMapView: View {
     let configuration: Configuration
     @Binding var selectedCountryCode: String?
 
-    init(
+    public init(
         svgResourceName: String = "world-map",
         data: [String: Int],
         configuration: Configuration,
@@ -94,7 +94,7 @@ struct InteractiveMapView: View {
         Parameters(data: data, colorScheme: colorScheme)
     }
 
-    var body: some View {
+    public var body: some View {
         ZStack {
             if let processedSVG {
                 SVGWebView(htmlContent: processedSVG, selectedCountryCode: $selectedCountryCode)
@@ -145,10 +145,16 @@ struct InteractiveMapView: View {
     }
 }
 
-struct MapStyle {
+public struct MapStyle {
     let colorAxis: [UIColor]
     let strokeColor: UIColor
     let fillColor: UIColor
+
+    public init(colorAxis: [UIColor], strokeColor: UIColor, fillColor: UIColor) {
+        self.colorAxis = colorAxis
+        self.strokeColor = strokeColor
+        self.fillColor = fillColor
+    }
 }
 
 // MARK: - SVG Processing
