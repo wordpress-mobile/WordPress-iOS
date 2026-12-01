@@ -15,7 +15,7 @@ public actor MediaUploader {
     }
     private nonisolated let _filePickerContentTypes: OSAllocatedUnfairLock<[UTType]>
 
-    private let transport: any MediaUploadTransport
+    nonisolated let transport: any MediaUploadTransport
     private var materializer: any MediaSourceMaterializing
     private let temporaryRoot: URL
     private let maxConcurrentUploads: Int
@@ -46,13 +46,16 @@ public actor MediaUploader {
     /// upload invisibly with no way to observe or cancel it.
     private var isTornDown = false
 
+    /// `clientProvider` is called at the start of every upload and returns
+    /// the client to send it through. Throw `MediaUploadClientError` when no
+    /// client is available; the upload fails with that error's message.
     public init(
-        client: WordPressClient,
+        clientProvider: @escaping @Sendable () async throws -> WordPressClient,
         policy: MediaUploadPolicy,
         maxConcurrentUploads: Int = 3
     ) {
         self.init(
-            transport: DefaultMediaUploadTransport(client: client),
+            transport: DefaultMediaUploadTransport(clientProvider: clientProvider),
             policy: policy,
             maxConcurrentUploads: maxConcurrentUploads
         )
@@ -472,7 +475,8 @@ private struct InternalPending {
             id: id,
             displayName: materialized?.displayName ?? displayName,
             kind: materialized?.kind ?? kind,
-            progress: overallProgress
+            progress: overallProgress,
+            localFileURL: materialized?.tempFileURL
         )
     }
 }
@@ -494,7 +498,8 @@ private struct InternalFailed {
             displayName: materialized?.displayName ?? displayName,
             kind: materialized?.kind ?? kind,
             errorMessage: errorMessage,
-            isRetryable: retryPayload != nil
+            isRetryable: retryPayload != nil,
+            localFileURL: materialized?.tempFileURL
         )
     }
 }
