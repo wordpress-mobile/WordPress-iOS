@@ -25,11 +25,11 @@ PATTERNS=(
   'WordPress/Resources/beta_app_description.txt' 'WordPress/Resources/release_notes.txt'
   'WordPress/Jetpack/Resources/beta_app_description.txt' 'WordPress/Jetpack/Resources/release_notes.txt'
 )
-if [[ "$job" == localization ]]; then
-  # The GlotPress lane extracts strings from source, merges English resources, and
-  # depends on Fastlane and its gems. Only its App Store metadata can be ignored.
-  PATTERNS+=('fastlane/appstoreres/*' 'fastlane/metadata/*' 'fastlane/jetpack_metadata/*' 'fastlane/reader_metadata/*')
-else
+# The builds, the unit tests, the string catalog check and the GlotPress lane run Fastlane
+# through Bundler. Only its App Store metadata can be ignored.
+PATTERNS+=('fastlane/appstoreres/*' 'fastlane/metadata/*' 'fastlane/jetpack_metadata/*' 'fastlane/reader_metadata/*')
+if [[ "$job" == swift-packages ]]; then
+  # `swift test` doesn't use Fastlane or its gems.
   PATTERNS+=('fastlane/*' 'Gemfile' 'Gemfile.lock')
 fi
 LOCALIZATION_PATTERNS=('*.strings' '*.stringsdict')
