@@ -73,13 +73,11 @@ final class AppStoreScreenshots: JetpackUITestCase {
         try mySite.tap(posts.staticTexts[draftTitle].firstMatch)
         let editor = try EditorScreen(app: app)
         try save(2, "Editor")
-        if configuration.innerDisplayRequests == nil {
-            editor.close()
-        }
+        editor.close()
         mySite = try returnToMySite(from: mySite, goingBack: !isPad) ?? mySite
 
         // 3. Reader. `ReaderScreen` waits for its menu to be hittable as a whole, which it isn't
-        // beside the iPad's stream, or beside the iPhone Duo's side strip, so this taps the row.
+        // beside the iPad's stream, so this taps the row.
         if isPad {
             try openFromSidebar("sidebar_reader", from: mySite)
         } else {
@@ -95,11 +93,7 @@ final class AppStoreScreenshots: JetpackUITestCase {
         try save(3, "Reader")
 
         // 4. Notifications. On an iPhone a post hides the tab bar, so go back to the stream first.
-        if configuration.innerDisplayRequests != nil {
-            mySite = try returnToMySite(from: stream, goingBack: false) ?? mySite
-        } else {
-            try stream.tap(backButton)
-        }
+        try stream.tap(backButton)
         if isPad {
             try openFromSidebar("sidebar_notifications", from: stream)
         } else {
@@ -117,23 +111,14 @@ final class AppStoreScreenshots: JetpackUITestCase {
 
     /// Returns to My Site after a screenshot.
     ///
-    /// After a screenshot of an iPhone Duo's inner display, the app has been moved to a larger
-    /// display and back, and screens don't all lay themselves out again for the smaller one: Stats
-    /// loses its back button, for one. So on a Duo the app is relaunched, still signed in, instead.
-    ///
     /// - Parameter goingBack: Whether the screen was pushed from My Site, and has to be popped.
     /// - Returns: My Site, or nil when nothing had to happen: on an iPad, where the site's menu is
     ///   always beside the screen, and the screen replaces My Site rather than covering it.
     private func returnToMySite(from screen: ScreenObject, goingBack: Bool) throws -> MySiteScreen? {
-        if configuration.innerDisplayRequests != nil {
-            app.terminate()
-            app.launchArguments.removeAll { $0 == "-ui-test-reset-everything" }
-            app.launch()
-        } else if goingBack {
-            try goBack(from: screen)
-        } else {
+        guard goingBack else {
             return nil
         }
+        try screen.tap(app.buttons["BackButton"].firstMatch)
         return try MySiteScreen(app: app)
     }
 
@@ -155,14 +140,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
             }
         }
         return try MySiteScreen(app: app)
-    }
-
-    /// Goes back from a pushed screen.
-    ///
-    /// On an iPhone Duo's outer display the navigation bar's buttons are in a strip down the side of
-    /// the screen rather than in the navigation bar, so this looks for the back button anywhere.
-    private func goBack(from screen: ScreenObject) throws {
-        try screen.tap(app.buttons["BackButton"].firstMatch)
     }
 
     /// Opens the Reader post the screenshot shows.
@@ -244,14 +221,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let file = directory.appending(path: "\(configuration.deviceName)-\(index)-\(name).png")
         try screenshot.pngRepresentation.write(to: file)
-
-        if let requests = configuration.innerDisplayRequests {
-            try captureInnerDisplay(
-                to: directory.appending(path: "\(configuration.deviceName) inner-\(index)-\(name).png"),
-                requests: requests,
-                name: "\(index)-\(name)"
-            )
-        }
     }
 
     /// Whether a spinner is on screen.
@@ -273,33 +242,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
         return search(root)
     }
 
-    /// Has the lane screenshot the same screen on an iPhone Duo's inner display.
-    ///
-    /// The simulator only models the Duo's outer display. The lane shows the inner one by moving the
-    /// app to a resizable display the inner one's size, which only the Mac can do, and which the test
-    /// can't tap on. So the test asks for it with a file, the lane takes the screenshot and moves the
-    /// app back, and then answers with another file. See `jetpack_screenshots` in
-    /// `fastlane/lanes/screenshots.rb`.
-    private func captureInnerDisplay(to file: URL, requests: URL, name: String) throws {
-        let request = requests.appending(path: "\(name).request")
-        let done = requests.appending(path: "\(name).done")
-        try? FileManager.default.removeItem(at: done)
-        try Data(file.path(percentEncoded: false).utf8).write(to: request)
-
-        let deadline = Date(timeIntervalSinceNow: 120)
-        while !FileManager.default.fileExists(atPath: done.path(percentEncoded: false)) {
-            guard Date() < deadline else {
-                throw ScreenObject.ElementNotReachedError(
-                    element: "The inner display screenshot \(name)",
-                    expectation: "wasn't taken. Is the lane running?"
-                )
-            }
-            Thread.sleep(forTimeInterval: 0.5)
-        }
-        // The app lays itself out for the outer display again.
-        Thread.sleep(forTimeInterval: 2)
-    }
-
     struct AppNotRunningError: Error, CustomStringConvertible {
         let screenshot: String
 
@@ -318,8 +260,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
         /// The app's locale, such as `de_DE`, for its number and date formats.
         let locale: String
         let deviceName: String
-        /// Where to ask the lane for a screenshot of an iPhone Duo's inner display, when it wants them.
-        let innerDisplayRequests: URL?
         /// Fixtures with the content translated into `language`, which replace the English ones.
         let fixturesOverlay: URL?
         /// The translations of that content, by key, from `fastlane/appstoreres/jetpack_screenshot_content`.
@@ -335,7 +275,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
             language = environment["SCREENSHOTS_LANGUAGE"] ?? "en-US"
             locale = environment["SCREENSHOTS_LOCALE"] ?? language.replacingOccurrences(of: "-", with: "_")
             deviceName = environment["SIMULATOR_DEVICE_NAME"] ?? "Simulator"
-            innerDisplayRequests = environment["SCREENSHOTS_INNER_DISPLAY_REQUESTS"].map { URL(filePath: $0) }
             fixturesOverlay = environment["SCREENSHOTS_FIXTURES_OVERLAY"].map { URL(filePath: $0) }
             content =
                 try environment["SCREENSHOTS_CONTENT"]

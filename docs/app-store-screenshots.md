@@ -22,9 +22,18 @@ The test runs against the fixtures, so every screenshot shows the same account a
 |---|---|---|
 | iPhone | iPhone 18 Pro Max | 1320 × 2868 (6.9") |
 | iPad | iPad Pro 13-inch (M5) | 2064 × 2752 (13") |
-| iPhone Duo | iPhone Duo | 1398 × 2034 (outer display) and 2007 × 2853 (inner display) |
+
+The lane doesn't take iPhone Duo screenshots yet. They'll be added once Xcode 27.3, whose `XCUIHinge` API lets a UI test fold and unfold the Duo, is available.
 
 Each device gets a simulator of its own, called "Screenshots iPhone 18 Pro Max" and so on, which the lane creates the first time. It sets the simulator to light mode and its status bar to 9:41 with full signal and battery.
+
+By default the lane takes screenshots in every language that has [all of its headlines](#the-headlines), since the others are left out. Taking them all takes a while (around three minutes per language and device), so while you're working on them, take one:
+
+```bash
+bundle exec fastlane jetpack_screenshots language:de-DE device:"iPhone 18 Pro Max" skip_build:true
+```
+
+`skip_build:true` reuses the app from the last run. `language` takes a comma-separated list.
 
 ### On CI
 
@@ -32,33 +41,9 @@ Each device gets a simulator of its own, called "Screenshots iPhone 18 Pro Max" 
 bundle exec fastlane trigger_jetpack_screenshots
 ```
 
-This starts `.buildkite/app-store-screenshots.yml` on the current branch, which needs a Buildkite API token in `BUILDKITE_TOKEN`. It builds the app once, on the Xcode 27.1 image, then runs a job per device and language: 51 jobs, in a matrix step per device, since a matrix can make at most 50. A last job composes whatever was taken, and its artifacts are the composed screenshots, zipped as `fastlane/jetpack_promo_screenshots.zip` in the layout the upload lane reads, and the overview of each language.
+This starts `.buildkite/app-store-screenshots.yml` on the current branch, which needs a Buildkite API token in `BUILDKITE_TOKEN`. It builds the app once, then runs a job per device and language: 34 jobs, in a matrix step per device, since a matrix can make at most 50. A last job composes whatever was taken, and its artifacts are the composed screenshots, zipped as `fastlane/jetpack_promo_screenshots.zip` in the layout the upload lane reads, and the overview of each language.
 
 A new language needs adding to the pipeline's `x-locales` list.
-
-### The iPhone Duo
-
-The iPhone Duo needs **Xcode 27.1 or later**: an app built with an older SDK runs letterboxed on its outer display. Run the lane with that Xcode selected, for every device, since they share one build:
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode-27.1.0.app/Contents/Developer bundle exec fastlane jetpack_screenshots
-```
-
-The lane stops if the selected Xcode, or the app it's about to reuse with `skip_build:true`, is older than that. To leave the Duo out, name another device with `device:`.
-
-The simulator only models the Duo's outer display. For the inner one, the lane moves the app to a resizable display the inner display's size, with `xcrun devicectl device appResize`, the way the Duo does when it's unfolded. XCUITest can't tap on that display, so the test captures each screen on the outer display, then asks the lane for the inner one through a file and waits, and the lane takes the screenshot, moves the app back and answers. Some screens don't lay themselves out for the outer display again after that, so on the Duo the test relaunches the app before each screen.
-
-The emulated inner display has no status bar, so those screenshots have none.
-
-Both displays' screenshots go in the App Store's one iPhone Duo set, the inner display's first. Uploading them needs fastlane 2.241.1 or later.
-
-By default the lane takes screenshots in every language that has [all of its headlines](#the-headlines), since the others are left out. Taking them all takes a while (around three minutes per language and device, and more on the Duo), so while you're working on them, take one:
-
-```bash
-bundle exec fastlane jetpack_screenshots language:de-DE device:"iPhone 18 Pro Max" skip_build:true
-```
-
-`skip_build:true` reuses the app from the last run. `language` takes a comma-separated list.
 
 ### Temporary translations
 
