@@ -54,7 +54,6 @@ let package = Package(
         .package(url: "https://github.com/automattic/SVProgressHUD", branch: "master"),
 
         .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.19"),
-        .package(url: "https://github.com/wordpress-mobile/FSInteractiveMap", from: "0.3.0"),
         .package(url: "https://github.com/wordpress-mobile/MediaEditor-iOS", from: "1.3.0"),
         .package(url: "https://github.com/wordpress-mobile/NSObject-SafeExpectations", from: "0.0.6"),
         .package(url: "https://github.com/wordpress-mobile/wpxmlrpc", from: "0.9.0"),
@@ -563,7 +562,6 @@ enum XcodeSupport {
             .product(name: "CocoaLumberjackSwiftLogBackend", package: "CocoaLumberjack"),
             .product(name: "DGCharts", package: "Charts"),
             .product(name: "Down", package: "Down"),
-            .product(name: "FSInteractiveMap", package: "FSInteractiveMap"),
             .product(name: "Gifu", package: "Gifu"),
             .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
             .product(name: "GravatarUI", package: "Gravatar-SDK-iOS"),
