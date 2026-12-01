@@ -785,8 +785,9 @@ struct DetailExpandableRow: HashableImmutableRow {
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
     let expanded: Bool
-    /// How many earlier rows in the same list have equal `rowData`. The Stats API can list
-    /// the same entry twice, and the diffable table rejects equal rows.
+    /// Which copy of a repeated top-level entry this row belongs to: how many earlier top-level
+    /// rows in the same list have equal `rowData`. The Stats API can list the same entry twice,
+    /// and the diffable table rejects equal rows.
     var copyIndex = 0
     let action: ImmuTableAction? = nil
 
@@ -827,6 +828,9 @@ struct DetailExpandableChildRow: HashableImmutableRow {
     /// equal rows. Names rather than whole rows, so a parent's new count does not replace
     /// its unchanged children.
     let parentNames: [String]
+    /// Which copy of a repeated top-level entry this row sits under. Expanded rows are keyed by
+    /// name, so both copies expand, and their children have the same parent names.
+    var copyIndex = 0
     weak var detailsDelegate: SiteStatsDetailsDelegate?
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
@@ -850,6 +854,7 @@ struct DetailExpandableChildRow: HashableImmutableRow {
     static func == (lhs: DetailExpandableChildRow, rhs: DetailExpandableChildRow) -> Bool {
         return lhs.rowData == rhs.rowData &&
             lhs.parentNames == rhs.parentNames &&
+            lhs.copyIndex == rhs.copyIndex &&
             lhs.hideIndentedSeparator == rhs.hideIndentedSeparator &&
             lhs.hideFullSeparator == rhs.hideFullSeparator &&
             lhs.showImage == rhs.showImage

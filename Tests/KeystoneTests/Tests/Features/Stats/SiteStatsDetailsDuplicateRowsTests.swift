@@ -7,8 +7,36 @@ import WordPressSharedObjC
 
 /// Covers detail tables where the Stats API lists the same top-level entry twice, with the
 /// same name, count and link.
+///
+/// The suite is serialized because expanded rows live in the static
+/// `StatsDataHelper.expandedRowLabelsDetails`.
 @MainActor
+@Suite(.serialized)
 struct SiteStatsDetailsDuplicateRowsTests {
+
+    @Test func expandingAGroupListedTwiceShowsTheChildrenOfBothCopies() throws {
+        let saved = StatsDataHelper.expandedRowLabelsDetails
+        defer { StatsDataHelper.expandedRowLabelsDetails = saved }
+        let table = DetailsTable(section: .insightsTagsAndCategories)
+        let tag = { (name: String) in
+            ["name": name, "type": "tag", "link": "https://example.com/?taxonomy=post_tag&term=\(name)"]
+        }
+        let group = ["views": 4, "tags": [tag("travel"), tag("food")]] as [String: Any]
+        table.insightsStore.state.allTagsAndCategories = StatsTagsAndCategoriesInsight(jsonDictionary: [
+            "tags": [["views": 30, "tags": [tag("recipes")]], group, group, ["views": 1, "tags": [tag("garden")]]]
+                as AnyObject
+        ])
+        table.insightsStore.state.allTagsAndCategoriesStatus = .success
+
+        // Expanded rows are keyed by name, so both copies expand.
+        StatsDataHelper.expandedRowLabelsDetails[.insightsTagsAndCategories] = ["travel, food"]
+
+        let children = try table.snapshot().itemIdentifiers
+            .compactMap {
+                ($0.immuTableRow as? DetailExpandableChildRow)?.rowData.name
+            }
+        #expect(children == ["travel", "food", "travel", "food"])
+    }
 
     @Test func categoryListedTwiceShowsBothCopies() throws {
         let table = DetailsTable(section: .insightsTagsAndCategories)
