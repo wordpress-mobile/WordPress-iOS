@@ -137,6 +137,12 @@ enum Strings {
         value: "The selected file could not be found.",
         comment: "Error shown when a picked file no longer exists on disk."
     )
+    static let uploadErrorSiteUnavailable = NSLocalizedString(
+        "mediaLibrary.upload.error.siteUnavailable",
+        value: "Couldn't connect to your site. Check that you're still signed in to it.",
+        comment:
+            "Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing."
+    )
     static let uploadErrorDurationCap = NSLocalizedString(
         "mediaLibrary.upload.error.durationCap",
         value: "This video is longer than your site allows.",

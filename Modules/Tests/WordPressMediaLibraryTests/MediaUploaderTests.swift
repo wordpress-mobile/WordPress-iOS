@@ -28,6 +28,22 @@ final class MediaUploaderTests {
         #expect(uploadCount == 1)
     }
 
+    @Test("a failed client lookup fails the upload with the site message")
+    func clientLookupFailureShowsSiteMessage() async throws {
+        let transport = DefaultMediaUploadTransport(clientProvider: {
+            throw MediaUploadClientError.siteUnavailable
+        })
+        let uploader = fixtures.makeUploader(transport: transport, policy: makeAllowEverythingPolicy())
+
+        await uploader.enqueue(sources: [.file(try fixtures.writePDF(name: "doc.pdf"))])
+
+        let state = try await waitForState(of: uploader) { $0.failed.count == 1 }
+        #expect(
+            state.failed[0].errorMessage == "Couldn't connect to your site. Check that you're still signed in to it."
+        )
+        #expect(state.failed[0].isRetryable)
+    }
+
     @Test("success path removes pending entry")
     func successRemovesPending() async throws {
         let fakeTransport = FakeUploadTransport()

@@ -1,3 +1,4 @@
+import CoreData
 import Foundation
 import WordPressCore
 import WordPressData
@@ -28,11 +29,38 @@ final class MediaUploaderRegistry {
             return existing
         }
 
-        let site = try WordPressSite(blog: blog)
-        let client = clientFactory.instance(for: site)
-        let uploader = MediaUploader(client: client, policy: policy)
+        // Fails early, as before, when the blog can't be represented as a site.
+        _ = try WordPressSite(blog: blog)
+        let uploader = MediaUploader(
+            clientProvider: Self.makeClientProvider(
+                blogID: id,
+                context: blog.managedObjectContext,
+                clientFactory: clientFactory
+            ),
+            policy: policy
+        )
         uploaders[id] = uploader
         return uploader
+    }
+
+    /// Looks the client up for each upload instead of capturing one. The
+    /// factory replaces a blog's client when its credentials or transport
+    /// change (a refreshed token, a new application password), and a
+    /// captured client would keep sending the superseded credentials.
+    private static func makeClientProvider(
+        blogID: TaggedManagedObjectID<Blog>,
+        context: NSManagedObjectContext?,
+        clientFactory: WordPressClientFactory
+    ) -> @Sendable () async throws -> WordPressClient {
+        { @MainActor [weak context] in
+            guard let context,
+                let blog = try? context.existingObject(with: blogID),
+                let site = try? WordPressSite(blog: blog)
+            else {
+                throw MediaUploadClientError.siteUnavailable
+            }
+            return clientFactory.instance(for: site)
+        }
     }
 
     /// Removal call sites should derive the `TaggedManagedObjectID` from
