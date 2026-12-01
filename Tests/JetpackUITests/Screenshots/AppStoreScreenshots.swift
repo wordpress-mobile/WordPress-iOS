@@ -152,8 +152,7 @@ final class AppStoreScreenshots: JetpackUITestCase {
         mySite = try returnToMySite(from: mySite, goingBack: !isPad) ?? mySite
 
         // 3. Media.
-        // The library's grid is a SwiftUI view, whose items are images rather than cells.
-        try mySite.tap(siteMenuRow("Media Row"), until: app.scrollViews.images.firstMatch)
+        try mySite.tap(siteMenuRow("Media Row"), until: app.collectionViews["MediaCollection"].cells.firstMatch)
         try save(3, "Media")
         mySite = try returnToMySite(from: mySite, goingBack: !isPad) ?? mySite
 
