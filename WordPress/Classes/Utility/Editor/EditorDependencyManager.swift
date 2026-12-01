@@ -103,6 +103,7 @@ final class EditorDependencyManager: Sendable {
         _prefetchDependencies(for: blog, postType: postType)
     }
 
+    @MainActor
     @discardableResult
     private func _prefetchDependencies(for blog: Blog, postType: PostTypeDetails) -> Task<Void, Never>? {
         let key = CacheKey(blog: blog, postType: postType)
@@ -123,10 +124,16 @@ final class EditorDependencyManager: Sendable {
             return nil
         }
 
-        let configuration = EditorConfiguration(blog: blog, postType: postType)
-        let service = EditorService(configuration: configuration)
+        // Starts the probe now, so it runs alongside any other probe for this site.
+        let probe = capabilityTask(for: blog)
 
         let task = Task {
+            // The configuration waits for the probe, because the cache ignores the configuration it
+            // was built with: an unprobed site would cache dependencies without third-party blocks.
+            await probe.value
+            let configuration = EditorConfiguration(blog: blog, postType: postType)
+            let service = EditorService(configuration: configuration)
+
             do {
                 let dependencies = try await service.prepare()
                 self.state.withLock { state in
@@ -246,7 +253,8 @@ final class EditorDependencyManager: Sendable {
     ///
     /// This method:
     /// 1. Performs WebKit warmup (once per blog) - pre-compiles HTML/JS (~100-200ms savings)
-    /// 2. Prefetches editor dependencies - fetches settings, assets, preload list
+    /// 2. Prefetches editor dependencies - refreshes the site's editor capabilities, then fetches
+    ///    settings, assets, preload list
     ///
     /// Safe to call multiple times - internally handles deduplication.
     @MainActor
@@ -304,10 +312,20 @@ final class EditorDependencyManager: Sendable {
         let hasBlockSettings = try await client.supports(.blockEditorSettings, forSiteId: siteId)
         let supportsEditorAssets = try await client.supports(.editorAssets, forSiteId: siteId)
 
-        GutenbergSettings()
+        let settings = GutenbergSettings()
+        let previousCapabilities = settings.editorConfigurationCapabilities(for: blog)
+
+        settings
             .setSupports(.blockEditorSettings, hasBlockSettings, for: blog)
             .setSupports(.blockTheme, hasBlockTheme, for: blog)
             .setSupports(.editorAssets, supportsEditorAssets, for: blog)
+
+        // The cache ignores the configuration its dependencies were prepared with, so dependencies
+        // prepared before this probe, e.g. while a failed probe left the site unverified, would
+        // otherwise keep the editor without theme styles or third-party blocks.
+        if settings.editorConfigurationCapabilities(for: blog) != previousCapabilities {
+            await invalidate(for: TaggedManagedObjectID(blog))
+        }
     }
 
     /// Query the server for its editor capabilities, and update the local editor settings store with the result.

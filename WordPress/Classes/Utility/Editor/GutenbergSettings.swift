@@ -278,9 +278,16 @@ class GutenbergSettings {
     /// remote feature flag and on the site advertising the capability.
     ///
     /// - Parameter blog: The blog to check the third-party blocks setting for
-    /// - Returns: true if the user opted in, false otherwise (default: false)
+    /// - Returns: false if the user opted out, true otherwise (default: true)
     func isThirdPartyBlocksEnabled(for blog: Blog) -> Bool {
-        database.bool(forKey: Key.thirdPartyBlocksEnabled(forBlogURL: blog.url))
+        let key = Key.thirdPartyBlocksEnabled(forBlogURL: blog.url)
+
+        // On by default so rolling out the new editor keeps the plugin blocks sites rely on.
+        guard database.hasEntry(forKey: key) else {
+            return true
+        }
+
+        return database.bool(forKey: key)
     }
 
     /// Sets whether third-party blocks are enabled for the given blog.
@@ -330,6 +337,20 @@ class GutenbergSettings {
     func hasProbedSupport(for feature: WordPressClient.Feature, blog: Blog) -> Bool {
         database.object(forKey: Key.supports(feature, forBlog: blog)) != nil
     }
+
+    /// The stored capabilities that shape the editor configuration: theme styles and third-party
+    /// blocks. Editor dependencies prepared with different values are stale.
+    func editorConfigurationCapabilities(for blog: Blog) -> EditorConfigurationCapabilities {
+        EditorConfigurationCapabilities(
+            supportsThemeStyles: getSupports(.blockEditorSettings, for: blog),
+            supportsThirdPartyBlocks: getSupports(.editorAssets, for: blog)
+        )
+    }
+}
+
+struct EditorConfigurationCapabilities: Equatable {
+    let supportsThemeStyles: Bool
+    let supportsThirdPartyBlocks: Bool
 }
 
 @objc(GutenbergSettings)

@@ -157,25 +157,50 @@ final class EditorConfigurationPluginsTests {
         #expect(capability.shouldApplyInEditor == false)
     }
 
-    @Test("Available when the site has not been probed yet, so the setting stays reachable")
-    func availableWhenNotYetProbed() throws {
+    /// GutenbergKit fails to load the editor, rather than falling back, when a site lacks the
+    /// `editor-assets` route, so plugins wait for the probe to confirm support.
+    @Test("Unverified when the site has not been probed yet: the row stays reachable, the editor loads no plugins")
+    func unverifiedWhenNotYetProbed() throws {
         let blog = makeSimpleBlog()
 
         #expect(settings.hasProbedSupport(for: .editorAssets, blog: blog) == false)
 
         let capability = resolve(for: blog)
 
-        #expect(capability == .available(false))
+        #expect(capability == .unverified(true))
+        #expect(capability.isVisibleInSiteSettings == true)
         #expect(capability.isInteractive == true)
+        #expect(capability.shouldApplyInEditor == false)
+    }
+
+    @Test("Unverified keeps the user's opt-out")
+    func unverifiedKeepsOptOut() throws {
+        let blog = makeSimpleBlog()
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
+
+        #expect(resolve(for: blog) == .unverified(false))
     }
 
     // MARK: - User preference
 
-    @Test("Defaults to off, so a capable site does not load plugins until the user opts in")
-    func defaultsToDisabled() throws {
+    @Test("Defaults to on, so a capable site loads plugins unless the user opts out")
+    func defaultsToEnabled() throws {
         let blog = makeSimpleBlog()
         let settings = settings
         settings.setSupports(.editorAssets, true, for: blog)
+
+        let capability = resolve(for: blog)
+
+        #expect(capability == .available(true))
+        #expect(capability.shouldApplyInEditor == true)
+    }
+
+    @Test("Respects an explicit opt-out")
+    func respectsExplicitOptOut() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        settings.setSupports(.editorAssets, true, for: blog)
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         let capability = resolve(for: blog)
 
@@ -211,7 +236,7 @@ final class EditorConfigurationPluginsTests {
 
     @Test("Preference is stored per site")
     func preferenceIsPerSite() throws {
-        let enabledBlog = makeSimpleBlog()
+        let disabledBlog = makeSimpleBlog()
         let otherBlog = withPermanentID(
             BlogBuilder(context)
                 .with(atomic: false)
@@ -223,12 +248,12 @@ final class EditorConfigurationPluginsTests {
         )
 
         let settings = settings
-        settings.setSupports(.editorAssets, true, for: enabledBlog)
+        settings.setSupports(.editorAssets, true, for: disabledBlog)
         settings.setSupports(.editorAssets, true, for: otherBlog)
-        settings.setThirdPartyBlocksEnabled(true, for: enabledBlog)
+        settings.setThirdPartyBlocksEnabled(false, for: disabledBlog)
 
-        #expect(resolve(for: enabledBlog) == .available(true))
-        #expect(resolve(for: otherBlog) == .available(false))
+        #expect(resolve(for: disabledBlog) == .available(false))
+        #expect(resolve(for: otherBlog) == .available(true))
     }
 
     // MARK: - Editor entry point
@@ -244,17 +269,17 @@ final class EditorConfigurationPluginsTests {
                 for: blog,
                 settings: settings,
                 isFeatureFlagEnabled: true
-            ) == false
+            ) == true
         )
 
-        settings.setThirdPartyBlocksEnabled(true, for: blog)
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         #expect(
             EditorConfiguration.shouldEnablePlugins(
                 for: blog,
                 settings: settings,
                 isFeatureFlagEnabled: true
-            ) == true
+            ) == false
         )
     }
 
@@ -290,9 +315,60 @@ final class EditorConfigurationPluginsTests {
         let blog = makeSimpleBlog()
         let settings = settings
         settings.setSupports(.editorAssets, true, for: blog)
-        settings.setThirdPartyBlocksEnabled(true, for: blog)
+        // Opt out, since an opt-in would match the default and pass even if the flag cycle erased it.
+        settings.setThirdPartyBlocksEnabled(false, for: blog)
 
         #expect(resolve(for: blog, isFeatureFlagEnabled: false) == .hidden)
-        #expect(resolve(for: blog, isFeatureFlagEnabled: true) == .available(true))
+        #expect(resolve(for: blog, isFeatureFlagEnabled: true) == .available(false))
+    }
+
+    // MARK: - Editor configuration capabilities
+
+    @Test("Confirming third-party block support changes the editor configuration capabilities")
+    func confirmingThirdPartyBlocksChangesCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.editorAssets, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) != unprobed)
+    }
+
+    @Test("Confirming theme style support changes the editor configuration capabilities")
+    func confirmingThemeStylesChangesCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.blockEditorSettings, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) != unprobed)
+    }
+
+    /// An unprobed site already prepares the editor without theme styles or third-party blocks, so
+    /// a probe that finds no support leaves the prepared dependencies valid.
+    @Test("Finding no support leaves an unprobed site's editor configuration capabilities unchanged")
+    func findingNoSupportKeepsCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings
+            .setSupports(.blockEditorSettings, false, for: blog)
+            .setSupports(.editorAssets, false, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) == unprobed)
+    }
+
+    @Test("A block theme doesn't change the editor configuration capabilities")
+    func blockThemeKeepsCapabilities() throws {
+        let blog = makeSimpleBlog()
+        let settings = settings
+        let unprobed = settings.editorConfigurationCapabilities(for: blog)
+
+        settings.setSupports(.blockTheme, true, for: blog)
+
+        #expect(settings.editorConfigurationCapabilities(for: blog) == unprobed)
     }
 }
