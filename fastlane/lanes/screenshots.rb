@@ -6,23 +6,14 @@ require 'tmpdir'
 require_relative 'screenshot_content_helper'
 
 # The simulators the App Store screenshots are taken on, by name. Their screenshots are the sizes
-# the App Store asks for: 6.9" iPhone (1320×2868), 13" iPad (2064×2752), and the iPhone Duo's outer
-# (1398×2034) and inner (2007×2853) displays. Each gets a simulator of its own, named
-# "Screenshots <name>", so that overriding its status bar doesn't touch the simulators used for
-# anything else.
+# the App Store asks for: 6.9" iPhone (1320×2868) and 13" iPad (2064×2752). Each gets a simulator of
+# its own, named "Screenshots <name>", so that overriding its status bar doesn't touch the
+# simulators used for anything else.
 #
 # - `type`: the simulator's device type.
-# - `sdk`: the oldest iOS SDK the app has to be built with for the device. Built with an older one,
-#   an app runs letterboxed on the iPhone Duo's outer display.
-# - `inner_display`: the iPhone Duo's inner display, in points. The simulator only models the outer
-#   one, so the lane shows the inner one by moving the app to a resizable display of its size.
-# - `inner_pixels`: the size of that display's screenshots once the app is on it.
 SCREENSHOT_DEVICES = {
   'iPhone 18 Pro Max' => { type: 'com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max' },
-  'iPad Pro 13-inch (M5)' => { type: 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB' },
-  'iPhone Duo' => {
-    type: 'com.apple.CoreSimulator.SimDeviceType.iPhone-Duo', sdk: '27.1', inner_display: '669x951', inner_pixels: [2007, 2853]
-  }
+  'iPad Pro 13-inch (M5)' => { type: 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB' }
 }.freeze
 
 # How long one run of the screenshot test, for one app, device and language, may take.
@@ -266,30 +257,14 @@ platform :ios do
     devices = SCREENSHOT_DEVICES.select { |name, _| device.nil? || name == device }
     UI.user_error!("Unknown device #{device}. Choose one of: #{SCREENSHOT_DEVICES.keys.join(', ')}") if devices.empty?
 
-    sdk = sh('xcrun', '--sdk', 'iphonesimulator', '--show-sdk-version', log: false).strip
-    devices.each do |name, device_settings|
-      next if device_settings[:sdk].nil? || Gem::Version.new(sdk) >= Gem::Version.new(device_settings[:sdk])
-
-      UI.user_error!(<<~MESSAGE)
-        #{name} screenshots need the iOS #{device_settings[:sdk]} SDK, from Xcode #{device_settings[:sdk]} or later, and this Xcode has iOS #{sdk}.
-        Select a newer Xcode (for example, `DEVELOPER_DIR=/Applications/Xcode-#{device_settings[:sdk]}.0.app/Contents/Developer`), or leave the device out with `device:`.
-      MESSAGE
-    end
-
     build_for_app_store_screenshots(app: app) unless skip_build
 
     xctestrun = Dir.glob(File.join(DERIVED_DATA_PATH, 'Build', 'Products', '*JetpackUITests*.xctestrun')).max_by { |f| File.mtime(f) }
     UI.user_error!('No JetpackUITests build found. Run this without skip_build:true.') if xctestrun.nil?
 
-    # A build from an earlier run may be from an older Xcode than this one, or not be there at all.
+    # A build from an earlier run may not be there at all.
     app_path = File.join(DERIVED_DATA_PATH, 'Build', 'Products', 'Debug-iphonesimulator', settings[:product])
     UI.user_error!("No #{settings[:product]} build found. Run this without skip_build:true.") unless File.exist?(app_path)
-    built_sdk = sh('/usr/libexec/PlistBuddy', '-c', 'Print :DTSDKName', File.join(app_path, 'Info.plist'), log: false)[/[\d.]+/]
-    devices.each do |name, device_settings|
-      next if device_settings[:sdk].nil? || Gem::Version.new(built_sdk) >= Gem::Version.new(device_settings[:sdk])
-
-      UI.user_error!("#{settings[:product]} was built with the iOS #{built_sdk} SDK, and #{name} screenshots need #{device_settings[:sdk]}. Run this without skip_build:true.")
-    end
 
     locales = language ? language.split(',').map(&:strip) : screenshot_locales(settings)
     results = File.join(PROJECT_ROOT_FOLDER, 'build', 'results', 'screenshots')
@@ -316,12 +291,6 @@ platform :ios do
           # The test finds the posts it opens by their titles, which are translated too.
           environment['TEST_RUNNER_SCREENSHOTS_CONTENT'] = File.join(SCREENSHOT_CONTENT_PATH, "#{locale}.json")
         end
-        requests = nil
-        inner_failures = []
-        if device_settings[:inner_display]
-          requests = Dir.mktmpdir('inner-display-requests')
-          environment['TEST_RUNNER_SCREENSHOTS_INNER_DISPLAY_REQUESTS'] = requests
-        end
 
         command = [
           'xcodebuild', 'test-without-building',
@@ -333,15 +302,10 @@ platform :ios do
           '-resultBundlePath', "#{run}.xcresult"
         ]
         pid = Process.spawn(environment, *command, %i[out err] => "#{run}.log")
-        # A run takes around three minutes, and longer on the iPhone Duo. One that's taken much
-        # longer has stopped, and is ended so that the other runs still happen.
+        # A run takes around three minutes. One that's taken much longer has stopped, and is ended
+        # so that the other runs still happen.
         deadline = Time.now + SCREENSHOT_RUN_TIMEOUT
         until Process.waitpid(pid, Process::WNOHANG)
-          if requests
-            inner_failures += answer_inner_display_requests(
-              requests, udid: udid, size: device_settings[:inner_display], pixels: device_settings[:inner_pixels]
-            )
-          end
           if Time.now > deadline
             UI.error("#{name}: #{locale} has taken more than #{SCREENSHOT_RUN_TIMEOUT / 60} minutes, so it's being stopped.")
             Process.kill('INT', pid)
@@ -352,8 +316,7 @@ platform :ios do
         end
         Process.wait(pid) if process_running?(pid)
         failures << "#{name}: #{locale} (see #{run}.log and #{run}.xcresult)" unless $CHILD_STATUS&.success?
-        failures += inner_failures.map { |screenshot| "#{name}: #{locale}: the inner display never showed the app for #{File.basename(screenshot)}" }
-        FileUtils.rm_rf([requests, overlay].compact)
+        FileUtils.rm_rf(overlay) if overlay
       end
     end
 
@@ -375,69 +338,6 @@ platform :ios do
       settings[:promo],
       settings[:overview]
     )
-  end
-
-  # Takes the iPhone Duo inner display screenshots the `AppStoreScreenshots` test has asked for.
-  #
-  # For each request, this moves the app to a resizable display the inner display's size (`unfolds`
-  # it), screenshots that display to the path the request names, moves the app back, and answers.
-  # The test can't do any of it itself: it runs in the simulator, and can't tap on that display.
-  #
-  # @return [Array<String>] The screenshots that couldn't be taken, because the display never showed
-  #   the app. Those aren't saved, so that a screenshot of the wrong size isn't composed.
-  def answer_inner_display_requests(requests, udid:, size:, pixels:)
-    Dir.glob(File.join(requests, '*.request')).filter_map do |request|
-      output = File.read(request).strip
-      File.delete(request)
-
-      # The app sometimes doesn't move to the resizable display, on CI, and then a new resize
-      # session usually moves it.
-      shown = (1..3).any? { unfold_and_screenshot(udid: udid, size: size, pixels: pixels, output: output) }
-      FileUtils.rm_f(output) unless shown
-
-      FileUtils.touch(request.sub(/\.request$/, '.done'))
-      output unless shown
-    end
-  end
-
-  # Moves the app to a resizable display `size` points in size, screenshots it to `output` once
-  # it's showing the app, and moves the app back. Returns whether the display showed the app.
-  def unfold_and_screenshot(udid:, size:, pixels:, output:)
-    resize = Process.spawn(
-      'xcrun', 'devicectl', 'device', 'appResize', 'start', '--device', udid, '--preferred-size', size,
-      %i[out err] => File::NULL
-    )
-    # Until the app has moved, the resizable display is a much larger, black one. Wait for it to be
-    # the inner display's size, then give the app time to lay itself out for it.
-    shown = screenshot_resizable_display(udid: udid, output: output, pixels: pixels, timeout: 15)
-    if shown
-      sleep(3)
-      sh('xcrun', 'simctl', 'io', udid, 'screenshot', '--display=Resizable', output, log: false)
-    end
-    # Stopping the resize session folds the app back onto the outer display. It doesn't always stop
-    # when it's asked to, and then it's made to.
-    Process.kill('INT', resize)
-    Process.kill('KILL', resize) unless exited_within?(resize, timeout: 15)
-    Process.wait(resize) if process_running?(resize)
-    shown
-  end
-
-  # Screenshots the resizable display to `output` until it's `pixels` in size, for up to `timeout`
-  # seconds, and returns whether it got there.
-  def screenshot_resizable_display(udid:, output:, pixels:, timeout:)
-    deadline = Time.now + timeout
-    loop do
-      sh('xcrun', 'simctl', 'io', udid, 'screenshot', '--display=Resizable', output, log: false, error_callback: ->(_) {})
-      return true if File.exist?(output) && png_size(output) == pixels
-      return false if Time.now > deadline
-
-      sleep(1)
-    end
-  end
-
-  # The width and height of the PNG at `path`, from its header.
-  def png_size(path)
-    File.binread(path, 24).unpack('x16NN')
   end
 
   # Waits up to `timeout` seconds for the child process `pid` to exit, and returns whether it did.
@@ -521,8 +421,8 @@ platform :ios do
 
   # The identifier of the newest iOS simulator runtime that can run `device_type`.
   #
-  # Not every runtime runs every device: iOS 27.1 runs only the iPhone Duo, so creating an iPhone 18
-  # Pro Max on it fails with "Incompatible device".
+  # Not every runtime runs every device: one released for a single new device runs only that device,
+  # and creating another on it fails with "Incompatible device".
   # rubocop:disable-next Metrics/AbcSize
   def newest_runtime(for:)
     device_type = binding.local_variable_get(:for)

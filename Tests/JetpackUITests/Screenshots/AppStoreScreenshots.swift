@@ -104,11 +104,7 @@ final class AppStoreScreenshots: JetpackUITestCase {
         let stream = try captureReader(3, from: mySite, isPad: isPad)
 
         // 4. Notifications. On an iPhone a post hides the tab bar, so go back to the stream first.
-        if configuration.innerDisplayRequests != nil {
-            mySite = try returnToMySite(from: stream, goingBack: false) ?? mySite
-        } else {
-            try stream.tap(readerBackButton)
-        }
+        try stream.tap(readerBackButton)
         if isPad {
             try openFromSidebar("sidebar_notifications", from: stream)
         } else {
@@ -167,7 +163,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
         try mySite.select(tab: pages.buttons["published"].firstMatch)
         try mySite.waitFor(pages.cells.firstMatch)
         try save(4, "Pages")
-        mySite = try returnToMySite(from: mySite, goingBack: false) ?? mySite
 
         // 5. Reader.
         try captureReader(5, from: mySite, isPad: isPad)
@@ -176,7 +171,7 @@ final class AppStoreScreenshots: JetpackUITestCase {
     /// Opens the Reader post the screenshot shows, from its site's stream, and saves the screenshot.
     ///
     /// `ReaderScreen` waits for its menu to be hittable as a whole, which it isn't beside the iPad's
-    /// stream, or beside the iPhone Duo's side strip, so this taps the site's row instead.
+    /// stream, so this taps the site's row instead.
     ///
     /// - Returns: The site's stream, under the post.
     @discardableResult
@@ -228,13 +223,10 @@ final class AppStoreScreenshots: JetpackUITestCase {
     /// - Returns: My Site, or nil when nothing had to happen: on an iPad, where the site's menu is
     ///   always beside the screen, and the screen replaces My Site rather than covering it.
     private func returnToMySite(from screen: ScreenObject, goingBack: Bool) throws -> ScreenObject? {
-        if configuration.innerDisplayRequests != nil {
-            return try relaunch(isPad: false)
-        } else if goingBack {
-            try goBack(from: screen)
-        } else {
+        guard goingBack else {
             return nil
         }
+        try screen.tap(app.buttons["BackButton"].firstMatch)
         return try openMySite(isPad: false)
     }
 
@@ -373,34 +365,6 @@ final class AppStoreScreenshots: JetpackUITestCase {
             return element.children.contains(where: search)
         }
         return search(root)
-    }
-
-    /// Has the lane screenshot the same screen on an iPhone Duo's inner display.
-    ///
-    /// The simulator only models the Duo's outer display. The lane shows the inner one by moving the
-    /// app to a resizable display the inner one's size, which only the Mac can do, and which the test
-    /// can't tap on. So the test asks for it with a file, the lane takes the screenshot and moves the
-    /// app back, and then answers with another file. See `take_app_store_screenshots` in
-    /// `fastlane/lanes/screenshots.rb`.
-    private func captureInnerDisplay(to file: URL, requests: URL, name: String) throws {
-        let request = requests.appending(path: "\(name).request")
-        let done = requests.appending(path: "\(name).done")
-        try? FileManager.default.removeItem(at: done)
-        try Data(file.path(percentEncoded: false).utf8).write(to: request)
-
-        // The lane may try a few times to move the app to the inner display.
-        let deadline = Date(timeIntervalSinceNow: 240)
-        while !FileManager.default.fileExists(atPath: done.path(percentEncoded: false)) {
-            guard Date() < deadline else {
-                throw ScreenObject.ElementNotReachedError(
-                    element: "The inner display screenshot \(name)",
-                    expectation: "wasn't taken. Is the lane running?"
-                )
-            }
-            Thread.sleep(forTimeInterval: 0.5)
-        }
-        // The app lays itself out for the outer display again.
-        Thread.sleep(forTimeInterval: 2)
     }
 
     struct AppNotRunningError: Error, CustomStringConvertible {

@@ -12,9 +12,7 @@ priority: -1
 agents:
   queue: mac
 env:
-  # The iPhone Duo's screenshots need an app built with the iOS 27.1 SDK: built with an older one,
-  # the app runs letterboxed on the Duo's outer display.
-  IMAGE_ID: xcode-27.1
+  IMAGE_ID: $IMAGE_ID
 
 # The app, SCREENSHOTS_APP, is passed to each command as an argument. Buildkite fills it in when it
 # uploads the pipeline; an environment variable set here wouldn't reach the jobs, which run in a VM.
@@ -69,12 +67,6 @@ steps:
   - label: "📸 iPad Pro 13-inch (M5) {{matrix}}"
     key: "screenshots_ipad"
     command: ".buildkite/commands/take-app-store-screenshots.sh ${SCREENSHOTS_APP:-jetpack} 'iPad Pro 13-inch (M5)' '{{matrix}}'"
-    matrix: *locales
-    <<: *screenshots
-
-  - label: "📸 iPhone Duo {{matrix}}"
-    key: "screenshots_duo"
-    command: ".buildkite/commands/take-app-store-screenshots.sh ${SCREENSHOTS_APP:-jetpack} 'iPhone Duo' '{{matrix}}'"
     matrix: *locales
     <<: *screenshots
 

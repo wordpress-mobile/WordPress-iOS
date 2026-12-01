@@ -345,46 +345,9 @@ struct Layout {
 
     /// The layout for a raw screenshot, by its size, and the name its composed files start with, or
     /// nil for a size the App Store doesn't take. Each size is matched exactly, since a screenshot
-    /// of any other size is a broken one, such as a display captured before the app was on it.
-    ///
-    /// The App Store orders a device's screenshots by file name. An iPhone Duo's outer and inner
-    /// display share one set, so their names put the inner display, the larger, first.
+    /// of any other size is a broken one.
     static func forScreenshot(of size: CGSize) -> (kind: String, layout: Layout)? {
         switch (Int(size.width), Int(size.height)) {
-        case (2007, 2853):
-            // iPhone Duo, inner display: nearly as square as an iPad, with smaller corners than a phone.
-            return (
-                "DuoInner",
-                Layout(
-                    canvas: size,
-                    headlineTop: 0.065,
-                    headlineWidth: 0.8,
-                    headlineSizes: 0.045...0.068,
-                    titleSizes: 0.06...0.09,
-                    deviceWidth: 0.78,
-                    deviceSpacing: 0.045,
-                    bezel: 0.018,
-                    screenCornerRadius: 0.035,
-                    logoHeight: 0.15
-                )
-            )
-        case (1398, 2034):
-            // iPhone Duo, outer display: a short phone.
-            return (
-                "DuoOuter",
-                Layout(
-                    canvas: size,
-                    headlineTop: 0.065,
-                    headlineWidth: 0.82,
-                    headlineSizes: 0.05...0.075,
-                    titleSizes: 0.065...0.095,
-                    deviceWidth: 0.74,
-                    deviceSpacing: 0.045,
-                    bezel: 0.024,
-                    screenCornerRadius: 0.09,
-                    logoHeight: 0.17
-                )
-            )
         case (2064, 2752):
             return (
                 "iPad",

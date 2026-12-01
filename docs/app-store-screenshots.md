@@ -62,7 +62,7 @@ bundle exec fastlane trigger_app_store_screenshots app:jetpack
 bundle exec fastlane trigger_app_store_screenshots app:wordpress
 ```
 
-This starts `.buildkite/app-store-screenshots.yml` on the current branch for one app, which needs a Buildkite API token in `BUILDKITE_TOKEN`. It builds once, on the Xcode 27.1 image, then runs a job per device and language: 51 jobs, in a matrix step per device, since a matrix can make at most 50. A last job composes whatever was taken, and its artifacts are the composed screenshots, zipped as `fastlane/<app>_promo_screenshots.zip` in the layout the upload lane reads, and the overview of each language.
+This starts `.buildkite/app-store-screenshots.yml` on the current branch for one app, which needs a Buildkite API token in `BUILDKITE_TOKEN`. It builds once, then runs a job per device and language: 34 jobs, in a matrix step per device, since a matrix can make at most 50. A last job composes whatever was taken, and its artifacts are the composed screenshots, zipped as `fastlane/<app>_promo_screenshots.zip` in the layout the upload lane reads, and the overview of each language.
 
 A new language needs adding to the pipeline's `x-locales` list.
 
