@@ -82,15 +82,6 @@
       }
     },
     {
-      "identity" : "fsinteractivemap",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/wordpress-mobile/FSInteractiveMap",
-      "state" : {
-        "revision" : "3a05cd433c4f6bfe66f09253459cef2be058b3ec",
-        "version" : "0.3.0"
-      }
-    },
-    {
       "identity" : "gifu",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kaishin/Gifu",
