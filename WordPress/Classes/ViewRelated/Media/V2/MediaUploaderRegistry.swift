@@ -10,42 +10,49 @@ final class MediaUploaderRegistry {
 
     private var uploaders: [TaggedManagedObjectID<Blog>: MediaUploader] = [:]
     private let clientFactory: WordPressClientFactory
-    private var deletionObserver: NSObjectProtocol?
+    private var deletionObservers: [NSObjectProtocol] = []
 
-    /// Uploader teardown keys off actual Core Data deletion rather than
+    /// Uploader teardown keys off saved Core Data deletions rather than
     /// explicit removal call sites, so every path that deletes a `Blog`
     /// (site deletion, Jetpack disconnect, sync-driven cleanup of dead
-    /// blogs, and the account cascade on logout) is covered, while blogs
-    /// that survive (self-hosted sites after a WordPress.com-only logout)
-    /// keep their uploaders and any in-flight work.
+    /// blogs, and the account cascade on logout) is covered, whether it
+    /// saves on `mainContext` or on a background context that
+    /// `mainContext` merges. Blogs that survive (self-hosted sites after a
+    /// WordPress.com-only logout) keep their uploaders and any in-flight
+    /// work.
     init(
         clientFactory: WordPressClientFactory = .shared,
         mainContext: NSManagedObjectContext = ContextManager.shared.mainContext
     ) {
         self.clientFactory = clientFactory
-        deletionObserver = NotificationCenter.default.addObserver(
-            forName: .NSManagedObjectContextObjectsDidChange,
-            object: mainContext,
-            queue: nil
-        ) { [weak self] notification in
-            guard let deleted = notification.userInfo?[NSDeletedObjectsKey] as? Set<NSManagedObject> else {
+        // The ObjectIDs notifications list every deleted object, registered
+        // in `mainContext` or not. `ObjectsDidChange` lists only registered
+        // objects, so it misses a Blog deleted on a background context after
+        // `mainContext` released it. `mainContext` posts DidSave for its own
+        // saves and DidMergeChanges for the background saves it merges, both
+        // on the main thread, so the handler runs without an async gap.
+        let handler: @Sendable (Foundation.Notification) -> Void = { [weak self] notification in
+            guard let deleted = notification.userInfo?[NSDeletedObjectIDsKey] as? Set<NSManagedObjectID>,
+                !deleted.isEmpty
+            else {
                 return
             }
-            let blogIDs = deleted.compactMap { ($0 as? Blog)?.objectID }
-            if blogIDs.isEmpty {
-                return
-            }
-            // The main context posts its change notifications on the main
-            // thread, so hop into the @MainActor handler without an async gap.
             MainActor.assumeIsolated {
-                self?.tearDownUploaders(forDeletedBlogIDs: blogIDs)
+                self?.tearDownUploaders(forDeletedObjectIDs: deleted)
             }
+        }
+        deletionObservers = [
+            Foundation.Notification.Name.NSManagedObjectContextDidSaveObjectIDs,
+            Foundation.Notification.Name.NSManagedObjectContextDidMergeChangesObjectIDs
+        ]
+        .map { name in
+            NotificationCenter.default.addObserver(forName: name, object: mainContext, queue: nil, using: handler)
         }
     }
 
     deinit {
-        if let deletionObserver {
-            NotificationCenter.default.removeObserver(deletionObserver)
+        for observer in deletionObservers {
+            NotificationCenter.default.removeObserver(observer)
         }
     }
 
@@ -118,8 +125,8 @@ final class MediaUploaderRegistry {
         }
     }
 
-    private func tearDownUploaders(forDeletedBlogIDs blogIDs: [NSManagedObjectID]) {
-        for key in uploaders.keys where blogIDs.contains(key.objectID) {
+    private func tearDownUploaders(forDeletedObjectIDs objectIDs: Set<NSManagedObjectID>) {
+        for key in uploaders.keys where objectIDs.contains(key.objectID) {
             guard let uploader = uploaders.removeValue(forKey: key) else { continue }
             Task { await uploader.tearDown() }
         }
