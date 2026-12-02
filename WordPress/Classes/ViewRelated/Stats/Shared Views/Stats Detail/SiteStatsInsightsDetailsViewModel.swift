@@ -1164,6 +1164,8 @@ private extension SiteStatsInsightsDetailsViewModel {
 
     func expandableDataRowsFor(_ rowsData: [StatsTotalRowData], status: StoreFetchingStatus = .idle) -> [any HashableImmutableRow] {
         var detailDataRows = [any HashableImmutableRow]()
+        // Earlier top-level rows per name, to number rows with the same name and their children.
+        var rowCountByName = [String: Int]()
 
         for (idx, rowData) in rowsData.enumerated() {
 
@@ -1187,10 +1189,14 @@ private extension SiteStatsInsightsDetailsViewModel {
             let hideIndentedSeparator = expanded ? (expanded || isLastRow) : (nextExpanded || isLastRow)
 
             // Add top level parent row
-            detailDataRows.append(parentRow(rowData: rowData,
+            var row = parentRow(rowData: rowData,
                     hideIndentedSeparator: hideIndentedSeparator,
                     hideFullSeparator: !isLastRow,
-                    expanded: expanded))
+                    expanded: expanded)
+            let copyIndex = rowCountByName[rowData.name, default: 0]
+            row.copyIndex = copyIndex
+            rowCountByName[rowData.name, default: 0] += 1
+            detailDataRows.append(row)
 
             // Continue to next parent if not expanded.
             guard expanded, let childRowsData = rowData.childRows else {
@@ -1215,6 +1221,7 @@ private extension SiteStatsInsightsDetailsViewModel {
                 guard !grandChildRowsData.isEmpty else {
                     detailDataRows.append(childRow(rowData: childRowData,
                             parentNames: [rowData.name],
+                            copyIndex: copyIndex,
                             hideFullSeparator: hideFullSeparator,
                             showImage: showImage))
                     continue
@@ -1223,10 +1230,12 @@ private extension SiteStatsInsightsDetailsViewModel {
                 let childExpanded = rowExpanded(childRowData)
 
                 // If this child has children, add it as a parent row.
-                detailDataRows.append(parentRow(rowData: childRowData,
+                var nestedRow = parentRow(rowData: childRowData,
                         hideIndentedSeparator: true,
                         hideFullSeparator: !isLastRow,
-                        expanded: childExpanded))
+                        expanded: childExpanded)
+                nestedRow.copyIndex = copyIndex
+                detailDataRows.append(nestedRow)
 
                 // If this child is not expanded, continue to next.
                 guard childExpanded else {
@@ -1251,6 +1260,7 @@ private extension SiteStatsInsightsDetailsViewModel {
 
                     detailDataRows.append(childRow(rowData: grandChildRowData,
                             parentNames: [rowData.name, childRowData.name],
+                            copyIndex: copyIndex,
                             hideFullSeparator: hideFullSeparator,
                             showImage: showImage))
                 }
@@ -1260,9 +1270,10 @@ private extension SiteStatsInsightsDetailsViewModel {
         return detailDataRows
     }
 
-    func childRow(rowData: StatsTotalRowData, parentNames: [String], hideFullSeparator: Bool, showImage: Bool) -> DetailExpandableChildRow {
+    func childRow(rowData: StatsTotalRowData, parentNames: [String], copyIndex: Int, hideFullSeparator: Bool, showImage: Bool) -> DetailExpandableChildRow {
         return DetailExpandableChildRow(rowData: rowData,
                 parentNames: parentNames,
+                copyIndex: copyIndex,
                 detailsDelegate: detailsDelegate,
                 hideIndentedSeparator: true,
                 hideFullSeparator: hideFullSeparator,
