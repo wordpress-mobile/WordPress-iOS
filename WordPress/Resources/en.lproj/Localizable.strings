@@ -6279,7 +6279,7 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Take Video";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Add";
 
 /* Button name in the more menu */
@@ -6498,6 +6498,9 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Couldn't access the selected file.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Couldn't connect to your site. Check that you're still signed in to it.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Couldn't determine the file type.";
 
@@ -6519,11 +6522,8 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Keep uploading";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "All uploaded";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Cancel all uploading";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "All uploaded";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Cancel uploads";
@@ -6531,17 +6531,26 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "All in-progress uploads will be cancelled. This can't be undone.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Dismiss all failed";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Cancel all uploads";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Remove all failed";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Retry all failed";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Cancel upload";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Close";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "No Uploads";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Dismiss";
+"mediaLibrary.uploads.remove" = "Remove";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Retry";
