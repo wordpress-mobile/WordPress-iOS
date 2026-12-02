@@ -33,7 +33,7 @@ struct AnyHashableSectionWithRows: Hashable {
 
 extension ImmuTableDiffableDataSourceSnapshot {
     mutating func addSection(_ rows: [any HashableImmutableRow]) {
-        let rows = rows.map { AnyHashableImmuTableRow(immuTableRow: $0) }
+        let rows = items(for: rows)
         let section = AnyHashableSectionWithRows(rows: rows)
         appendSections([section])
         appendItems(rows, toSection: section)
@@ -41,21 +41,30 @@ extension ImmuTableDiffableDataSourceSnapshot {
 
     static func singleSectionSnapshot(_ rows: [any HashableImmutableRow]) -> ImmuTableDiffableDataSourceSnapshot {
         var snapshot = ImmuTableDiffableDataSourceSnapshot()
-        let rows = rows.map { AnyHashableImmuTableRow(immuTableRow: $0) }
-        let section = AnyHashableSectionWithRows(rows: rows)
-        snapshot.appendSections([section])
-        snapshot.appendItems(rows, toSection: section)
+        snapshot.addSection(rows)
         return snapshot
     }
 
     static func multiSectionSnapshot(_ rows: [any HashableImmutableRow]) -> ImmuTableDiffableDataSourceSnapshot {
         var snapshot = ImmuTableDiffableDataSourceSnapshot()
-        let rows = rows.map { AnyHashableImmuTableRow(immuTableRow: $0) }
+        let rows = snapshot.items(for: rows)
         for row in rows {
             let section = AnyHashableSectionWithRows(rows: [row])
             snapshot.appendSections([section])
             snapshot.appendItems([row], toSection: section)
         }
         return snapshot
+    }
+
+    /// Wraps rows as items, numbering each by how many equal rows come before it in the snapshot.
+    /// Rows with no equal row before them keep occurrence 0, so their identity does not change.
+    private func items(for rows: [any HashableImmutableRow]) -> [AnyHashableImmuTableRow] {
+        var earlierRows = itemIdentifiers.map { AnyHashable($0.immuTableRow) }
+        return rows.map { row in
+            let key = AnyHashable(row)
+            let occurrence = earlierRows.count { $0 == key }
+            earlierRows.append(key)
+            return AnyHashableImmuTableRow(immuTableRow: row, occurrence: occurrence)
+        }
     }
 }

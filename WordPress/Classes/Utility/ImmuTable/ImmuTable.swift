@@ -491,9 +491,14 @@ typealias ImmuTableDiffableDataSource = UITableViewDiffableDataSource<AnyHashabl
 
 struct AnyHashableImmuTableRow: Hashable {
     let immuTableRow: any (ImmuTableRow & Hashable)
+    /// How many rows equal to `immuTableRow` come before it in the same snapshot. A table can list
+    /// equal rows, such as two Stats followers with the same name, avatar and subscription age, and
+    /// the diffable data source rejects equal items.
+    var occurrence = 0
 
     static func == (lhs: AnyHashableImmuTableRow, rhs: AnyHashableImmuTableRow) -> Bool {
-        return AnyHashable(lhs.immuTableRow) == AnyHashable(rhs.immuTableRow)
+        AnyHashable(lhs.immuTableRow) == AnyHashable(rhs.immuTableRow)
+            && lhs.occurrence == rhs.occurrence
     }
 
     func hash(into hasher: inout Hasher) {
