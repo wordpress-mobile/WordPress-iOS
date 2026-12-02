@@ -5,8 +5,8 @@ import WordPressKit
 import WordPressSharedObjC
 @testable import WordPress
 
-/// Covers detail tables where the Stats API lists the same top-level entry twice, with the
-/// same name, count and link.
+/// Covers detail tables where the Stats API lists two top-level entries with the same name:
+/// the same entry twice, or two entries with different counts.
 ///
 /// The suite is serialized because expanded rows live in the static
 /// `StatsDataHelper.expandedRowLabelsDetails`.
@@ -14,21 +14,24 @@ import WordPressSharedObjC
 @Suite(.serialized)
 struct SiteStatsDetailsDuplicateRowsTests {
 
-    @Test func expandingAGroupListedTwiceShowsTheChildrenOfBothCopies() throws {
+    /// Two groups with the same name, listed with the same views (a repeated entry) or with
+    /// different views.
+    @Test(arguments: [[4, 4], [5, 4]])
+    func expandingTwoGroupsWithTheSameNameShowsTheChildrenOfBoth(views: [Int]) throws {
         let saved = StatsDataHelper.expandedRowLabelsDetails
         defer { StatsDataHelper.expandedRowLabelsDetails = saved }
         let table = DetailsTable(section: .insightsTagsAndCategories)
         let tag = { (name: String) in
             ["name": name, "type": "tag", "link": "https://example.com/?taxonomy=post_tag&term=\(name)"]
         }
-        let group = ["views": 4, "tags": [tag("travel"), tag("food")]] as [String: Any]
+        let groups = views.map { ["views": $0, "tags": [tag("travel"), tag("food")]] as [String: Any] }
         table.insightsStore.state.allTagsAndCategories = StatsTagsAndCategoriesInsight(jsonDictionary: [
-            "tags": [["views": 30, "tags": [tag("recipes")]], group, group, ["views": 1, "tags": [tag("garden")]]]
+            "tags": ([["views": 30, "tags": [tag("recipes")]]] + groups + [["views": 1, "tags": [tag("garden")]]])
                 as AnyObject
         ])
         table.insightsStore.state.allTagsAndCategoriesStatus = .success
 
-        // Expanded rows are keyed by name, so both copies expand.
+        // Expanded rows are keyed by name, so both groups expand.
         StatsDataHelper.expandedRowLabelsDetails[.insightsTagsAndCategories] = ["travel, food"]
 
         let children = try table.snapshot().itemIdentifiers

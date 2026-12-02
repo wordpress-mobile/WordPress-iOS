@@ -1164,8 +1164,8 @@ private extension SiteStatsInsightsDetailsViewModel {
 
     func expandableDataRowsFor(_ rowsData: [StatsTotalRowData], status: StoreFetchingStatus = .idle) -> [any HashableImmutableRow] {
         var detailDataRows = [any HashableImmutableRow]()
-        // Earlier top-level rows by name, to number the copies of an entry the API lists twice.
-        var earlierRowsByName = [String: [StatsTotalRowData]]()
+        // Earlier top-level rows per name, to number rows with the same name and their children.
+        var rowCountByName = [String: Int]()
 
         for (idx, rowData) in rowsData.enumerated() {
 
@@ -1193,9 +1193,9 @@ private extension SiteStatsInsightsDetailsViewModel {
                     hideIndentedSeparator: hideIndentedSeparator,
                     hideFullSeparator: !isLastRow,
                     expanded: expanded)
-            let copyIndex = earlierRowsByName[rowData.name, default: []].count { $0 == rowData }
+            let copyIndex = rowCountByName[rowData.name, default: 0]
             row.copyIndex = copyIndex
-            earlierRowsByName[rowData.name, default: []].append(rowData)
+            rowCountByName[rowData.name, default: 0] += 1
             detailDataRows.append(row)
 
             // Continue to next parent if not expanded.
