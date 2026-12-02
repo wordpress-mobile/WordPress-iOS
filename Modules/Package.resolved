@@ -1,5 +1,5 @@
 {
-  "originHash" : "2cc16bc1ea6ce8b477acc310d2fb40035d6bfdd6af9152b91b29e866352133c3",
+  "originHash" : "db3030aeba1cc034450c3a6d3aa05089b6650dfbd84f8ecdb5ce3e4293e22288",
   "pins" : [
     {
       "identity" : "automattic-tracks-ios",
@@ -113,8 +113,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wordpress-mobile/GutenbergKit",
       "state" : {
-        "revision" : "8821edfa0de813782f5595629185baedb9e3a1f9",
-        "version" : "0.20.1"
+        "revision" : "73e4118448212a86dd9603189ddd3259d5da4ac3",
+        "version" : "0.21.0"
       }
     },
     {
