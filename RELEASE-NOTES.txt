@@ -9,7 +9,7 @@
 * [*] Support: A conversation now has a title in the navigation bar, and its subject reads above the status instead of below it
 * [*] Stats: Fix a crash when opening Tags and Categories, Clicks, Authors or Referrers details that list the same entry twice
 * [*] [internal] Experimental Gutenberg editor: turn on "Use Third-Party Blocks (Beta)" by default, matching Android [#26468]
-* [*] Experimental editor: Apply Writing Tools results directly in the post, and stop treating posts opened without edits as changed, including posts with VideoPress videos [#26474]
+* [*] Experimental editor: Apply Writing Tools results directly in the post, stop treating posts opened without edits as changed, and keep VideoPress videos as they are, shown as a preview you can edit on the web [#26474]
 
 
 27.5
