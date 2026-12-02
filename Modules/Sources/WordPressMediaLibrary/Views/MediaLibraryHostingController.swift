@@ -56,9 +56,25 @@ public struct MediaLibraryScreen: View {
     /// Bumped by Retry to re-fire the resolution `.task`.
     @State private var attempt = 0
 
-    private struct Resolved {
+    /// A class so its deinit marks the end of the screen: SwiftUI discards
+    /// this state when the screen is popped, but not on a tab switch.
+    private final class Resolved {
         let viewModel: MediaLibraryViewModel
         let service: WpService
+
+        init(viewModel: MediaLibraryViewModel, service: WpService) {
+            self.viewModel = viewModel
+            self.service = service
+        }
+
+        deinit {
+            // Ends selection mode, which also cancels an in-flight bulk share
+            // and releases its payload. The view model's own deinit is too
+            // late: the bulk share task keeps it alive until the download ends.
+            Task { @MainActor [viewModel] in
+                viewModel.exitSelectionMode()
+            }
+        }
     }
 
     public init(
