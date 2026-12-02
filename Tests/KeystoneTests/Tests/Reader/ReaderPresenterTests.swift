@@ -46,7 +46,9 @@ final class ReaderPresenterTests: CoreDataTestCase {
     @MainActor
     func testSavedFeedIsUnderADeepLinkedPost() throws {
         let presenter = makePresenter()
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         let content = try XCTUnwrap(presenter.adaptiveContent)
         let navigationController = content.detailNavigationController
 
@@ -68,7 +70,9 @@ final class ReaderPresenterTests: CoreDataTestCase {
     @MainActor
     func testOpeningTheSavedFeedAgainDoesNotPushItTwice() throws {
         let presenter = makePresenter()
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         let content = try XCTUnwrap(presenter.adaptiveContent)
         let navigationController = content.detailNavigationController
 
@@ -81,7 +85,9 @@ final class ReaderPresenterTests: CoreDataTestCase {
     @MainActor
     func testSwitchingFeedsPreservesTheSavedFeed() throws {
         let presenter = makePresenter()
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         let content = try XCTUnwrap(presenter.adaptiveContent)
         let navigationController = content.detailNavigationController
 
@@ -98,7 +104,9 @@ final class ReaderPresenterTests: CoreDataTestCase {
     @MainActor
     func testBackFromADeepLinkedTagReturnsToTheSavedFeed() throws {
         let presenter = makePresenter()
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         let content = try XCTUnwrap(presenter.adaptiveContent)
         let navigationController = content.detailNavigationController
 
@@ -116,7 +124,9 @@ final class ReaderPresenterTests: CoreDataTestCase {
     func testDiscoverDedupePreservesExistingFeedAndController() throws {
         UserDefaults.standard.readerSidebarSelection = .recent
         let presenter = makePresenter()
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         let content = try XCTUnwrap(presenter.adaptiveContent)
         let navigationController = content.detailNavigationController
         let recent = navigationController.topViewController

@@ -321,6 +321,87 @@ final class RootViewCoordinatorTests: XCTestCase {
         XCTAssertTrue(notificationsNavigationController.viewControllers.first is MovedToJetpackViewController)
     }
 
+    func testAccountRepostReusesReaderColumnsAndBindsTheNewPresenter() throws {
+        let account = signInToWordPressDotCom()
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.readerRootViewController
+        let content = root.content
+        let list = content.listNavigationController
+        let detail = content.detailNavigationController
+        let oldPresenter = tabs.readerPresenter
+        let oldDetail = UIViewController()
+        content.showDetail(oldDetail)
+        tabs.selectTab(.reader)
+
+        NotificationCenter.default.post(name: .wpAccountDefaultWordPressComAccountChanged, object: account)
+
+        let presenter = try XCTUnwrap(tabs.readerPresenter)
+        XCTAssertFalse(presenter === oldPresenter)
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertIdentical(presenter.adaptiveContent, content)
+        XCTAssertIdentical(content.listNavigationController, list)
+        XCTAssertIdentical(content.detailNavigationController, detail)
+        XCTAssertIdentical(list.viewControllers.first, presenter.sidebar)
+        XCTAssertFalse(detail.viewControllers.contains { $0 === oldDetail })
+        presenter.navigate(to: .search, animated: false)
+        XCTAssertTrue(detail.topViewController is ReaderSearchViewController)
+    }
+
+    func testReaderSignOutAndSignInReuseTheRootAndRestoreSplitContent() throws {
+        signInToWordPressDotCom()
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.readerRootViewController
+        let content = root.content
+        tabs.selectTab(.reader)
+        XCTAssertTrue(root.showsSplitView)
+
+        UserSettings.defaultDotComUUID = nil
+        postAccountChangeNotification()
+
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertFalse(root.showsSplitView)
+        XCTAssertIdentical(content.listNavigationController.parent, root)
+        XCTAssertTrue(content.listNavigationController.topViewController is ReaderLoggedOutViewController)
+
+        let account = signInToWordPressDotCom()
+        NotificationCenter.default.post(name: .wpAccountDefaultWordPressComAccountChanged, object: account)
+
+        XCTAssertIdentical(tabs.readerRootViewController, root)
+        XCTAssertTrue(root.showsSplitView)
+        XCTAssertIdentical(tabs.readerPresenter?.adaptiveContent, content)
+        XCTAssertIdentical(content.viewController(for: .primary), content.listNavigationController)
+    }
+
+    func testNotificationsReplacementRebindsDetailCallbacksWithoutReplacingColumns() throws {
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.notificationsRootViewController
+        let content = root.content
+        let previousList = tabs.notificationsViewController
+        tabs.selectTab(.notifications)
+        content.showDetail(UIViewController())
+
+        tabs.shouldUseStaticNotifications = true
+        XCTAssertFalse(root.showsSplitView)
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertIdentical(content.listNavigationController.parent, root)
+
+        tabs.shouldUseStaticNotifications = false
+        let list = try XCTUnwrap(tabs.notificationsViewController)
+        XCTAssertFalse(previousList === list)
+        XCTAssertTrue(root.showsSplitView)
+        XCTAssertIdentical(tabs.notificationsRootViewController.content, content)
+        let detail = UIViewController()
+        list.showAdaptiveDetail?(detail)
+        XCTAssertIdentical(content.detailNavigationController.topViewController, detail)
+
+        postSignInFinishedNotification()
+        let replacement = try XCTUnwrap(tabs.notificationsViewController)
+        XCTAssertFalse(replacement === list)
+        let nextDetail = UIViewController()
+        replacement.showAdaptiveDetail?(nextDetail)
+        XCTAssertIdentical(content.detailNavigationController.topViewController, nextDetail)
+    }
+
     // MARK: - Helpers
 
     private func makeCoordinator(

@@ -23,7 +23,7 @@ struct WPTabBarControllerTests {
             }
 
             controller.showReaderTab()
-            #expect(controller.selectedTab?.viewController === controller.readerNavigationController)
+            #expect(controller.selectedTab?.viewController === controller.readerRootViewController)
             controller.showNotificationsTab()
             #expect(controller.selectedTab?.viewController === controller.notificationsRootViewController)
             controller.showMeTab()

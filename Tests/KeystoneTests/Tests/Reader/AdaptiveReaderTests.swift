@@ -102,7 +102,9 @@ struct AdaptiveReaderTests {
         let menu = DeferredReaderMenuStore()
         let model = ReaderSidebarViewModel(menuStore: menu, contextManager: context)
         let presenter = ReaderPresenter(viewModel: model)
-        _ = presenter.prepareForAdaptiveTabBarPresentation()
+        presenter.prepareForAdaptiveTabBarPresentation(
+            in: AdaptiveListDetailViewController(list: AdaptiveColumnNavigationController())
+        )
         try body(presenter, menu, context)
     }
 

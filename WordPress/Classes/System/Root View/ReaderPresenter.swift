@@ -11,7 +11,7 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
 
     // The view controllers used during split view presentation.
     let sidebar: ReaderSidebarViewController
-    let supplementary: UINavigationController
+    var supplementary: UINavigationController
     var secondary: UINavigationController
 
     /// The navigation controller for the main content when shown using tabs.
@@ -48,40 +48,19 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         super.init()
     }
 
-    // TODO: (reader) update to allow seamless transitions between split view and tabs
-    /// Replaces the screens in the Reader tab's `navigationController` with the Reader's first screen.
-    @objc(prepareForTabBarPresentationInNavigationController:)
-    public func prepareForTabBarPresentation(in navigationController: UINavigationController) {
-        guard AccountHelper.isDotcomAvailable() else {
-            navigationController.navigationBar.prefersLargeTitles = false
-            navigationController.setViewControllers([ReaderLoggedOutViewController()], animated: false)
-            return
-        }
-
-        sidebarViewModel.isCompact = true
-        sidebarViewModel.restoreSelection(defaultValue: nil)
-        mainNavigationController = navigationController
-        mainNavigationController.navigationBar.prefersLargeTitles = true
-        mainNavigationController.setViewControllers([sidebar], animated: false) // Loads sidebar lazily
-        sidebar.navigationItem.backButtonDisplayMode = .minimal
-        observeSelection()
-    }
-
-    @objc public func prepareForAdaptiveTabBarPresentation() -> UINavigationController {
-        guard AccountHelper.isDotcomAvailable() else {
-            return UINavigationController(rootViewController: ReaderLoggedOutViewController())
-        }
+    func prepareForAdaptiveTabBarPresentation(in content: AdaptiveListDetailViewController) {
+        supplementary = content.listNavigationController
+        supplementary.navigationBar.prefersLargeTitles = true
+        supplementary.setViewControllers([sidebar], animated: false)
         // Preserve the phone's menu landing screen when no feed has been saved.
         if !UIDevice.isPad() {
             sidebarViewModel.restoreSelection(defaultValue: nil)
         }
-        let content = AdaptiveListDetailViewController(list: supplementary)
         adaptiveContent = content
         content.onCollapseStateChanged = { [weak self] in self?.sidebarViewModel.isCompact = $0 }
         sidebar.navigationItem.backButtonDisplayMode = .minimal
         menuRefreshObserver = sidebarViewModel.menuDidRefresh.sink { [weak self] in self?.retryPendingTopic() }
         observeSelection()
-        return supplementary
     }
 
     // TODO: (reader) rework

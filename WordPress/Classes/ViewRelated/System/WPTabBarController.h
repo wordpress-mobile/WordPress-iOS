@@ -11,13 +11,15 @@ extern NSNotificationName const WPTabBarHeightChangedNotification;
 @class MySitesCoordinator;
 @class NotificationsViewController;
 @class ReaderPresenter;
+@class AdaptiveTabRootViewController;
 
 @interface WPTabBarController : UITabBarController
 
 @property (nonatomic, strong, readonly, nullable) NotificationsViewController *notificationsViewController;
 @property (nonatomic, strong, readonly) UINavigationController *notificationsNavigationController;
-@property (nonatomic, strong, readonly) UIViewController *notificationsRootViewController;
+@property (nonatomic, strong, readonly) AdaptiveTabRootViewController *notificationsRootViewController;
 @property (nonatomic, strong, readonly) UINavigationController *readerNavigationController;
+@property (nonatomic, strong, readonly) AdaptiveTabRootViewController *readerRootViewController;
 @property (nonatomic, strong, readonly, nonnull) MeViewController *meViewController;
 @property (nonatomic, strong, readonly, nonnull) UINavigationController *meNavigationController;
 @property (nonatomic, strong, readonly, nonnull) MySitesCoordinator *mySitesCoordinator;
@@ -25,7 +27,7 @@ extern NSNotificationName const WPTabBarHeightChangedNotification;
 /// Whether the Reader tab shows the Moved-to-Jetpack poster instead of the live Reader.
 @property (nonatomic, assign, readonly) BOOL shouldUseStaticReader;
 /// Whether the Notifications tab shows the Moved-to-Jetpack poster instead of the live list.
-/// Changing it rebuilds the Notifications tab; the other tabs keep their state.
+/// Changing it replaces the Notifications screens and keeps the tab and its columns.
 @property (nonatomic, assign) BOOL shouldUseStaticNotifications;
 
 - (instancetype)initWithStaticScreens:(BOOL)shouldUseStaticScreens;

@@ -18,7 +18,6 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 @property (nonatomic, strong) NotificationsViewController *notificationsViewController;
 
-@property (nonatomic, strong) UIViewController *notificationsRootViewController;
 
 @property (nonatomic, strong) MeViewController *meViewController;
 
@@ -64,6 +63,10 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
         _readerNavigationController = [self makeReaderNavigationController];
         _notificationsNavigationController = [self makeNotificationsNavigationController];
         _meNavigationController = [self makeMeNavigationController];
+        _readerRootViewController = [[AdaptiveTabRootViewController alloc] initWithNavigationController:_readerNavigationController];
+        _notificationsRootViewController = [[AdaptiveTabRootViewController alloc] initWithNavigationController:_notificationsNavigationController];
+        [self showFirstReaderScreenInNavigationController:_readerNavigationController];
+        [self showFirstNotificationsScreenInNavigationController:_notificationsNavigationController];
         self.mode = UITabBarControllerModeTabSidebar;
         if (@available(iOS 27.0, *)) {
             self.sidebar.preferredPlacement = UITabBarControllerSidebarPlacementSidebar;
@@ -109,7 +112,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (UINavigationController *)makeReaderNavigationController
 {
-    UINavigationController *navigationController = [UINavigationController new];
+    UINavigationController *navigationController = [AdaptiveColumnNavigationController new];
     navigationController.view.backgroundColor = [UIColor systemBackgroundColor];
 
     navigationController.tabBarItem.image = [UIImage imageNamed:@"tab-bar-reader"];
@@ -120,20 +123,20 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [scrollEdgeAppearance configureWithOpaqueBackground];
     navigationController.tabBarItem.scrollEdgeAppearance = scrollEdgeAppearance;
 
-    [self showFirstReaderScreenInNavigationController:navigationController];
     return navigationController;
 }
 
 /// Replaces the Reader tab's screens with a first screen for the current account.
 - (void)showFirstReaderScreenInNavigationController:(UINavigationController *)navigationController
 {
+    [self resetReaderContent];
     if (self.shouldUseStaticReader) {
         self.readerPresenter = nil;
         UIViewController *rootVC = [[MovedToJetpackViewController alloc] initWithSource:MovedToJetpackSourceReader];
         [navigationController setViewControllers:@[rootVC] animated:NO];
     } else {
         self.readerPresenter = [[ReaderPresenter alloc] init];
-        [self.readerPresenter prepareForTabBarPresentationInNavigationController:navigationController];
+        [self configureAdaptiveReader];
     }
 }
 
@@ -147,13 +150,13 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     navigationController.tabBarItem.accessibilityLabel = NSLocalizedString(@"Notifications", @"Notifications tab bar item accessibility label");
     navigationController.tabBarItem.title = NSLocalizedString(@"Notifications", @"Notifications tab bar item accessibility label");
 
-    [self showFirstNotificationsScreenInNavigationController:navigationController];
     return navigationController;
 }
 
 /// Replaces the Notifications tab's screens with a new list, or the Moved-to-Jetpack poster.
 - (void)showFirstNotificationsScreenInNavigationController:(UINavigationController *)navigationController
 {
+    [self resetNotificationsContent];
     UIViewController *rootViewController;
     if (self.shouldUseStaticNotifications) {
         // The poster can replace a live list; drop the old list with it.
@@ -164,14 +167,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
         rootViewController = self.notificationsViewController;
     }
     [navigationController setViewControllers:@[rootViewController] animated:NO];
-}
-
-- (UIViewController *)notificationsRootViewController
-{
-    if (!_notificationsRootViewController) {
-        _notificationsRootViewController = [self makeNotificationsRootViewController];
-    }
-    return _notificationsRootViewController;
+    [self configureAdaptiveNotifications];
 }
 
 - (void)setShouldUseStaticNotifications:(BOOL)shouldUseStaticNotifications

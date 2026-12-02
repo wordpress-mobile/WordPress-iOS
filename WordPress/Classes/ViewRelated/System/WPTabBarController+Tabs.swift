@@ -41,18 +41,15 @@ extension WPTabBarController {
     }
 
     @objc(updateTabsSelecting:) func updateTabs(selecting selection: WPTab) {
-        let readerNavigation = readerNavigationController
-        let readerRoot = readerPresenter?.adaptiveContent ?? readerNavigation
-        readerRoot.tabBarItem = readerNavigation.tabBarItem
         let controllers = [
             mySitesCoordinator.rootViewController,
-            readerRoot,
+            readerRootViewController,
             notificationsRootViewController,
             meNavigationController
         ]
         let updatedTabs = zip(WPTab.allCases, controllers)
             .map { appTab, controller in
-                // Account changes can replace one tab while the others keep their navigation state.
+                // Keep the existing tab when updating its presentation.
                 if let existing = tab(forAppTab: appTab), existing.viewController === controller {
                     return existing
                 }
