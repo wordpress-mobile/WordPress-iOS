@@ -121,7 +121,9 @@ protocol UserProfileSubscriptionServiceProtocol {
 struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
     private let coreDataStack: CoreDataStack
 
-    init(coreDataStack: CoreDataStack = ContextManager.shared) {
+    /// `nonisolated` so the view model can name it as a default argument, which is
+    /// evaluated outside the main actor even though the protocol is isolated to it.
+    nonisolated init(coreDataStack: CoreDataStack = ContextManager.shared) {
         self.coreDataStack = coreDataStack
     }
 
