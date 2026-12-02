@@ -13,12 +13,14 @@ public enum MediaLibraryHostingController {
         client: WordPressClient,
         tracker: any MediaTracker,
         uploader: MediaUploader,
+        capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
         let view = MediaLibraryScreen(
             client: client,
             tracker: tracker,
             uploader: uploader,
+            capabilities: capabilities,
             externalPickerOptions: externalPickerOptions
         )
         let host = UIHostingController(rootView: view)
@@ -40,6 +42,7 @@ public struct MediaLibraryScreen: View {
     let client: WordPressClient
     let tracker: any MediaTracker
     let uploader: MediaUploader
+    let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
 
     @State private var resolved: Resolved?
@@ -56,11 +59,13 @@ public struct MediaLibraryScreen: View {
         client: WordPressClient,
         tracker: any MediaTracker,
         uploader: MediaUploader,
+        capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) {
         self.client = client
         self.tracker = tracker
         self.uploader = uploader
+        self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
     }
 
@@ -92,7 +97,8 @@ public struct MediaLibraryScreen: View {
                         service: service,
                         client: client,
                         tracker: tracker,
-                        uploader: uploader
+                        uploader: uploader,
+                        capabilities: capabilities
                     ),
                     service: service
                 )

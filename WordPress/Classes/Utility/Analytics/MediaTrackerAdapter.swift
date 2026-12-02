@@ -37,6 +37,16 @@ struct MediaTrackerAdapter: MediaTracker {
 
         case .mediaLibraryUploadRetried:
             stat = .mediaLibraryUploadMediaRetried
+
+        case .mediaLibraryPreviewedItem:
+            stat = .mediaLibraryPreviewedItem
+
+        case .mediaLibraryEditedItemMetadata:
+            stat = .mediaLibraryEditedItemMetadata
+
+        case .mediaLibraryDeletedItems(let count):
+            stat = .mediaLibraryDeletedItems
+            properties["number_of_items_deleted"] = count
         }
 
         WPAppAnalytics.track(stat, properties: properties, blog: blog)

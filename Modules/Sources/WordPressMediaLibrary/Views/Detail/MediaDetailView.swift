@@ -1,0 +1,190 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import WordPressAPI
+
+struct MediaDetailView: View {
+    @StateObject var viewModel: MediaDetailViewModel
+    @State private var isConfirmingDelete = false
+    @State private var editingField: MediaEditableField?
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        Form {
+            Section {
+                EmptyView()
+            } header: {
+                MediaPreviewHeader(display: viewModel.display)
+                    .frame(maxWidth: .infinity)
+                    .listRowInsets(EdgeInsets())
+                    .textCase(nil)
+            }
+
+            editableFieldsSection
+
+            metadataSection
+        }
+        .background(fieldEditorLink)
+        .navigationTitle(viewModel.displayValue(for: .title))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { detailToolbar }
+        .errorAlert(Strings.detailUnableToSaveTitle, message: $viewModel.saveErrorMessage)
+        .errorAlert(Strings.detailUnableToDeleteTitle, message: $viewModel.deleteErrorMessage)
+        .alert(Strings.detailDeleteConfirmation, isPresented: $isConfirmingDelete) {
+            Button(Strings.detailDeleteAction, role: .destructive) {
+                Task { await viewModel.delete() }
+            }
+            Button(Strings.commonCancel, role: .cancel) {}
+        }
+        .onChange(of: viewModel.shouldPop) { _, shouldPop in
+            if shouldPop { dismiss() }
+        }
+        .task { viewModel.onAppear() }
+    }
+
+    @ViewBuilder private var editableFieldsSection: some View {
+        Section {
+            ForEach(viewModel.visibleEditableFields, id: \.self) { field in
+                editableRow(for: field)
+            }
+        }
+    }
+
+    @ViewBuilder private func editableRow(for field: MediaEditableField) -> some View {
+        if viewModel.isEditable(field) {
+            // A button with its own chevron instead of a NavigationLink: the
+            // editor's commit starts a save, which makes this row read-only
+            // while the editor is still open, and removing a link pops its
+            // destination. `fieldEditorLink`, outside the rows, pushes instead.
+            Button {
+                editingField = field
+            } label: {
+                HStack(spacing: 8) {
+                    // Full width so a value that wraps below the title (e.g. a
+                    // long alt text) doesn't pull the chevron in from the
+                    // trailing edge.
+                    LabeledContent(field.localizedTitle, value: viewModel.displayValue(for: field))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(field.localizedTitle)
+            .accessibilityValue(viewModel.displayValue(for: field))
+        } else {
+            LabeledContent(field.localizedTitle, value: viewModel.displayValue(for: field))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var fieldEditorLink: some View {
+        NavigationLink(
+            isActive: Binding(
+                get: { editingField != nil },
+                set: { isActive in
+                    if !isActive { editingField = nil }
+                }
+            )
+        ) {
+            if let editingField {
+                MediaFieldEditorView(
+                    field: editingField,
+                    value: viewModel.displayValue(for: editingField),
+                    onCommit: { [weak viewModel] newValue in
+                        viewModel?.commitField(editingField, value: newValue)
+                    }
+                )
+                .id(editingField)
+            }
+        } label: {
+            EmptyView()
+        }
+        .hidden()
+    }
+
+    @ViewBuilder private var metadataSection: some View {
+        Section {
+            LabeledContent(Strings.detailMetadataFileName, value: fileName)
+            LabeledContent(Strings.detailMetadataFileType, value: fileType)
+            if let size = fileSizeString {
+                LabeledContent(Strings.detailMetadataFileSize, value: size)
+            }
+            if let dims = dimensionsString {
+                LabeledContent(Strings.detailMetadataDimensions, value: dims)
+            }
+            LabeledContent(Strings.detailMetadataUploaded, value: uploadedString)
+            LabeledContent(Strings.detailMetadataMimeType, value: viewModel.display.mimeType.nonEmptyOr("—"))
+        } footer: {
+            // The ID goes in as a string: a numeric placeholder is formatted
+            // with the locale's digit grouping ("ID 1,305").
+            Text(String.localizedStringWithFormat(Strings.detailIdFooter, String(viewModel.display.id)))
+                .frame(maxWidth: .infinity, alignment: .center)
+                .padding(.top, 20)
+        }
+    }
+
+    @ToolbarContentBuilder private var detailToolbar: some ToolbarContent {
+        if viewModel.capabilities.supportsDeletion {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    isConfirmingDelete = true
+                } label: {
+                    Image(systemName: "trash").accessibilityLabel(Strings.detailDeleteAction)
+                }
+                .disabled(!viewModel.isTrashEnabled)
+            }
+        }
+    }
+
+    private var fileName: String {
+        URL(string: viewModel.display.sourceUrl)?.lastPathComponent.nonEmptyOr("—") ?? "—"
+    }
+
+    private var fileType: String {
+        let urlExt = URL(string: viewModel.display.sourceUrl)?.pathExtension ?? ""
+        if !urlExt.isEmpty { return urlExt.uppercased() }
+        if let mimeExt = UTType(mimeType: viewModel.display.mimeType)?.preferredFilenameExtension {
+            return mimeExt.uppercased()
+        }
+        return "—"
+    }
+
+    private var fileSizeString: String? {
+        guard let payload = viewModel.display.mediaDetails.parseAsMimeType(mimeType: viewModel.display.mimeType) else {
+            return nil
+        }
+        let bytes: UInt64 = {
+            switch payload {
+            case .image(let d): return d.fileSize
+            case .video(let d): return d.fileSize
+            case .audio(let d): return d.fileSize
+            case .document(let d): return d.fileSize
+            }
+        }()
+        return ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
+    }
+
+    private var dimensionsString: String? {
+        guard let payload = viewModel.display.mediaDetails.parseAsMimeType(mimeType: viewModel.display.mimeType) else {
+            return nil
+        }
+        switch payload {
+        case .image(let d): return "\(d.width) × \(d.height)"
+        case .video(let d): return "\(d.width) × \(d.height)"
+        case .audio, .document: return nil
+        }
+    }
+
+    private var uploadedString: String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter.string(from: viewModel.display.dateGmt)
+    }
+}
+
+private extension String {
+    func nonEmptyOr(_ fallback: String) -> String { isEmpty ? fallback : self }
+}

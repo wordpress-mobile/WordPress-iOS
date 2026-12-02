@@ -28,6 +28,10 @@ struct MediaLibraryView: View {
     /// cancel, which never invokes `onCompletion`.
     @State private var isImportingFile = false
     @State private var isPresentingUploads = false
+    @State private var openedDetail: MediaDetailViewModel?
+    /// The grid's tasks restart each time a pushed detail screen pops, so the
+    /// opened event needs its own once-per-screen flag.
+    @State private var didTrackOpened = false
 
     private enum ActivePicker: Hashable, Identifiable {
         case photoLibrary, takePhoto, takeVideo
@@ -44,14 +48,19 @@ struct MediaLibraryView: View {
                             isPresentingUploads = true
                         }
                     }
-                    MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode)
-                        // A new identity per filter crossfades the grid. Animating
-                        // the same grid slid the remaining tiles diagonally across
-                        // each other. The new grid starts at the top.
-                        .id(viewModel.kind)
-                        .transition(.opacity)
-                        .refreshable { await viewModel.refresh() }
-                        .overlay { libraryOverlay }
+                    MediaGridView(
+                        items: viewModel.displayItems,
+                        isAspectRatioMode: isAspectRatioMode,
+                        canSelect: { viewModel.canOpenDetail(for: $0) },
+                        onSelect: { openDetail(for: $0) }
+                    )
+                    // A new identity per filter crossfades the grid. Animating
+                    // the same grid slid the remaining tiles diagonally across
+                    // each other. The new grid starts at the top.
+                    .id(viewModel.kind)
+                    .transition(.opacity)
+                    .refreshable { await viewModel.refresh() }
+                    .overlay { libraryOverlay }
                 }
             } else {
                 MediaLibrarySearchView(
@@ -59,15 +68,22 @@ struct MediaLibraryView: View {
                     client: client,
                     tracker: tracker,
                     searchText: $searchText,
-                    isAspectRatioMode: isAspectRatioMode
+                    isAspectRatioMode: isAspectRatioMode,
+                    capabilities: viewModel.detailCapabilities,
+                    openDetail: { openedDetail = $0 }
                 )
             }
         }
+        .background(MediaDetailLink(selection: $openedDetail))
         // The library load/observe tasks live on the always-present container,
         // not inside the `searchText.isEmpty` branch, so toggling search does
         // not tear them down and re-fire a full reload.
-        .task { tracker.track(.mediaLibraryOpened) }
-        .task { await viewModel.load() }
+        .task {
+            guard !didTrackOpened else { return }
+            didTrackOpened = true
+            tracker.track(.mediaLibraryOpened)
+        }
+        .task { await viewModel.loadIfNeeded() }
         .task { await viewModel.observe() }
         .task(id: retryToken) {
             guard retryToken > 0 else { return }
@@ -81,12 +97,11 @@ struct MediaLibraryView: View {
             filterMenu
             addMenu
         }
-        // `MediaLibraryView` is hosted in a UIKit `UINavigationController`
-        // via `UIHostingController`, so there's no SwiftUI `NavigationStack`
-        // ancestor for `.navigationDestination` to push into. Present the
-        // Uploads queue as a sheet instead — it's a self-contained
-        // management surface (its own toolbar + bulk menu) and survives
-        // the SwiftUI/UIKit boundary cleanly.
+        // Present the Uploads queue as a sheet rather than a push. It's a
+        // self-contained management surface (its own toolbar + bulk menu), and
+        // modal presentation keeps it reachable from any point in the detail
+        // navigation stack without the cell-tap push and the Uploads push
+        // fighting over the same back stack.
         .sheet(isPresented: $isPresentingUploads) {
             NavigationStack {
                 UploadsView(viewModel: viewModel)
@@ -156,6 +171,14 @@ struct MediaLibraryView: View {
                 }
             }
         )
+    }
+
+    private func openDetail(for item: MediaGridItem) {
+        // Re-resolve the detail VM at tap time so we don't capture a stale
+        // snapshot if the underlying cache row was refreshed between the
+        // cell rendering and the user's tap.
+        guard let detailVM = viewModel.makeDetailVM(for: item) else { return }
+        openedDetail = detailVM
     }
 
     @ToolbarContentBuilder private var filterMenu: some ToolbarContent {

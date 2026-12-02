@@ -13,6 +13,10 @@ struct MediaLibrarySearchView: View {
     let tracker: any MediaTracker
     @Binding var searchText: String
     let isAspectRatioMode: Bool
+    let capabilities: MediaLibraryCapabilities
+    /// Hands the detail view model to the screen, which pushes it from
+    /// outside the search results: a query change replaces them.
+    let openDetail: (MediaDetailViewModel) -> Void
 
     /// The debounced, committed query. Empty until the first debounce fires.
     @State private var query = ""
@@ -27,7 +31,9 @@ struct MediaLibrarySearchView: View {
                     service: service,
                     client: client,
                     tracker: tracker,
-                    isAspectRatioMode: isAspectRatioMode
+                    isAspectRatioMode: isAspectRatioMode,
+                    capabilities: capabilities,
+                    openDetail: openDetail
                 )
                 .id(query)
             }
@@ -54,37 +60,57 @@ private struct MediaSearchResultsView: View {
     let query: String
     let tracker: any MediaTracker
     let isAspectRatioMode: Bool
+    let openDetail: (MediaDetailViewModel) -> Void
     @StateObject private var viewModel: MediaLibraryViewModel
+    /// The results' tasks restart each time a pushed detail screen pops, so
+    /// the search event needs its own once-per-query flag.
+    @State private var didTrackSearch = false
 
     init(
         query: String,
         service: WpService,
         client: WordPressClient,
         tracker: any MediaTracker,
-        isAspectRatioMode: Bool
+        isAspectRatioMode: Bool,
+        capabilities: MediaLibraryCapabilities,
+        openDetail: @escaping (MediaDetailViewModel) -> Void
     ) {
         self.query = query
         self.tracker = tracker
         self.isAspectRatioMode = isAspectRatioMode
+        self.openDetail = openDetail
         _viewModel = StateObject(
             wrappedValue: MediaLibraryViewModel(
                 service: service,
                 client: client,
                 tracker: tracker,
-                search: query
+                search: query,
+                capabilities: capabilities
             )
         )
     }
 
     var body: some View {
-        MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode)
-            .refreshable { await viewModel.refresh() }
-            .task {
-                tracker.track(.mediaLibrarySearched(queryLength: query.count))
-                await viewModel.load()
+        MediaGridView(
+            items: viewModel.displayItems,
+            isAspectRatioMode: isAspectRatioMode,
+            canSelect: { viewModel.canOpenDetail(for: $0) },
+            onSelect: { item in
+                if let detailVM = viewModel.makeDetailVM(for: item) {
+                    openDetail(detailVM)
+                }
             }
-            .task { await viewModel.observe() }
-            .overlay { overlay }
+        )
+        .refreshable { await viewModel.refresh() }
+        .task {
+            if !didTrackSearch {
+                didTrackSearch = true
+                tracker.track(.mediaLibrarySearched(queryLength: query.count))
+            }
+            await viewModel.loadIfNeeded()
+        }
+        .task { await viewModel.observe() }
+        .overlay { overlay }
     }
 
     @ViewBuilder private var overlay: some View {

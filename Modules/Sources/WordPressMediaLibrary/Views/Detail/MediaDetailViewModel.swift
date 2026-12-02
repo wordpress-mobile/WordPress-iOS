@@ -1,0 +1,174 @@
+import Foundation
+import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
+import WordPressAPI
+import WordPressAPIInternal
+import WordPressCore
+
+@MainActor
+final class MediaDetailViewModel: ObservableObject {
+    @Published private(set) var display: MediaDetailDisplayModel
+    @Published private(set) var pendingValues: [MediaEditableField: String] = [:]
+    @Published private(set) var inFlightSaveFields: Set<MediaEditableField> = []
+    @Published private(set) var isDeleting: Bool = false
+    @Published var saveErrorMessage: String?
+    @Published var deleteErrorMessage: String?
+    @Published private(set) var shouldPop: Bool = false
+
+    let capabilities: MediaLibraryCapabilities
+
+    private let client: WordPressClient
+    private let tracker: any MediaTracker
+
+    private var didFireOpen = false
+    private var inFlightSaveTask: [MediaEditableField: Task<Void, Never>] = [:]
+    /// The latest value committed while the field's save was in flight.
+    private var queuedSaveValues: [MediaEditableField: String] = [:]
+
+    init(
+        media: MediaWithEditContext,
+        client: WordPressClient,
+        tracker: any MediaTracker,
+        capabilities: MediaLibraryCapabilities
+    ) {
+        self.display = MediaDetailDisplayModel(media: media)
+        self.client = client
+        self.tracker = tracker
+        self.capabilities = capabilities
+    }
+
+    func onAppear() {
+        guard !didFireOpen else { return }
+        didFireOpen = true
+        tracker.track(.mediaLibraryPreviewedItem)
+    }
+
+    func displayValue(for field: MediaEditableField) -> String {
+        pendingValues[field] ?? field.value(in: display)
+    }
+
+    var visibleEditableFields: [MediaEditableField] {
+        var fields: [MediaEditableField] = [.title, .caption, .description]
+        if showsAltText { fields.append(.altText) }
+        return fields
+    }
+
+    private var showsAltText: Bool {
+        capabilities.supportsAltEditing && display.kind == .image
+    }
+
+    func commitField(_ field: MediaEditableField, value: String) {
+        // Skip work when the value didn't change.
+        guard value != displayValue(for: field) else { return }
+
+        pendingValues[field] = value
+        // The editor commits when it disappears, which includes switching
+        // tabs, and stays editable when the user comes back. Save the newer
+        // value after the current save finishes instead of dropping it.
+        if inFlightSaveTask[field] != nil {
+            queuedSaveValues[field] = value
+        } else {
+            startSave(field: field, value: value)
+        }
+    }
+
+    private func startSave(field: MediaEditableField, value: String) {
+        inFlightSaveFields.insert(field)
+        // Strong capture: the task keeps the model alive after the detail
+        // screen is popped, so the save, and any queued save it starts,
+        // still runs. `applyOutcome` clears `inFlightSaveTask`, which ends
+        // the model -> task -> model cycle.
+        let task: Task<Void, Never> = Task {
+            await self.performSave(field: field, value: value)
+        }
+        inFlightSaveTask[field] = task
+    }
+
+    private func performSave(field: MediaEditableField, value: String) async {
+        let params = Self.makeUpdateParams(field: field, value: value)
+        let outcome: Result<MediaWithEditContext, Error>
+        do {
+            let service = try await client.service
+            let server = try await service.media().updateMedia(mediaId: MediaId(display.id), params: params)
+            outcome = .success(server)
+        } catch {
+            outcome = .failure(error)
+        }
+
+        applyOutcome(field: field, outcome: outcome)
+    }
+
+    private func applyOutcome(field: MediaEditableField, outcome: Result<MediaWithEditContext, Error>) {
+        var lastError: String?
+        switch outcome {
+        case .success(let server):
+            self.display.apply(field, fromServer: server)
+            self.tracker.track(.mediaLibraryEditedItemMetadata)
+        case .failure(let error):
+            Loggers.mediaLibrary.error("Metadata save failed for field \(field): \(error)")
+            lastError = error.localizedDescription
+        }
+
+        // The cache-aware `updateMedia` call upserts the server response into
+        // the wordpress-rs cache and fires `notify_collections`, so any live
+        // `MediaMetadataCollection` (e.g. the grid VM's) refreshes its
+        // membership without us nudging it.
+        inFlightSaveTask[field] = nil
+        inFlightSaveFields.remove(field)
+        pendingValues[field] = nil
+
+        if let lastError {
+            saveErrorMessage = lastError
+        }
+
+        if let queued = queuedSaveValues.removeValue(forKey: field), queued != field.value(in: display) {
+            pendingValues[field] = queued
+            startSave(field: field, value: queued)
+        }
+    }
+
+    var isMetadataEditingEnabled: Bool {
+        capabilities.supportsMetadataEditing && !isDeleting && !shouldPop
+    }
+
+    func isEditable(_ field: MediaEditableField) -> Bool {
+        isMetadataEditingEnabled && !inFlightSaveFields.contains(field)
+    }
+
+    var isTrashEnabled: Bool {
+        capabilities.supportsDeletion && !isAnyOperationInFlight
+    }
+
+    var isAnyOperationInFlight: Bool {
+        !inFlightSaveFields.isEmpty || isDeleting || shouldPop
+    }
+
+    func delete() async {
+        guard !isAnyOperationInFlight else { return }
+        isDeleting = true
+        do {
+            let service = try await client.service
+            _ = try await service.media().deleteMediaPermanently(mediaId: MediaId(display.id))
+            tracker.track(.mediaLibraryDeletedItems(count: 1))
+            // `shouldPop` joins the in-flight gates, so flipping it before
+            // resetting `isDeleting` keeps every affordance disabled through
+            // the pop animation.
+            shouldPop = true
+            isDeleting = false
+        } catch {
+            Loggers.mediaLibrary.error("Media delete failed for id \(display.id): \(error)")
+            deleteErrorMessage = error.localizedDescription
+            isDeleting = false
+        }
+    }
+
+    private static func makeUpdateParams(field: MediaEditableField, value: String) -> MediaUpdateParams {
+        switch field {
+        case .title: return MediaUpdateParams(title: value)
+        case .caption: return MediaUpdateParams(caption: value)
+        case .description: return MediaUpdateParams(description: value)
+        case .altText: return MediaUpdateParams(altText: value)
+        }
+    }
+}
