@@ -187,6 +187,48 @@ struct UserProfileSubscriptionServiceTests {
         }
     }
 
+    @Test("Unsubscribing updates the cached posts stored under the site's own URL")
+    func unsubscribeUpdatesCachedPostsUnderADifferentScheme() async throws {
+        // The Likes API gives the liker's blog URL as `http://` for a site the Reader has
+        // cached under `https://`, and the cached posts are matched on the URL they were
+        // stored with. Matching none of them is silent, and leaves the post detail header
+        // offering "Subscribed" for a site the account no longer subscribes to.
+        let contextManager = ContextManager.forTesting()
+        let topic = ReaderSiteTopic(context: contextManager.mainContext)
+        topic.siteID = NSNumber(value: siteID)
+        topic.siteURL = "https://example.com"
+        topic.path = "https://example.com"
+        topic.following = true
+        let post = ReaderPost(context: contextManager.mainContext)
+        post.siteID = NSNumber(value: siteID)
+        post.blogURL = "https://example.com"
+        post.isFollowing = true
+        contextManager.saveContextAndWait(contextManager.mainContext)
+
+        let stub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/mine/delete")) { _ in
+            HTTPStubsResponse(jsonObject: [String: Any](), statusCode: 200, headers: nil)
+        }
+        defer { HTTPStubs.removeStub(stub) }
+
+        let service = makeService(contextManager: contextManager)
+
+        try await service.unsubscribe(fromSiteID: siteID, siteURL: "http://example.com")
+
+        // The cached posts are updated on a background context, after the request settles.
+        let postID = post.objectID
+        func isPostFollowing() -> Bool {
+            contextManager.performQuery { context in
+                (try? context.existingObject(with: postID))
+                    .flatMap { ($0 as? ReaderPost)?.isFollowing } ?? true
+            }
+        }
+        for _ in 0..<100 where isPostFollowing() {
+            try await Task.sleep(nanoseconds: 20_000_000)
+        }
+
+        #expect(!isPostFollowing())
+    }
+
     @Test("A rejected unsubscribe is reported")
     func unsubscribeFailureIsReported() async throws {
         let stub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/mine/delete")) { _ in

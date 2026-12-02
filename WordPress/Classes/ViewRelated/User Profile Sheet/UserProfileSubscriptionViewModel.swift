@@ -272,8 +272,19 @@ struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
     /// header and the post menu read. Every other subscription toggle keeps them in step,
     /// and a post left out of step offers an "Unsubscribe" that subscribes instead.
     private func setFollowing(_ following: Bool, forCachedPostsOfSiteWithID siteID: Int64, url siteURL: String) {
+        // Those posts are matched on their stored `blogURL`, so the URL has to be the one
+        // the Reader itself stores for the site: the Likes API answers `http://` for a site
+        // the Reader has cached under `https://`, and matching nothing is silent. The
+        // liker's own URL is the fallback for a site the Reader has no topic for.
+        let storedSiteURL = coreDataStack.performQuery { context in
+            (try? ReaderSiteTopic.lookup(withSiteID: NSNumber(value: siteID), in: context))?.siteURL
+        }
         ReaderPostService(coreDataStack: coreDataStack)
-            .setFollowing(following, forPostsFromSiteWithID: NSNumber(value: siteID), andURL: siteURL)
+            .setFollowing(
+                following,
+                forPostsFromSiteWithID: NSNumber(value: siteID),
+                andURL: storedSiteURL ?? siteURL
+            )
     }
 
     private func restApi() -> WordPressComRestApi {
