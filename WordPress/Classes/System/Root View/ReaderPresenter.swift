@@ -57,6 +57,7 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
             sidebarViewModel.restoreSelection(defaultValue: nil)
         }
         adaptiveContent = content
+        sidebarViewModel.isCompact = content.isCollapsed
         content.onCollapseStateChanged = { [weak self] in self?.sidebarViewModel.isCompact = $0 }
         sidebar.navigationItem.backButtonDisplayMode = .minimal
         menuRefreshObserver = sidebarViewModel.menuDidRefresh.sink { [weak self] in self?.retryPendingTopic() }

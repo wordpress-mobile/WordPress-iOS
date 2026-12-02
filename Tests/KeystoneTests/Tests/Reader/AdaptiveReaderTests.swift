@@ -83,6 +83,25 @@ struct AdaptiveReaderTests {
         }
     }
 
+    @Test func replacementPresenterUsesTheRetainedCollapseState() throws {
+        try withPresenter { presenter, menu, context in
+            let content = try #require(presenter.adaptiveContent)
+            let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 375, height: 812))
+            content.traitOverrides.horizontalSizeClass = .compact
+            window.rootViewController = content
+            window.isHidden = false
+            window.layoutIfNeeded()
+            defer { window.isHidden = true }
+            #expect(content.isCollapsed)
+
+            let model = ReaderSidebarViewModel(menuStore: menu, contextManager: context)
+            let replacement = ReaderPresenter(viewModel: model)
+            replacement.prepareForAdaptiveTabBarPresentation(in: content)
+
+            #expect(model.isCompact)
+        }
+    }
+
     private func withPresenter(
         _ body: (ReaderPresenter, DeferredReaderMenuStore, ContextManager) throws -> Void
     ) rethrows {
