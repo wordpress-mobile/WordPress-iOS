@@ -1,6 +1,8 @@
+import CoreData
 import Foundation
 import UIKit
 import WordPressData
+import WordPressKit
 import WordPressShared
 
 /// Reads and toggles the account's subscription to a liker's site, backing the
@@ -25,6 +27,7 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
     private(set) var toggleTask: Task<Void, Never>?
 
     private let siteID: Int64
+    private let siteURL: String
     private let siteTitle: String
     private let service: UserProfileSubscriptionServiceProtocol
 
@@ -50,11 +53,14 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
         }
 
         self.siteID = blog.blogID
+        self.siteURL = blog.blogUrl
         // The title names the site in the resulting notice. `blogName` is empty for some
         // likers, where the URL is the only thing left to call the site.
         self.siteTitle = blog.blogName.isEmpty ? blog.blogUrl : blog.blogName
         self.service = service
         self.isSubscribed = service.isSubscribed(toSiteID: blog.blogID)
+
+        observeStoredSubscription(in: user.managedObjectContext)
     }
 
     /// Subscribes to the site, or unsubscribes when already subscribed.
@@ -74,9 +80,9 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
             var didSucceed = true
             do {
                 if isSubscribing {
-                    try await self.service.subscribe(toSiteID: self.siteID)
+                    try await self.service.subscribe(toSiteID: self.siteID, siteURL: self.siteURL)
                 } else {
-                    try await self.service.unsubscribe(fromSiteID: self.siteID)
+                    try await self.service.unsubscribe(fromSiteID: self.siteID, siteURL: self.siteURL)
                 }
             } catch {
                 Loggers.app.error("Could not toggle the liker's site subscription: \(error)")
@@ -98,6 +104,46 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
             self.toggleTask = nil
         }
     }
+
+    /// Re-reads the stored subscription. The sheet stays up while the site row presents a
+    /// Reader stream for this same site, and that stream has its own Subscribe button, so
+    /// the button here would otherwise show the state from when the sheet was opened.
+    func refresh() {
+        // A toggle in flight owns the state: it has already flipped the button, and reverts
+        // it itself if the request fails. The store is behind it until the request settles.
+        guard isEnabled else {
+            return
+        }
+        isSubscribed = service.isSubscribed(toSiteID: siteID)
+    }
+
+    // MARK: - Stored subscription observer
+
+    private func observeStoredSubscription(in context: NSManagedObjectContext?) {
+        guard let context else {
+            return
+        }
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleObjectsChange(_:)),
+            name: NSNotification.Name.NSManagedObjectContextObjectsDidChange,
+            object: context
+        )
+    }
+
+    @objc private func handleObjectsChange(_ notification: Foundation.Notification) {
+        let changed = [NSInsertedObjectsKey, NSUpdatedObjectsKey, NSRefreshedObjectsKey]
+            .reduce(into: Set<NSManagedObject>()) { changed, key in
+                changed.formUnion(notification.userInfo?[key] as? Set<NSManagedObject> ?? [])
+            }
+        let changedThisSite = changed.contains { object in
+            (object as? ReaderSiteTopic)?.siteID.int64Value == siteID
+        }
+        guard changedThisSite else {
+            return
+        }
+        refresh()
+    }
 }
 
 // MARK: - Service
@@ -111,11 +157,13 @@ protocol UserProfileSubscriptionServiceProtocol {
     /// Whether the account is subscribed to the site, from the Reader's locally stored
     /// subscriptions. Reading locally keeps opening a profile free of a network request,
     /// at the cost of showing "Subscribe" for a subscription the Reader has not stored yet
-    /// — which ``subscribe(toSiteID:)`` recovers from.
+    /// — which ``subscribe(toSiteID:siteURL:)`` recovers from.
     func isSubscribed(toSiteID siteID: Int64) -> Bool
 
-    func subscribe(toSiteID siteID: Int64) async throws
-    func unsubscribe(fromSiteID siteID: Int64) async throws
+    /// `siteURL` is the site's own URL, which the Reader keys cached posts on alongside
+    /// the site ID, and which unsubscribing falls back to when the ID is refused.
+    func subscribe(toSiteID siteID: Int64, siteURL: String) async throws
+    func unsubscribe(fromSiteID siteID: Int64, siteURL: String) async throws
 }
 
 struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
@@ -140,8 +188,9 @@ struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
         }
     }
 
-    func subscribe(toSiteID siteID: Int64) async throws {
+    func subscribe(toSiteID siteID: Int64, siteURL: String) async throws {
         let service = ReaderSiteService(coreDataStack: coreDataStack)
+        let api = restApi()
         try await withUnsafeThrowingContinuation { (continuation: UnsafeContinuation<Void, Error>) in
             service.followSite(
                 withID: UInt(siteID),
@@ -155,15 +204,33 @@ struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
                     // to "Subscribe" for a site the account does subscribe to.
                     if Self.isAlreadyFollowingError(error) {
                         continuation.resume()
-                    } else {
-                        continuation.resume(throwing: error)
+                        return
                     }
+                    // `followSite` reports a follow that failed and a failure of the topic
+                    // fetch it runs *after* a successful follow through this one block, so the
+                    // error alone cannot say whether the account ended up subscribed. Ask it,
+                    // and revert the button only for a follow that really did not happen.
+                    ReaderSiteServiceRemote(wordPressComRestApi: api)
+                        .checkSubscribedToSite(
+                            byID: UInt(siteID),
+                            success: { follows in
+                                if follows {
+                                    continuation.resume()
+                                } else {
+                                    continuation.resume(throwing: error)
+                                }
+                            },
+                            failure: { _ in
+                                continuation.resume(throwing: error)
+                            }
+                        )
                 }
             )
         }
+        setFollowing(true, forCachedPostsOfSiteWithID: siteID, url: siteURL)
     }
 
-    func unsubscribe(fromSiteID siteID: Int64) async throws {
+    func unsubscribe(fromSiteID siteID: Int64, siteURL: String) async throws {
         let service = ReaderSiteService(coreDataStack: coreDataStack)
         try await withUnsafeThrowingContinuation { (continuation: UnsafeContinuation<Void, Error>) in
             service.unfollowSite(
@@ -172,15 +239,62 @@ struct UserProfileSubscriptionService: UserProfileSubscriptionServiceProtocol {
                     continuation.resume()
                 },
                 failure: { error in
-                    continuation.resume(throwing: error)
+                    // The unsubscribe counterpart of "already following": the account is
+                    // already in the state the tap asked for, so reporting a failure would
+                    // leave the button on "Subscribed" for a site it does not subscribe to.
+                    if Self.isNotSubscribedError(error) {
+                        continuation.resume()
+                        return
+                    }
+                    // Unfollowing a deleted site by ID answers 403 on the v1.1 endpoint, so
+                    // fall back to the less reliable URL method, as the Reader's own toggle
+                    // does (see `toggleFollowingForSite:` in `ReaderTopicService.m`).
+                    guard Self.isAuthorizationRequiredError(error) else {
+                        continuation.resume(throwing: error)
+                        return
+                    }
+                    service.unfollowSite(
+                        atURL: siteURL,
+                        success: {
+                            continuation.resume()
+                        },
+                        failure: { _ in
+                            continuation.resume(throwing: error)
+                        }
+                    )
                 }
             )
         }
+        setFollowing(false, forCachedPostsOfSiteWithID: siteID, url: siteURL)
+    }
+
+    /// Cached Reader posts carry their own `isFollowing`, which is what the post detail
+    /// header and the post menu read. Every other subscription toggle keeps them in step,
+    /// and a post left out of step offers an "Unsubscribe" that subscribes instead.
+    private func setFollowing(_ following: Bool, forCachedPostsOfSiteWithID siteID: Int64, url siteURL: String) {
+        ReaderPostService(coreDataStack: coreDataStack)
+            .setFollowing(following, forPostsFromSiteWithID: NSNumber(value: siteID), andURL: siteURL)
+    }
+
+    private func restApi() -> WordPressComRestApi {
+        let token = coreDataStack.performQuery { context in
+            try? WPAccount.lookupDefaultWordPressComAccount(in: context)?.authToken
+        }
+        return WordPressComRestApi.defaultApi(oAuthToken: token, userAgent: WPUserAgent.wordPress())
     }
 
     private static func isAlreadyFollowingError(_ error: Error) -> Bool {
         let error = error as NSError
         return error.domain == ReaderSiteServiceErrorDomain
             && error.code == Int(ReaderSiteServiceError.alreadyFollowingSite.rawValue)
+    }
+
+    private static func isNotSubscribedError(_ error: Error) -> Bool {
+        let error = error as NSError
+        return error.userInfo[WordPressComRestApi.ErrorKeyErrorCode] as? String == "are_not_subscribed"
+    }
+
+    private static func isAuthorizationRequiredError(_ error: Error) -> Bool {
+        (error as NSError).code == WordPressComRestApiErrorCode.authorizationRequired.rawValue
     }
 }

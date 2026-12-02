@@ -9,6 +9,7 @@ import WordPressData
 @Suite("UserProfileSubscriptionService Tests", .serialized)
 struct UserProfileSubscriptionServiceTests {
     private let siteID: Int64 = 42
+    private let siteURL = "https://example.com/"
 
     // MARK: - Reading state
 
@@ -68,7 +69,7 @@ struct UserProfileSubscriptionServiceTests {
         let service = makeService()
 
         await #expect(throws: Never.self) {
-            try await service.subscribe(toSiteID: siteID)
+            try await service.subscribe(toSiteID: siteID, siteURL: siteURL)
         }
     }
 
@@ -86,11 +87,91 @@ struct UserProfileSubscriptionServiceTests {
         let service = makeService()
 
         await #expect(throws: (any Error).self) {
-            try await service.subscribe(toSiteID: siteID)
+            try await service.subscribe(toSiteID: siteID, siteURL: siteURL)
         }
     }
 
+    @Test("A subscribe that landed but could not be cached is not a failure")
+    func subscribeThatLandedButCouldNotBeCached() async throws {
+        // `ReaderSiteService` fetches the site's topic after a successful follow and
+        // reports that fetch's failure as a failed follow, which would revert the button
+        // for a site the account does now subscribe to.
+        var mineChecks = 0
+        let mineStub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/mine")) { _ in
+            mineChecks += 1
+            // Not subscribed when the follow starts, subscribed once it has landed.
+            return HTTPStubsResponse(
+                jsonObject: ["is_following": mineChecks > 1],
+                statusCode: 200,
+                headers: nil
+            )
+        }
+        defer { HTTPStubs.removeStub(mineStub) }
+        let newStub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/new")) { _ in
+            HTTPStubsResponse(jsonObject: [String: Any](), statusCode: 200, headers: nil)
+        }
+        defer { HTTPStubs.removeStub(newStub) }
+        let siteInfoStub = stub(condition: pathStartsWith("/rest/v1.2/read/sites/")) { _ in
+            HTTPStubsResponse(jsonObject: [String: Any](), statusCode: 500, headers: nil)
+        }
+        defer { HTTPStubs.removeStub(siteInfoStub) }
+
+        let service = makeService()
+
+        await #expect(throws: Never.self) {
+            try await service.subscribe(toSiteID: siteID, siteURL: siteURL)
+        }
+        #expect(mineChecks == 2)
+    }
+
     // MARK: - Unsubscribing
+
+    @Test("Unsubscribing from a site the account does not subscribe to is not a failure")
+    func unsubscribeFromSiteNotSubscribedTo() async throws {
+        // The counterpart of "already following" on the way out: the stored subscriptions
+        // can be ahead of the account, and reporting this would strand the button on
+        // "Subscribed" for a site the account does not subscribe to.
+        let stub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/mine/delete")) { _ in
+            HTTPStubsResponse(
+                jsonObject: ["error": "are_not_subscribed", "message": "You are not subscribed"],
+                statusCode: 400,
+                headers: nil
+            )
+        }
+        defer { HTTPStubs.removeStub(stub) }
+
+        let service = makeService()
+
+        await #expect(throws: Never.self) {
+            try await service.unsubscribe(fromSiteID: siteID, siteURL: siteURL)
+        }
+    }
+
+    @Test("Unsubscribing falls back to the URL when the site ID is refused")
+    func unsubscribeFallsBackToURL() async throws {
+        // Unfollowing a deleted site by ID answers 403, so the Reader unfollows by URL.
+        let byIDStub = stub(condition: isPath("/rest/v1.1/sites/\(siteID)/follows/mine/delete")) { _ in
+            HTTPStubsResponse(
+                jsonObject: ["error": "authorization_required", "message": "Forbidden"],
+                statusCode: 403,
+                headers: nil
+            )
+        }
+        defer { HTTPStubs.removeStub(byIDStub) }
+        var unfollowedByURL = false
+        let byURLStub = stub(condition: isPath("/rest/v1.1/read/following/mine/delete")) { _ in
+            unfollowedByURL = true
+            return HTTPStubsResponse(jsonObject: ["subscribed": false], statusCode: 200, headers: nil)
+        }
+        defer { HTTPStubs.removeStub(byURLStub) }
+
+        let service = makeService()
+
+        await #expect(throws: Never.self) {
+            try await service.unsubscribe(fromSiteID: siteID, siteURL: siteURL)
+        }
+        #expect(unfollowedByURL)
+    }
 
     @Test("Unsubscribing succeeds")
     func unsubscribeSucceeds() async throws {
@@ -102,7 +183,7 @@ struct UserProfileSubscriptionServiceTests {
         let service = makeService()
 
         await #expect(throws: Never.self) {
-            try await service.unsubscribe(fromSiteID: siteID)
+            try await service.unsubscribe(fromSiteID: siteID, siteURL: siteURL)
         }
     }
 
@@ -116,7 +197,7 @@ struct UserProfileSubscriptionServiceTests {
         let service = makeService()
 
         await #expect(throws: (any Error).self) {
-            try await service.unsubscribe(fromSiteID: siteID)
+            try await service.unsubscribe(fromSiteID: siteID, siteURL: siteURL)
         }
     }
 

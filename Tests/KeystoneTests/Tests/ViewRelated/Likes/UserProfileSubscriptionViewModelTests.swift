@@ -158,6 +158,50 @@ struct UserProfileSubscriptionViewModelTests {
         #expect(service.unsubscribeCount == 0)
     }
 
+    // MARK: - Refreshing
+
+    @Test("Refreshing picks up a subscription made elsewhere")
+    func refreshPicksUpAChangeElsewhere() throws {
+        // The site row opens a Reader stream with its own Subscribe button for this site.
+        let service = FakeService()
+        let viewModel = try #require(UserProfileSubscriptionViewModel(user: makeUser(), service: service))
+        #expect(!viewModel.isSubscribed)
+
+        service.subscribedSiteIDs = [99]
+        viewModel.refresh()
+
+        #expect(viewModel.isSubscribed)
+    }
+
+    @Test("Refreshing leaves an in-flight toggle's optimistic state alone")
+    func refreshDoesNotClobberAToggleInFlight() async throws {
+        let service = FakeService()
+        let viewModel = try #require(UserProfileSubscriptionViewModel(user: makeUser(), service: service))
+
+        viewModel.toggleSubscription()
+        // The store still reads "not subscribed" until the request settles.
+        viewModel.refresh()
+
+        #expect(viewModel.isSubscribed)
+
+        await viewModel.toggleTask?.value
+
+        #expect(viewModel.isSubscribed)
+    }
+
+    // MARK: - Site URL
+
+    @Test("The site URL reaches the service, for the Reader's cached posts")
+    func siteURLReachesTheService() async throws {
+        let service = FakeService()
+        let viewModel = try #require(UserProfileSubscriptionViewModel(user: makeUser(), service: service))
+
+        viewModel.toggleSubscription()
+        await viewModel.toggleTask?.value
+
+        #expect(service.lastSiteURL == "https://example.com")
+    }
+
     // MARK: - Helpers
 
     /// A liker with a subscribable WordPress.com blog unless `blog` says otherwise.
@@ -203,13 +247,16 @@ private final class FakeService: UserProfileSubscriptionServiceProtocol {
 
     private(set) var subscribeCount = 0
     private(set) var unsubscribeCount = 0
+    /// The site URL of the last call, which the Reader needs to key cached posts on.
+    private(set) var lastSiteURL: String?
 
     func isSubscribed(toSiteID siteID: Int64) -> Bool {
         subscribedSiteIDs.contains(siteID)
     }
 
-    func subscribe(toSiteID siteID: Int64) async throws {
+    func subscribe(toSiteID siteID: Int64, siteURL: String) async throws {
         subscribeCount += 1
+        lastSiteURL = siteURL
         // Suspend at least once so the test can observe the in-flight state.
         await Task.yield()
         if let error {
@@ -218,8 +265,9 @@ private final class FakeService: UserProfileSubscriptionServiceProtocol {
         subscribedSiteIDs.insert(siteID)
     }
 
-    func unsubscribe(fromSiteID siteID: Int64) async throws {
+    func unsubscribe(fromSiteID siteID: Int64, siteURL: String) async throws {
         unsubscribeCount += 1
+        lastSiteURL = siteURL
         await Task.yield()
         if let error {
             throw error
