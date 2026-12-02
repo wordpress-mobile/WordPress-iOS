@@ -94,6 +94,20 @@ struct BlogDetailsTableViewModelTests {
         #expect(openCount == 2)
     }
 
+    @Test func sidebarOpensMediaThroughTheDetailColumn() {
+        let contextManager = ContextManager.forTesting()
+        let blog = BlogBuilder(contextManager.mainContext).build()
+        let controller = BlogDetailsViewController(blog: blog)
+        controller.isSidebarModeEnabled = true
+        let model = BlogDetailsTableViewModel(
+            blog: blog,
+            viewController: controller,
+            makeCustomPostTypeService: { _ in nil }
+        )
+
+        #expect(model.makeMediaLibraryView() == nil)
+    }
+
     @Test func opensTheDefaultDestinationWhenItsRowAppears() throws {
         let contextManager = ContextManager.forTesting()
         let blog = BlogBuilder(contextManager.mainContext).with(isAdmin: true).build()

@@ -4,11 +4,10 @@ import WordPressAPIInternal
 import WordPressCore
 import WordPressUI
 
+/// UIKit entry point for the dashboard and the iPad detail column.
 public enum MediaLibraryHostingController {
-    /// Module-side factory. Wraps a loading container in a UIHostingController.
-    /// The container resolves `WpService` and builds the ViewModel. The Blog
-    /// gate and WordPressClient construction live in the app target — see
-    /// `WordPress/Classes/ViewRelated/Media/MediaLibraryRouting.swift`.
+    /// The Blog gate and WordPressClient construction live in the app target.
+    /// See `WordPress/Classes/ViewRelated/Media/MediaLibraryRouting.swift`.
     @MainActor
     public static func make(
         client: WordPressClient,
@@ -16,7 +15,7 @@ public enum MediaLibraryHostingController {
         uploader: MediaUploader,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
-        let view = MediaLibraryContainerView(
+        let view = MediaLibraryScreen(
             client: client,
             tracker: tracker,
             uploader: uploader,
@@ -28,13 +27,16 @@ public enum MediaLibraryHostingController {
     }
 }
 
+/// Media Library destination for a surrounding navigation container.
+/// Use a site-specific view identity when changing the client.
+///
 /// Resolves `WpService` from the actor-isolated `WordPressClient` before
 /// constructing `MediaLibraryViewModel`, which needs the service synchronously.
 /// The resolution is a single actor hop (no network), so the loading state is
 /// effectively instantaneous; the error/retry path covers the rare case where
 /// service creation throws. Both the resolved service and the library view
 /// model are passed to `MediaLibraryView` so it can build search view models.
-private struct MediaLibraryContainerView: View {
+public struct MediaLibraryScreen: View {
     let client: WordPressClient
     let tracker: any MediaTracker
     let uploader: MediaUploader
@@ -50,7 +52,19 @@ private struct MediaLibraryContainerView: View {
         let service: WpService
     }
 
-    var body: some View {
+    public init(
+        client: WordPressClient,
+        tracker: any MediaTracker,
+        uploader: MediaUploader,
+        externalPickerOptions: [ExternalMediaPickerOption] = []
+    ) {
+        self.client = client
+        self.tracker = tracker
+        self.uploader = uploader
+        self.externalPickerOptions = externalPickerOptions
+    }
+
+    public var body: some View {
         ZStack {
             if let resolved {
                 MediaLibraryView(
@@ -68,6 +82,7 @@ private struct MediaLibraryContainerView: View {
                 .navigationTitle(Strings.title)
             }
         }
+        .navigationBarTitleDisplayMode(.inline)
         .task(id: attempt) {
             guard resolved == nil else { return }
             do {
