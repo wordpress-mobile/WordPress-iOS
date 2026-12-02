@@ -20,12 +20,17 @@ enum ThirdPartyBlocksCapability: Equatable {
     /// The site supports third-party blocks. The associated value is the user's preference.
     case available(Bool)
 
+    /// The site hasn't been probed for support yet. The row stays interactive, but the editor
+    /// loads no third-party blocks until the probe confirms support. The associated value is the
+    /// user's preference.
+    case unverified(Bool)
+
     /// Whether the editor should load third-party blocks.
     ///
     /// True only for `.available(true)` — the collapsed form of the precedence table.
     var shouldApplyInEditor: Bool {
         switch self {
-        case .hidden, .unsupported:
+        case .hidden, .unsupported, .unverified:
             return false
         case .available(let isEnabled):
             return isEnabled
@@ -37,7 +42,7 @@ enum ThirdPartyBlocksCapability: Equatable {
         switch self {
         case .hidden:
             return false
-        case .unsupported, .available:
+        case .unsupported, .available, .unverified:
             return true
         }
     }
@@ -47,7 +52,7 @@ enum ThirdPartyBlocksCapability: Equatable {
         switch self {
         case .hidden, .unsupported:
             return false
-        case .available:
+        case .available, .unverified:
             return true
         }
     }
@@ -59,14 +64,14 @@ extension GutenbergSettings {
     /// Precedence:
     /// 1. Remote flag off → `.hidden`
     /// 2. Site can't authenticate non-core block requests → `.unsupported`
-    /// 3. Site doesn't advertise the `editor-assets` route → `.unsupported`
-    /// 4. Otherwise → `.available(userPreference)`
+    /// 3. Site hasn't been probed yet → `.unverified(userPreference)`
+    /// 4. Site doesn't advertise the `editor-assets` route → `.unsupported`
+    /// 5. Otherwise → `.available(userPreference)`
     ///
-    /// A site whose capability has not been probed yet is treated as supported rather than
-    /// unsupported. The probe is fire-and-forget (see `EditorDependencyManager`), so it may not
-    /// have completed — or, on a fresh install, run at all — by the time this is called. Assuming
-    /// support keeps the setting reachable; the editor still degrades gracefully if the route is
-    /// genuinely absent, whereas assuming the opposite would disable the row on capable sites.
+    /// The probe is fire-and-forget (see `EditorDependencyManager`), so it may not have completed,
+    /// or may have failed, by the time this is called. An unprobed site keeps the row reachable but
+    /// loads no third-party blocks, matching Android: GutenbergKit fails to load the editor, rather
+    /// than falling back, when the `editor-assets` route is missing.
     ///
     /// - Parameters:
     ///   - blog: The blog to resolve the capability for
@@ -97,9 +102,11 @@ extension GutenbergSettings {
             return .unsupported
         }
 
-        // Treat "not probed yet" as supported — see the note above.
-        let hasProbed = hasProbedSupport(for: .editorAssets, blog: blog)
-        guard !hasProbed || getSupports(.editorAssets, for: blog) else {
+        guard hasProbedSupport(for: .editorAssets, blog: blog) else {
+            return .unverified(isThirdPartyBlocksEnabled(for: blog))
+        }
+
+        guard getSupports(.editorAssets, for: blog) else {
             return .unsupported
         }
 
@@ -148,7 +155,8 @@ extension GutenbergSettingsBridge {
         switch GutenbergSettings().resolveThirdPartyBlocks(for: blog) {
         case .hidden: return .hidden
         case .unsupported: return .unsupported
-        case .available: return .available
+        // The row is interactive for an unverified site, too.
+        case .available, .unverified: return .available
         }
     }
 

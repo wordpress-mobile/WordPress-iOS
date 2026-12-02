@@ -137,6 +137,12 @@ enum Strings {
         value: "The selected file could not be found.",
         comment: "Error shown when a picked file no longer exists on disk."
     )
+    static let uploadErrorSiteUnavailable = NSLocalizedString(
+        "mediaLibrary.upload.error.siteUnavailable",
+        value: "Couldn't connect to your site. Check that you're still signed in to it.",
+        comment:
+            "Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing."
+    )
     static let uploadErrorDurationCap = NSLocalizedString(
         "mediaLibrary.upload.error.durationCap",
         value: "This video is longer than your site allows.",
@@ -243,10 +249,16 @@ enum Strings {
         value: "Uploads",
         comment: "Navigation title for the Uploads queue screen."
     )
-    static let uploadsScreenAllDone = NSLocalizedString(
-        "mediaLibrary.uploads.allDone",
+    static let uploadsScreenEmpty = NSLocalizedString(
+        "mediaLibrary.uploads.empty",
+        value: "No Uploads",
+        comment: "Empty-state label shown on the Uploads screen when the queue has no items."
+    )
+    static let uploadsScreenAllUploaded = NSLocalizedString(
+        "mediaLibrary.uploads.allUploaded",
         value: "All uploaded",
-        comment: "Empty-state label shown on the Uploads screen after the last item resolves."
+        comment:
+            "Label shown on the Uploads screen when the last upload in the queue finished while the screen was open."
     )
     static let uploadsScreenClose = NSLocalizedString(
         "mediaLibrary.uploads.close",
@@ -268,14 +280,19 @@ enum Strings {
         value: "Keep uploading",
         comment: "Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running."
     )
+    static let uploadActionCancel = NSLocalizedString(
+        "mediaLibrary.uploads.cancel",
+        value: "Cancel upload",
+        comment: "Per-row action: cancel an in-progress upload. Read by VoiceOver."
+    )
     static let uploadActionRetry = NSLocalizedString(
         "mediaLibrary.uploads.retry",
         value: "Retry",
         comment: "Per-row action: retry a failed upload."
     )
-    static let uploadActionDismiss = NSLocalizedString(
-        "mediaLibrary.uploads.dismiss",
-        value: "Dismiss",
+    static let uploadActionRemove = NSLocalizedString(
+        "mediaLibrary.uploads.remove",
+        value: "Remove",
         comment: "Per-row action: remove a failed upload from the queue."
     )
     static let uploadBulkRetryAll = NSLocalizedString(
@@ -283,14 +300,14 @@ enum Strings {
         value: "Retry all failed",
         comment: "Bulk action: retry every failed upload."
     )
-    static let uploadBulkDismissAll = NSLocalizedString(
-        "mediaLibrary.uploads.bulk.dismissAll",
-        value: "Dismiss all failed",
-        comment: "Bulk action: dismiss every failed upload."
+    static let uploadBulkRemoveAll = NSLocalizedString(
+        "mediaLibrary.uploads.bulk.removeAll",
+        value: "Remove all failed",
+        comment: "Bulk action: remove every failed upload from the queue."
     )
     static let uploadBulkCancelAll = NSLocalizedString(
-        "mediaLibrary.uploads.bulk.cancelAll",
-        value: "Cancel all uploading",
+        "mediaLibrary.uploads.bulk.cancelAllUploads",
+        value: "Cancel all uploads",
         comment: "Bulk action: cancel every in-flight upload."
     )
 
@@ -299,7 +316,8 @@ enum Strings {
     static let addMenuTitle = NSLocalizedString(
         "mediaLibrary.addMenu.title",
         value: "Add",
-        comment: "Accessibility label for the toolbar + button that opens the Add menu."
+        comment:
+            "Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu."
     )
     static let addMenuPhotoLibrary = NSLocalizedString(
         "mediaLibrary.addMenu.photoLibrary",
