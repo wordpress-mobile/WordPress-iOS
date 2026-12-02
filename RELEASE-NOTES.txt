@@ -8,6 +8,7 @@
 * [*] Support: The chat keyboard's return key no longer looks like a send button [#26451]
 * [*] Support: A conversation now has a title in the navigation bar, and its subject reads above the status instead of below it
 * [*] Stats: Fix a crash when opening Tags and Categories, Clicks, Authors or Referrers details that list the same entry twice
+* [*] Stats: Fix a crash when opening the full Subscribers list, or another details list, that has two identical rows, such as two subscribers with the same name and subscription date
 * [*] [internal] Experimental Gutenberg editor: turn on "Use Third-Party Blocks (Beta)" by default, matching Android [#26468]
 
 
