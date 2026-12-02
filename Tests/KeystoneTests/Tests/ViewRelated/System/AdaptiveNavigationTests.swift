@@ -77,6 +77,85 @@ struct AdaptiveNavigationTests {
         #expect(content.listNavigationController.topViewController === list)
     }
 
+    // This helper changes traits first. The callback-order test below covers
+    // window resizing that separates columns before updating compact traits.
+    @Test func expandingAnOpenDetailDoesNotReturnToTheList() async throws {
+        let list = UIViewController()
+        let detail = UIViewController()
+        let content = AdaptiveListDetailViewController(
+            list: AdaptiveColumnNavigationController(rootViewController: list)
+        )
+        var returnsToList = 0
+        content.onReturnToList = { [weak content] in
+            returnsToList += 1
+            content?.resetDetail()
+        }
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        let window = UIWindow(windowScene: scene)
+        window.traitOverrides.horizontalSizeClass = .regular
+        window.rootViewController = content
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(200))
+        content.showDetail(detail)
+        try await Task.sleep(for: .milliseconds(700))
+
+        resize(window, to: .compact)
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(content.isCollapsed)
+        #expect(content.detailNavigationController.topViewController === detail)
+        #expect(returnsToList == 0)
+
+        resize(window, to: .regular)
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(!content.isCollapsed)
+        #expect(returnsToList == 0)
+        #expect(content.detailNavigationController.topViewController === detail)
+    }
+
+    @Test(arguments: [false, true])
+    func separatingColumnsBeforeTraitsChangeDoesNotReturnToTheList(reversesExpansion: Bool) async throws {
+        let list = UIViewController()
+        let detail = UIViewController()
+        let content = AdaptiveListDetailViewController(
+            list: AdaptiveColumnNavigationController(rootViewController: list)
+        )
+        var returnsToList = 0
+        content.onReturnToList = { returnsToList += 1 }
+        let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+        let window = UIWindow(windowScene: scene)
+        window.traitOverrides.horizontalSizeClass = .compact
+        window.rootViewController = content
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(200))
+        content.showDetail(detail)
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(content.isCollapsed)
+        #expect(content.listNavigationController.topViewController !== list)
+
+        // During a window resize, UIKit can separate the columns before updating
+        // the split's compact traits and isCollapsed. Replay that callback order.
+        let delegate: UISplitViewControllerDelegate = content
+        _ = delegate.splitViewController?(content, displayModeForExpandingToProposedDisplayMode: .oneBesideSecondary)
+        content.listNavigationController.popToRootViewController(animated: false)
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(content.listNavigationController.topViewController === list)
+        #expect(returnsToList == 0)
+        if reversesExpansion {
+            delegate.splitViewControllerDidCollapse?(content)
+        } else {
+            delegate.splitViewControllerDidExpand?(content)
+        }
+
+        // Back must still notify after expansion completes or reverses into collapse.
+        content.showDetail(detail)
+        try await Task.sleep(for: .milliseconds(700))
+        content.listNavigationController.popToRootViewController(animated: false)
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(returnsToList == 1)
+    }
+
     @Test func compactMySiteBackReturnsToTheSameDashboard() {
         let menu = UIViewController()
         let dashboard = UIViewController()

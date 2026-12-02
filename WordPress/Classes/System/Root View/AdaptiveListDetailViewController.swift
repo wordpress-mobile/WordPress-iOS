@@ -13,6 +13,7 @@ final class AdaptiveListDetailViewController: UISplitViewController {
     var onCollapseStateChanged: ((Bool) -> Void)?
     private(set) var isListVisible = false
     private var wasCollapsed: Bool?
+    private var isExpanding = false
 
     private let usesDetailForCompactWidth: Bool
     private let placeholder = UIViewController()
@@ -127,11 +128,23 @@ final class AdaptiveListDetailViewController: UISplitViewController {
 
 extension AdaptiveListDetailViewController: UISplitViewControllerDelegate {
     func splitViewControllerDidCollapse(_ svc: UISplitViewController) {
+        isExpanding = false
         lastShownListController = listNavigationController.topViewController
         updateListVisibility()
     }
 
+    func splitViewController(
+        _ svc: UISplitViewController,
+        displayModeForExpandingToProposedDisplayMode proposedDisplayMode: UISplitViewController.DisplayMode
+    ) -> UISplitViewController.DisplayMode {
+        // UIKit may remove the secondary from the compact stack before updating
+        // isCollapsed and traits. That removal is not a Back action.
+        isExpanding = true
+        return proposedDisplayMode
+    }
+
     func splitViewControllerDidExpand(_ svc: UISplitViewController) {
+        isExpanding = false
         displayModeButtonVisibility = .never
         updateListVisibility()
     }
@@ -173,7 +186,7 @@ extension AdaptiveListDetailViewController: UINavigationControllerDelegate {
         } else if navigationController === listNavigationController {
             let previous = lastShownListController
             lastShownListController = viewController
-            if isCollapsed, traitCollection.horizontalSizeClass == .compact,
+            if !isExpanding, isCollapsed, traitCollection.horizontalSizeClass == .compact,
                 viewController === navigationController.viewControllers.first,
                 let previous, previous !== viewController
             {
