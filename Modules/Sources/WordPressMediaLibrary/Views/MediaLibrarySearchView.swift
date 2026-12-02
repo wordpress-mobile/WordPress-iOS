@@ -14,6 +14,7 @@ struct MediaLibrarySearchView: View {
     @Binding var searchText: String
     let isAspectRatioMode: Bool
     let webPageFactory: any MediaDetailWebPageFactory
+    let shareService: any MediaDetailShareService
     let capabilities: MediaLibraryCapabilities
     /// Hands the detail view model to the screen, which pushes it from
     /// outside the search results: a query change replaces them.
@@ -34,6 +35,7 @@ struct MediaLibrarySearchView: View {
                     tracker: tracker,
                     isAspectRatioMode: isAspectRatioMode,
                     webPageFactory: webPageFactory,
+                    shareService: shareService,
                     capabilities: capabilities,
                     openDetail: openDetail
                 )
@@ -75,6 +77,7 @@ private struct MediaSearchResultsView: View {
         tracker: any MediaTracker,
         isAspectRatioMode: Bool,
         webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
         capabilities: MediaLibraryCapabilities,
         openDetail: @escaping (MediaDetailViewModel) -> Void
     ) {
@@ -89,6 +92,7 @@ private struct MediaSearchResultsView: View {
                 tracker: tracker,
                 search: query,
                 webPageFactory: webPageFactory,
+                shareService: shareService,
                 capabilities: capabilities
             )
         )

@@ -29,11 +29,28 @@ struct MediaDetailView: View {
         .toolbar { detailToolbar }
         .errorAlert(Strings.detailUnableToSaveTitle, message: $viewModel.saveErrorMessage)
         .errorAlert(Strings.detailUnableToDeleteTitle, message: $viewModel.deleteErrorMessage)
+        .errorAlert(Strings.detailUnableToShareTitle, message: $viewModel.shareErrorMessage)
         .alert(Strings.detailDeleteConfirmation, isPresented: $isConfirmingDelete) {
             Button(Strings.detailDeleteAction, role: .destructive) {
                 Task { await viewModel.delete() }
             }
             Button(Strings.commonCancel, role: .cancel) {}
+        }
+        .overlay(alignment: .topTrailing) {
+            // The Share button is a toolbar item that UIKit renders as a bar
+            // button item, so it has no SwiftUI view to anchor the iPad popover
+            // to. This anchor sits just below it, at the trailing end of the
+            // navigation bar.
+            ShareSheetPresenter(
+                payload: viewModel.sharePayload,
+                permittedArrowDirections: .up,
+                onDismiss: { _, completed in
+                    viewModel.reportShareDismissed(completed: completed)
+                }
+            )
+            .frame(width: 44, height: 1)
+            .padding(.trailing, 8)
+            .accessibilityHidden(true)
         }
         .sheet(item: $viewModel.presentedWebPage) { page in
             MediaWebPageSheet(makeWebPage: { viewModel.makeWebPageController(for: page) })
@@ -43,6 +60,10 @@ struct MediaDetailView: View {
             if shouldPop { dismiss() }
         }
         .task { viewModel.onAppear() }
+        // The in-flight guards keep anything from covering this screen while
+        // a share prepares, so disappearance means a real pop (or a tab
+        // switch, which is an acceptable reason to cancel too).
+        .onDisappear { viewModel.cancelShare() }
     }
 
     @ViewBuilder private var editableFieldsSection: some View {
@@ -162,6 +183,25 @@ struct MediaDetailView: View {
                     Image(systemName: "trash").accessibilityLabel(Strings.detailDeleteAction)
                 }
                 .disabled(!viewModel.isTrashEnabled)
+            }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+            if viewModel.isSharing {
+                // The spinner replaces the share button while the download
+                // prepares; tapping it cancels the share.
+                Button {
+                    viewModel.cancelShare()
+                } label: {
+                    ProgressView()
+                }
+                .accessibilityLabel(Strings.detailShareCancelAccessibility)
+            } else {
+                Button {
+                    viewModel.share()
+                } label: {
+                    Image(systemName: "square.and.arrow.up").accessibilityLabel(Strings.commonShare)
+                }
+                .disabled(!viewModel.isShareEnabled)
             }
         }
     }

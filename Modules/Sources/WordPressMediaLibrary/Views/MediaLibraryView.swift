@@ -70,6 +70,7 @@ struct MediaLibraryView: View {
                     searchText: $searchText,
                     isAspectRatioMode: isAspectRatioMode,
                     webPageFactory: viewModel.webPageFactory,
+                    shareService: viewModel.shareService,
                     capabilities: viewModel.detailCapabilities,
                     openDetail: { openedDetail = $0 }
                 )

@@ -405,6 +405,17 @@ enum Strings {
         comment: "Hint shown under the alt text editor"
     )
 
+    static let detailShareErrorInvalidURL = NSLocalizedString(
+        "mediaLibrary.detail.share.error.invalidURL",
+        value: "Source URL is invalid.",
+        comment: "Error shown when share fails due to an invalid source URL."
+    )
+    static let detailShareCancelAccessibility = NSLocalizedString(
+        "mediaLibrary.detail.share.cancelAccessibility",
+        value: "Cancel share",
+        comment: "Accessibility label for the in-progress share spinner; tapping it cancels the share download."
+    )
+
     static let detailPreviewImageAccessibility = NSLocalizedString(
         "mediaLibrary.detail.preview.imageAccessibility",
         value: "Image preview",
@@ -440,6 +451,11 @@ enum Strings {
         "mediaLibrary.common.cancel",
         value: "Cancel",
         comment: "Cancel action — used in alert dismissals"
+    )
+    static let commonShare = NSLocalizedString(
+        "mediaLibrary.common.share",
+        value: "Share",
+        comment: "Accessibility label for the share button"
     )
 
     static let detailMetadataURL = NSLocalizedString(
@@ -491,6 +507,11 @@ enum Strings {
         "mediaLibrary.detail.unableToDeleteTitle",
         value: "Unable to delete media",
         comment: "Title for the delete-failure alert on the detail screen"
+    )
+    static let detailUnableToShareTitle = NSLocalizedString(
+        "mediaLibrary.detail.unableToShareTitle",
+        value: "Unable to share media",
+        comment: "Title for the share-failure alert on the detail screen"
     )
     static let detailDeleteConfirmation = NSLocalizedString(
         "mediaLibrary.detail.deleteConfirmation",

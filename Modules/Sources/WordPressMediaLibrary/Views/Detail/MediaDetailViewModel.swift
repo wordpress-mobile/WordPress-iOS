@@ -12,14 +12,18 @@ final class MediaDetailViewModel: ObservableObject {
     @Published private(set) var pendingValues: [MediaEditableField: String] = [:]
     @Published private(set) var inFlightSaveFields: Set<MediaEditableField> = []
     @Published private(set) var isDeleting: Bool = false
+    @Published private(set) var isSharing: Bool = false
     @Published var saveErrorMessage: String?
     @Published var deleteErrorMessage: String?
+    @Published var shareErrorMessage: String?
+    @Published var sharePayload: SharePayload?
     @Published private(set) var shouldPop: Bool = false
     @Published var presentedWebPage: WebPage?
 
     let capabilities: MediaLibraryCapabilities
 
     private let client: WordPressClient
+    private let shareService: any MediaDetailShareService
     private let tracker: any MediaTracker
     private let webPageFactory: any MediaDetailWebPageFactory
 
@@ -27,6 +31,12 @@ final class MediaDetailViewModel: ObservableObject {
     private var inFlightSaveTask: [MediaEditableField: Task<Void, Never>] = [:]
     /// The latest value committed while the field's save was in flight.
     private var queuedSaveValues: [MediaEditableField: String] = [:]
+    private var shareTask: Task<Void, Never>?
+
+    struct SharePayload: Identifiable {
+        let id = UUID()
+        let urls: [URL]
+    }
 
     struct WebPage: Identifiable {
         let id = UUID()
@@ -39,10 +49,12 @@ final class MediaDetailViewModel: ObservableObject {
         client: WordPressClient,
         tracker: any MediaTracker,
         webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
         capabilities: MediaLibraryCapabilities
     ) {
         self.display = MediaDetailDisplayModel(media: media)
         self.client = client
+        self.shareService = shareService
         self.tracker = tracker
         self.webPageFactory = webPageFactory
         self.capabilities = capabilities
@@ -139,7 +151,7 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     var isMetadataEditingEnabled: Bool {
-        capabilities.supportsMetadataEditing && !isDeleting && !shouldPop
+        capabilities.supportsMetadataEditing && !isDeleting && !isSharing && !shouldPop
     }
 
     func isEditable(_ field: MediaEditableField) -> Bool {
@@ -151,7 +163,77 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     var isAnyOperationInFlight: Bool {
-        !inFlightSaveFields.isEmpty || isDeleting || shouldPop
+        !inFlightSaveFields.isEmpty || isDeleting || isSharing || shouldPop
+    }
+
+    var isShareEnabled: Bool {
+        !isAnyOperationInFlight && !display.sourceUrl.isEmpty
+    }
+
+    func share() {
+        guard isShareEnabled, shareTask == nil else { return }
+        isSharing = true
+        tracker.track(.siteMediaShareTapped(count: 1))
+        guard let item = makeShareItem() else {
+            isSharing = false
+            shareErrorMessage = Strings.detailShareErrorInvalidURL
+            return
+        }
+        shareTask = Task { [weak self] in
+            guard let self else { return }
+            await self.performShare(item: item)
+            self.shareTask = nil
+        }
+    }
+
+    /// Cancels the in-flight share download, if any. Wired to the progress
+    /// spinner in the toolbar and to the screen's disappearance.
+    func cancelShare() {
+        shareTask?.cancel()
+    }
+
+    private func performShare(item: DownloadableMediaItem) async {
+        do {
+            let urls = try await shareService.downloadForSharing(items: [item])
+            try Task.checkCancellation()
+            isSharing = false
+            sharePayload = SharePayload(urls: urls)
+        } catch is CancellationError {
+            // User-initiated cancellation is not an error.
+            isSharing = false
+        } catch let error as URLError where error.code == .cancelled {
+            // URLSession surfaces task cancellation as URLError(.cancelled).
+            isSharing = false
+        } catch {
+            Loggers.mediaLibrary.error("Media share failed for id \(display.id): \(error)")
+            isSharing = false
+            shareErrorMessage = error.localizedDescription
+        }
+    }
+
+    func reportShareDismissed(completed: Bool) {
+        sharePayload = nil
+        if completed {
+            tracker.track(.mediaLibrarySharedItemLink)
+        }
+    }
+
+    private func makeShareItem() -> DownloadableMediaItem? {
+        guard let url = URL(string: display.sourceUrl) else { return nil }
+        return DownloadableMediaItem(
+            sourceUrl: url,
+            mimeType: display.mimeType,
+            suggestedFilename: Self.suggestedFilename(for: display)
+        )
+    }
+
+    private static func suggestedFilename(for display: MediaDetailDisplayModel) -> String? {
+        let title = (display.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if !title.isEmpty { return title }
+        let slug = display.slug.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !slug.isEmpty { return slug }
+        if let last = URL(string: display.sourceUrl)?.lastPathComponent, !last.isEmpty { return last }
+        return "media-\(display.id)"
     }
 
     func delete() async {

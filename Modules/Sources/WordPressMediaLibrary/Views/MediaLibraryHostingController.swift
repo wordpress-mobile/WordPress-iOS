@@ -14,6 +14,7 @@ public enum MediaLibraryHostingController {
         tracker: any MediaTracker,
         uploader: MediaUploader,
         webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
@@ -22,6 +23,7 @@ public enum MediaLibraryHostingController {
             tracker: tracker,
             uploader: uploader,
             webPageFactory: webPageFactory,
+            shareService: shareService,
             capabilities: capabilities,
             externalPickerOptions: externalPickerOptions
         )
@@ -45,6 +47,7 @@ public struct MediaLibraryScreen: View {
     let tracker: any MediaTracker
     let uploader: MediaUploader
     let webPageFactory: any MediaDetailWebPageFactory
+    let shareService: any MediaDetailShareService
     let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
 
@@ -63,6 +66,7 @@ public struct MediaLibraryScreen: View {
         tracker: any MediaTracker,
         uploader: MediaUploader,
         webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) {
@@ -70,6 +74,7 @@ public struct MediaLibraryScreen: View {
         self.tracker = tracker
         self.uploader = uploader
         self.webPageFactory = webPageFactory
+        self.shareService = shareService
         self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
     }
@@ -104,6 +109,7 @@ public struct MediaLibraryScreen: View {
                         tracker: tracker,
                         uploader: uploader,
                         webPageFactory: webPageFactory,
+                        shareService: shareService,
                         capabilities: capabilities
                     ),
                     service: service

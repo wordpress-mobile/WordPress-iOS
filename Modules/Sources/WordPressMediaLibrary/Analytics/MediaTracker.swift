@@ -25,6 +25,8 @@ public enum MediaTrackerEvent: Sendable {
     case mediaLibraryPreviewedItem
     case mediaLibraryEditedItemMetadata
     case mediaLibraryDeletedItems(count: Int)
+    case siteMediaShareTapped(count: Int)
+    case mediaLibrarySharedItemLink
 }
 
 public enum MediaUploadSource: Sendable {

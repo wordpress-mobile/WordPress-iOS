@@ -231,6 +231,7 @@ public class WordPressAppDelegate: UIResponder, UIApplicationDelegate {
 
         Media.removeTemporaryData()
         NSItemProvider.removeTemporaryData()
+        MediaDetailShareServiceAdapter.removeTemporaryData()
         MediaUploader.sweepOrphanedStagingFiles()
         SiteStorageAccess.removePinnedPostTypes()
         InteractiveNotificationsManager.shared.registerForUserNotifications()
