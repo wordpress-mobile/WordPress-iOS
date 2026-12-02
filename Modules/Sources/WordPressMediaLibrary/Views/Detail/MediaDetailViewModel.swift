@@ -22,7 +22,7 @@ final class MediaDetailViewModel: ObservableObject {
     /// `ShareSheetPresenter` dismisses the sheet without firing
     /// `completionWithItemsHandler` when the payload is cleared, so no
     /// completion-side cleanup can run.
-    @Published var sharePayload: SharePayload? {
+    @Published private(set) var sharePayload: SharePayload? {
         didSet {
             if let oldValue, oldValue.id != sharePayload?.id {
                 oldValue.cleanupTemporaryFiles()
