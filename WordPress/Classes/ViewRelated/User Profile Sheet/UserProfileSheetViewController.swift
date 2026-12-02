@@ -1,3 +1,4 @@
+import SwiftUI
 import UIKit
 import WordPressData
 import WordPressUI
@@ -7,6 +8,10 @@ class UserProfileSheetViewController: UITableViewController {
     // MARK: - Properties
 
     private let user: LikeUser
+
+    /// Backs the Subscribe button shown under the user's site. `nil` when there is no
+    /// WordPress.com site this account can subscribe to, which leaves the button out.
+    private let subscriptionViewModel: UserProfileSubscriptionViewModel?
 
     // Used for the `source` property in Stats when a Blog is previewed by URL (that is, in a WebView).
     var blogUrlPreviewedSource: String?
@@ -23,6 +28,7 @@ class UserProfileSheetViewController: UITableViewController {
 
     init(user: LikeUser) {
         self.user = user
+        self.subscriptionViewModel = UserProfileSubscriptionViewModel(user: user)
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -59,6 +65,9 @@ extension UserProfileSheetViewController {
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if section != Constants.userInfoSection, subscriptionViewModel != nil {
+            return 2 // The site, then the Subscribe button for it
+        }
         return 1
     }
 
@@ -66,6 +75,8 @@ extension UserProfileSheetViewController {
         switch indexPath.section {
         case Constants.userInfoSection:
             return userInfoCell()
+        case _ where indexPath.row == Constants.subscribeRow:
+            return subscribeCell()
         default:
             return siteCell()
         }
@@ -101,7 +112,9 @@ extension UserProfileSheetViewController {
     }
 
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        guard indexPath.section != Constants.userInfoSection else {
+        // Only the site row opens the site. The Subscribe row carries its own button.
+        guard indexPath.section != Constants.userInfoSection,
+              indexPath.row != Constants.subscribeRow else {
             return
         }
 
@@ -151,7 +164,11 @@ private extension UserProfileSheetViewController {
     func configureTable() {
         tableView.backgroundColor = .systemBackground
         tableView.separatorStyle = .none
-        tableView.isScrollEnabled = false
+        // Scrolls only when the profile is taller than the sheet, which the medium detent
+        // on iPhone can be at the largest text sizes or with a long bio. Without this the
+        // Subscribe button under the site would be cut off and unreachable. The popover on
+        // iPad is sized to fit (see `preferredContentSize`), so it never scrolls.
+        tableView.alwaysBounceVertical = false
     }
 
     func registerTableCells() {
@@ -163,6 +180,8 @@ private extension UserProfileSheetViewController {
 
         tableView.register(UserProfileSectionHeader.defaultNib,
                            forHeaderFooterViewReuseIdentifier: UserProfileSectionHeader.defaultReuseID)
+
+        tableView.register(UITableViewCell.self, forCellReuseIdentifier: Constants.subscribeCellReuseID)
     }
 
     func userInfoCell() -> UITableViewCell {
@@ -184,8 +203,45 @@ private extension UserProfileSheetViewController {
         return cell
     }
 
+    func subscribeCell() -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: Constants.subscribeCellReuseID),
+              let subscriptionViewModel else {
+            return UITableViewCell()
+        }
+
+        cell.selectionStyle = .none
+        cell.contentConfiguration = UIHostingConfiguration {
+            UserProfileSubscribeButton(viewModel: subscriptionViewModel)
+        }
+        // Lines the button up with the site row's content above it.
+        .margins(.horizontal, Constants.subscribeButtonHorizontalMargin)
+        .margins(.vertical, Constants.subscribeButtonVerticalMargin)
+        return cell
+    }
+
     enum Constants {
         static let userInfoSection = 0
+        static let subscribeRow = 1
+        static let subscribeCellReuseID = "UserProfileSubscribeCell"
+        static let subscribeButtonHorizontalMargin: CGFloat = 20
+        static let subscribeButtonVerticalMargin: CGFloat = 4
         static let siteSectionTitle = NSLocalizedString("Site", comment: "Header for a single site, shown in Notification user profile.").localizedUppercase
+    }
+}
+
+/// Hosts the Reader's Subscribe button in the profile sheet, so its title, wording and
+/// styling match every other Subscribe button in the app.
+private struct UserProfileSubscribeButton: View {
+    @ObservedObject var viewModel: UserProfileSubscriptionViewModel
+
+    var body: some View {
+        ReaderFollowButton(
+            isFollowing: viewModel.isSubscribed,
+            isEnabled: viewModel.isEnabled,
+            size: .compact
+        ) {
+            viewModel.toggleSubscription()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
