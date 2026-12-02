@@ -23,6 +23,7 @@ enum MediaLibraryRouting {
             client: dependencies.client,
             tracker: dependencies.tracker,
             uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )
@@ -39,6 +40,7 @@ enum MediaLibraryRouting {
             client: dependencies.client,
             tracker: dependencies.tracker,
             uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )

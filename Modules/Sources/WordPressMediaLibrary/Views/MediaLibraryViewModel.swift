@@ -36,6 +36,7 @@ final class MediaLibraryViewModel: ObservableObject {
     private let client: WordPressClient
     private let collection: Collection
     let uploader: MediaUploader?
+    let webPageFactory: any MediaDetailWebPageFactory
     let detailCapabilities: MediaLibraryCapabilities
 
     /// Caches the most-recent `MediaWithEditContext` per item id so
@@ -115,6 +116,7 @@ final class MediaLibraryViewModel: ObservableObject {
         tracker: any MediaTracker,
         search: String? = nil,
         uploader: MediaUploader? = nil,
+        webPageFactory: any MediaDetailWebPageFactory,
         capabilities: MediaLibraryCapabilities
     ) {
         self.tracker = tracker
@@ -125,6 +127,7 @@ final class MediaLibraryViewModel: ObservableObject {
                 perPage: 100
             )
         self.uploader = uploader
+        self.webPageFactory = webPageFactory
         self.detailCapabilities = capabilities
         startUploaderObserver()
     }
@@ -354,6 +357,7 @@ final class MediaLibraryViewModel: ObservableObject {
             media: media,
             client: client,
             tracker: tracker,
+            webPageFactory: webPageFactory,
             capabilities: detailCapabilities
         )
     }

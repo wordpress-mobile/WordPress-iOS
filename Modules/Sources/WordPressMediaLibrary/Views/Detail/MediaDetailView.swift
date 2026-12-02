@@ -35,6 +35,10 @@ struct MediaDetailView: View {
             }
             Button(Strings.commonCancel, role: .cancel) {}
         }
+        .sheet(item: $viewModel.presentedWebPage) { page in
+            MediaWebPageSheet(makeWebPage: { viewModel.makeWebPageController(for: page) })
+                .ignoresSafeArea()
+        }
         .onChange(of: viewModel.shouldPop) { _, shouldPop in
             if shouldPop { dismiss() }
         }
@@ -106,6 +110,30 @@ struct MediaDetailView: View {
 
     @ViewBuilder private var metadataSection: some View {
         Section {
+            if !viewModel.display.sourceUrl.isEmpty {
+                // Custom HStack — `LabeledContent` collapses to a vertical
+                // stack when its trailing content has tap behaviour, so the
+                // label-on-top / value-below layout we got with Button or
+                // Link in the trailing slot doesn't match V1. Manual HStack
+                // gives label-on-left + truncated-link-on-right reliably.
+                HStack(spacing: 8) {
+                    Text(Strings.detailMetadataURL)
+                    Text(viewModel.display.sourceUrl)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        // Dimmed while an operation is in flight; the VM
+                        // guard in `openSourceURL` is the functional gate.
+                        .foregroundStyle(
+                            viewModel.isAnyOperationInFlight ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint)
+                        )
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { viewModel.openSourceURL() }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isLink)
+                .accessibilityAction { viewModel.openSourceURL() }
+            }
             LabeledContent(Strings.detailMetadataFileName, value: fileName)
             LabeledContent(Strings.detailMetadataFileType, value: fileType)
             if let size = fileSizeString {

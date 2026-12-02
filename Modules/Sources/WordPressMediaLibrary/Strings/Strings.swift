@@ -442,6 +442,11 @@ enum Strings {
         comment: "Cancel action — used in alert dismissals"
     )
 
+    static let detailMetadataURL = NSLocalizedString(
+        "mediaLibrary.detail.metadata.url",
+        value: "URL",
+        comment: "Label for the URL row on the media detail screen"
+    )
     static let detailMetadataFileName = NSLocalizedString(
         "mediaLibrary.detail.metadata.fileName",
         value: "File Name",

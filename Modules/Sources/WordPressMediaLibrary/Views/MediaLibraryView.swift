@@ -69,6 +69,7 @@ struct MediaLibraryView: View {
                     tracker: tracker,
                     searchText: $searchText,
                     isAspectRatioMode: isAspectRatioMode,
+                    webPageFactory: viewModel.webPageFactory,
                     capabilities: viewModel.detailCapabilities,
                     openDetail: { openedDetail = $0 }
                 )

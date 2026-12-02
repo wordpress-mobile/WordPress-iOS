@@ -15,26 +15,36 @@ final class MediaDetailViewModel: ObservableObject {
     @Published var saveErrorMessage: String?
     @Published var deleteErrorMessage: String?
     @Published private(set) var shouldPop: Bool = false
+    @Published var presentedWebPage: WebPage?
 
     let capabilities: MediaLibraryCapabilities
 
     private let client: WordPressClient
     private let tracker: any MediaTracker
+    private let webPageFactory: any MediaDetailWebPageFactory
 
     private var didFireOpen = false
     private var inFlightSaveTask: [MediaEditableField: Task<Void, Never>] = [:]
     /// The latest value committed while the field's save was in flight.
     private var queuedSaveValues: [MediaEditableField: String] = [:]
 
+    struct WebPage: Identifiable {
+        let id = UUID()
+        let url: URL
+        let title: String?
+    }
+
     init(
         media: MediaWithEditContext,
         client: WordPressClient,
         tracker: any MediaTracker,
+        webPageFactory: any MediaDetailWebPageFactory,
         capabilities: MediaLibraryCapabilities
     ) {
         self.display = MediaDetailDisplayModel(media: media)
         self.client = client
         self.tracker = tracker
+        self.webPageFactory = webPageFactory
         self.capabilities = capabilities
     }
 
@@ -161,6 +171,19 @@ final class MediaDetailViewModel: ObservableObject {
             deleteErrorMessage = error.localizedDescription
             isDeleting = false
         }
+    }
+
+    func openSourceURL() {
+        // Presenting the web page during an in-flight delete would cover the
+        // delete's pop, leaving the sheet over a screen for an item that no
+        // longer exists.
+        guard !isAnyOperationInFlight else { return }
+        guard let url = URL(string: display.sourceUrl), !display.sourceUrl.isEmpty else { return }
+        presentedWebPage = WebPage(url: url, title: display.title)
+    }
+
+    func makeWebPageController(for page: WebPage) -> UIViewController {
+        webPageFactory.makeWebPage(for: page.url, mediaTitle: page.title)
     }
 
     private static func makeUpdateParams(field: MediaEditableField, value: String) -> MediaUpdateParams {
