@@ -10,13 +10,15 @@ struct ExternalRemoteMediaAdapterTests {
     @Test func stockPhotos_prefersAssetNameOverURLStem() {
         let asset = StubExternalMediaAsset(
             id: "1",
-            name: "Sunset over the harbor",
+            // Shape of a real /meta/external-media/pexels item: `name` is a
+            // file name (Resources/Mocks/Media/stock-photos-media.json).
+            name: "pexels-photo-924676.jpeg",
             caption: "by Foo",
             largeURL: URL(string: "https://images.pexels.com/photos/1234/pexels-photo.jpg")!,
             thumbnailURL: URL(string: "https://example.com/thumb.jpg")!
         )
         let media = ExternalRemoteMedia(stockPhotosAsset: asset)
-        #expect(media.suggestedName == "Sunset over the harbor")
+        #expect(media.suggestedName == "pexels-photo-924676")
         #expect(media.contentType == .jpeg)
         #expect(media.caption == "by Foo")
     }

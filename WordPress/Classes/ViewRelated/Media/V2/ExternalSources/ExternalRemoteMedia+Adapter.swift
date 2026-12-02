@@ -3,9 +3,11 @@ import UniformTypeIdentifiers
 import WordPressMediaLibrary
 
 extension ExternalRemoteMedia {
-    /// Stock Photos: prefer the asset's title (Pexels names are descriptive
-    /// and V1 preserves them via `MediaImageExporter(filename:)`). Falls back
-    /// to URL basename, then to the localized "External Media" default.
+    /// Stock Photos: use the asset's `name` without its extension, as V1 does
+    /// via `MediaImageExporter(filename:)`. Pexels sends a file name there
+    /// (`pexels-photo-<id>.jpeg`); the descriptive text is in `title`, which
+    /// V1 doesn't use for the file name either. Falls back to the URL
+    /// basename, then to the localized "External Media" default.
     init(stockPhotosAsset asset: ExternalMediaAsset) {
         self.init(
             url: asset.largeURL,
