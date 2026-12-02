@@ -106,6 +106,12 @@ steps:
           - github_commit_status:
               context: "Swift Package Tests"
 
+      - label: "🔬 :frame_with_picture: App Store Screenshot Compositor Tests"
+        command: Scripts/app-store-screenshots/test-compose.sh
+        notify:
+          - github_commit_status:
+              context: "App Store Screenshot Compositor Tests"
+
       - label: "🔬 :wordpress: Unit Tests"
         command: ".buildkite/commands/run-unit-tests.sh 'iPhone 18 Pro'"
         depends_on: "build_wordpress"
