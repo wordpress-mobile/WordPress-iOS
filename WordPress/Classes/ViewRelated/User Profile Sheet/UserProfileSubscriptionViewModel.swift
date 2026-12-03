@@ -26,7 +26,9 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
     /// The toggle currently in flight, if any. Readable so tests can await it.
     private(set) var toggleTask: Task<Void, Never>?
 
-    private let siteID: Int64
+    /// Readable so the button can watch the Reader's stored subscription for this site.
+    let siteID: Int64
+
     private let siteURL: String
     private let siteTitle: String
     private let service: UserProfileSubscriptionServiceProtocol
@@ -59,8 +61,6 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
         self.siteTitle = blog.blogName.isEmpty ? blog.blogUrl : blog.blogName
         self.service = service
         self.isSubscribed = service.isSubscribed(toSiteID: blog.blogID)
-
-        observeStoredSubscription(in: user.managedObjectContext)
     }
 
     /// Subscribes to the site, or unsubscribes when already subscribed.
@@ -105,9 +105,8 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
         }
     }
 
-    /// Re-reads the stored subscription. The sheet stays up while the site row presents a
-    /// Reader stream for this same site, and that stream has its own Subscribe button, so
-    /// the button here would otherwise show the state from when the sheet was opened.
+    /// Re-reads the stored subscription, for the button to call when the Reader's stored
+    /// subscription for this site changes.
     func refresh() {
         // A toggle in flight owns the state: it has already flipped the button, and reverts
         // it itself if the request fails. The store is behind it until the request settles.
@@ -115,34 +114,6 @@ final class UserProfileSubscriptionViewModel: ObservableObject {
             return
         }
         isSubscribed = service.isSubscribed(toSiteID: siteID)
-    }
-
-    // MARK: - Stored subscription observer
-
-    private func observeStoredSubscription(in context: NSManagedObjectContext?) {
-        guard let context else {
-            return
-        }
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(handleObjectsChange(_:)),
-            name: NSNotification.Name.NSManagedObjectContextObjectsDidChange,
-            object: context
-        )
-    }
-
-    @objc private func handleObjectsChange(_ notification: Foundation.Notification) {
-        let changed = [NSInsertedObjectsKey, NSUpdatedObjectsKey, NSRefreshedObjectsKey]
-            .reduce(into: Set<NSManagedObject>()) { changed, key in
-                changed.formUnion(notification.userInfo?[key] as? Set<NSManagedObject> ?? [])
-            }
-        let changedThisSite = changed.contains { object in
-            (object as? ReaderSiteTopic)?.siteID.int64Value == siteID
-        }
-        guard changedThisSite else {
-            return
-        }
-        refresh()
     }
 }
 
