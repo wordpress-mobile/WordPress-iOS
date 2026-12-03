@@ -5,41 +5,85 @@ require 'json'
 require 'tmpdir'
 require_relative 'screenshot_content_helper'
 
-# The simulators the Jetpack App Store screenshots are taken on, by name. Their screenshots are the
-# sizes the App Store asks for: 6.9" iPhone (1320×2868) and 13" iPad (2064×2752). Each gets a
-# simulator of its own, named "Screenshots <name>", so that overriding its status bar doesn't touch
-# the simulators used for anything else.
+# The simulators the App Store screenshots are taken on, by name. Their screenshots are the sizes
+# the App Store asks for: 6.9" iPhone (1320×2868) and 13" iPad (2064×2752). Each gets a simulator of
+# its own, named "Screenshots <name>", so that overriding its status bar doesn't touch the
+# simulators used for anything else.
 #
 # - `type`: the simulator's device type.
-JETPACK_SCREENSHOT_DEVICES = {
+SCREENSHOT_DEVICES = {
   'iPhone 18 Pro Max' => { type: 'com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro-Max' },
   'iPad Pro 13-inch (M5)' => { type: 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB' }
 }.freeze
 
-# How long one run of the screenshot test, for one device and language, may take.
-JETPACK_SCREENSHOT_RUN_TIMEOUT = 20 * 60
+# How long one run of the screenshot test, for one app, device and language, may take.
+SCREENSHOT_RUN_TIMEOUT = 20 * 60
 
-JETPACK_RAW_SCREENSHOTS_PATH = File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_screenshots')
-JETPACK_SCREENSHOTS_OVERVIEW_PATH = File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_screenshots_overview')
-JETPACK_SCREENSHOT_TEXT_PATH = File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'jetpack_metadata')
 # The fixtures' content, translated for the screenshots: `en.json` holds the English exactly as it
-# is in the fixtures, by key, and `<locale>.json` the translations. See `ScreenshotContentHelper`.
-JETPACK_SCREENSHOT_CONTENT_PATH = File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'jetpack_screenshot_content')
+# is in the fixtures, by key, and `<locale>.json` the translations. Both apps' screenshots show the
+# same fixtures. See `ScreenshotContentHelper`.
+SCREENSHOT_CONTENT_PATH = File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'screenshot_content')
 UI_TEST_FIXTURES_PATH = File.join(PROJECT_ROOT_FOLDER, 'Tests', 'JetpackUITests', 'Fixtures')
 
 SCREENSHOT_COMPOSITOR_PATH = File.join(PROJECT_ROOT_FOLDER, 'Scripts', 'app-store-screenshots', 'compose.swift')
 
-# The strings drawn on the Jetpack screenshots, by GlotPress key, with the file each is kept in under
-# `fastlane/appstoreres/jetpack_metadata/<locale>/`. The English source is in its `source` folder.
-JETPACK_SCREENSHOT_STRINGS = {
-  'screenshot-title' => 'screenshot_title.txt',
-  **(1..4).flat_map do |i|
-    [
-      ["screenshot-#{i}-feature", "screenshot_#{i}_feature.txt"],
-      ["screenshot-#{i}-headline", "screenshot_#{i}_headline.txt"]
-    ]
-  end.to_h
+# The strings drawn on an app's screenshots, by GlotPress key, with the file each is kept in under
+# its `text` folder's `<locale>/`, for a title screen followed by `count` screenshots. The English
+# source is in the `source` folder.
+def screenshot_strings(count)
+  {
+    'screenshot-title' => 'screenshot_title.txt',
+    **(1..count).flat_map do |i|
+      [
+        ["screenshot-#{i}-feature", "screenshot_#{i}_feature.txt"],
+        ["screenshot-#{i}-headline", "screenshot_#{i}_headline.txt"]
+      ]
+    end.to_h
+  }.freeze
+end
+
+# The apps whose App Store screenshots are generated, by the name the lanes take.
+#
+# - `bundle_id`: the app the `AppStoreScreenshots` UI test launches. The test target is Jetpack's,
+#   and launches any other app by its bundle identifier, once the lane has installed it.
+# - `product`: the app as built in `DerivedData`.
+# - `raw`: where `take_app_store_screenshots` saves the raw screenshots.
+# - `text`: the headlines, a folder per locale. See `strings`.
+# - `promo`: where the composed screenshots go, for `deliver` to upload.
+# - `overview`: an image per locale and device of all its composed screenshots, for review.
+# - `logo`: drawn on the title screen.
+# - `fixtures`: fixtures only the app's screenshots load, over the UI tests' ones. Its `mappings` folder
+#   is laid out like theirs, and replaces any of their files at the same path. Images go in the UI
+#   tests' `__files`, since `bodyFileName` is read from there.
+SCREENSHOT_APPS = {
+  'jetpack' => {
+    name: 'Jetpack',
+    bundle_id: 'com.automattic.jetpack',
+    product: 'Jetpack.app',
+    raw: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_screenshots'),
+    text: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'jetpack_metadata'),
+    promo: JETPACK_PROMO_SCREENSHOTS_PATH,
+    overview: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_screenshots_overview'),
+    logo: File.join(PROJECT_ROOT_FOLDER, 'Sources', 'Jetpack', 'Resources', 'Assets.xcassets', 'wp-jp-circular-lockup.imageset', 'wp-jp-circular-lockup.pdf'),
+    strings: screenshot_strings(4)
+  },
+  'wordpress' => {
+    name: 'WordPress',
+    bundle_id: 'org.wordpress',
+    product: 'WordPress.app',
+    raw: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'wordpress_screenshots'),
+    text: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'metadata'),
+    promo: WORDPRESS_PROMO_SCREENSHOTS_PATH,
+    overview: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'wordpress_screenshots_overview'),
+    logo: File.join(PROJECT_ROOT_FOLDER, 'WordPress', 'Resources', 'AppImages.xcassets', 'icon-wp-filled.imageset', 'icon-wp-filled.pdf'),
+    # The fixture site as an Atomic one, whose custom post types the app shows, with a Staff type.
+    fixtures: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'screenshot_fixtures', 'wordpress'),
+    strings: screenshot_strings(5)
+  }
 }.freeze
+
+JETPACK_SCREENSHOT_STRINGS = SCREENSHOT_APPS['jetpack'][:strings]
+WORDPRESS_SCREENSHOT_STRINGS = SCREENSHOT_APPS['wordpress'][:strings]
 
 #################################################
 # Lanes
@@ -48,117 +92,74 @@ JETPACK_SCREENSHOT_STRINGS = {
 # Lanes related to Generating Screenshots
 #
 platform :ios do
-  # Generates the promo screenshots for WordPress from the raw screenshots and the `screenshots.json` assembly description file.
-  #
-  # @see https://github.com/wordpress-mobile/release-toolkit/blob/trunk/docs/screenshot-compositor.md for documentation
-  #
-  # - Raw screenshots are expected to be in the `screenshots/`
-  # - Localized metadata for the screenshots are expected to be in `appstoreres/metadata`
-  # - Generated promo screenshots will be generated in `fastlane/promo_screenshots`
-  #
-  desc 'Creates promo screenshots'
-  lane :create_promo_screenshots do |options|
-    # All file paths are relative to the `Fastfile`.
-    promo_screenshots(
-      orig_folder: 'screenshots',
-      metadata_folder: 'appstoreres/metadata',
-      output_folder: WORDPRESS_PROMO_SCREENSHOTS_PATH,
-      force: options[:force]
-    )
-  end
-
-  # Takes the raw Jetpack screenshots: runs the `AppStoreScreenshots` UI test once per device and
-  # language, against the HTTP fixtures, and saves its screenshots to `fastlane/jetpack_screenshots`.
-  #
-  # See docs/app-store-screenshots.md.
-  #
-  # @option [String] language Comma-separated App Store locales, such as `de-DE,ja`. Defaults to every
-  #   locale that has all of the screenshot strings, since the others are left out of the final screenshots.
-  # @option [String] device One of the names in `JETPACK_SCREENSHOT_DEVICES`. Defaults to all of them.
-  # @option [Boolean] skip_build Use the app already built in `DerivedData`, from an earlier run.
+  # Takes the raw Jetpack App Store screenshots: runs the `AppStoreScreenshots` UI test once per
+  # device and language, against the HTTP fixtures, and saves its screenshots to
+  # `fastlane/jetpack_screenshots`. See `take_app_store_screenshots` for the options, and
+  # docs/app-store-screenshots.md.
   #
   # @example Iterate on one language and device:
   #   bundle exec fastlane jetpack_screenshots language:en-US device:"iPhone 18 Pro Max" skip_build:true
   #
   desc 'Takes the raw Jetpack App Store screenshots'
-  lane :jetpack_screenshots do |language: nil, device: nil, skip_build: false|
-    devices = JETPACK_SCREENSHOT_DEVICES.select { |name, _| device.nil? || name == device }
-    UI.user_error!("Unknown device #{device}. Choose one of: #{JETPACK_SCREENSHOT_DEVICES.keys.join(', ')}") if devices.empty?
-
-    build_jetpack_for_testing(http_fixtures: true) unless skip_build
-
-    xctestrun = Dir.glob(File.join(DERIVED_DATA_PATH, 'Build', 'Products', '*JetpackUITests*.xctestrun')).first
-    UI.user_error!('No JetpackUITests build found. Run this without skip_build:true.') if xctestrun.nil?
-
-    locales = language ? language.split(',').map(&:strip) : jetpack_screenshot_locales
-    results = File.join(PROJECT_ROOT_FOLDER, 'build', 'results', 'screenshots')
-    FileUtils.mkdir_p(results)
-
-    failures = []
-    devices.each do |name, settings|
-      udid = prepare_screenshot_simulator(name: "Screenshots #{name}", device_type: settings[:type])
-      locales.each do |locale|
-        UI.header("#{name}: #{locale}")
-        run = File.join(results, "#{name}-#{locale}")
-        FileUtils.rm_rf("#{run}.xcresult")
-        # xcodebuild hands variables prefixed with TEST_RUNNER_ to the test, without the prefix.
-        environment = {
-          'TEST_RUNNER_SCREENSHOTS_OUTPUT_DIR' => JETPACK_RAW_SCREENSHOTS_PATH,
-          'TEST_RUNNER_SCREENSHOTS_LANGUAGE' => locale
-        }
-        overlay = translated_fixtures(locale)
-        if overlay
-          environment['TEST_RUNNER_SCREENSHOTS_FIXTURES_OVERLAY'] = overlay
-          # The test finds the posts it opens by their titles, which are translated too.
-          environment['TEST_RUNNER_SCREENSHOTS_CONTENT'] = File.join(JETPACK_SCREENSHOT_CONTENT_PATH, "#{locale}.json")
-        end
-
-        command = [
-          'xcodebuild', 'test-without-building',
-          '-xctestrun', xctestrun,
-          '-destination', "id=#{udid}",
-          '-only-testing:JetpackUITests/AppStoreScreenshots',
-          # After a UI test run Xcode otherwise spends up to ten minutes on `simctl diagnose`.
-          '-collect-test-diagnostics', 'never',
-          '-resultBundlePath', "#{run}.xcresult"
-        ]
-        pid = Process.spawn(environment, *command, %i[out err] => "#{run}.log")
-        # A run takes around three minutes. One that's taken much longer has stopped, and is ended
-        # so that the other runs still happen.
-        deadline = Time.now + JETPACK_SCREENSHOT_RUN_TIMEOUT
-        until Process.waitpid(pid, Process::WNOHANG)
-          if Time.now > deadline
-            UI.error("#{name}: #{locale} has taken more than #{JETPACK_SCREENSHOT_RUN_TIMEOUT / 60} minutes, so it's being stopped.")
-            Process.kill('INT', pid)
-            Process.kill('KILL', pid) unless exited_within?(pid, timeout: 30)
-            break
-          end
-          sleep(0.5)
-        end
-        Process.wait(pid) if process_running?(pid)
-        failures << "#{name}: #{locale} (see #{run}.log and #{run}.xcresult)" unless $CHILD_STATUS&.success?
-        FileUtils.rm_rf(overlay) if overlay
-      end
-    end
-
-    UI.user_error!("The screenshots failed for:\n#{failures.join("\n")}") unless failures.empty?
-    UI.success("Raw screenshots are in #{JETPACK_RAW_SCREENSHOTS_PATH}. Next, run `create_jetpack_promo_screenshots`.")
+  lane :jetpack_screenshots do |options|
+    take_app_store_screenshots(app: 'jetpack', **options.to_h.slice(:language, :device, :skip_build))
   end
 
-  # Takes the Jetpack App Store screenshots on CI, in every language on every device, by starting
+  # Takes the raw WordPress App Store screenshots, to `fastlane/wordpress_screenshots`. The same as
+  # `jetpack_screenshots`, with the WordPress app.
+  #
+  desc 'Takes the raw WordPress App Store screenshots'
+  lane :wordpress_screenshots do |options|
+    take_app_store_screenshots(app: 'wordpress', **options.to_h.slice(:language, :device, :skip_build))
+  end
+
+  # Builds what `jetpack_screenshots` and `wordpress_screenshots` run: the Jetpack app and its UI
+  # tests, and for WordPress the WordPress app too, all with the HTTP fixtures compiled in.
+  #
+  # @option [String] app `jetpack` or `wordpress`.
+  #
+  # @called_by CI
+  #
+  desc 'Builds an app for taking its App Store screenshots'
+  lane :build_for_app_store_screenshots do |app:|
+    screenshot_app(app)
+    build_jetpack_for_testing(http_fixtures: true)
+    next unless app == 'wordpress'
+
+    # A plain build: the UI tests that drive it are Jetpack's, built above. It's for a simulator, as
+    # that build is, rather than a generic destination, so that the packages they share are built
+    # with the same settings, once.
+    name, settings = SCREENSHOT_DEVICES.first
+    simulator = find_or_create_simulator(name: "Screenshots #{name}", device_type: settings[:type])
+    sh(
+      'xcodebuild', 'build',
+      '-workspace', WORKSPACE_PATH,
+      '-scheme', 'WordPress',
+      '-configuration', 'Debug',
+      '-destination', "platform=iOS Simulator,id=#{simulator}",
+      '-derivedDataPath', DERIVED_DATA_PATH,
+      'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) UI_TEST_HTTP_FIXTURES'
+    )
+  end
+
+  # Takes an app's App Store screenshots on CI, in every language on every device, by starting
   # `.buildkite/app-store-screenshots.yml` on the current branch. It runs a job per device and
   # language, then one that composes them; the composed screenshots are its artifacts.
   #
   # Starting a build needs a Buildkite API token in `BUILDKITE_TOKEN`.
   #
-  desc 'Takes the Jetpack App Store screenshots on CI'
-  lane :trigger_jetpack_screenshots do
+  # @option [String] app `jetpack` (the default) or `wordpress`.
+  #
+  desc 'Takes the App Store screenshots on CI'
+  lane :trigger_app_store_screenshots do |app: 'jetpack'|
+    settings = screenshot_app(app)
     build_url = buildkite_trigger_build(
       buildkite_organization: BUILDKITE_ORGANIZATION,
       buildkite_pipeline: BUILDKITE_PIPELINE,
       branch: git_branch,
       pipeline_file: 'app-store-screenshots.yml',
-      message: 'App Store Screenshots'
+      message: "#{settings[:name]} App Store Screenshots",
+      environment: { SCREENSHOTS_APP: app }
     )
     UI.success("Screenshots build started: #{build_url}")
   end
@@ -175,15 +176,20 @@ platform :ios do
   #
   desc 'Creates the Jetpack App Store screenshots from the raw screenshots'
   lane :create_jetpack_promo_screenshots do
-    # Start from nothing, so that no screenshot from an earlier run is uploaded by mistake.
-    FileUtils.rm_rf([JETPACK_PROMO_SCREENSHOTS_PATH, JETPACK_SCREENSHOTS_OVERVIEW_PATH])
-    sh(
-      'xcrun', 'swift', SCREENSHOT_COMPOSITOR_PATH,
-      JETPACK_RAW_SCREENSHOTS_PATH,
-      JETPACK_SCREENSHOT_TEXT_PATH,
-      JETPACK_PROMO_SCREENSHOTS_PATH,
-      JETPACK_SCREENSHOTS_OVERVIEW_PATH
-    )
+    compose_app_store_screenshots(app: 'jetpack')
+  end
+
+  # Composes the WordPress App Store screenshots, the same way as `create_jetpack_promo_screenshots`:
+  #
+  # - Raw screenshots are read from `fastlane/wordpress_screenshots`
+  # - The headlines are read from `fastlane/appstoreres/metadata/<locale>/screenshot_*.txt`
+  # - The final screenshots are written to `fastlane/promo_screenshots`, ready for
+  #   `update_wordpress_metadata_on_app_store_connect with_screenshots:true`
+  # - The overviews are written to `fastlane/wordpress_screenshots_overview`
+  #
+  desc 'Creates the WordPress App Store screenshots from the raw screenshots'
+  lane :create_promo_screenshots do
+    compose_app_store_screenshots(app: 'wordpress')
   end
 
   # Downloads the latest strings from GlotPress used for the creation of the WordPress promo screenshots.
@@ -192,27 +198,9 @@ platform :ios do
   #
   desc 'Downloads translated promo strings for WordPress from GlotPress'
   lane :download_promo_strings do
-    files = {
-      'app_store_screenshot-1' => { desc: 'app_store_screenshot_1.txt' },
-      'app_store_screenshot-2' => { desc: 'app_store_screenshot_2.txt' },
-      'app_store_screenshot-3' => { desc: 'app_store_screenshot_3.txt' },
-      'app_store_screenshot-4' => { desc: 'app_store_screenshot_4.txt' },
-      'app_store_screenshot-5' => { desc: 'app_store_screenshot_5.txt' },
-      'app_store_screenshot-6' => { desc: 'app_store_screenshot_6.txt' },
-      'app_store_screenshot-7' => { desc: 'app_store_screenshot_7.txt' },
-      'app_store_screenshot-8' => { desc: 'app_store_screenshot_8.txt' },
-
-      'enhanced_app_store_screenshot-1' => { desc: 'app_store_screenshot_1.html' },
-      'enhanced_app_store_screenshot-2' => { desc: 'app_store_screenshot_2.html' },
-      'enhanced_app_store_screenshot-3' => { desc: 'app_store_screenshot_3.html' },
-      'enhanced_app_store_screenshot-4' => { desc: 'app_store_screenshot_4.html' },
-      'enhanced_app_store_screenshot-5' => { desc: 'app_store_screenshot_5.html' },
-      'enhanced_app_store_screenshot-6' => { desc: 'app_store_screenshot_6.html' }
-    }
-
     download_translated_strings(
       project_url: 'https://translate.wordpress.org/projects/apps/ios/release-notes/',
-      target_files: files,
+      target_files: WORDPRESS_SCREENSHOT_STRINGS.transform_values { |file| { desc: file } },
       download_path: './fastlane/appstoreres/metadata'
     )
   end
@@ -249,6 +237,109 @@ platform :ios do
     )
   end
 
+  # The settings in `SCREENSHOT_APPS` for `app`.
+  def screenshot_app(app)
+    SCREENSHOT_APPS.fetch(app) { UI.user_error!("Unknown app #{app}. Choose one of: #{SCREENSHOT_APPS.keys.join(', ')}") }
+  end
+
+  # Takes the raw App Store screenshots of `app`: runs the `AppStoreScreenshots` UI test once per
+  # device and language, against the HTTP fixtures, and saves its screenshots to the app's `raw` folder.
+  #
+  # @param [String] language Comma-separated App Store locales, such as `de-DE,ja`. Defaults to every
+  #   locale that has all of the app's screenshot strings, since the others are left out of the final
+  #   screenshots.
+  # @param [String] device One of the names in `SCREENSHOT_DEVICES`. Defaults to all of them.
+  # @param [Boolean] skip_build Use the app already built in `DerivedData`, from an earlier run.
+  #
+  # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+  def take_app_store_screenshots(app:, language: nil, device: nil, skip_build: false)
+    settings = screenshot_app(app)
+    devices = SCREENSHOT_DEVICES.select { |name, _| device.nil? || name == device }
+    UI.user_error!("Unknown device #{device}. Choose one of: #{SCREENSHOT_DEVICES.keys.join(', ')}") if devices.empty?
+
+    build_for_app_store_screenshots(app: app) unless skip_build
+
+    xctestrun = Dir.glob(File.join(DERIVED_DATA_PATH, 'Build', 'Products', '*JetpackUITests*.xctestrun')).max_by { |f| File.mtime(f) }
+    UI.user_error!('No JetpackUITests build found. Run this without skip_build:true.') if xctestrun.nil?
+
+    # A build from an earlier run may not be there at all.
+    app_path = File.join(DERIVED_DATA_PATH, 'Build', 'Products', 'Debug-iphonesimulator', settings[:product])
+    UI.user_error!("No #{settings[:product]} build found. Run this without skip_build:true.") unless File.exist?(app_path)
+
+    locales = language ? language.split(',').map(&:strip) : screenshot_locales(settings)
+    results = File.join(PROJECT_ROOT_FOLDER, 'build', 'results', 'screenshots')
+    FileUtils.mkdir_p(results)
+
+    failures = []
+    devices.each do |name, device_settings|
+      udid = prepare_screenshot_simulator(name: "Screenshots #{name}", device_type: device_settings[:type])
+      # The test run installs the Jetpack app, its own target. Any other app is installed here.
+      sh('xcrun', 'simctl', 'install', udid, app_path) unless app == 'jetpack'
+      locales.each do |locale|
+        UI.header("#{settings[:name]}, #{name}: #{locale}")
+        run = File.join(results, "#{app}-#{name}-#{locale}")
+        FileUtils.rm_rf("#{run}.xcresult")
+        # xcodebuild hands variables prefixed with TEST_RUNNER_ to the test, without the prefix.
+        environment = {
+          'TEST_RUNNER_SCREENSHOTS_APP' => settings[:bundle_id],
+          'TEST_RUNNER_SCREENSHOTS_OUTPUT_DIR' => settings[:raw],
+          'TEST_RUNNER_SCREENSHOTS_LANGUAGE' => locale
+        }
+        overlay = screenshot_fixtures(settings, locale)
+        environment['TEST_RUNNER_SCREENSHOTS_FIXTURES_OVERLAY'] = overlay if overlay
+        if File.exist?(File.join(SCREENSHOT_CONTENT_PATH, "#{locale}.json"))
+          # The test finds the posts it opens by their titles, which are translated too.
+          environment['TEST_RUNNER_SCREENSHOTS_CONTENT'] = File.join(SCREENSHOT_CONTENT_PATH, "#{locale}.json")
+        end
+
+        command = [
+          'xcodebuild', 'test-without-building',
+          '-xctestrun', xctestrun,
+          '-destination', "id=#{udid}",
+          '-only-testing:JetpackUITests/AppStoreScreenshots',
+          # After a UI test run Xcode otherwise spends up to ten minutes on `simctl diagnose`.
+          '-collect-test-diagnostics', 'never',
+          '-resultBundlePath', "#{run}.xcresult"
+        ]
+        pid = Process.spawn(environment, *command, %i[out err] => "#{run}.log")
+        # A run takes around three minutes. One that's taken much longer has stopped, and is ended
+        # so that the other runs still happen.
+        deadline = Time.now + SCREENSHOT_RUN_TIMEOUT
+        until Process.waitpid(pid, Process::WNOHANG)
+          if Time.now > deadline
+            UI.error("#{name}: #{locale} has taken more than #{SCREENSHOT_RUN_TIMEOUT / 60} minutes, so it's being stopped.")
+            Process.kill('INT', pid)
+            Process.kill('KILL', pid) unless exited_within?(pid, timeout: 30)
+            break
+          end
+          sleep(0.5)
+        end
+        Process.wait(pid) if process_running?(pid)
+        failures << "#{name}: #{locale} (see #{run}.log and #{run}.xcresult)" unless $CHILD_STATUS&.success?
+        FileUtils.rm_rf(overlay) if overlay
+      end
+    end
+
+    UI.user_error!("The screenshots failed for:\n#{failures.join("\n")}") unless failures.empty?
+    compose_lane = app == 'jetpack' ? 'create_jetpack_promo_screenshots' : 'create_promo_screenshots'
+    UI.success("Raw screenshots are in #{settings[:raw]}. Next, run `#{compose_lane}`.")
+  end
+
+  # Composes the App Store screenshots of `app` from its raw ones. See `create_jetpack_promo_screenshots`.
+  def compose_app_store_screenshots(app:)
+    settings = screenshot_app(app)
+    # Start from nothing, so that no screenshot from an earlier run is uploaded by mistake.
+    FileUtils.rm_rf([settings[:promo], settings[:overview]])
+    sh(
+      'xcrun', 'swift', SCREENSHOT_COMPOSITOR_PATH,
+      '--logo', settings[:logo],
+      settings[:raw],
+      settings[:text],
+      settings[:promo],
+      settings[:overview]
+    )
+  end
+
   # Waits up to `timeout` seconds for the child process `pid` to exit, and returns whether it did.
   def exited_within?(pid, timeout:)
     deadline = Time.now + timeout
@@ -267,19 +358,37 @@ platform :ios do
     false
   end
 
-  # Writes the fixtures with their content translated into `locale` to a temporary directory, and
-  # returns it, or nil when there's no translation of the content for that locale, which leaves it
-  # in English.
-  def translated_fixtures(locale)
-    translations = File.join(JETPACK_SCREENSHOT_CONTENT_PATH, "#{locale}.json")
-    return nil unless File.exist?(translations)
-
-    english = JSON.parse(File.read(File.join(JETPACK_SCREENSHOT_CONTENT_PATH, 'en.json')))
-    translated = JSON.parse(File.read(translations))
-    report_mismatched_content_keys(locale, english: english, translated: translated)
+  # Writes the fixtures `app`'s screenshots in `locale` load over the UI tests' fixtures to a temporary
+  # directory, and returns it, or nil when there are none:
+  #
+  # - The app's own fixtures, from its `fixtures` folder, if it has one: content that's only in its
+  #   screenshots.
+  # - Every fixture with content to translate, translated into `locale`, when there's a translation of
+  #   the content for that locale. Without one, the content stays in English.
+  # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+  def screenshot_fixtures(settings, locale)
+    own = settings[:fixtures] if settings[:fixtures] && Dir.exist?(settings[:fixtures])
+    translations = File.join(SCREENSHOT_CONTENT_PATH, "#{locale}.json")
+    translated = JSON.parse(File.read(translations)) if File.exist?(translations)
+    return nil if own.nil? && translated.nil?
 
     overlay = Dir.mktmpdir("fixtures-#{locale}")
-    ScreenshotContentHelper.write_overlay(fixtures: UI_TEST_FIXTURES_PATH, english: english, translated: translated, output: overlay)
+    if translated
+      english = JSON.parse(File.read(File.join(SCREENSHOT_CONTENT_PATH, 'en.json')))
+      report_mismatched_content_keys(locale, english: english, translated: translated)
+      ScreenshotContentHelper.write_overlay(fixtures: UI_TEST_FIXTURES_PATH, english: english, translated: translated, output: overlay)
+    end
+    return overlay if own.nil?
+
+    # The app's own fixtures replace any UI test fixture at the same path, and are translated too.
+    FileUtils.mkdir_p(File.join(overlay, 'mappings'))
+    FileUtils.cp_r(File.join(own, 'mappings', '.'), File.join(overlay, 'mappings'))
+    if translated
+      Dir.mktmpdir('own-fixtures') do |own_translated|
+        ScreenshotContentHelper.write_overlay(fixtures: own, english: english, translated: translated, output: own_translated)
+        FileUtils.cp_r(File.join(own_translated, 'mappings', '.'), File.join(overlay, 'mappings')) if Dir.exist?(File.join(own_translated, 'mappings'))
+      end
+    end
     overlay
   end
 
@@ -289,13 +398,13 @@ platform :ios do
     UI.important("#{locale}: #{mismatched[:unknown].join(', ')} isn't in en.json, so it's ignored.") unless mismatched[:unknown].empty?
   end
 
-  # The locales that have every string the Jetpack screenshots need.
-  def jetpack_screenshot_locales
-    Dir.children(JETPACK_SCREENSHOT_TEXT_PATH).sort.select do |locale|
+  # The locales that have every string an app's screenshots need, from its `SCREENSHOT_APPS` settings.
+  def screenshot_locales(settings)
+    Dir.children(settings[:text]).sort.select do |locale|
       next false if locale == 'source'
 
-      JETPACK_SCREENSHOT_STRINGS.values.all? do |file|
-        path = File.join(JETPACK_SCREENSHOT_TEXT_PATH, locale, file)
+      settings[:strings].values.all? do |file|
+        path = File.join(settings[:text], locale, file)
         File.exist?(path) && !File.read(path).strip.empty?
       end
     end
@@ -307,7 +416,7 @@ platform :ios do
     udid = devices.values.flatten.find { |d| d['name'] == name }&.fetch('udid')
     return udid unless udid.nil?
 
-    sh('xcrun', 'simctl', 'create', name, device_type, newest_runtime(for: device_type), log: false).strip
+    sh('xcrun', 'simctl', 'create', name, device_type, newest_runtime(for: device_type)).strip
   end
 
   # The identifier of the newest iOS simulator runtime that can run `device_type`.
@@ -333,7 +442,7 @@ platform :ios do
     udid = find_or_create_simulator(name: name, device_type: device_type)
 
     sh('xcrun', 'simctl', 'boot', udid, error_callback: ->(_) {}) # It may already be booted.
-    sh('xcrun', 'simctl', 'bootstatus', udid, log: false)
+    sh('xcrun', 'simctl', 'bootstatus', udid)
     sh('xcrun', 'simctl', 'ui', udid, 'appearance', 'light')
     sh(
       'xcrun', 'simctl', 'status_bar', udid, 'override',

@@ -36,6 +36,10 @@ public enum FeatureFlag: Int, CaseIterable {
         }
 
         let app = BuildSettings.current.brand
+        // The App Store screenshots are taken with a Debug build, but should show the app people get
+        // from the App Store, without the features still in development.
+        let configuration =
+            UITestConfigurator.isTakingAppStoreScreenshots ? BuildConfiguration.release : BuildConfiguration.current
 
         switch self {
         case .domainRegistration:
@@ -49,7 +53,7 @@ public enum FeatureFlag: Int, CaseIterable {
         case .bloggingPrompts:
             return app == .jetpack || app == .reader
         case .siteIconCreator:
-            return BuildConfiguration.current.isInternal
+            return configuration.isInternal
         case .betaSiteDesigns:
             return false
         case .compliancePopover:
@@ -57,7 +61,7 @@ public enum FeatureFlag: Int, CaseIterable {
         case .googleDomainsCard:
             return false
         case .voiceToContent:
-            return app == .jetpack && BuildConfiguration.current.isInternal
+            return app == .jetpack && configuration.isInternal
         case .selfHostedSiteUserManagement:
             return true
         case .readerGutenbergCommentComposer:
@@ -72,11 +76,11 @@ public enum FeatureFlag: Int, CaseIterable {
         case .nativeBlockInserter:
             return true
         case .statsAds:
-            return BuildConfiguration.current == .debug
+            return configuration == .debug
         case .mediaLibraryV2:
-            return BuildConfiguration.current == .debug
+            return configuration == .debug
         case .commentsV2:
-            return BuildConfiguration.current == .debug
+            return configuration == .debug
         }
     }
 
