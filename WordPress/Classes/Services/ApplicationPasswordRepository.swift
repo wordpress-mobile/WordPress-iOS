@@ -305,7 +305,7 @@ private extension ApplicationPasswordRepository {
             await revokePassword(password, dotComApi: dotComApi, dotComSiteId: dotComSiteId, dotOrgApi: dotOrgApi)
             authorizationHeaderBlockedBlogs.insert(blogId)
             if dotComApi != nil, dotComSiteId != nil {
-                // Callers need the blocked error, not a Keychain failure. A token left behind is still
+                // Callers need the blocked error, not a Core Data failure. A token left behind is still
                 // cleared by the re-authentication prompt on the next 401.
                 try? await unassignPassword(from: blogId)
             }
