@@ -15,6 +15,7 @@ public enum MediaLibraryHostingController {
         uploader: MediaUploader,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
@@ -24,6 +25,7 @@ public enum MediaLibraryHostingController {
             uploader: uploader,
             webPageFactory: webPageFactory,
             shareService: shareService,
+            noticePresenter: noticePresenter,
             capabilities: capabilities,
             externalPickerOptions: externalPickerOptions
         )
@@ -48,6 +50,7 @@ public struct MediaLibraryScreen: View {
     let uploader: MediaUploader
     let webPageFactory: any MediaDetailWebPageFactory
     let shareService: any MediaDetailShareService
+    let noticePresenter: any MediaNoticePresenting
     let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
 
@@ -67,6 +70,7 @@ public struct MediaLibraryScreen: View {
         uploader: MediaUploader,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) {
@@ -75,6 +79,7 @@ public struct MediaLibraryScreen: View {
         self.uploader = uploader
         self.webPageFactory = webPageFactory
         self.shareService = shareService
+        self.noticePresenter = noticePresenter
         self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
     }
@@ -110,6 +115,7 @@ public struct MediaLibraryScreen: View {
                         uploader: uploader,
                         webPageFactory: webPageFactory,
                         shareService: shareService,
+                        noticePresenter: noticePresenter,
                         capabilities: capabilities
                     ),
                     service: service

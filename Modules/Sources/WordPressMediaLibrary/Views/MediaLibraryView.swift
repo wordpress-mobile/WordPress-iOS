@@ -72,6 +72,7 @@ struct MediaLibraryView: View {
                     isAspectRatioMode: isAspectRatioMode,
                     webPageFactory: viewModel.webPageFactory,
                     shareService: viewModel.shareService,
+                    noticePresenter: viewModel.noticePresenter,
                     capabilities: viewModel.detailCapabilities,
                     openDetail: { openedDetail = $0 }
                 )

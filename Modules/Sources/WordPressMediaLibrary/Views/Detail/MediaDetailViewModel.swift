@@ -13,7 +13,6 @@ final class MediaDetailViewModel: ObservableObject {
     @Published private(set) var inFlightSaveFields: Set<MediaEditableField> = []
     @Published private(set) var isDeleting: Bool = false
     @Published private(set) var isSharing: Bool = false
-    @Published var saveErrorMessage: String?
     @Published var deleteErrorMessage: String?
     @Published var shareErrorMessage: String?
     @Published var sharePayload: SharePayload?
@@ -23,6 +22,7 @@ final class MediaDetailViewModel: ObservableObject {
     let capabilities: MediaLibraryCapabilities
 
     private let client: WordPressClient
+    private let noticePresenter: any MediaNoticePresenting
     private let shareService: any MediaDetailShareService
     private let tracker: any MediaTracker
     private let webPageFactory: any MediaDetailWebPageFactory
@@ -31,6 +31,9 @@ final class MediaDetailViewModel: ObservableObject {
     private var inFlightSaveTask: [MediaEditableField: Task<Void, Never>] = [:]
     /// The latest value committed while the field's save was in flight.
     private var queuedSaveValues: [MediaEditableField: String] = [:]
+    /// Fields whose last save failed. Their attempted value stays in
+    /// `pendingValues`, so committing the same value again retries the save.
+    private var failedSaveFields: Set<MediaEditableField> = []
     private var shareTask: Task<Void, Never>?
 
     struct SharePayload: Identifiable {
@@ -50,10 +53,12 @@ final class MediaDetailViewModel: ObservableObject {
         tracker: any MediaTracker,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
         capabilities: MediaLibraryCapabilities
     ) {
         self.display = MediaDetailDisplayModel(media: media)
         self.client = client
+        self.noticePresenter = noticePresenter
         self.shareService = shareService
         self.tracker = tracker
         self.webPageFactory = webPageFactory
@@ -81,9 +86,10 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     func commitField(_ field: MediaEditableField, value: String) {
-        // Skip work when the value didn't change.
-        guard value != displayValue(for: field) else { return }
+        // Skip work when the value didn't change, unless its last save failed.
+        guard value != displayValue(for: field) || failedSaveFields.contains(field) else { return }
 
+        failedSaveFields.remove(field)
         pendingValues[field] = value
         // The editor commits when it disappears, which includes switching
         // tabs, and stays editable when the user comes back. Save the newer
@@ -122,32 +128,59 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     private func applyOutcome(field: MediaEditableField, outcome: Result<MediaWithEditContext, Error>) {
-        var lastError: String?
-        switch outcome {
-        case .success(let server):
-            self.display.apply(field, fromServer: server)
-            self.tracker.track(.mediaLibraryEditedItemMetadata)
-        case .failure(let error):
-            Loggers.mediaLibrary.error("Metadata save failed for field \(field): \(error)")
-            lastError = error.localizedDescription
-        }
-
-        // The cache-aware `updateMedia` call upserts the server response into
-        // the wordpress-rs cache and fires `notify_collections`, so any live
-        // `MediaMetadataCollection` (e.g. the grid VM's) refreshes its
-        // membership without us nudging it.
         inFlightSaveTask[field] = nil
         inFlightSaveFields.remove(field)
-        pendingValues[field] = nil
 
-        if let lastError {
-            saveErrorMessage = lastError
+        switch outcome {
+        case .success(let server):
+            // The cache-aware `updateMedia` call upserts the server response
+            // into the wordpress-rs cache and fires `notify_collections`, so
+            // any live `MediaMetadataCollection` (e.g. the grid VM's)
+            // refreshes its membership without us nudging it.
+            display.apply(field, fromServer: server)
+            tracker.track(.mediaLibraryEditedItemMetadata)
+            pendingValues[field] = nil
+        case .failure(let error):
+            Loggers.mediaLibrary.error("Metadata save failed for field \(field): \(error)")
+            // Keep the attempted value in `pendingValues` so the row and the
+            // editor still show it.
+            failedSaveFields.insert(field)
         }
 
-        if let queued = queuedSaveValues.removeValue(forKey: field), queued != field.value(in: display) {
-            pendingValues[field] = queued
-            startSave(field: field, value: queued)
+        if let queued = queuedSaveValues.removeValue(forKey: field) {
+            // A newer value supersedes the one that just saved or failed.
+            failedSaveFields.remove(field)
+            if queued != field.value(in: display) {
+                pendingValues[field] = queued
+                startSave(field: field, value: queued)
+            } else {
+                pendingValues[field] = nil
+            }
+        } else if case .failure(let error) = outcome {
+            presentSaveFailure(field: field, error: error)
         }
+    }
+
+    /// The save can fail after the user has left the detail screen, so the
+    /// failure goes to the app-level notice instead of this screen.
+    private func presentSaveFailure(field: MediaEditableField, error: Error) {
+        let retry = MediaNotice.Action(title: Strings.detailSaveRetry) { [self] in
+            Task { @MainActor in
+                retrySave(field: field)
+            }
+        }
+        noticePresenter.present(
+            MediaNotice(title: Strings.detailUnableToSaveTitle, message: error.localizedDescription, action: retry)
+        )
+    }
+
+    private func retrySave(field: MediaEditableField) {
+        guard failedSaveFields.contains(field),
+            inFlightSaveTask[field] == nil,
+            let value = pendingValues[field]
+        else { return }
+        failedSaveFields.remove(field)
+        startSave(field: field, value: value)
     }
 
     var isMetadataEditingEnabled: Bool {
