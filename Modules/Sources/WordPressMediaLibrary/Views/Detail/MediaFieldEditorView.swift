@@ -11,8 +11,17 @@ struct MediaFieldEditorView: View {
             Section {
                 switch field {
                 case .title, .altText:
+                    // A vertical field inserts a newline on Return and never
+                    // calls `onSubmit`, so treat a newline as Done instead.
                     TextField(field.placeholder, text: $value, axis: .vertical)
                         .lineLimit(1...4)
+                        .submitLabel(.done)
+                        .onChange(of: value) { _, newValue in
+                            guard newValue.contains(where: \.isNewline) else { return }
+                            value = newValue.filter { !$0.isNewline }
+                            onCommit(value)
+                            dismiss()
+                        }
                 case .caption, .description:
                     TextEditor(text: $value)
                         .frame(minHeight: 200)
