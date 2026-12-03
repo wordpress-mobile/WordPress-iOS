@@ -304,6 +304,11 @@ private extension ApplicationPasswordRepository {
             // works, to direct requests, which the server rejects.
             await revokePassword(password, dotComApi: dotComApi, dotComSiteId: dotComSiteId, dotOrgApi: dotOrgApi)
             authorizationHeaderBlockedBlogs.insert(blogId)
+            if dotComApi != nil, dotComSiteId != nil {
+                // Callers need the blocked error, not a Keychain failure. A token left behind is still
+                // cleared by the re-authentication prompt on the next 401.
+                try? await unassignPassword(from: blogId)
+            }
             throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
         case .inconclusive:
             // Same as self-hosted sign-in: a failure that does not identify a blocked header does not
@@ -444,6 +449,17 @@ private extension ApplicationPasswordRepository {
             let blog = try context.existingObject(with: blogId)
             blog.restApiRootURL = apiRootURL.url()
             try blog.setApplicationToken(password.password, using: keychain)
+        }
+    }
+
+    /// Removes the password the site uses, so a Jetpack-connected site goes back to the WP.com proxy.
+    /// A blocked Authorization header means no application password can work, including one assigned
+    /// by an earlier app version. The copies in `storage` are kept, so a fixed host can reuse them.
+    func unassignPassword(from blogId: TaggedManagedObjectID<Blog>) async throws {
+        let keychain = await storage.keychain
+        try await coreDataStack.performAndSave { context in
+            let blog = try context.existingObject(with: blogId)
+            try blog.deleteApplicationToken(using: keychain)
         }
     }
 

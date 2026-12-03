@@ -369,6 +369,28 @@ class ApplicationPasswordsRepositoryTests {
         #expect(creationMonitor.numberOfRequests == 1)
     }
 
+    @Test("A Jetpack-connected site with an assigned password goes back to the WP.com proxy when the header is blocked")
+    func jetpackSiteWithRejectedTokenFallsBackToProxy() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite(existingApplicationPassword: "unusable token")
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+
+        let transport = try await coreDataStack.performQuery { [keychain] context in
+            try WordPressSite(blog: context.existingObject(with: blog), keychain: keychain).transport
+        }
+        #expect(await password(of: blog) == nil)
+        #expect(transport == .dotComProxy(siteId: 456, oAuthToken: "token"))
+    }
+
     @Test
     func concurrentCalls() async throws {
         defer { removeStubs() }
