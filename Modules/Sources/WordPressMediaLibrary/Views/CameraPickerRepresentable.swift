@@ -2,6 +2,8 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
+/// Present it with a SwiftUI sheet. The picker doesn't dismiss itself:
+/// dismiss the sheet in `onPicked` and `onCancel`.
 struct CameraPickerRepresentable: UIViewControllerRepresentable {
     enum Mode { case photo, video }
     let mode: Mode
@@ -36,7 +38,6 @@ struct CameraPickerRepresentable: UIViewControllerRepresentable {
             _ picker: UIImagePickerController,
             didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
         ) {
-            picker.dismiss(animated: true)
             switch parent.mode {
             case .photo:
                 if let image = info[.originalImage] as? UIImage {
@@ -54,7 +55,6 @@ struct CameraPickerRepresentable: UIViewControllerRepresentable {
         }
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-            picker.dismiss(animated: true)
             parent.onCancel()
         }
     }

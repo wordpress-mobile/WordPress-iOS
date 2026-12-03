@@ -16,6 +16,8 @@ struct MediaLibraryView: View {
     let tracker: any MediaTracker
     var externalPickerOptions: [ExternalMediaPickerOption] = []
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var searchText = ""
     @State private var isAspectRatioMode = AspectRatioPreference.load()
     /// Incremented by the Retry button so its `.task(id:)` re-fires; the initial
@@ -73,8 +75,7 @@ struct MediaLibraryView: View {
             await viewModel.refresh()
         }
         .navigationTitle(Strings.title)
-        .searchable(text: $searchText, prompt: Strings.searchPrompt)
-        .minimizedSearchToolbarBehavior()
+        .searchable(text: $searchText, placement: searchPlacement, prompt: Strings.searchPrompt)
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .toolbar {
@@ -206,6 +207,24 @@ struct MediaLibraryView: View {
         }
     }
 
+    /// The search field goes in the toolbar only when both size classes are
+    /// regular (iPad at full width), and in the search bar drawer otherwise.
+    ///
+    /// In the default placement, active search hides the Back button but
+    /// iOS 27 still lets the edge swipe pop the screen. When a SwiftUI
+    /// navigation link pushed it, SwiftUI then re-activated the search, which
+    /// presented itself on the navigation controller and left its tab blank.
+    /// The search bar drawer doesn't allow the swipe while search is active.
+    ///
+    /// The toolbar field keeps Back visible during search. On a Plus or Pro
+    /// Max iPhone in landscape (regular width, compact height), tapping it
+    /// after Dashboard > More > Media also left My Site blank. Comments checks
+    /// the width alone because it can't be pushed that deep.
+    private var searchPlacement: SearchFieldPlacement {
+        horizontalSizeClass == .regular && verticalSizeClass == .regular
+            ? .toolbar : .navigationBarDrawer(displayMode: .always)
+    }
+
     private var activeFilterIcon: UIImage {
         let image = UIImage(systemName: "line.3.horizontal.decrease.circle.fill") ?? UIImage()
         // `UIAppColor.primary` is the window tint that `Color.accentColor`
@@ -293,19 +312,5 @@ struct MediaLibraryView: View {
             .buttonStyle(.borderedProminent)
         }
         .padding()
-    }
-}
-
-private extension View {
-    /// Collapses the `.searchable` field into a navigation-bar button that
-    /// expands on tap, matching the legacy Media screen. The `.minimize`
-    /// behavior is iOS 26+, so this is a no-op on earlier versions.
-    @ViewBuilder
-    func minimizedSearchToolbarBehavior() -> some View {
-        if #available(iOS 26, *) {
-            searchToolbarBehavior(.minimize)
-        } else {
-            self
-        }
     }
 }

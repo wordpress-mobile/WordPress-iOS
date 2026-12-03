@@ -1,6 +1,8 @@
 import PhotosUI
 import SwiftUI
 
+/// Present it with a SwiftUI sheet. The picker doesn't dismiss itself:
+/// dismiss the sheet in `onPicked` and `onCancel`.
 struct PhotosPickerRepresentable: UIViewControllerRepresentable {
     let onPicked: ([UploadSource]) -> Void
     let onCancel: () -> Void
@@ -27,7 +29,6 @@ struct PhotosPickerRepresentable: UIViewControllerRepresentable {
         }
 
         func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-            picker.dismiss(animated: true)
             guard !results.isEmpty else {
                 parent.onCancel()
                 return
