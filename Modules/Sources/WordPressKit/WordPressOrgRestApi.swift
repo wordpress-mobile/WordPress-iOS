@@ -124,6 +124,14 @@ public final class WordPressOrgRestApi: NSObject {
         await perform(.post, path: path, parameters: parameters, options: options)
     }
 
+    public func delete(
+        path: String,
+        parameters: [String: Any]? = nil,
+        options: JSONSerialization.ReadingOptions = []
+    ) async -> WordPressAPIResult<Any, WordPressOrgRestApiError> {
+        await perform(.delete, path: path, parameters: parameters, options: options)
+    }
+
     func perform<Success: Decodable>(
         _ method: HTTPRequestBuilder.Method,
         path: String,

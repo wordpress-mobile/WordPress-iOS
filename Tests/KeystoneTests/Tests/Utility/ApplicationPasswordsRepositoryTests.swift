@@ -5,6 +5,7 @@ import WordPressData
 import WordPressAPI
 import OHHTTPStubs
 import OHHTTPStubsSwift
+import os
 
 @testable import WordPress
 
@@ -67,6 +68,7 @@ class ApplicationPasswordsRepositoryTests {
 
         stubApiDiscovery(siteHost: "atomic.com")
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "abcd efgh")
+        stubCurrentApplicationPassword(host: "atomic.com")
         stubWPComWpV2GetUser(siteId: 456)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
@@ -109,6 +111,7 @@ class ApplicationPasswordsRepositoryTests {
         stubWPComProxyRestNoRoute()
         stubApiDiscovery(siteHost: "atomic.com")
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
+        stubCurrentApplicationPassword(host: "atomic.com")
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
         try await repository.createPasswordIfNeeded(for: blog)
@@ -216,6 +219,7 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscovery(siteHost: host)
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid)
+        stubCurrentApplicationPassword(host: host)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
         try await repository.createPasswordIfNeeded(for: blog)
@@ -258,6 +262,113 @@ class ApplicationPasswordsRepositoryTests {
         }
     }
 
+    @Test("A Jetpack-connected site whose server blocks the Authorization header keeps using the WP.com proxy")
+    func blockedAuthorizationHeaderOnJetpackSite() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        let creationMonitor = Monitor()
+        let revocationMonitor = Monitor()
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(
+            siteId: 456,
+            password: "new token",
+            monitor: creationMonitor,
+            revocationMonitor: revocationMonitor
+        )
+        stubWPComWpV2GetUser(siteId: 456)
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+
+        #expect(creationMonitor.numberOfRequests == 1)
+        #expect(revocationMonitor.numberOfRequests == 1)
+        #expect(await password(of: blog) == nil)
+
+        // The repository does not create another password on a site it knows is blocked.
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+
+        #expect(creationMonitor.numberOfRequests == 1)
+    }
+
+    @Test("A self-hosted site whose server blocks the Authorization header gets the new password revoked")
+    func blockedAuthorizationHeaderOnSelfHostedSite() async throws {
+        defer { removeStubs() }
+
+        let uuid = UUID().uuidString.lowercased()
+        let host = "\(uuid).example.com"
+        let blog = try await createSelfHostedSite(host: host)
+
+        let revocationMonitor = Monitor()
+        stubApiDiscovery(siteHost: host)
+        stubSelfHostedSiteWpV2GetUser()
+        stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid)
+        stubCurrentApplicationPasswordNotLoggedIn(host: host)
+        stub(
+            condition: isHost(host) && isMethodDELETE()
+                && isPath("/wp-json/wp/v2/users/me/application-passwords/56cadaa8-e810-4752-abf9-cc39e120ea97")
+        ) { _ in
+            revocationMonitor.requestReceived()
+            return HTTPStubsResponse(data: #"{"deleted":true}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+
+        #expect(revocationMonitor.numberOfRequests == 1)
+        #expect(await password(of: blog) == nil)
+    }
+
+    @Test("A stored password rejected while the Authorization header is blocked is used again afterwards")
+    func storedPasswordSurvivesBlockedAuthorizationHeader() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite(existingApplicationPassword: "existing token")
+
+        let isHeaderBlocked = OSAllocatedUnfairLock(initialState: false)
+        let creationMonitor = Monitor()
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token", monitor: creationMonitor)
+        stubCurrentApplicationPassword(host: "atomic.com")
+        stub(
+            condition: { request in
+                isHeaderBlocked.withLock { $0 } && request.url?.host == "atomic.com"
+                    && request.url?.path == "/wp-json/wp/v2/users/me/application-passwords/introspect"
+            },
+            response: { _ in Self.notLoggedInResponse() }
+        )
+
+        // Copies the site's password to the repository's store.
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        // Only the repository's store has the password now, like a site that was removed and added again.
+        try await coreDataStack.performAndSave { [keychain] context in
+            try context.existingObject(with: blog).deleteApplicationToken(using: keychain)
+        }
+
+        isHeaderBlocked.withLock { $0 = true }
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+
+        isHeaderBlocked.withLock { $0 = false }
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(await password(of: blog) == "existing token")
+        #expect(creationMonitor.numberOfRequests == 1)
+    }
+
     @Test
     func concurrentCalls() async throws {
         defer { removeStubs() }
@@ -269,6 +380,7 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscovery(siteHost: host)
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: "1234 5678", monitor: monitor)
+        stubCurrentApplicationPassword(host: host)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
 
@@ -304,6 +416,7 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscovery(siteHost: host)
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
+        stubCurrentApplicationPassword(host: host)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
         let task = Task {
@@ -332,6 +445,7 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscovery(siteHost: host)
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
+        stubCurrentApplicationPassword(host: host)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
 
@@ -366,6 +480,7 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscovery(siteHost: host)
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
+        stubCurrentApplicationPassword(host: host)
 
         let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
 
@@ -530,10 +645,22 @@ private extension ApplicationPasswordsRepositoryTests {
         }
     }
 
-    func stubJetpackProxyCreateApplicationPassword(siteId: Int, password: String, monitor: Monitor? = nil) {
+    /// The Jetpack proxy sends every request as a POST to one URL, so this stub also answers the request
+    /// that revokes the password. `monitor` counts only the requests that create a password.
+    func stubJetpackProxyCreateApplicationPassword(
+        siteId: Int,
+        password: String,
+        monitor: Monitor? = nil,
+        revocationMonitor: Monitor? = nil
+    ) {
         stub(condition: isHost("public-api.wordpress.com") && isPath("/rest/v1.1/jetpack-blogs/\(siteId)/rest-api")) {
-            _ in
-            monitor?.requestReceived()
+            request in
+            let body = request.ohhttpStubs_httpBody.flatMap { String(data: $0, encoding: .utf8) }
+            if body?.removingPercentEncoding?.contains("_method=delete") == true {
+                revocationMonitor?.requestReceived()
+            } else {
+                monitor?.requestReceived()
+            }
 
             let json = """
                 {
@@ -588,6 +715,22 @@ private extension ApplicationPasswordsRepositoryTests {
                 """
             return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
         }
+    }
+
+    /// The response WordPress sends when the Authorization header does not reach it.
+    func stubCurrentApplicationPasswordNotLoggedIn(host: String) {
+        stub(condition: isHost(host) && isPath("/wp-json/wp/v2/users/me/application-passwords/introspect")) { _ in
+            Self.notLoggedInResponse()
+        }
+    }
+
+    static func notLoggedInResponse() -> HTTPStubsResponse {
+        let json = #"{"code":"rest_not_logged_in","message":"You are not currently logged in.","data":{"status":401}}"#
+        return HTTPStubsResponse(
+            data: json.data(using: .utf8)!,
+            statusCode: 401,
+            headers: ["Content-Type": "application/json"]
+        )
     }
 
     func stubWPComWpV2GetUser(siteId: Int) {
