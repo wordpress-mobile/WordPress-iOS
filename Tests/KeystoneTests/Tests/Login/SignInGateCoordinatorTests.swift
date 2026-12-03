@@ -4,8 +4,6 @@ import WordPressKit
 @testable import WordPress
 @testable import WordPressData
 
-/// Serialized: the tests set the default account.
-@Suite(.serialized)
 @MainActor
 final class SignInGateCoordinatorTests {
     private let contextManager = ContextManager.forTesting()
@@ -17,13 +15,11 @@ final class SignInGateCoordinatorTests {
     /// Keeps the account instance, and with it its test keychain, alive. The context does not retain saved objects,
     /// and a fetch after the instance is released returns a new instance that reads the simulator keychain.
     private var defaultAccount: WPAccount?
+    /// Stands in for `UserSettings.defaultDotComUUID`, which other suites change while these tests run.
+    private var defaultAccountUUID: String?
 
     private var mainContext: NSManagedObjectContext {
         contextManager.mainContext
-    }
-
-    deinit {
-        UserSettings.defaultDotComUUID = nil
     }
 
     // MARK: - Showing
@@ -145,8 +141,8 @@ final class SignInGateCoordinatorTests {
 
     @Test func loggingOutDismissesGate() throws {
         try makeDefaultAccount(authToken: nil)
-        let coordinator = makeCoordinator(logOut: { [notificationCenter] in
-            UserSettings.defaultDotComUUID = nil
+        let coordinator = makeCoordinator(logOut: { [weak self, notificationCenter] in
+            self?.defaultAccountUUID = nil
             notificationCenter.post(name: .wpAccountDefaultWordPressComAccountChanged, object: nil)
         })
         coordinator.evaluate(source: .launch)
@@ -210,30 +206,30 @@ final class SignInGateCoordinatorTests {
         // The invalid-token handler clears the token after the error is reported.
         try makeDefaultAccount(authToken: "token")
 
-        #expect(SignInGateCoordinator.handlesRequestError(code: .invalidToken, coreDataStack: contextManager))
+        #expect(handlesRequestError(.invalidToken))
     }
 
     @Test func authorizationRequiredErrorWithTokenIsNotHandled() throws {
         // For example, the account may not perform the action. The caller shows its error.
         try makeDefaultAccount(authToken: "token")
 
-        #expect(!SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+        #expect(!handlesRequestError(.authorizationRequired))
     }
 
     @Test func authorizationRequiredErrorWithoutTokenIsHandled() throws {
         try makeDefaultAccount(authToken: nil)
 
-        #expect(SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+        #expect(handlesRequestError(.authorizationRequired))
     }
 
     @Test func authorizationRequiredErrorWithoutDefaultAccountIsNotHandled() {
-        #expect(!SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+        #expect(!handlesRequestError(.authorizationRequired))
     }
 
     @Test func otherErrorsAreNotHandled() throws {
         try makeDefaultAccount(authToken: nil)
 
-        #expect(!SignInGateCoordinator.handlesRequestError(code: .unknown, coreDataStack: contextManager))
+        #expect(!handlesRequestError(.unknown))
     }
 
     // MARK: - Helpers
@@ -245,6 +241,7 @@ final class SignInGateCoordinatorTests {
         let coordinator = SignInGateCoordinator(
             host: host,
             coreDataStack: contextManager,
+            defaultAccountUUID: { [weak self] in self?.defaultAccountUUID },
             signIn: { [weak self] _, context in
                 self?.signInContexts.append(context)
                 self?.signInEffect()
@@ -266,9 +263,17 @@ final class SignInGateCoordinatorTests {
         account.authToken = authToken
         account.email = email
         try mainContext.save()
-        UserSettings.defaultDotComUUID = account.uuid
+        defaultAccountUUID = account.uuid
         defaultAccount = account
         return account
+    }
+
+    private func handlesRequestError(_ code: WordPressComRestApiErrorCode) -> Bool {
+        SignInGateCoordinator.handlesRequestError(
+            code: code,
+            coreDataStack: contextManager,
+            defaultAccountUUID: defaultAccountUUID
+        )
     }
 
     private func gateViewModel() throws -> SignInGateViewModel {

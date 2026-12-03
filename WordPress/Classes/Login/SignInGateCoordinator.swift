@@ -45,6 +45,7 @@ final class SignInGateCoordinator {
 
     private let host: SignInGateHost
     private let coreDataStack: CoreDataStack
+    private let defaultAccountUUID: () -> String?
     private let signIn: SignIn
     private let logOut: @MainActor () -> Void
     private let confirmLogOut: SignInGateViewModel.ConfirmLogOut
@@ -54,6 +55,7 @@ final class SignInGateCoordinator {
     init(
         host: SignInGateHost,
         coreDataStack: CoreDataStack = ContextManager.shared,
+        defaultAccountUUID: @escaping () -> String? = { UserSettings.defaultDotComUUID },
         signIn: @escaping SignIn = { presenter, context in
             _ = await WordPressDotComAuthenticator().signIn(from: presenter, context: context)
         },
@@ -62,6 +64,7 @@ final class SignInGateCoordinator {
     ) {
         self.host = host
         self.coreDataStack = coreDataStack
+        self.defaultAccountUUID = defaultAccountUUID
         self.signIn = signIn
         self.logOut = logOut
         self.confirmLogOut = confirmLogOut
@@ -160,7 +163,8 @@ final class SignInGateCoordinator {
     /// should not show an error of its own.
     nonisolated static func handlesRequestError(
         code: WordPressComRestApiErrorCode,
-        coreDataStack: CoreDataStack
+        coreDataStack: CoreDataStack,
+        defaultAccountUUID: String?
     ) -> Bool {
         switch code {
         case .invalidToken, .reauthorizationRequired:
@@ -168,7 +172,7 @@ final class SignInGateCoordinator {
             return true
         case .authorizationRequired:
             // The server also sends this when the account may not perform the action, while the token is valid.
-            if case .tokenless = defaultAccountState(in: coreDataStack) {
+            if case .tokenless = defaultAccountState(uuid: defaultAccountUUID, in: coreDataStack) {
                 return true
             }
             return false
@@ -179,12 +183,18 @@ final class SignInGateCoordinator {
     }
 
     private func defaultAccountState() -> DefaultAccountState {
-        Self.defaultAccountState(in: coreDataStack)
+        Self.defaultAccountState(uuid: defaultAccountUUID(), in: coreDataStack)
     }
 
-    private nonisolated static func defaultAccountState(in coreDataStack: CoreDataStack) -> DefaultAccountState {
-        coreDataStack.performQuery { context in
-            guard let account = try? WPAccount.lookupDefaultWordPressComAccount(in: context) else {
+    private nonisolated static func defaultAccountState(
+        uuid: String?,
+        in coreDataStack: CoreDataStack
+    ) -> DefaultAccountState {
+        guard let uuid, !uuid.isEmpty else {
+            return .missing
+        }
+        return coreDataStack.performQuery { context in
+            guard let account = try? WPAccount.lookup(withUUIDString: uuid, in: context) else {
                 return .missing
             }
             // Read the keychain, because another context may have changed the token without invalidating the
