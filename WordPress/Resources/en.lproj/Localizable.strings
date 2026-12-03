@@ -6558,6 +6558,18 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Uploads";
 
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Image Playground";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Free Photo Library";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "External Media";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Free Photo Library";
+
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Image Playground";
 
