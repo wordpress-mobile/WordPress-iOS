@@ -6297,6 +6297,18 @@ If you don't add your own text here, we'll use the post's title as the message."
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Select";
 
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Cancel";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Done";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "OK";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Share";
+
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Cancel";
 
@@ -6317,6 +6329,99 @@ If you don't add your own text here, we'll use the post's title as the message."
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Deleted!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Delete";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Are you sure you want to permanently delete this item?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Alt text";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Alt Text";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Alt text";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Image caption";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Caption";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Caption";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Image description";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Description";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Description";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Image title";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Title";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Title";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Dimensions";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "File Name";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "File Size";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "File Type";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME Type";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Uploaded";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Audio";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Document";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Image preview";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Video preview";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Cancel share";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "Source URL is invalid.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Unable to delete media";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Unable to save changes";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Unable to share media";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "No media for this filter";
@@ -6392,6 +6497,48 @@ If you don't add your own text here, we'll use the post's title as the message."
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "No media matching your search";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Not selected";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Selected";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Deleting";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Delete selected items";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Are you sure you want to permanently delete these items?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Some items couldn't be deleted. Please try again.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Select";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Preparing items to share";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "The selected items can't be shared.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Select Items";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d Images Selected";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d Image Selected";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d Items Selected";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d Item Selected";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Unable to share the selected items.";
@@ -11801,6 +11948,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Taxonomies";
 
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Sign in to WordPress.com again to update this site.";
+
 /* Technology site intent topic */
 "Technology" = "Technology";
 
@@ -13233,6 +13383,9 @@ from anywhere.";
 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Your account's sites cannot be loaded. Please try again later.";
+
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Please sign in with the WordPress.com account you used before.";
 
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Please sign in with email address %@";
