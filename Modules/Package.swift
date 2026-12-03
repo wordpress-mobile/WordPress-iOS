@@ -13,6 +13,7 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "FormattableContentKit", targets: ["FormattableContentKit"]),
         .library(name: "GutenbergProcessors", targets: ["GutenbergProcessors"]),
+        .library(name: "HTTPFixtures", targets: ["HTTPFixtures"]),
         .library(name: "JetpackStats", targets: ["JetpackStats"]),
         .library(name: "JetpackSocial", targets: ["JetpackSocial"]),
         .library(name: "JetpackStatsWidgetsCore", targets: ["JetpackStatsWidgetsCore"]),
@@ -54,7 +55,6 @@ let package = Package(
         .package(url: "https://github.com/automattic/SVProgressHUD", branch: "master"),
 
         .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.19"),
-        .package(url: "https://github.com/wordpress-mobile/FSInteractiveMap", from: "0.3.0"),
         .package(url: "https://github.com/wordpress-mobile/MediaEditor-iOS", from: "1.3.0"),
         .package(url: "https://github.com/wordpress-mobile/NSObject-SafeExpectations", from: "0.0.6"),
         .package(url: "https://github.com/wordpress-mobile/wpxmlrpc", from: "0.9.0"),
@@ -63,7 +63,7 @@ let package = Package(
             revision: "b34794c9a3f32312e1593d4a3d120572afa0d010"
         ),
         .package(url: "https://github.com/zendesk/support_sdk_ios", from: "8.0.3"),
-        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.20.0"),
+        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.21.0"),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
             exact: "0.11.1"
@@ -117,6 +117,10 @@ let package = Package(
             // Set to v5 to avoid @Sendable warnings and errors
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
+        // Answers the app's requests from fixtures, for the UI tests. Every file is wrapped in
+        // `#if UI_TEST_HTTP_FIXTURES`, so the module is empty unless the build sets that
+        // condition, and the app that ships has none of it. See docs/ui-tests.md.
+        .target(name: "HTTPFixtures"),
         .target(
             name: "JetpackStats",
             dependencies: [
@@ -376,6 +380,7 @@ let package = Package(
             ],
             resources: [.process("Resources")]
         ),
+        .testTarget(name: "HTTPFixturesTests", dependencies: ["HTTPFixtures"]),
         .testTarget(name: "JetpackStatsTests", dependencies: ["JetpackStats"]),
         .testTarget(
             name: "JetpackStatsWidgetsCoreTests",
@@ -536,6 +541,7 @@ enum XcodeSupport {
             "BuildSettingsKit",
             "FormattableContentKit",
             "GutenbergProcessors",
+            "HTTPFixtures",
             "JetpackSocial",
             "JetpackStats",
             "JetpackStatsWidgetsCore",
@@ -563,7 +569,6 @@ enum XcodeSupport {
             .product(name: "CocoaLumberjackSwiftLogBackend", package: "CocoaLumberjack"),
             .product(name: "DGCharts", package: "Charts"),
             .product(name: "Down", package: "Down"),
-            .product(name: "FSInteractiveMap", package: "FSInteractiveMap"),
             .product(name: "Gifu", package: "Gifu"),
             .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
             .product(name: "GravatarUI", package: "Gravatar-SDK-iOS"),

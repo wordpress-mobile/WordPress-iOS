@@ -82,15 +82,6 @@
       }
     },
     {
-      "identity" : "fsinteractivemap",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/wordpress-mobile/FSInteractiveMap",
-      "state" : {
-        "revision" : "3a05cd433c4f6bfe66f09253459cef2be058b3ec",
-        "version" : "0.3.0"
-      }
-    },
-    {
       "identity" : "gifu",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kaishin/Gifu",
@@ -122,8 +113,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wordpress-mobile/GutenbergKit",
       "state" : {
-        "revision" : "ba24def9eff370a08349766cc12296107826b3dd",
-        "version" : "0.20.0"
+        "revision" : "73e4118448212a86dd9603189ddd3259d5da4ac3",
+        "version" : "0.21.0"
       }
     },
     {

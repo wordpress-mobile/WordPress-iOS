@@ -6,6 +6,7 @@ import WordPressData
 import WordPressShared
 import WordPressAPI
 import WordPressCore
+import WordPressMediaLibrary
 import WordPressUI
 
 // MARK: - BlogDetailsViewController (Misc)
@@ -138,10 +139,7 @@ extension BlogDetailsViewController {
         if !showPicker,
             let v2 = MediaLibraryRouting.makeViewController(
                 for: blog,
-                baseAnalyticsProperties: [
-                    WPAppAnalyticsKeyTapSource: source.string,
-                    WPAppAnalyticsKeyTabSource: "site_menu"
-                ]
+                baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
             )
         {
             presentationDelegate?.presentBlogDetailsViewController(v2)
@@ -150,6 +148,20 @@ extension BlogDetailsViewController {
         trackEvent(.openedMediaLibrary, from: source)
         let controller = SiteMediaViewController(blog: blog, showPicker: showPicker)
         presentationDelegate?.presentBlogDetailsViewController(controller)
+    }
+
+    func makeMediaLibraryV2View(from source: BlogDetailsNavigationSource) -> MediaLibraryScreen? {
+        MediaLibraryRouting.makeView(
+            for: blog,
+            baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
+        )
+    }
+
+    private func mediaLibraryV2AnalyticsProperties(from source: BlogDetailsNavigationSource) -> [String: Any] {
+        [
+            WPAppAnalyticsKeyTapSource: source.string,
+            WPAppAnalyticsKeyTabSource: "site_menu"
+        ]
     }
 
     public func showSettings(from source: BlogDetailsNavigationSource) {
@@ -417,7 +429,7 @@ extension BlogDetailsViewController {
             source: "application_passwords",
             presentingViewController: self
         ) {
-            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0))
+            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0, blog: self.blog))
         }
         presentationDelegate?.presentBlogDetailsViewController(UIHostingController(rootView: view))
     }

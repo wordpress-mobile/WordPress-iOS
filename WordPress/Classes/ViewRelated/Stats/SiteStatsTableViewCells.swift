@@ -785,6 +785,10 @@ struct DetailExpandableRow: HashableImmutableRow {
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
     let expanded: Bool
+    /// How many earlier top-level rows in the same list have the same name as this row or, for a
+    /// nested row, as the top-level row it sits under. The Stats API can list two entries with
+    /// the same name, and the diffable table rejects equal rows.
+    var copyIndex = 0
     let action: ImmuTableAction? = nil
 
     func configureCell(_ cell: UITableViewCell) {
@@ -805,7 +809,8 @@ struct DetailExpandableRow: HashableImmutableRow {
         return lhs.rowData == rhs.rowData &&
             lhs.hideIndentedSeparator == rhs.hideIndentedSeparator &&
             lhs.hideFullSeparator == rhs.hideFullSeparator &&
-            lhs.expanded == rhs.expanded
+            lhs.expanded == rhs.expanded &&
+            lhs.copyIndex == rhs.copyIndex
     }
 }
 
@@ -818,6 +823,15 @@ struct DetailExpandableChildRow: HashableImmutableRow {
     }()
 
     let rowData: StatsTotalRowData
+    /// Names of the rows this row is nested under, outermost first. Two expanded parents can
+    /// hold equal children, such as a tag in two tag groups, and the diffable table rejects
+    /// equal rows. Names rather than whole rows, so a parent's new count does not replace
+    /// its unchanged children.
+    let parentNames: [String]
+    /// How many earlier top-level rows have the name of the top-level row this row sits under.
+    /// Expanded rows are keyed by name, so every row with that name expands, and their children
+    /// have the same parent names.
+    var copyIndex = 0
     weak var detailsDelegate: SiteStatsDetailsDelegate?
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
@@ -840,6 +854,8 @@ struct DetailExpandableChildRow: HashableImmutableRow {
 
     static func == (lhs: DetailExpandableChildRow, rhs: DetailExpandableChildRow) -> Bool {
         return lhs.rowData == rhs.rowData &&
+            lhs.parentNames == rhs.parentNames &&
+            lhs.copyIndex == rhs.copyIndex &&
             lhs.hideIndentedSeparator == rhs.hideIndentedSeparator &&
             lhs.hideFullSeparator == rhs.hideFullSeparator &&
             lhs.showImage == rhs.showImage

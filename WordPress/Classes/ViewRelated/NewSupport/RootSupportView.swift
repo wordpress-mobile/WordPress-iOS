@@ -255,6 +255,10 @@ class RootSupportViewController: UIHostingController<AnyView> {
         // That is the shade the screen visibly changes from as it pushes in from Me. Match the
         // grouped background the list and every other Me screen use.
         view.backgroundColor = .systemGroupedBackground
+
+        // Tracked here, matching `SupportTableViewController`, so `support_opened` stays
+        // continuous as the rollout moves users from the old flow to this one.
+        WPAnalytics.track(.openedSupport)
     }
 }
 
@@ -317,7 +321,7 @@ private enum Strings {
     )
     static let getHelpTitle = NSLocalizedString(
         "support.root.getHelp.title",
-        value: "Get help",
+        value: "Get Help",
         comment: "Title of the row that opens the support conversations with the AI Assistant and support team."
     )
     static let getHelpDetail = NSLocalizedString(

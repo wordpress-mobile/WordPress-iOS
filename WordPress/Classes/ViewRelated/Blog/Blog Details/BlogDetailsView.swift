@@ -1,8 +1,11 @@
 import SwiftUI
+import WordPressMediaLibrary
 import WordPressUI
 
 struct BlogDetailsView: View {
     @State private var isShowingComments = false
+    @State private var isShowingMediaLibrary = false
+    @State private var mediaLibraryView: MediaLibraryScreen?
     @ObservedObject var viewModel: BlogDetailsTableViewModel
     var headerViewController: UIViewController?
     var headerEmbedID = UUID()
@@ -11,7 +14,10 @@ struct BlogDetailsView: View {
     var body: some View {
         GeometryReader { geometry in
             if viewModel.isSplitViewDisplayed {
-                menu(headerWidth: geometry.size.width).listStyle(.sidebar)
+                menu(headerWidth: geometry.size.width)
+                    .listStyle(.sidebar)
+                    .scrollContentBackground(.hidden)
+                    .background(Color(uiColor: .systemGroupedBackground))
             } else {
                 menu(headerWidth: geometry.size.width).listStyle(.insetGrouped)
             }
@@ -20,6 +26,7 @@ struct BlogDetailsView: View {
         .accessibilityIdentifier("Blog Details Table")
         .onChange(of: viewModel.blog.objectID) { _, _ in
             isShowingComments = false
+            isShowingMediaLibrary = false
         }
     }
 
@@ -39,6 +46,7 @@ struct BlogDetailsView: View {
             }
         }
         .background(commentsLink)
+        .background(mediaLibraryLink)
     }
 
     // Menu cards can shift section indices while Comments is open.
@@ -53,6 +61,17 @@ struct BlogDetailsView: View {
             }
             .hidden()
         }
+    }
+
+    // Always present, so setting the destination and activating the link in
+    // the same update pushes it.
+    private var mediaLibraryLink: some View {
+        NavigationLink(isActive: $isShowingMediaLibrary) {
+            mediaLibraryView
+        } label: {
+            EmptyView()
+        }
+        .hidden()
     }
 
     private func menuSection(_ section: BlogDetailsTableViewModel.Section) -> some View {
@@ -72,6 +91,10 @@ struct BlogDetailsView: View {
                     menuButton(row)
                         .badge(row.detail.map { Text($0) })
                         .tag(row.id)
+                        .listRowBackground(
+                            viewModel.isSplitViewDisplayed && viewModel.selectedRowID == row.id
+                                ? BlogDetailsSelectionBackground() : nil
+                        )
                         .selectionDisabled(!row.showsSelectionState)
                         .accessibilityIdentifier(row.accessibilityIdentifier ?? row.defaultAccessibilityIdentifier)
                         .accessibilityHint(row.accessibilityHint ?? "")
@@ -85,6 +108,15 @@ struct BlogDetailsView: View {
             if let footer = section.footerTitle, !footer.isEmpty {
                 Text(footer)
             }
+        }
+    }
+
+    private func open(_ row: BlogDetailsTableViewModel.Row) {
+        if row.kind == .media, let destination = viewModel.makeMediaLibraryView() {
+            mediaLibraryView = destination
+            isShowingMediaLibrary = true
+        } else {
+            viewModel.select(row)
         }
     }
 
@@ -111,7 +143,7 @@ struct BlogDetailsView: View {
             BlogDetailsMenuRow(row: row)
         } else {
             Button(role: row.kind == .removeSite ? .destructive : nil) {
-                viewModel.select(row)
+                open(row)
             } label: {
                 if row.kind == .removeSite {
                     Text(row.title)
@@ -126,6 +158,19 @@ struct BlogDetailsView: View {
             }
         }
     }
+}
+
+private struct BlogDetailsSelectionBackground: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIView {
+        // A SwiftUI fill keeps its initial color scheme until selection changes.
+        let view = UIView()
+        view.backgroundColor = .secondarySystemFill
+        view.layer.cornerRadius = DesignConstants.radius(.large)
+        view.layer.cornerCurve = .continuous
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {}
 }
 
 private struct BlogDetailsMenuRow: View {

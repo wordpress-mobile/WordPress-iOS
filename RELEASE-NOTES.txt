@@ -1,9 +1,21 @@
 27.6
 -----
+* [*] Stats: Fix a crash when expanding two years with the same month and views in a post's Months and Years or Avg. Views Per Day details [#26415]
+* [*] Stats: Fix a crash when expanding two Tags and Categories groups that share a tag, two Clicks groups with the same link, or two Authors with the same post [#26462]
+* [*] Application Passwords: Revoke passwords for other apps from the password details screen.
+* [*] Fix signing in to WordPress.com taking longer than it needs to, and waiting on the login screen while the device is busy [#26121]
+* [*] Notifications: Comment and like notifications from private sites you can't access now show their content instead of an error [#26432]
+* [*] Support: The chat keyboard's return key no longer looks like a send button [#26451]
+* [*] Support: A conversation now has a title in the navigation bar, and its subject reads above the status instead of below it
+* [*] Stats: Fix a crash when opening Tags and Categories, Clicks, Authors or Referrers details that list the same entry twice
+* [*] Stats: Fix a crash when opening the full Subscribers list, or another details list, that has two identical rows, such as two subscribers with the same name and subscription date
+* [*] [internal] Experimental Gutenberg editor: turn on "Use Third-Party Blocks (Beta)" by default, matching Android [#26468]
+* [*] Experimental editor: Apply Writing Tools results directly in the post, stop treating posts opened without edits as changed, and keep VideoPress videos as they are, shown as a preview you can edit on the web [#26474]
 
 
 27.5
 -----
+* [*] Posts and Pages: Fix a crash, or a menu for the wrong post, when you long-press a post while the list refreshes [#26416]
 * [*] Stats: Fix the Traffic tab scrolling back up near the bottom, making the Add Card button hard to tap [#26419]
 * [*] Self-hosted sites: Show a clear error when the site's server blocks sign-in with application passwords [#26101]
 * [*] Reader: Fix View in Browser and View full post showing a login page for posts on private WordPress.com sites such as P2s [#26390]

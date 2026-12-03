@@ -67,7 +67,8 @@ extension EditorConfiguration {
     /// plugins providing blocks.
     ///
     /// Requires the remote feature flag, a site that can support the feature, and the user's
-    /// per-site opt-in. See `GutenbergSettings.resolveThirdPartyBlocks(for:)`.
+    /// per-site preference, which defaults to on.
+    /// See `GutenbergSettings.resolveThirdPartyBlocks(for:)`.
     static func shouldEnablePlugins(
         for blog: Blog,
         appPassword: String? = nil,

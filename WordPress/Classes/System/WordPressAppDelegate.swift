@@ -231,6 +231,7 @@ public class WordPressAppDelegate: UIResponder, UIApplicationDelegate {
 
         Media.removeTemporaryData()
         NSItemProvider.removeTemporaryData()
+        MediaDetailShareServiceAdapter.removeTemporaryData()
         MediaUploader.sweepOrphanedStagingFiles()
         SiteStorageAccess.removePinnedPostTypes()
         InteractiveNotificationsManager.shared.registerForUserNotifications()
@@ -829,6 +830,13 @@ extension WordPressAppDelegate {
 
         nc.addObserver(
             self,
+            selector: #selector(handleDefaultAccountTokenRejectedNotification(_:)),
+            name: NSNotification.Name.wpAccountDefaultWordPressComAccountTokenRejected,
+            object: nil
+        )
+
+        nc.addObserver(
+            self,
             selector: #selector(handleLowMemoryWarningNotification(_:)),
             name: UIApplication.didReceiveMemoryWarningNotification,
             object: nil
@@ -865,6 +873,11 @@ extension WordPressAppDelegate {
         }
 
         WPAnalytics.track(.defaultAccountChanged)
+    }
+
+    /// Clears the extensions' copy of the rejected token. The account stays the default, so nothing else changes.
+    @objc fileprivate func handleDefaultAccountTokenRejectedNotification(_ notification: NSNotification) {
+        AccountService(coreDataStack: ContextManager.shared).setupAppExtensions()
     }
 
     @objc fileprivate func handleLowMemoryWarningNotification(_ notification: NSNotification) {
@@ -943,34 +956,5 @@ extension WordPressAppDelegate {
         SVProgressHUD.setForegroundColor(.white)
         SVProgressHUD.setErrorImage(UIImage(named: "hud_error")!)
         SVProgressHUD.setSuccessImage(UIImage(named: "hud_success")!)
-    }
-}
-
-// MARK: - UI Test Support
-
-extension WordPressAppDelegate {
-
-    func autoSignInUITestSite() {
-        guard let wpComSiteAddress = UserDefaults.standard.string(forKey: "ui-test-select-wpcom-site") else {
-            return
-        }
-
-        let service = WordPressComSyncService()
-        service.syncWPCom(
-            authToken: "valid_token",
-            isJetpackLogin: false,
-            onSuccess: { _ in
-                if let blog = try? BlogQuery().hostname(containing: wpComSiteAddress)
-                    .blog(in: ContextManager.shared.mainContext)
-                {
-                    self.windowManager.showUI(for: blog)
-                } else {
-                    fatalError("Can't find blog: \(wpComSiteAddress)")
-                }
-            },
-            onFailure: {
-                fatalError("Can't sync blogs: \($0)")
-            }
-        )
     }
 }
