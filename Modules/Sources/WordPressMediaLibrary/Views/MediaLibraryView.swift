@@ -30,6 +30,7 @@ struct MediaLibraryView: View {
     /// The grid's tasks restart each time a pushed detail screen pops, so the
     /// opened event needs its own once-per-screen flag.
     @State private var didTrackOpened = false
+    @State private var isPresentingDeleteConfirm = false
 
     private enum ActivePicker: Hashable, Identifiable {
         case photoLibrary, takePhoto, takeVideo
@@ -37,21 +38,28 @@ struct MediaLibraryView: View {
         var id: Self { self }
     }
 
+    private var deleteConfirmMessage: String {
+        let count = viewModel.selectedIDs.count
+        return count == 1 ? Strings.detailDeleteConfirmation : Strings.selectionDeleteConfirmationMany
+    }
+
     var body: some View {
         ZStack {
             if searchText.isEmpty {
                 VStack(spacing: 0) {
                     if let summary = viewModel.bannerSummary {
-                        BannerView(summary: summary) {
-                            isPresentingUploads = true
-                        }
+                        BannerView(
+                            summary: summary,
+                            onTap: viewModel.isSelectionModeActive
+                                ? nil
+                                : {
+                                    isPresentingUploads = true
+                                }
+                        )
                     }
-                    MediaGridView(
-                        items: viewModel.displayItems,
-                        isAspectRatioMode: isAspectRatioMode,
-                        canSelect: { viewModel.canOpenDetail(for: $0) },
-                        onSelect: { openDetail(for: $0) }
-                    )
+                    MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode) { item in
+                        cellContent(for: item)
+                    }
                     // A new identity per filter crossfades the grid. Animating
                     // the same grid slid the remaining tiles diagonally across
                     // each other. The new grid starts at the top.
@@ -87,13 +95,62 @@ struct MediaLibraryView: View {
         .task { await viewModel.loadIfNeeded() }
         .task { await viewModel.observe() }
         .navigationTitle(Strings.title)
-        .searchable(text: $searchText, placement: searchPlacement, prompt: Strings.searchPrompt)
+        // Search is suppressed entirely in selection mode: leaving it live let
+        // the user swap to the search results view while the selection toolbar
+        // (and its trash/share actions) kept operating on now-off-screen items.
+        // Clearing searchText on entry guarantees the library grid (not stale
+        // search results) is what's selected against.
+        // The conditional `.searchable` hangs off a zero-size background leaf
+        // (its preference still reaches the hosting navigation item) so that
+        // toggling selection mode swaps only that leaf; wrapping the main
+        // content in a ConditionalContent branch instead would reset the
+        // subtree's identity, discarding grid scroll position and re-firing
+        // the load/observe/analytics tasks above.
+        .background {
+            if !viewModel.isSelectionModeActive {
+                Color.clear
+                    .searchable(text: $searchText, placement: searchPlacement, prompt: Strings.searchPrompt)
+            }
+        }
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
-        .toolbar {
-            filterMenu
-            addMenu
+        .onChange(of: viewModel.isSelectionModeActive) { _, isActive in
+            if isActive { searchText = "" }
         }
+        .toolbar {
+            if viewModel.isSelectionModeActive {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(Strings.commonDone) { viewModel.exitSelectionMode() }
+                }
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(Strings.selectionSelect) { viewModel.enterSelectionMode() }
+                        // Enablement tracks the visible (kind-filtered) grid, not
+                        // the unfiltered item set, so Select can't enter a Done-only
+                        // dead end over an empty filtered grid.
+                        .disabled(!viewModel.canEnterSelectionMode)
+                }
+                filterMenu
+                addMenu
+            }
+        }
+        // The selection bar is a safe-area inset, not a
+        // `ToolbarItemGroup(placement: .bottomBar)`: this screen is a
+        // `UIHostingController` pushed on a UIKit navigation controller (no
+        // `NavigationStack` ancestor), and in that arrangement SwiftUI
+        // silently drops bottom-bar toolbar items. Top-bar items bridge
+        // through `navigationItem`, but nothing populates the UIKit toolbar
+        // (V1's `SiteMediaViewController` sets `toolbarItems` +
+        // `setToolbarHidden` by hand). The inset also keeps the last grid
+        // row reachable above the bar.
+        .safeAreaInset(edge: .bottom) {
+            if viewModel.isSelectionModeActive {
+                selectionToolbar
+            }
+        }
+        .navigationBarBackButtonHidden(viewModel.isSelectionModeActive)
+        .errorAlert(Strings.detailUnableToDeleteTitle, message: $viewModel.bulkDeleteErrorMessage)
+        .errorAlert(Strings.detailUnableToShareTitle, message: $viewModel.bulkShareErrorMessage)
         // Present the Uploads queue as a sheet rather than a push. It's a
         // self-contained management surface (its own toolbar + bulk menu), and
         // modal presentation keeps it reachable from any point in the detail
@@ -168,6 +225,53 @@ struct MediaLibraryView: View {
                 }
             }
         )
+    }
+
+    /// Wraps openable grid cells in the interaction that matches the current mode.
+    /// Placeholder cells (.fetching / .missing / .failed) stay static so taps
+    /// don't push or select a half-baked detail screen.
+    @ViewBuilder private func cellContent(for item: MediaGridItem) -> some View {
+        let isPendingDelete = viewModel.pendingDeleteIDs.contains(item.id)
+
+        if isPendingDelete {
+            MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                .overlay { ProgressView().tint(.white).shadow(radius: 2) }
+                .opacity(0.4)
+                .allowsHitTesting(false)
+                .accessibilityValue(Strings.cellDeletingAccessibilityValue)
+                .disabled(true)
+        } else if viewModel.isSelectionModeActive {
+            if viewModel.canOpenDetail(for: item) {
+                let isSelected = viewModel.isSelected(item)
+                Button {
+                    viewModel.toggleSelection(for: item)
+                } label: {
+                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                        .overlay(alignment: .topTrailing) {
+                            selectionBadge(isSelected: isSelected)
+                                .opacity(viewModel.isPreparingBulkShare ? 0.5 : 1.0)
+                        }
+                }
+                .buttonStyle(.plain)
+                .disabled(viewModel.isPreparingBulkShare)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+                .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
+            } else {
+                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                    .opacity(0.4)
+            }
+        } else {
+            if viewModel.canOpenDetail(for: item) {
+                Button {
+                    openDetail(for: item)
+                } label: {
+                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                }
+                .buttonStyle(.plain)
+            } else {
+                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+            }
+        }
     }
 
     private func openDetail(for item: MediaGridItem) {
@@ -315,6 +419,94 @@ struct MediaLibraryView: View {
         } else if viewModel.shouldDisplayEmpty {
             ContentUnavailableView(Strings.empty, systemImage: "photo.on.rectangle")
         }
+    }
+
+    /// Bottom selection bar (trash / count title / share), presented as a
+    /// safe-area inset while selection mode is active. The hidden trash
+    /// placeholder keeps the title centered when deletion is unsupported.
+    private var selectionToolbar: some View {
+        HStack {
+            if viewModel.detailCapabilities.supportsDeletion {
+                Button {
+                    isPresentingDeleteConfirm = true
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .accessibilityLabel(Strings.selectionDeleteAccessibilityLabel)
+                .disabled(viewModel.selectedIDs.isEmpty || viewModel.isPreparingBulkShare)
+                // Attached to the trash button, not the screen: on iOS 26+ the
+                // dialog is a popover anchored to the view that owns it, and on
+                // the screen it pointed at the top of the grid, covering the
+                // selection.
+                .confirmationDialog(
+                    deleteConfirmMessage,
+                    isPresented: $isPresentingDeleteConfirm,
+                    titleVisibility: .visible
+                ) {
+                    Button(Strings.detailDeleteAction, role: .destructive) {
+                        Task { await viewModel.confirmBulkDelete() }
+                    }
+                    Button(Strings.commonCancel, role: .cancel) {}
+                }
+            } else {
+                Image(systemName: "trash")
+                    .hidden()
+                    .accessibilityHidden(true)
+            }
+            Spacer()
+            Text(viewModel.selectionToolbarTitle).font(.headline)
+            Spacer()
+            shareToolbarButton
+                // Wraps both the spinner and the button, so the presenter
+                // keeps its identity when the download finishes and the
+                // spinner turns back into the button.
+                .background {
+                    ShareSheetPresenter(payload: viewModel.sharePayload) { payload, completed in
+                        viewModel.reportShareDismissed(payload, completed: completed)
+                    }
+                    .accessibilityHidden(true)
+                }
+        }
+        .font(.title3)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(.bar)
+        .overlay(alignment: .top) { Divider() }
+    }
+
+    @ViewBuilder private var shareToolbarButton: some View {
+        if viewModel.isPreparingBulkShare {
+            ProgressView()
+                .accessibilityLabel(Strings.shareAccessibilityPreparing)
+        } else {
+            Button {
+                viewModel.startBulkShare()
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+            }
+            .accessibilityLabel(Strings.commonShare)
+            .disabled(viewModel.selectedIDs.isEmpty)
+        }
+    }
+
+    @ViewBuilder private func selectionBadge(isSelected: Bool) -> some View {
+        ZStack {
+            Circle()
+                .fill(isSelected ? Color.accentColor : Color.clear)
+                .frame(width: 24, height: 24)
+            Circle()
+                .stroke(Color.white.opacity(isSelected ? 1.0 : 0.85), lineWidth: 2)
+                .frame(width: 24, height: 24)
+            if isSelected {
+                // A fixed size, because the circle is fixed: a Dynamic Type
+                // glyph spilled out of it at accessibility sizes. The cell's
+                // accessibility traits and value still report the selection.
+                Image(systemName: "checkmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(.white)
+            }
+        }
+        .padding(6)
     }
 
     private func errorView(_ error: Error) -> some View {

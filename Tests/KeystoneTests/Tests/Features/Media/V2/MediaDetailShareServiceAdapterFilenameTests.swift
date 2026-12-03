@@ -71,6 +71,19 @@ struct MediaDetailShareServiceAdapterFilenameTests {
         #expect(FileManager.default.createFile(atPath: url.path, contents: Data()))
     }
 
+    @Test func numberedDuplicateOfAFullLengthNameFitsTheFileSystemLimit() {
+        let item = DownloadableMediaItem(
+            sourceUrl: URL(string: "https://example.com/wp-content/uploads/photo.png")!,
+            mimeType: "image/png",
+            suggestedFilename: String(repeating: "👨‍👩‍👧‍👦", count: 30)
+        )
+        let first = MediaDetailShareServiceAdapter.uniqueFilename(for: item, against: [])
+        let second = MediaDetailShareServiceAdapter.uniqueFilename(for: item, against: [first])
+        #expect(second != first)
+        #expect(second.utf8.count <= 255)
+        #expect(second.hasSuffix("-2.png"))
+    }
+
     @Test func unusableNamesFallBackToMedia() {
         #expect(resolve(suggested: "", mimeType: "image/png") == "media.png")
         #expect(resolve(suggested: ".", mimeType: "image/png") == "media.png")

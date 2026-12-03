@@ -103,16 +103,20 @@ private struct MediaSearchResultsView: View {
     }
 
     var body: some View {
-        MediaGridView(
-            items: viewModel.displayItems,
-            isAspectRatioMode: isAspectRatioMode,
-            canSelect: { viewModel.canOpenDetail(for: $0) },
-            onSelect: { item in
-                if let detailVM = viewModel.makeDetailVM(for: item) {
-                    openDetail(detailVM)
+        MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode) { item in
+            if viewModel.canOpenDetail(for: item) {
+                Button {
+                    if let detailVM = viewModel.makeDetailVM(for: item) {
+                        openDetail(detailVM)
+                    }
+                } label: {
+                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
+                .buttonStyle(.plain)
+            } else {
+                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
             }
-        )
+        }
         .refreshable { await viewModel.refresh() }
         .task {
             if !didTrackSearch {
