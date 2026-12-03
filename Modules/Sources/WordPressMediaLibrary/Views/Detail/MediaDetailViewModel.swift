@@ -176,14 +176,10 @@ final class MediaDetailViewModel: ObservableObject {
             pendingValues[field] = nil
         case .failure(let error):
             Loggers.mediaLibrary.error("Metadata save failed for field \(field): \(error)")
-            // Keep the attempted value in `pendingValues` so the row and the
-            // editor still show it.
-            failedSaveFields.insert(field)
         }
 
         if let queued = queuedSaveValues.removeValue(forKey: field) {
             // A newer value supersedes the one that just saved or failed.
-            failedSaveFields.remove(field)
             if queued != field.value(in: display) {
                 pendingValues[field] = queued
                 startSave(field: field, value: queued)
@@ -191,6 +187,9 @@ final class MediaDetailViewModel: ObservableObject {
                 pendingValues[field] = nil
             }
         } else if case .failure(let error) = outcome {
+            // Keep the attempted value in `pendingValues` so the row and the
+            // editor still show it.
+            failedSaveFields.insert(field)
             presentSaveFailure(error: error)
         }
     }
