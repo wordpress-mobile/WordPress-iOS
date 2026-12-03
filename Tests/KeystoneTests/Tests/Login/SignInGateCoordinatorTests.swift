@@ -1,5 +1,6 @@
 import Testing
 import UIKit
+import WordPressKit
 @testable import WordPress
 @testable import WordPressData
 
@@ -201,6 +202,38 @@ final class SignInGateCoordinatorTests {
         notificationCenter.post(name: .wpAccountDefaultWordPressComAccountChanged, object: account)
 
         #expect(host.dismissCount == 0)
+    }
+
+    // MARK: - Request errors
+
+    @Test func invalidTokenErrorIsHandled() throws {
+        // The invalid-token handler clears the token after the error is reported.
+        try makeDefaultAccount(authToken: "token")
+
+        #expect(SignInGateCoordinator.handlesRequestError(code: .invalidToken, coreDataStack: contextManager))
+    }
+
+    @Test func authorizationRequiredErrorWithTokenIsNotHandled() throws {
+        // For example, the account may not perform the action. The caller shows its error.
+        try makeDefaultAccount(authToken: "token")
+
+        #expect(!SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+    }
+
+    @Test func authorizationRequiredErrorWithoutTokenIsHandled() throws {
+        try makeDefaultAccount(authToken: nil)
+
+        #expect(SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+    }
+
+    @Test func authorizationRequiredErrorWithoutDefaultAccountIsNotHandled() {
+        #expect(!SignInGateCoordinator.handlesRequestError(code: .authorizationRequired, coreDataStack: contextManager))
+    }
+
+    @Test func otherErrorsAreNotHandled() throws {
+        try makeDefaultAccount(authToken: nil)
+
+        #expect(!SignInGateCoordinator.handlesRequestError(code: .unknown, coreDataStack: contextManager))
     }
 
     // MARK: - Helpers

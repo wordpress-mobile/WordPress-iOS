@@ -1,5 +1,6 @@
 import UIKit
 import WordPressData
+import WordPressKit
 import WordPressShared
 
 /// Shows the sign-in gate above the app's UI. Use it on the main thread.
@@ -155,7 +156,33 @@ final class SignInGateCoordinator {
         WPAnalytics.track(.wpcomSignInGateDismissed, properties: ["result": result.rawValue])
     }
 
+    /// Whether the gate handles a WordPress.com request that failed with the given code, in which case the caller
+    /// should not show an error of its own.
+    nonisolated static func handlesRequestError(
+        code: WordPressComRestApiErrorCode,
+        coreDataStack: CoreDataStack
+    ) -> Bool {
+        switch code {
+        case .invalidToken, .reauthorizationRequired:
+            // The invalid-token handler clears the token, and the gate then shows.
+            return true
+        case .authorizationRequired:
+            // The server also sends this when the account may not perform the action, while the token is valid.
+            if case .tokenless = defaultAccountState(in: coreDataStack) {
+                return true
+            }
+            return false
+        case .invalidInput, .uploadFailed, .requestSerializationFailed, .responseSerializationFailed, .tooManyRequests,
+            .unknown, .preconditionFailure, .malformedURL, .invalidQuery:
+            return false
+        }
+    }
+
     private func defaultAccountState() -> DefaultAccountState {
+        Self.defaultAccountState(in: coreDataStack)
+    }
+
+    private nonisolated static func defaultAccountState(in coreDataStack: CoreDataStack) -> DefaultAccountState {
         coreDataStack.performQuery { context in
             guard let account = try? WPAccount.lookupDefaultWordPressComAccount(in: context) else {
                 return .missing
