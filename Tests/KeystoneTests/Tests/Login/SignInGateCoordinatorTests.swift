@@ -155,6 +155,29 @@ final class SignInGateCoordinatorTests {
         #expect(host.dismissCount == 1)
     }
 
+    @Test func loggingOutAsksForConfirmationFirst() throws {
+        try makeDefaultAccount(authToken: nil)
+        var logOutCount = 0
+        var confirmations: [@MainActor () -> Void] = []
+        let coordinator = makeCoordinator(
+            logOut: { logOutCount += 1 },
+            confirmLogOut: { _, logOut in confirmations.append(logOut) }
+        )
+        coordinator.evaluate(source: .launch)
+
+        try gateViewModel().logOutTapped()
+
+        // Until the user confirms, as when they cancel, the gate stays and nothing is logged out.
+        #expect(confirmations.count == 1)
+        #expect(logOutCount == 0)
+        #expect(host.dismissCount == 0)
+
+        let confirm = try #require(confirmations.first)
+        confirm()
+
+        #expect(logOutCount == 1)
+    }
+
     @Test func loggingOutWhileSigningInDoesNothing() async throws {
         try makeDefaultAccount(authToken: nil)
         var logOutCount = 0
@@ -182,7 +205,10 @@ final class SignInGateCoordinatorTests {
 
     // MARK: - Helpers
 
-    private func makeCoordinator(logOut: @escaping @MainActor () -> Void = {}) -> SignInGateCoordinator {
+    private func makeCoordinator(
+        logOut: @escaping @MainActor () -> Void = {},
+        confirmLogOut: @escaping SignInGateViewModel.ConfirmLogOut = { _, logOut in logOut() }
+    ) -> SignInGateCoordinator {
         let coordinator = SignInGateCoordinator(
             host: host,
             coreDataStack: contextManager,
@@ -190,7 +216,8 @@ final class SignInGateCoordinatorTests {
                 self?.signInContexts.append(context)
                 self?.signInEffect()
             },
-            logOut: logOut
+            logOut: logOut,
+            confirmLogOut: confirmLogOut
         )
         coordinator.startObserving(notificationCenter: notificationCenter)
         return coordinator

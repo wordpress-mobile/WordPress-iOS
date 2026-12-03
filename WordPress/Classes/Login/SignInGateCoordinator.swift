@@ -46,6 +46,7 @@ final class SignInGateCoordinator {
     private let coreDataStack: CoreDataStack
     private let signIn: SignIn
     private let logOut: @MainActor () -> Void
+    private let confirmLogOut: SignInGateViewModel.ConfirmLogOut
     private var observers: [NSObjectProtocol] = []
     private var isShown = false
 
@@ -55,12 +56,14 @@ final class SignInGateCoordinator {
         signIn: @escaping SignIn = { presenter, context in
             _ = await WordPressDotComAuthenticator().signIn(from: presenter, context: context)
         },
-        logOut: @escaping @MainActor () -> Void = { AccountHelper.logOutDefaultWordPressComAccount() }
+        logOut: @escaping @MainActor () -> Void = { AccountHelper.logOutDefaultWordPressComAccount() },
+        confirmLogOut: @escaping SignInGateViewModel.ConfirmLogOut = SignInGateViewModel.presentLogOutAlert
     ) {
         self.host = host
         self.coreDataStack = coreDataStack
         self.signIn = signIn
         self.logOut = logOut
+        self.confirmLogOut = confirmLogOut
     }
 
     func startObserving(notificationCenter: NotificationCenter = .default) {
@@ -107,7 +110,8 @@ final class SignInGateCoordinator {
             },
             logOut: { [weak self] in
                 self?.logOut()
-            }
+            },
+            confirmLogOut: confirmLogOut
         )
         host.showSignInGate(viewController)
         isShown = true

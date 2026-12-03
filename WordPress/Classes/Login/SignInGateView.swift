@@ -8,9 +8,10 @@ final class SignInGateViewController: UIHostingController<SignInGateView> {
     init(
         email: String?,
         signIn: @escaping @MainActor (UIViewController) async -> Void,
-        logOut: @escaping @MainActor () -> Void
+        logOut: @escaping @MainActor () -> Void,
+        confirmLogOut: @escaping SignInGateViewModel.ConfirmLogOut
     ) {
-        viewModel = SignInGateViewModel(email: email, signIn: signIn, logOut: logOut)
+        viewModel = SignInGateViewModel(email: email, signIn: signIn, logOut: logOut, confirmLogOut: confirmLogOut)
         super.init(rootView: SignInGateView(viewModel: viewModel))
         viewModel.presenter = self
     }
@@ -36,6 +37,15 @@ final class SignInGateViewController: UIHostingController<SignInGateView> {
 
 @MainActor
 final class SignInGateViewModel: ObservableObject {
+    /// Asks the user to confirm logging out, from the given presenter, and calls the closure only if they do.
+    typealias ConfirmLogOut =
+        @MainActor (_ presenter: UIViewController, _ logOut: @escaping @MainActor () -> Void) -> Void
+
+    /// The confirmation that Me and Help & Support show, which warns about posts that were never uploaded.
+    static func presentLogOutAlert(from presenter: UIViewController, logOut: @escaping @MainActor () -> Void) {
+        presenter.present(LogOutAlert.make(logOut: logOut), animated: true)
+    }
+
     let email: String?
     @Published private(set) var isSigningIn = false
 
@@ -44,15 +54,18 @@ final class SignInGateViewModel: ObservableObject {
 
     private let signIn: @MainActor (UIViewController) async -> Void
     private let logOut: @MainActor () -> Void
+    private let confirmLogOut: ConfirmLogOut
 
     init(
         email: String?,
         signIn: @escaping @MainActor (UIViewController) async -> Void,
-        logOut: @escaping @MainActor () -> Void
+        logOut: @escaping @MainActor () -> Void,
+        confirmLogOut: @escaping ConfirmLogOut = presentLogOutAlert
     ) {
         self.email = email
         self.signIn = signIn
         self.logOut = logOut
+        self.confirmLogOut = confirmLogOut
     }
 
     /// Returns the sign-in task, or `nil` when a sign-in is already in progress.
@@ -70,10 +83,10 @@ final class SignInGateViewModel: ObservableObject {
 
     func logOutTapped() {
         // A sign-in that is still finishing would store the account again after the log out.
-        guard !isSigningIn else {
+        guard !isSigningIn, let presenter else {
             return
         }
-        logOut()
+        confirmLogOut(presenter, logOut)
     }
 }
 
