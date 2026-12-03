@@ -495,8 +495,11 @@ struct MediaLibraryView: View {
                 .stroke(Color.white.opacity(isSelected ? 1.0 : 0.85), lineWidth: 2)
                 .frame(width: 24, height: 24)
             if isSelected {
+                // A fixed size, because the circle is fixed: a Dynamic Type
+                // glyph spilled out of it at accessibility sizes. The cell's
+                // accessibility traits and value still report the selection.
                 Image(systemName: "checkmark")
-                    .font(.caption.bold())
+                    .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(.white)
             }
         }
