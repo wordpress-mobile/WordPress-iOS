@@ -157,30 +157,21 @@ final class MediaDetailViewModel: ObservableObject {
                 pendingValues[field] = nil
             }
         } else if case .failure(let error) = outcome {
-            presentSaveFailure(field: field, error: error)
+            presentSaveFailure(error: error)
         }
     }
 
     /// The save can fail after the user has left the detail screen, so the
     /// failure goes to the app-level notice instead of this screen.
-    private func presentSaveFailure(field: MediaEditableField, error: Error) {
-        let retry = MediaNotice.Action(title: Strings.detailSaveRetry) { [self] in
-            Task { @MainActor in
-                retrySave(field: field)
-            }
-        }
+    ///
+    /// The notice has no Retry action: after the user leaves, a newer edit
+    /// made from a reopened detail screen would be overwritten by a retry of
+    /// this older value. Retrying needs the detail screen, which still shows
+    /// the kept value.
+    private func presentSaveFailure(error: Error) {
         noticePresenter.present(
-            MediaNotice(title: Strings.detailUnableToSaveTitle, message: error.localizedDescription, action: retry)
+            MediaNotice(title: Strings.detailUnableToSaveTitle, message: error.localizedDescription)
         )
-    }
-
-    private func retrySave(field: MediaEditableField) {
-        guard failedSaveFields.contains(field),
-            inFlightSaveTask[field] == nil,
-            let value = pendingValues[field]
-        else { return }
-        failedSaveFields.remove(field)
-        startSave(field: field, value: value)
     }
 
     var isMetadataEditingEnabled: Bool {

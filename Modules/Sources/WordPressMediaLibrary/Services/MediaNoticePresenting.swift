@@ -1,25 +1,13 @@
 import Foundation
 
-/// A short message for the app-level notice, with an optional action.
+/// A short message for the app-level notice.
 public struct MediaNotice {
-    public struct Action {
-        public let title: String
-        public let handler: () -> Void
-
-        public init(title: String, handler: @escaping () -> Void) {
-            self.title = title
-            self.handler = handler
-        }
-    }
-
     public let title: String
     public let message: String?
-    public let action: Action?
 
-    public init(title: String, message: String? = nil, action: Action? = nil) {
+    public init(title: String, message: String? = nil) {
         self.title = title
         self.message = message
-        self.action = action
     }
 }
 
