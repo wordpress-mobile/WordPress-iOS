@@ -11,11 +11,29 @@ struct MediaNoticePresenterAdapter: MediaNoticePresenting {
         // `NoticePresenter` drops a notice without `notificationInfo` while
         // the app is in the background. A save can fail there after the user
         // switches apps, so show its notice once the app is active again.
-        Task { @MainActor in
-            for await _ in NotificationCenter.default.notifications(named: UIApplication.didBecomeActiveNotification) {
-                break
+        // The observer is added synchronously, right after the state check,
+        // so an activation already queued on the main thread still reaches it.
+        let registration = ObserverRegistration()
+        registration.token = NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            MainActor.assumeIsolated {
+                registration.remove()
+                post()
             }
-            post()
         }
+    }
+}
+
+/// Holds a block-based observer so its own block can remove it.
+private final class ObserverRegistration: @unchecked Sendable {
+    var token: NSObjectProtocol?
+
+    func remove() {
+        guard let token else { return }
+        NotificationCenter.default.removeObserver(token)
+        self.token = nil
     }
 }
