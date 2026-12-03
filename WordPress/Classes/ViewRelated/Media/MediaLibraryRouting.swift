@@ -23,6 +23,10 @@ enum MediaLibraryRouting {
             client: dependencies.client,
             tracker: dependencies.tracker,
             uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
+            shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
+            capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )
     }
@@ -38,7 +42,19 @@ enum MediaLibraryRouting {
             client: dependencies.client,
             tracker: dependencies.tracker,
             uploader: dependencies.uploader,
+            webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
+            shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
+            capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
+        )
+    }
+
+    private static func capabilities(for blog: Blog) -> MediaLibraryCapabilities {
+        MediaLibraryCapabilities(
+            supportsAltEditing: blog.supports(.mediaAltEditing),
+            supportsMetadataEditing: blog.supports(.mediaMetadataEditing),
+            supportsDeletion: blog.supports(.mediaDeletion)
         )
     }
 

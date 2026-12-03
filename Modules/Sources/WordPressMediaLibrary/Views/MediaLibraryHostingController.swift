@@ -13,12 +13,20 @@ public enum MediaLibraryHostingController {
         client: WordPressClient,
         tracker: any MediaTracker,
         uploader: MediaUploader,
+        webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
+        capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
         let view = MediaLibraryScreen(
             client: client,
             tracker: tracker,
             uploader: uploader,
+            webPageFactory: webPageFactory,
+            shareService: shareService,
+            noticePresenter: noticePresenter,
+            capabilities: capabilities,
             externalPickerOptions: externalPickerOptions
         )
         let host = UIHostingController(rootView: view)
@@ -40,6 +48,10 @@ public struct MediaLibraryScreen: View {
     let client: WordPressClient
     let tracker: any MediaTracker
     let uploader: MediaUploader
+    let webPageFactory: any MediaDetailWebPageFactory
+    let shareService: any MediaDetailShareService
+    let noticePresenter: any MediaNoticePresenting
+    let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
 
     @State private var resolved: Resolved?
@@ -56,11 +68,19 @@ public struct MediaLibraryScreen: View {
         client: WordPressClient,
         tracker: any MediaTracker,
         uploader: MediaUploader,
+        webPageFactory: any MediaDetailWebPageFactory,
+        shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
+        capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) {
         self.client = client
         self.tracker = tracker
         self.uploader = uploader
+        self.webPageFactory = webPageFactory
+        self.shareService = shareService
+        self.noticePresenter = noticePresenter
+        self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
     }
 
@@ -92,7 +112,11 @@ public struct MediaLibraryScreen: View {
                         service: service,
                         client: client,
                         tracker: tracker,
-                        uploader: uploader
+                        uploader: uploader,
+                        webPageFactory: webPageFactory,
+                        shareService: shareService,
+                        noticePresenter: noticePresenter,
+                        capabilities: capabilities
                     ),
                     service: service
                 )
