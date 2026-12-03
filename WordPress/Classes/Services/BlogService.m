@@ -338,6 +338,7 @@ NSErrorDomain const BlogServiceErrorDomain = @"BlogServiceErrorDomain";
     [self unscheduleBloggingRemindersFor:blog];
     [self removeWordPressApiCachedDataForBlog:blog];
     [self evictWordPressClientForBlog:blog];
+    [[SearchManager shared] deleteSearchableItemsForBlog:blog];
 
     WPAccount *account = blog.account;
 
@@ -406,6 +407,7 @@ NSErrorDomain const BlogServiceErrorDomain = @"BlogServiceErrorDomain";
             if ([toDelete containsObject:blog.dotComID]) {
                 [self unscheduleBloggingRemindersFor:blog];
                 [self evictWordPressClientForBlog:blog];
+                [[SearchManager shared] deleteSearchableItemsForBlog:blog];
                 // Consider switching this to a call to removeBlog in the future
                 // to consolidate behaviour @frosty
                 [context deleteObject:blog];
