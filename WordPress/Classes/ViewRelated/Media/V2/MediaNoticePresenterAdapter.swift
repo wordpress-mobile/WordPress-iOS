@@ -1,5 +1,6 @@
 import UIKit
 import WordPressMediaLibrary
+import WordPressShared
 
 @MainActor
 struct MediaNoticePresenterAdapter: MediaNoticePresenting {
@@ -13,27 +14,13 @@ struct MediaNoticePresenterAdapter: MediaNoticePresenting {
         // switches apps, so show its notice once the app is active again.
         // The observer is added synchronously, right after the state check,
         // so an activation already queued on the main thread still reaches it.
-        let registration = ObserverRegistration()
-        registration.token = NotificationCenter.default.addObserver(
+        NotificationCenter.default.observeOnce(
             forName: UIApplication.didBecomeActiveNotification,
             object: nil,
-            queue: .main
-        ) { _ in
-            MainActor.assumeIsolated {
-                registration.remove()
-                post()
+            queue: .main,
+            using: { _ in
+                MainActor.assumeIsolated { post() }
             }
-        }
-    }
-}
-
-/// Holds a block-based observer so its own block can remove it.
-private final class ObserverRegistration: @unchecked Sendable {
-    var token: NSObjectProtocol?
-
-    func remove() {
-        guard let token else { return }
-        NotificationCenter.default.removeObserver(token)
-        self.token = nil
+        )
     }
 }
