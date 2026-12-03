@@ -22,14 +22,20 @@ struct MediaFieldEditorView: View {
                 switch field {
                 case .title, .altText:
                     // A vertical field inserts a newline on Return and never
-                    // calls `onSubmit`, so treat a newline as Done instead.
+                    // calls `onSubmit`, so a typed newline means Done.
                     TextField(field.placeholder, text: $value, axis: .vertical)
                         .lineLimit(1...4)
                         .submitLabel(.done)
-                        .onChange(of: value) { _, newValue in
-                            guard newValue.contains(where: \.isNewline) else { return }
-                            value = newValue.filter { !$0.isNewline }
-                            commitAndDismiss()
+                        .onChange(of: value) { oldValue, newValue in
+                            switch SingleLineEdit(from: oldValue, to: newValue) {
+                            case .submit(let text):
+                                value = text
+                                commitAndDismiss()
+                            case .replace(let text):
+                                value = text
+                            case nil:
+                                break
+                            }
                         }
                 case .caption, .description:
                     TextEditor(text: $value)
@@ -70,5 +76,41 @@ struct MediaFieldEditorView: View {
     private func commitAndDismiss() {
         commit()
         dismiss()
+    }
+}
+
+/// How the title and alt text editors handle an edit that adds a line break.
+enum SingleLineEdit: Equatable {
+    /// The user typed Return. Submit this text, which leaves out that newline.
+    case submit(String)
+    /// The edit pasted line breaks. Keep editing this text, which has spaces
+    /// in their place.
+    case replace(String)
+
+    /// Returns nil when the edit added no line break.
+    ///
+    /// Only the inserted text counts. A title can already contain a newline
+    /// (the REST API keeps them), and typing elsewhere in it must neither end
+    /// editing nor remove that newline.
+    init?(from oldValue: String, to newValue: String) {
+        let old = Array(oldValue)
+        let new = Array(newValue)
+        let prefix = zip(old, new).prefix { $0 == $1 }.count
+        let suffix = zip(old[prefix...].reversed(), new[prefix...].reversed())
+            .prefix { $0 == $1 }
+            .count
+        let inserted = new[prefix..<(new.count - suffix)]
+        guard let newline = inserted.firstIndex(where: \.isNewline) else { return nil }
+
+        var text = new
+        // Return inserts one newline at the end of the inserted text, also
+        // when it accepts an autocorrection in the same edit.
+        if newline == inserted.indices.last {
+            text.remove(at: newline)
+            self = .submit(String(text))
+        } else {
+            text.replaceSubrange(inserted.indices, with: inserted.map { $0.isNewline ? " " : $0 })
+            self = .replace(String(text))
+        }
     }
 }
