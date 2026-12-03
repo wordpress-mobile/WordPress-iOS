@@ -20,9 +20,6 @@ struct MediaLibraryView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var searchText = ""
     @State private var isAspectRatioMode = AspectRatioPreference.load()
-    /// Incremented by the Retry button so its `.task(id:)` re-fires; the initial
-    /// value 0 is ignored so we don't double-load on appearance.
-    @State private var retryToken = 0
     @State private var activePicker: ActivePicker?
     /// Drives `.fileImporter` directly rather than through `ActivePicker`:
     /// the importer needs a real binding it can write `false` into on user
@@ -89,10 +86,6 @@ struct MediaLibraryView: View {
         }
         .task { await viewModel.loadIfNeeded() }
         .task { await viewModel.observe() }
-        .task(id: retryToken) {
-            guard retryToken > 0 else { return }
-            await viewModel.refresh()
-        }
         .navigationTitle(Strings.title)
         .searchable(text: $searchText, placement: searchPlacement, prompt: Strings.searchPrompt)
         .autocorrectionDisabled()
@@ -333,7 +326,9 @@ struct MediaLibraryView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             Button(Strings.errorRetry) {
-                retryToken += 1
+                // A `.task(id:)` keyed on a retry counter re-runs whenever the
+                // view reappears (detail pop, tab switch), so retry runs here.
+                Task { await viewModel.refresh() }
             }
             .buttonStyle(.borderedProminent)
         }
