@@ -1,5 +1,6 @@
 27.6
 -----
+* [*] Self-hosted sites: Stop creating a new application password on every visit when the site's server blocks sign-in with application passwords [#26484]
 * [*] Stats: Fix a crash when expanding two years with the same month and views in a post's Months and Years or Avg. Views Per Day details [#26415]
 * [*] Stats: Fix a crash when expanding two Tags and Categories groups that share a tag, two Clicks groups with the same link, or two Authors with the same post [#26462]
 * [*] Application Passwords: Revoke passwords for other apps from the password details screen.

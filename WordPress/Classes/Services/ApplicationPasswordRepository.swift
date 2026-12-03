@@ -39,6 +39,11 @@ actor ApplicationPasswordRepository {
     private let storage: ApplicationPasswordStorage
     private var inflightTasks: [TaggedManagedObjectID<Blog>: Task<ApplicationPassword, Error>] = [:]
 
+    /// Sites whose server did not pass the Authorization header to WordPress for a newly created password.
+    /// Creating another password cannot help, so the repository stops trying. Kept in memory only, so the
+    /// app tries again after a relaunch, in case the host has been fixed.
+    private var authorizationHeaderBlockedBlogs: Set<TaggedManagedObjectID<Blog>> = []
+
     static func forTesting(
         coreDataStack: CoreDataStack,
         keychain: KeychainAccessible
@@ -94,16 +99,25 @@ actor ApplicationPasswordRepository {
     /// stale). Limit calls to once per "site launch" (app launch, switching site, etc.) to avoid
     /// that unnecessary work.
     func createPasswordIfNeeded(for blogId: TaggedManagedObjectID<Blog>) async throws {
-        if let _ = try await validatePasswords(in: blogId) {
+        let validation = try await validatePasswords(in: blogId)
+        if validation.validPassword != nil {
+            authorizationHeaderBlockedBlogs.remove(blogId)
             return
+        }
+
+        guard !authorizationHeaderBlockedBlogs.contains(blogId) else {
+            throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
         }
 
         // `createPasswordIfNeeded` can be called by multiple callers at the same time. We want to avoid
         // creating multiple application passwords on one site.
-        _ = try await waitForInflightTaskIfNeeded(blogId: blogId)
+        _ = try await waitForInflightTaskIfNeeded(blogId: blogId, rejectedPasswords: validation.rejectedPasswords)
     }
 
-    private func waitForInflightTaskIfNeeded(blogId: TaggedManagedObjectID<Blog>) async throws -> ApplicationPassword {
+    private func waitForInflightTaskIfNeeded(
+        blogId: TaggedManagedObjectID<Blog>,
+        rejectedPasswords: [ApplicationPassword]
+    ) async throws -> ApplicationPassword {
         if let task = inflightTasks[blogId] {
             switch await waitForInflightTask(task, blogId: blogId) {
             case let .success(value):
@@ -112,12 +126,12 @@ actor ApplicationPasswordRepository {
                 throw error
             case .restart:
                 // We'll make another attempt to create an application password.
-                return try await waitForInflightTaskIfNeeded(blogId: blogId)
+                return try await waitForInflightTaskIfNeeded(blogId: blogId, rejectedPasswords: rejectedPasswords)
             }
         }
 
         let task = Task {
-            try await createPassword(for: blogId)
+            try await createPassword(for: blogId, rejectedPasswords: rejectedPasswords)
         }
         inflightTasks[blogId] = task
         defer {
@@ -162,7 +176,7 @@ actor ApplicationPasswordRepository {
 }
 
 private extension ApplicationPasswordRepository {
-    func validatePasswords(in blogId: TaggedManagedObjectID<Blog>) async throws -> ApplicationPassword? {
+    func validatePasswords(in blogId: TaggedManagedObjectID<Blog>) async throws -> PasswordValidation {
         try await saveApplicationPassword(of: blogId)
 
         let (owners, siteUrl) = try await coreDataStack.performQuery { context in
@@ -200,13 +214,16 @@ private extension ApplicationPasswordRepository {
             }
         }
 
-        if !invalidPasswords.isEmpty {
+        // A 401 proves a password was revoked only when the Authorization header reaches WordPress. A server
+        // that blocks the header answers a valid password the same way. A valid password proves the header
+        // gets through. Without one, the caller decides after it has verified a newly created password.
+        if !validPasswords.isEmpty {
             try await storage.delete(invalidPasswords)
         }
 
         Loggers.app.info("\(passwords.count) passwords stored for user (\(siteUsername)) on \(siteUrl).")
         Loggers.app.info(
-            "\(validPasswords.count) have been verified, and \(invalidPasswords.count) invalid ones have been deleted."
+            "\(validPasswords.count) have been verified, and \(invalidPasswords.count) have been rejected."
         )
 
         // Make sure the saved password in `Blog` is one of the valid ones.
@@ -227,18 +244,27 @@ private extension ApplicationPasswordRepository {
             }
         }
 
-        return validPasswords.first
+        return PasswordValidation(
+            validPassword: validPasswords.first,
+            rejectedPasswords: validPasswords.isEmpty ? invalidPasswords : []
+        )
     }
 
-    private func createPassword(for blogId: TaggedManagedObjectID<Blog>) async throws -> ApplicationPassword {
+    /// - Parameter rejectedPasswords: Stored passwords the site answered with a 401. They are deleted once
+    ///   the new password proves that the Authorization header reaches WordPress.
+    private func createPassword(
+        for blogId: TaggedManagedObjectID<Blog>,
+        rejectedPasswords: [ApplicationPassword]
+    ) async throws -> ApplicationPassword {
         // Update `Blog.username` so that we can associate the created password with the site itself, in addition to the Jetpack site ID.
         let siteUsername = try await updateSiteUsernameIfNeeded(blogId)
         let apiRootURL = try await updateRestAPIURLIfNeeded(blogId)
 
-        let (owners, dotComSiteId, dotComApi, dotOrgApi) = try await coreDataStack.performQuery { context in
+        let (owners, siteURL, dotComSiteId, dotComApi, dotOrgApi) = try await coreDataStack.performQuery { context in
             let blog = try context.existingObject(with: blogId)
             return (
                 blog.asApplicationPasswordOwners(),
+                try blog.getUrl(),
                 blog.dotComID,
                 blog.account?.wordPressComRestApi,
                 WordPressOrgRestApi(blog: blog)
@@ -262,6 +288,32 @@ private extension ApplicationPasswordRepository {
         } else {
             // This error should never happen since a blog is accessible via either dot-com or a dot-org API.
             throw ApplicationPasswordRepositoryError.unknown
+        }
+
+        let verification = await verifyIssuedPassword(
+            password,
+            username: siteUsername,
+            siteURL: siteURL,
+            apiRootURL: apiRootURL
+        )
+        switch verification {
+        case .accepted:
+            try await storage.delete(rejectedPasswords)
+        case .authorizationHeaderBlocked:
+            // Assigning this password would switch a Jetpack-connected site from the WP.com proxy, which
+            // works, to direct requests, which the server rejects.
+            await revokePassword(password, dotComApi: dotComApi, dotComSiteId: dotComSiteId, dotOrgApi: dotOrgApi)
+            authorizationHeaderBlockedBlogs.insert(blogId)
+            if dotComApi != nil, dotComSiteId != nil {
+                // Callers need the blocked error, not a Core Data failure. A token left behind is still
+                // cleared by the re-authentication prompt on the next 401.
+                try? await unassignPassword(from: blogId)
+            }
+            throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
+        case .inconclusive:
+            // Same as self-hosted sign-in: a failure that does not identify a blocked header does not
+            // stop the password from being used.
+            break
         }
 
         try await storage.save(.init(password: password, owners: owners))
@@ -330,6 +382,61 @@ private extension ApplicationPasswordRepository {
         return try JSONDecoder().decode(ApplicationPassword.self, from: json)
     }
 
+    func verifyIssuedPassword(
+        _ password: ApplicationPassword,
+        username: String,
+        siteURL: URL,
+        apiRootURL: ParsedUrl
+    ) async -> IssuedPasswordVerification {
+        let client = WordPressLoginClient(urlSession: URLSession(configuration: .ephemeral))
+        let credentials = WpApiApplicationPasswordDetails(
+            siteUrl: siteURL.absoluteString,
+            userLogin: username,
+            password: password.password
+        )
+        do {
+            try await client.verifyIssuedApplicationPassword(credentials, apiRootUrl: apiRootURL)
+            return .accepted
+        } catch let error as VerifyIssuedApplicationPasswordError {
+            switch error {
+            case .AuthorizationHeaderBlocked:
+                Loggers.app.error("The site's server does not pass the Authorization header to WordPress: \(error)")
+                return .authorizationHeaderBlocked
+            case .Other:
+                Loggers.app.error("Failed to verify the new application password: \(error)")
+                return .inconclusive
+            }
+        } catch {
+            Loggers.app.error("Failed to verify the new application password: \(error)")
+            return .inconclusive
+        }
+    }
+
+    /// Removes a password the app cannot use from the user's profile on the site. A failure is only logged,
+    /// because the caller already reports the reason the password is unusable.
+    func revokePassword(
+        _ password: ApplicationPassword,
+        dotComApi: WordPressComRestApi?,
+        dotComSiteId: NSNumber?,
+        dotOrgApi: WordPressOrgRestApi?
+    ) async {
+        let path = "/wp/v2/users/me/application-passwords/\(password.uuid)"
+        do {
+            if let dotComApi, let dotComSiteId {
+                let remote = JetpackProxyServiceRemote(wordPressComRestApi: dotComApi)
+                _ = try await withCheckedThrowingContinuation { continuation in
+                    remote.proxyRequest(for: dotComSiteId.intValue, path: path, method: .delete) { result in
+                        continuation.resume(with: result)
+                    }
+                }
+            } else if let dotOrgApi {
+                _ = try await dotOrgApi.delete(path: path).get()
+            }
+        } catch {
+            Loggers.app.error("Failed to revoke the unusable application password: \(error)")
+        }
+    }
+
     func assign(
         _ password: ApplicationPassword,
         apiRootURL: ParsedUrl,
@@ -342,6 +449,17 @@ private extension ApplicationPasswordRepository {
             let blog = try context.existingObject(with: blogId)
             blog.restApiRootURL = apiRootURL.url()
             try blog.setApplicationToken(password.password, using: keychain)
+        }
+    }
+
+    /// Removes the password the site uses, so a Jetpack-connected site goes back to the WP.com proxy.
+    /// A blocked Authorization header means no application password can work, including one assigned
+    /// by an earlier app version. The copies in `storage` are kept, so a fixed host can reuse them.
+    func unassignPassword(from blogId: TaggedManagedObjectID<Blog>) async throws {
+        let keychain = await storage.keychain
+        try await coreDataStack.performAndSave { context in
+            let blog = try context.existingObject(with: blogId)
+            try blog.deleteApplicationToken(using: keychain)
         }
     }
 
@@ -506,6 +624,7 @@ extension ApplicationPasswordStorage {
 enum ApplicationPasswordRepositoryError: LocalizedError {
     case usernameNotFound
     case restApiInaccessible
+    case authorizationHeaderBlocked
     case unknown
 
     var errorDescription: String? {
@@ -521,6 +640,14 @@ enum ApplicationPasswordRepositoryError: LocalizedError {
                 "applicationPasswordRepository.error.restApiInaccessible",
                 value: "Unable to access the site's REST API",
                 comment: "Error message when the site's REST API is not accessible for application password creation"
+            )
+        case .authorizationHeaderBlocked:
+            return NSLocalizedString(
+                "applicationPasswordRepository.error.authorizationHeaderBlocked",
+                value:
+                    "Your server is blocking sign-in with application passwords. Contact your hosting provider for help.",
+                comment:
+                    "Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress."
             )
         case .unknown:
             return NSLocalizedString(
@@ -552,6 +679,20 @@ private struct ApplicationPassword: Codable {
 private enum ApplicationPasswordOwner: Codable, Hashable {
     case dotCom(username: String, siteId: Int)
     case selfHosted(username: String, site: String)
+}
+
+private struct PasswordValidation {
+    var validPassword: ApplicationPassword?
+    /// Stored passwords the site answered with a 401, which are still in the store. Empty when
+    /// `validPassword` is not nil, because the rejected ones are deleted in that case.
+    var rejectedPasswords: [ApplicationPassword]
+}
+
+private enum IssuedPasswordVerification {
+    case accepted
+    case authorizationHeaderBlocked
+    /// The check failed in a way that does not show whether the password works.
+    case inconclusive
 }
 
 private enum WaitResult {
