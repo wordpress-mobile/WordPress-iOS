@@ -489,27 +489,13 @@ public class MeViewController: UITableViewController {
     // MARK: - LogOut
 
     private func displayLogOutAlert() {
-        let alert = UIAlertController(title: logOutAlertTitle, message: nil, preferredStyle: .alert)
-        alert.addActionWithTitle(LogoutAlert.cancelAction, style: .cancel)
-        alert.addActionWithTitle(LogoutAlert.logoutAction, style: .destructive) { [weak self] _ in
+        let alert = LogOutAlert.make { [weak self] in
             self?.dismiss(animated: true) {
                 AccountHelper.logOutDefaultWordPressComAccount()
             }
         }
 
         present(alert, animated: true)
-    }
-
-    private var logOutAlertTitle: String {
-        let context = ContextManager.shared.mainContext
-        let count = AbstractPost.countLocalPosts(in: context)
-
-        guard count > 0 else {
-            return LogoutAlert.defaultTitle
-        }
-
-        let format = count > 1 ? LogoutAlert.unsavedTitlePlural : LogoutAlert.unsavedTitleSingular
-        return String(format: format, count)
     }
 
     // MARK: - Private Properties
@@ -580,26 +566,6 @@ extension MeViewController {
 
     enum HeaderTitles {
         static let wpAccount = NSLocalizedString("WordPress.com Account", comment: "WordPress.com sign-in/sign-out section header title")
-    }
-
-    enum LogoutAlert {
-        static var defaultTitle: String {
-            switch BuildSettings.current.brand {
-            case .wordpress:
-                NSLocalizedString("Log out of WordPress?", comment: "LogOut confirmation text, whenever there are no local changes")
-            case .jetpack:
-                NSLocalizedString("Log out of Jetpack?", comment: "LogOut confirmation text, whenever there are no local changes")
-            case .reader:
-                NSLocalizedString("Log out of Reader?", comment: "LogOut confirmation text, whenever there are no local changes")
-            }
-        }
-
-        static let unsavedTitleSingular = NSLocalizedString("You have changes to %d post that hasn't been uploaded to your site. Logging out now will delete those changes. Log out anyway?",
-                                                            comment: "Warning displayed before logging out. The %d placeholder will contain the number of local posts (SINGULAR!)")
-        static let unsavedTitlePlural = NSLocalizedString("You have changes to %d posts that haven’t been uploaded to your site. Logging out now will delete those changes. Log out anyway?",
-                                                          comment: "Warning displayed before logging out. The %d placeholder will contain the number of local posts (PLURAL!)")
-        static let cancelAction = NSLocalizedString("Cancel", comment: "Verb. A button title. Tapping cancels an action.")
-        static let logoutAction = NSLocalizedString("Log Out", comment: "Button for confirming logging out from WordPress.com account")
     }
 }
 

@@ -43,7 +43,7 @@ NS_ASSUME_NONNULL_BEGIN
  * exposed so it can be accessed in WPError.swift.
  *
  * @param error Assumed to be an error from a networking call.
- * @returns YES if a sign-in page was shown.
+ * @returns YES if the sign-in gate handles the error, so the caller should not show an error of its own.
  */
 + (BOOL)showWPComSigninIfErrorIsInvalidAuth:(NSError *)error;
 

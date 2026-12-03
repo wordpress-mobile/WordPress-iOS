@@ -70,8 +70,7 @@
         WPLogError(@"wp.com API error: %@: %@", error.userInfo[WordPressComRestApi.ErrorKeyErrorCode],
                    [error localizedDescription]);
         if (error.code == WordPressComRestApiErrorCodeInvalidToken || error.code == WordPressComRestApiErrorCodeAuthorizationRequired) {
-            [ObjCBridge showSigninForWPComFixingAuthToken];
-            return YES;
+            return [ObjCBridge showSigninForWPComFixingAuthTokenWithErrorCode:(WordPressComRestApiErrorCode)error.code];
         }
     }
     
