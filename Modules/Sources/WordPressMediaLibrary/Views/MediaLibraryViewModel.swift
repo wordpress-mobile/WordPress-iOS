@@ -39,6 +39,7 @@ final class MediaLibraryViewModel: ObservableObject {
     let uploader: MediaUploader?
     let webPageFactory: any MediaDetailWebPageFactory
     let shareService: any MediaDetailShareService
+    let noticePresenter: any MediaNoticePresenting
     let detailCapabilities: MediaLibraryCapabilities
 
     /// Caches the most-recent `MediaWithEditContext` per item id so
@@ -212,6 +213,7 @@ final class MediaLibraryViewModel: ObservableObject {
         uploader: MediaUploader? = nil,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
+        noticePresenter: any MediaNoticePresenting,
         capabilities: MediaLibraryCapabilities
     ) {
         self.tracker = tracker
@@ -224,6 +226,7 @@ final class MediaLibraryViewModel: ObservableObject {
         self.uploader = uploader
         self.webPageFactory = webPageFactory
         self.shareService = shareService
+        self.noticePresenter = noticePresenter
         self.detailCapabilities = capabilities
         startUploaderObserver()
     }
@@ -741,6 +744,7 @@ final class MediaLibraryViewModel: ObservableObject {
             tracker: tracker,
             webPageFactory: webPageFactory,
             shareService: shareService,
+            noticePresenter: noticePresenter,
             capabilities: detailCapabilities
         )
     }

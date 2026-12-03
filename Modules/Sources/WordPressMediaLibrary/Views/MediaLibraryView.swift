@@ -17,11 +17,9 @@ struct MediaLibraryView: View {
     var externalPickerOptions: [ExternalMediaPickerOption] = []
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var searchText = ""
     @State private var isAspectRatioMode = AspectRatioPreference.load()
-    /// Incremented by the Retry button so its `.task(id:)` re-fires; the initial
-    /// value 0 is ignored so we don't double-load on appearance.
-    @State private var retryToken = 0
     @State private var activePicker: ActivePicker?
     /// Drives `.fileImporter` directly rather than through `ActivePicker`:
     /// the importer needs a real binding it can write `false` into on user
@@ -79,6 +77,7 @@ struct MediaLibraryView: View {
                     isAspectRatioMode: isAspectRatioMode,
                     webPageFactory: viewModel.webPageFactory,
                     shareService: viewModel.shareService,
+                    noticePresenter: viewModel.noticePresenter,
                     capabilities: viewModel.detailCapabilities,
                     openDetail: { openedDetail = $0 }
                 )
@@ -95,10 +94,6 @@ struct MediaLibraryView: View {
         }
         .task { await viewModel.loadIfNeeded() }
         .task { await viewModel.observe() }
-        .task(id: retryToken) {
-            guard retryToken > 0 else { return }
-            await viewModel.refresh()
-        }
         .navigationTitle(Strings.title)
         // Search is suppressed entirely in selection mode: leaving it live let
         // the user swap to the search results view while the selection toolbar
@@ -335,14 +330,22 @@ struct MediaLibraryView: View {
         }
     }
 
-    /// Matches Comments. In the default placement, active search hides the
-    /// Back button but iOS 27 still lets the edge swipe pop the screen. When a
-    /// SwiftUI navigation link pushed it, SwiftUI then re-activated the
-    /// search, which presented itself on the navigation controller and left
-    /// its tab blank. The search bar drawer doesn't allow the swipe while
-    /// search is active.
+    /// The search field goes in the toolbar only when both size classes are
+    /// regular (iPad at full width), and in the search bar drawer otherwise.
+    ///
+    /// In the default placement, active search hides the Back button but
+    /// iOS 27 still lets the edge swipe pop the screen. When a SwiftUI
+    /// navigation link pushed it, SwiftUI then re-activated the search, which
+    /// presented itself on the navigation controller and left its tab blank.
+    /// The search bar drawer doesn't allow the swipe while search is active.
+    ///
+    /// The toolbar field keeps Back visible during search. On a Plus or Pro
+    /// Max iPhone in landscape (regular width, compact height), tapping it
+    /// after Dashboard > More > Media also left My Site blank. Comments checks
+    /// the width alone because it can't be pushed that deep.
     private var searchPlacement: SearchFieldPlacement {
-        horizontalSizeClass == .regular ? .toolbar : .navigationBarDrawer(displayMode: .always)
+        horizontalSizeClass == .regular && verticalSizeClass == .regular
+            ? .toolbar : .navigationBarDrawer(displayMode: .always)
     }
 
     private var activeFilterIcon: UIImage {
@@ -515,7 +518,9 @@ struct MediaLibraryView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             Button(Strings.errorRetry) {
-                retryToken += 1
+                // A `.task(id:)` keyed on a retry counter re-runs whenever the
+                // view reappears (detail pop, tab switch), so retry runs here.
+                Task { await viewModel.refresh() }
             }
             .buttonStyle(.borderedProminent)
         }

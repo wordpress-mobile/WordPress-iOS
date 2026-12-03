@@ -501,7 +501,7 @@ enum Strings {
     static let detailUnableToSaveTitle = NSLocalizedString(
         "mediaLibrary.detail.unableToSaveTitle",
         value: "Unable to save changes",
-        comment: "Title for the save-failure alert on the detail screen"
+        comment: "Title for the notice shown when saving a media item's title, caption, description or alt text fails"
     )
     static let detailUnableToDeleteTitle = NSLocalizedString(
         "mediaLibrary.detail.unableToDeleteTitle",

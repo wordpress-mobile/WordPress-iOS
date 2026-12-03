@@ -25,6 +25,7 @@ enum MediaLibraryRouting {
             uploader: dependencies.uploader,
             webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
             shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )
@@ -43,6 +44,7 @@ enum MediaLibraryRouting {
             uploader: dependencies.uploader,
             webPageFactory: MediaDetailWebPageFactoryAdapter(blog: blog),
             shareService: MediaDetailShareServiceAdapter(blog: blog),
+            noticePresenter: MediaNoticePresenterAdapter(),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )

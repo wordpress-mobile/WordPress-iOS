@@ -27,7 +27,6 @@ struct MediaDetailView: View {
         .navigationTitle(viewModel.displayValue(for: .title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { detailToolbar }
-        .errorAlert(Strings.detailUnableToSaveTitle, message: $viewModel.saveErrorMessage)
         .errorAlert(Strings.detailUnableToDeleteTitle, message: $viewModel.deleteErrorMessage)
         .errorAlert(Strings.detailUnableToShareTitle, message: $viewModel.shareErrorMessage)
         .alert(Strings.detailDeleteConfirmation, isPresented: $isConfirmingDelete) {
