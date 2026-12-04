@@ -246,7 +246,7 @@ private enum SubmitFeedbackAttachmentError: Error, LocalizedError {
 private enum Constants {
     static let thumbnailMaxWidth: CGFloat = 120
 
-    static let attachmentSizeLimit: Int64 = 20 * 1024 * 1024
+    static let attachmentSizeLimit: Int64 = 20_000_000
 
     static let imageExportOptions: MediaImageExporter.Options = {
         var options = MediaImageExporter.Options()

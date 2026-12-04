@@ -61,7 +61,13 @@ private struct SubmitFeedbackView: View {
     }
 
     var canSubmit: Bool {
-        !isInputEmpty && (isSignedIn || EmailFormatValidator.validate(string: email.trim()))
+        !isInputEmpty && (isSignedIn || isValidReplyEmail)
+    }
+
+    /// The feedback endpoint refuses addresses longer than 254 characters.
+    private var isValidReplyEmail: Bool {
+        let address = email.trim()
+        return address.count <= 254 && EmailFormatValidator.validate(string: address)
     }
 
     var body: some View {
