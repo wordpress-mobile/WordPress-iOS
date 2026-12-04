@@ -12,6 +12,7 @@
 * [*] Stats: Fix a crash when opening the full Subscribers list, or another details list, that has two identical rows, such as two subscribers with the same name and subscription date
 * [*] [internal] Experimental Gutenberg editor: turn on "Use Third-Party Blocks (Beta)" by default, matching Android [#26468]
 * [*] Experimental editor: Apply Writing Tools results directly in the post, stop treating posts opened without edits as changed, and keep VideoPress videos as they are, shown as a preview you can edit on the web [#26474]
+* [*] Send Feedback: Without a WordPress.com account, the form now asks for your email address so we can reply, and no longer takes attachments [#26488]
 
 
 27.5
