@@ -16,22 +16,27 @@ class RevisionsTableViewController: UITableViewController {
     }()
     private lazy var tableViewHandler: WPTableViewHandler = {
         let tableViewHandler = WPTableViewHandler(tableView: self.tableView)
-        tableViewHandler.cacheRowHeights = false
         tableViewHandler.delegate = self
         tableViewHandler.updateRowAnimation = .fade
         return tableViewHandler
     }()
 
     private lazy var tableViewFooter: RevisionsTableViewFooter = {
-        let footerView = RevisionsTableViewFooter(frame: CGRect(origin: .zero,
-                                                                size: CGSize(width: tableView.frame.width,
-                                                                             height: Sizes.sectionFooterHeight)))
+        let footerView = RevisionsTableViewFooter(
+            frame: CGRect(
+                origin: .zero,
+                size: CGSize(
+                    width: tableView.frame.width,
+                    height: Sizes.sectionFooterHeight
+                )
+            )
+        )
         footerView.setFooterText(post?.dateCreated?.shortDateString())
         return footerView
     }()
 
     private var sectionCount: Int {
-        return tableViewHandler.resultsController?.sections?.count ?? 0
+        tableViewHandler.resultsController?.sections?.count ?? 0
     }
 
     required init(post: AbstractPost) {
@@ -67,7 +72,10 @@ private extension RevisionsTableViewController {
     private func setupUI() {
         navigationItem.title = Strings.title
 
-        tableView.register(RevisionsTableViewCell.defaultNib, forCellReuseIdentifier: RevisionsTableViewCell.reuseIdentifier)
+        tableView.register(
+            RevisionsTableViewCell.defaultNib,
+            forCellReuseIdentifier: RevisionsTableViewCell.reuseIdentifier
+        )
         tableView.cellLayoutMarginsFollowReadableWidth = true
 
         let refreshControl = UIRefreshControl()
@@ -113,22 +121,28 @@ private extension RevisionsTableViewController {
 
     @objc private func refreshRevisions() {
         if sectionCount == 0 {
-            configureAndDisplayNoResults(title: Strings.loading,
-                                         accessoryView: NoResultsViewController.loadingAccessoryView())
+            configureAndDisplayNoResults(
+                title: Strings.loading,
+                accessoryView: NoResultsViewController.loadingAccessoryView()
+            )
         }
 
         manager?.getRevisions()
     }
 
-    private func configureAndDisplayNoResults(title: String,
-                                      subtitle: String? = nil,
-                                      buttonTitle: String? = nil,
-                                      accessoryView: UIView? = nil) {
+    private func configureAndDisplayNoResults(
+        title: String,
+        subtitle: String? = nil,
+        buttonTitle: String? = nil,
+        accessoryView: UIView? = nil
+    ) {
 
-        noResultsViewController.configure(title: title,
-                                          buttonTitle: buttonTitle,
-                                          subtitle: subtitle,
-                                          accessoryView: accessoryView)
+        noResultsViewController.configure(
+            title: title,
+            buttonTitle: buttonTitle,
+            subtitle: subtitle,
+            accessoryView: accessoryView
+        )
         displayNoResults()
     }
 
@@ -153,7 +167,7 @@ private extension RevisionsTableViewController {
 
 extension RevisionsTableViewController: WPTableViewHandlerDelegate {
     func managedObjectContext() -> NSManagedObjectContext {
-        return ContextManager.shared.mainContext
+        ContextManager.shared.mainContext
     }
 
     func fetchRequest() -> NSFetchRequest<NSFetchRequestResult>? {
@@ -161,7 +175,11 @@ extension RevisionsTableViewController: WPTableViewHandlerDelegate {
             preconditionFailure("Expected a postId or a siteId")
         }
 
-        let predicate = NSPredicate(format: "\(#keyPath(Revision.postId)) = %@ && \(#keyPath(Revision.siteId)) = %@", postId, siteId)
+        let predicate = NSPredicate(
+            format: "\(#keyPath(Revision.postId)) = %@ && \(#keyPath(Revision.siteId)) = %@",
+            postId,
+            siteId
+        )
         let descriptor = NSSortDescriptor(key: #keyPath(Revision.postModifiedGmt), ascending: false)
         let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: Revision.entityName())
         fetchRequest.predicate = predicate
@@ -170,7 +188,7 @@ extension RevisionsTableViewController: WPTableViewHandlerDelegate {
     }
 
     func sectionNameKeyPath() -> String {
-        return #keyPath(Revision.revisionDateForSection)
+        #keyPath(Revision.revisionDateForSection)
     }
 
     func configureCell(_ cell: UITableViewCell, at indexPath: IndexPath) {
@@ -191,27 +209,33 @@ extension RevisionsTableViewController: WPTableViewHandlerDelegate {
     // MARK: Override delegate methodds
 
     override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        return Sizes.sectionHeaderHeight
+        Sizes.sectionHeaderHeight
     }
 
     override func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
-        return 0
+        0
     }
 
     override func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return Sizes.cellEstimatedRowHeight
+        Sizes.cellEstimatedRowHeight
     }
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         guard let sections = tableViewHandler.resultsController?.sections,
-              sections.indices.contains(section) else {
+            sections.indices.contains(section)
+        else {
             return nil
         }
         return sections[section].name
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: RevisionsTableViewCell.reuseIdentifier, for: indexPath) as? RevisionsTableViewCell else {
+        guard
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: RevisionsTableViewCell.reuseIdentifier,
+                for: indexPath
+            ) as? RevisionsTableViewCell
+        else {
             preconditionFailure("The cell should be of class \(String(describing: RevisionsTableViewCell.self))")
         }
 
@@ -225,7 +249,8 @@ extension RevisionsTableViewController: WPTableViewHandlerDelegate {
         let state = getRevisionState(at: indexPath)
 
         let revisionsStoryboard = UIStoryboard(name: "Revisions", bundle: .keystone)
-        guard let revisionsNC = revisionsStoryboard.instantiateInitialViewController() as? RevisionsNavigationController else {
+        guard let revisionsNC = revisionsStoryboard.instantiateInitialViewController() as? RevisionsNavigationController
+        else {
             return
         }
 
@@ -250,14 +275,18 @@ extension RevisionsTableViewController: RevisionsView {
         case (false, let count) where count == 0:
             // When the API call failed and there are no revisions saved yet
             //
-            configureAndDisplayNoResults(title: NoResultsText.errorTitle,
-                                         subtitle: NoResultsText.errorSubtitle,
-                                         buttonTitle: NoResultsText.reloadButtonTitle)
+            configureAndDisplayNoResults(
+                title: NoResultsText.errorTitle,
+                subtitle: NoResultsText.errorSubtitle,
+                buttonTitle: NoResultsText.reloadButtonTitle
+            )
         case (true, let count) where count == 0:
             // When the API call successed but there are no revisions loaded
             // This is an edge cas. It shouldn't happen since we open the revisions list only if the post revisions array is not empty.
-            configureAndDisplayNoResults(title: Strings.noResultsTitle,
-                                         subtitle: Strings.noResultsSubtitle)
+            configureAndDisplayNoResults(
+                title: Strings.noResultsTitle,
+                subtitle: Strings.noResultsSubtitle
+            )
         default:
             hideNoResults()
         }
@@ -286,23 +315,48 @@ private extension Date {
     }()
 
     func shortDateString() -> String {
-        return Date.shortDateFormatter.string(from: self)
+        Date.shortDateFormatter.string(from: self)
     }
 
     func shortTimeString() -> String {
-        return Date.shortTimeFormatter.string(from: self)
+        Date.shortTimeFormatter.string(from: self)
     }
 }
 
 struct NoResultsText {
-    static let reloadButtonTitle = NSLocalizedString("Try again", comment: "Re-load the history again. It appears if the loading call fails.")
-    static let errorTitle = NSLocalizedString("Oops", comment: "Title for the view when there's an error loading the history")
-    static let errorSubtitle = NSLocalizedString("There was an error loading the history", comment: "Text displayed when there is a failure loading the history.")
+    static let reloadButtonTitle = NSLocalizedString(
+        "Try again",
+        comment: "Re-load the history again. It appears if the loading call fails."
+    )
+    static let errorTitle = NSLocalizedString(
+        "Oops",
+        comment: "Title for the view when there's an error loading the history"
+    )
+    static let errorSubtitle = NSLocalizedString(
+        "There was an error loading the history",
+        comment: "Text displayed when there is a failure loading the history."
+    )
 }
 
 private enum Strings {
-    static let title = NSLocalizedString("revisions.title", value: "Revisions", comment: "Post revisions list screen title")
-    static let loading = NSLocalizedString("revisions.loadingTitle", value: "Loading…", comment: "Post revisions list screen / loading view title")
-    static let noResultsTitle = NSLocalizedString("revisions.emptyStateTitle", value: "No revisions yet", comment: "Displayed when a call is made to load the revisions but there's no result or an error.")
-    static let noResultsSubtitle = NSLocalizedString("revisions.emptyStateSubtitle", value: "When you make changes in the editor you'll be able to see the revision history here", comment: "Displayed when a call is made to load the history but there's no result or an error.")
+    static let title = NSLocalizedString(
+        "revisions.title",
+        value: "Revisions",
+        comment: "Post revisions list screen title"
+    )
+    static let loading = NSLocalizedString(
+        "revisions.loadingTitle",
+        value: "Loading…",
+        comment: "Post revisions list screen / loading view title"
+    )
+    static let noResultsTitle = NSLocalizedString(
+        "revisions.emptyStateTitle",
+        value: "No revisions yet",
+        comment: "Displayed when a call is made to load the revisions but there's no result or an error."
+    )
+    static let noResultsSubtitle = NSLocalizedString(
+        "revisions.emptyStateSubtitle",
+        value: "When you make changes in the editor you'll be able to see the revision history here",
+        comment: "Displayed when a call is made to load the history but there's no result or an error."
+    )
 }

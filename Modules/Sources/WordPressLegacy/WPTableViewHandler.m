@@ -17,8 +17,6 @@ static CGFloat const DefaultCellHeight = 44.0;
 @property (nonatomic, strong) NSIndexPath *indexPathSelectedBeforeUpdates;
 @property (nonatomic, strong) NSIndexPath *indexPathSelectedAfterUpdates;
 @property (nonatomic, strong) NSMutableArray *sectionHeaders;
-@property (nonatomic, strong) NSMutableDictionary *cachedRowHeights;
-@property (nonatomic, strong) NSMutableArray *rowsWithInvalidatedHeights;
 @property (nonatomic, readwrite) BOOL isScrolling;
 @property (nonatomic, strong) NSArray *fetchedResultsBeforeChange;
 @property (nonatomic, strong) NSArray *fetchedResultsIndexPathsBeforeChange;
@@ -41,8 +39,6 @@ static CGFloat const DefaultCellHeight = 44.0;
     self = [super init];
     if (self) {
         _sectionHeaders = [NSMutableArray array];
-        _cachedRowHeights = [NSMutableDictionary dictionary];
-        _rowsWithInvalidatedHeights = [NSMutableArray array];
         _updateRowAnimation = UITableViewRowAnimationFade;
         _insertRowAnimation = UITableViewRowAnimationFade;
         _deleteRowAnimation = UITableViewRowAnimationFade;
@@ -72,14 +68,8 @@ static CGFloat const DefaultCellHeight = 44.0;
 
 #pragma mark - Public Methods
 
-- (void)clearCachedRowHeights
-{
-    [self.cachedRowHeights removeAllObjects];
-}
-
 - (void)refreshTableView
 {
-    [self clearCachedRowHeights];
     // If we're not listening for content changes, perform a fetch to ensure content
     // is current.
     if (![self listensForContentChanges]) {
@@ -132,7 +122,6 @@ static CGFloat const DefaultCellHeight = 44.0;
         [self.delegate tableViewHandlerWillRefreshTableViewPreservingOffset:self];
     }
 
-    // Clear cached heights and reload the tableview
     [self refreshTableView];
 
     // Find the new indexPath of the first originally visible object.
@@ -210,79 +199,6 @@ static CGFloat const DefaultCellHeight = 44.0;
     }
 
     // Whew, take a breather.
-}
-
-
-#pragma mark - Private Methods
-
-- (void)cacheRowHeight:(CGFloat)height forIndexPath:(NSIndexPath *)indexPath
-{
-    [self.cachedRowHeights setObject:@(height) forKey:indexPath];
-}
-
-- (CGFloat)cachedRowHeightForIndexPath:(NSIndexPath *)indexPath
-{
-    return [[self.cachedRowHeights objectForKey:indexPath] floatValue];
-}
-
-- (void)refreshCachedRowHeightsForWidth:(CGFloat)width
-{
-    if (!self.cacheRowHeights || ![self.delegate respondsToSelector:@selector(tableView:heightForRowAtIndexPath:forWidth:)]) {
-        return;
-    }
-
-    NSMutableDictionary *cachedRowHeights = [NSMutableDictionary dictionary];
-    for (NSObject<NSFetchRequestResult> *obj in self.resultsController.fetchedObjects) {
-        NSIndexPath *indexPath = [self.resultsController indexPathForObject:obj];
-        if (!indexPath) {
-            continue;
-        }
-        CGFloat height = [self.delegate tableView:self.tableView heightForRowAtIndexPath:indexPath forWidth:width];
-        [cachedRowHeights setObject:@(height) forKey:indexPath];
-    }
-
-    self.cachedRowHeights = cachedRowHeights;
-}
-
-- (void)clearCachedRowHeightsBelowIndexPath:(NSIndexPath *)indexPath
-{
-    if (!self.cacheRowHeights) {
-        return;
-    }
-
-    NSMutableArray *invalidKeys = [NSMutableArray array];
-
-    for (NSIndexPath *key in [self.cachedRowHeights allKeys]) {
-        if ([key compare:indexPath] == NSOrderedDescending) {
-            [invalidKeys addObject:key];
-        }
-    }
-
-    [self.cachedRowHeights removeObjectForKey:indexPath];
-    [self.cachedRowHeights removeObjectsForKeys:invalidKeys];
-}
-
-- (void)clearCachedRowHeightAtIndexPath:(NSIndexPath *)indexPath
-{
-    if (!self.cacheRowHeights) {
-        return;
-    }
-    [self.cachedRowHeights removeObjectForKey:indexPath];
-}
-
-- (void)invalidateCachedRowHeightAtIndexPath:(NSIndexPath *)indexPath
-{
-    if (!self.cacheRowHeights) {
-        return;
-    }
-
-    NSNumber *height = [self.cachedRowHeights objectForKey:indexPath];
-    if (!height) {
-        return;
-    }
-
-    [self.rowsWithInvalidatedHeights addObject:indexPath];
-    [self clearCachedRowHeightAtIndexPath:indexPath];
 }
 
 - (void)resetResultsController
@@ -410,20 +326,6 @@ static CGFloat const DefaultCellHeight = 44.0;
 {
     CGFloat height = DefaultCellHeight;
 
-    if (self.cacheRowHeights) {
-        height = [self cachedRowHeightForIndexPath:indexPath];
-        if (height) {
-            return height;
-        }
-
-        if ([self.rowsWithInvalidatedHeights containsObject:indexPath]) {
-            // Recompute and return the real height.  It will end up in the cache automatically.
-            [self.rowsWithInvalidatedHeights removeObject:indexPath];
-            height = [self tableView:tableView heightForRowAtIndexPath:indexPath];
-            return height;
-        }
-    }
-
     if ([self.delegate respondsToSelector:@selector(tableView:estimatedHeightForRowAtIndexPath:)]) {
         height = [self.delegate tableView:tableView estimatedHeightForRowAtIndexPath:indexPath];
     }
@@ -435,18 +337,8 @@ static CGFloat const DefaultCellHeight = 44.0;
 {
     CGFloat height = DefaultCellHeight;
 
-    if (self.cacheRowHeights) {
-        height = [self cachedRowHeightForIndexPath:indexPath];
-        if (height) {
-            return height;
-        }
-    }
-
     if ([self.delegate respondsToSelector:@selector(tableView:heightForRowAtIndexPath:)]) {
         height = [self.delegate tableView:tableView heightForRowAtIndexPath:indexPath];
-        if (self.cacheRowHeights) {
-            [self cacheRowHeight:height forIndexPath:indexPath];
-        }
     }
     return height;
 }
@@ -719,13 +611,11 @@ static CGFloat const DefaultCellHeight = 44.0;
     switch(type) {
         case NSFetchedResultsChangeInsert:
         {
-            [self clearCachedRowHeightsBelowIndexPath:newIndexPath];
             [self.tableView insertRowsAtIndexPaths:@[newIndexPath] withRowAnimation:self.insertRowAnimation];
         }
             break;
         case NSFetchedResultsChangeDelete:
         {
-            [self clearCachedRowHeightsBelowIndexPath:indexPath];
             [self.tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:self.deleteRowAnimation];
             if ([self.indexPathSelectedBeforeUpdates isEqual:indexPath]) {
                 [self deletingSelectedRowAtIndexPath:indexPath];
@@ -739,19 +629,12 @@ static CGFloat const DefaultCellHeight = 44.0;
             && [self.delegate shouldCancelUpdateAnimation];
 
             if (!shouldCancelUpdateAnimation) {
-                [self invalidateCachedRowHeightAtIndexPath:indexPath];
                 [self.tableView reloadRowsAtIndexPaths:@[indexPath] withRowAnimation:self.updateRowAnimation];
             }
         }
             break;
         case NSFetchedResultsChangeMove:
         {
-            NSIndexPath *lowerIndexPath = indexPath;
-            if ([indexPath compare:newIndexPath] == NSOrderedDescending) {
-                lowerIndexPath = newIndexPath;
-            }
-            [self clearCachedRowHeightsBelowIndexPath:lowerIndexPath];
-
             [self.tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:self.moveRowAnimation];
             [self.tableView insertRowsAtIndexPaths:@[newIndexPath] withRowAnimation:self.moveRowAnimation];
             if ([self.indexPathSelectedBeforeUpdates isEqual:indexPath] && self.indexPathSelectedAfterUpdates == nil) {
