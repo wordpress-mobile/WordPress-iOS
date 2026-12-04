@@ -66,9 +66,9 @@ let package = Package(
         .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.21.0"),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
-            // `trunk-build` at wordpress-rs trunk b00a941, for the in-app feedback endpoint (#1836).
+            // `trunk-build` at wordpress-rs trunk f719b4c, for the in-app feedback endpoint (#1836).
             // TODO: Switch to the next release before merging.
-            revision: "16075b5aa2c13966a34d1fbe09a53d9ee42f3f9d"
+            revision: "3ae53f0c2f6ea91799df2216d9d5342bf71c3388"
         ),
         .package(
             url: "https://github.com/Automattic/color-studio",
