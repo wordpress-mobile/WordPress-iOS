@@ -36,6 +36,6 @@ struct HomeWidgetToday: Widget {
         .configurationDisplayName(LocalizableStrings.todayWidgetTitle)
         .description(LocalizableStrings.todayPreviewDescription)
         .supportedFamilies([.systemSmall, .systemMedium])
-        .contentMarginsDisabled() // Temporarily disable additional iOS17 margins for widgets for StandBy
+        .contentMarginsDisabled()
     }
 }

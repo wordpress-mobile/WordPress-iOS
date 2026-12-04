@@ -35,6 +35,6 @@ struct HomeWidgetAllTime: Widget {
         .configurationDisplayName(LocalizableStrings.allTimeWidgetTitle)
         .description(LocalizableStrings.allTimePreviewDescription)
         .supportedFamilies([.systemSmall, .systemMedium])
-        .contentMarginsDisabled() // Temporarily disable additional iOS17 margins for widgets
+        .contentMarginsDisabled()
     }
 }
