@@ -646,7 +646,6 @@ private extension NotificationsViewController {
 
     func setupTableHandler() {
         let handler = WPTableViewHandler(tableView: tableView)
-        handler.cacheRowHeights = false
         handler.delegate = self
         tableViewHandler = handler
     }

@@ -8,7 +8,6 @@ final class ReaderTableContent {
 
     func initializeContent(tableView: UITableView, delegate: WPTableViewHandlerDelegate) {
         let tableViewHandler = WPTableViewHandler(tableView: tableView)
-        tableViewHandler.cacheRowHeights = false
         tableViewHandler.updateRowAnimation = .none
         tableViewHandler.moveRowAnimation = .none
         tableViewHandler.insertRowAnimation = .none
@@ -39,28 +38,30 @@ final class ReaderTableContent {
         do {
             try tableViewHandler?.resultsController?.performFetch()
         } catch let error as NSError {
-            Loggers.app.error("Error fetching posts after updating the fetch request predicate: \(error.localizedDescription)")
+            Loggers.app.error(
+                "Error fetching posts after updating the fetch request predicate: \(error.localizedDescription)"
+            )
         }
     }
 
     var isNull: Bool {
-        return content == nil
+        content == nil
     }
 
     var content: [NSFetchRequestResult]? {
-        return tableViewHandler?.resultsController?.fetchedObjects
+        tableViewHandler?.resultsController?.fetchedObjects
     }
 
     var contentCount: Int {
-        return content?.count ?? 0
+        content?.count ?? 0
     }
 
     var isEmpty: Bool {
-        return contentCount == 0
+        contentCount == 0
     }
 
     var isScrolling: Bool {
-        return tableViewHandler?.isScrolling ?? false
+        tableViewHandler?.isScrolling ?? false
     }
 
     func refresh() {
@@ -72,10 +73,10 @@ final class ReaderTableContent {
     }
 
     func indexPath<T: NSFetchRequestResult>(forObject object: T) -> IndexPath? {
-        return tableViewHandler?.resultsController?.indexPath(forObject: object)
+        tableViewHandler?.resultsController?.indexPath(forObject: object)
     }
 
     func object<T: NSFetchRequestResult>(at indexPath: IndexPath) -> T? {
-        return tableViewHandler?.resultsController?.object(at: indexPath) as? T
+        tableViewHandler?.resultsController?.object(at: indexPath) as? T
     }
 }

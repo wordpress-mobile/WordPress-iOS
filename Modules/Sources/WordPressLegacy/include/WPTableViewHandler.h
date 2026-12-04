@@ -26,7 +26,6 @@
 #pragma mark - Configure rows for the table view.
 
 - (CGFloat)tableView:(nonnull UITableView *)tableView heightForRowAtIndexPath:(nonnull NSIndexPath *)indexPath;
-- (CGFloat)tableView:(nonnull UITableView *)tableView heightForRowAtIndexPath:(nonnull NSIndexPath *)indexPath forWidth:(CGFloat)width;
 - (CGFloat)tableView:(nonnull UITableView *)tableView estimatedHeightForRowAtIndexPath:(nonnull NSIndexPath *)indexPath;
 - (void)tableView:(nonnull UITableView *)tableView willDisplayCell:(nonnull UITableViewCell *)cell forRowAtIndexPath:(nonnull NSIndexPath *)indexPath;
 
@@ -98,7 +97,6 @@
 @property (nonatomic, strong, readonly, nonnull) UITableView *tableView;
 @property (nonatomic, strong, readonly, nullable) NSFetchedResultsController *resultsController;
 @property (nonatomic, weak, nullable) id<WPTableViewHandlerDelegate> delegate;
-@property (nonatomic) BOOL cacheRowHeights;
 @property (nonatomic, readonly) BOOL isScrolling;
 @property (nonatomic) UITableViewRowAnimation updateRowAnimation;
 @property (nonatomic) UITableViewRowAnimation insertRowAnimation;
@@ -109,13 +107,10 @@
 @property (nonatomic) BOOL disableAnimations;
 
 - (nonnull instancetype)initWithTableView:(nonnull UITableView *)tableView;
-- (void)clearCachedRowHeights;
-- (void)refreshCachedRowHeightsForWidth:(CGFloat)width;
-- (void)invalidateCachedRowHeightAtIndexPath:(nonnull NSIndexPath *)indexPath;
 - (void)resetResultsController;
 
 /**
- A convenience method for clearing cached row heights and reloading the table view.
+ Fetches current content if needed and reloads the table view.
  */
 - (void)refreshTableView;
 
