@@ -22,10 +22,12 @@ public struct StatsSummaryTimeIntervalData {
 
     public let summaryData: [StatsSummaryData]
 
-    public init(period: StatsPeriodUnit,
-                unit: StatsPeriodUnit?,
-                periodEndDate: Date,
-                summaryData: [StatsSummaryData]) {
+    public init(
+        period: StatsPeriodUnit,
+        unit: StatsPeriodUnit?,
+        periodEndDate: Date,
+        summaryData: [StatsSummaryData]
+    ) {
         self.period = period
         self.unit = unit
         self.periodEndDate = periodEndDate
@@ -42,12 +44,14 @@ public struct StatsSummaryData {
     public let likesCount: Int
     public let commentsCount: Int
 
-    public init(period: StatsPeriodUnit,
-                periodStartDate: Date,
-                viewsCount: Int,
-                visitorsCount: Int,
-                likesCount: Int,
-                commentsCount: Int) {
+    public init(
+        period: StatsPeriodUnit,
+        periodStartDate: Date,
+        viewsCount: Int,
+        visitorsCount: Int,
+        likesCount: Int,
+        commentsCount: Int
+    ) {
         self.period = period
         self.periodStartDate = periodStartDate
         self.viewsCount = viewsCount
@@ -59,13 +63,15 @@ public struct StatsSummaryData {
 
 extension StatsSummaryTimeIntervalData: StatsTimeIntervalData {
     public static var pathComponent: String {
-        return "stats/visits"
+        "stats/visits"
     }
 
     public static func queryProperties(with date: Date, period: StatsPeriodUnit, maxCount: Int) -> [String: String] {
-        return ["unit": period.stringValue,
-                "quantity": String(maxCount),
-                "stat_fields": "views,visitors,comments,likes"]
+        [
+            "unit": period.stringValue,
+            "quantity": String(maxCount),
+            "stat_fields": "views,visitors,comments,likes"
+        ]
     }
 
     public init?(date: Date, period: StatsPeriodUnit, jsonDictionary: [String: AnyObject]) {
@@ -76,8 +82,8 @@ extension StatsSummaryTimeIntervalData: StatsTimeIntervalData {
         guard
             let fieldsArray = jsonDictionary["fields"] as? [String],
             let data = jsonDictionary["data"] as? [[Any]]
-            else {
-                return nil
+        else {
+            return nil
         }
 
         // The shape of data for this response is somewhat unconventional.
@@ -96,77 +102,52 @@ extension StatsSummaryTimeIntervalData: StatsTimeIntervalData {
             let visitorsIndex = fieldsArray.firstIndex(of: "visitors"),
             let commentsIndex = fieldsArray.firstIndex(of: "comments"),
             let likesIndex = fieldsArray.firstIndex(of: "likes")
-            else {
-                return nil
+        else {
+            return nil
         }
 
         self.period = period
         self.unit = unit
         self.periodEndDate = date
-        self.summaryData = data.compactMap { StatsSummaryData(dataArray: $0,
-                                                              period: unit ?? period,
-                                                              periodIndex: periodIndex,
-                                                              viewsIndex: viewsIndex,
-                                                              visitorsIndex: visitorsIndex,
-                                                              likesIndex: likesIndex,
-                                                              commentsIndex: commentsIndex) }
+        self.summaryData = data.compactMap {
+            StatsSummaryData(
+                dataArray: $0,
+                period: unit ?? period,
+                periodIndex: periodIndex,
+                viewsIndex: viewsIndex,
+                visitorsIndex: visitorsIndex,
+                likesIndex: likesIndex,
+                commentsIndex: commentsIndex
+            )
+        }
     }
 }
 
 private extension StatsSummaryData {
-    init?(dataArray: [Any],
-          period: StatsPeriodUnit,
-          periodIndex: Int,
-          viewsIndex: Int?,
-          visitorsIndex: Int?,
-          likesIndex: Int?,
-          commentsIndex: Int?) {
+    init?(
+        dataArray: [Any],
+        period: StatsPeriodUnit,
+        periodIndex: Int,
+        viewsIndex: Int,
+        visitorsIndex: Int,
+        likesIndex: Int,
+        commentsIndex: Int
+    ) {
 
         guard
             let periodString = dataArray[periodIndex] as? String,
-            let periodStart = type(of: self).parsedDate(from: periodString, for: period) else {
-                return nil
+            let periodStart = type(of: self).parsedDate(from: periodString, for: period)
+        else {
+            return nil
         }
 
-        let viewsCount: Int
-        let visitorsCount: Int
-        let likesCount: Int
-        let commentsCount: Int
-
-        if let viewsIndex {
-            guard let count = dataArray[viewsIndex] as? Int else {
-                return nil
-            }
-            viewsCount = count
-        } else {
-            viewsCount = 0
-        }
-
-        if let visitorsIndex {
-            guard let count = dataArray[visitorsIndex] as? Int else {
-                return nil
-            }
-            visitorsCount = count
-        } else {
-            visitorsCount = 0
-        }
-
-        if let likesIndex {
-            guard let count = dataArray[likesIndex] as? Int else {
-                return nil
-            }
-            likesCount = count
-        } else {
-            likesCount = 0
-        }
-
-        if let commentsIndex {
-            guard let count = dataArray[commentsIndex] as? Int else {
-                return nil
-            }
-            commentsCount = count
-        } else {
-            commentsCount = 0
+        guard
+            let viewsCount = dataArray[viewsIndex] as? Int,
+            let visitorsCount = dataArray[visitorsIndex] as? Int,
+            let likesCount = dataArray[likesIndex] as? Int,
+            let commentsCount = dataArray[commentsIndex] as? Int
+        else {
+            return nil
         }
 
         self.period = period
@@ -211,67 +192,5 @@ private extension StatsSummaryData {
         df.locale = Locale(identifier: "en_US_POS")
         df.dateFormat = "yyyy'W'MM'W'dd"
         return df
-    }
-}
-
-/// So this is very awkward and neccessiated by our API. Turns out, calculating likes
-/// for long periods of times (months/years) on large sites takes _ages_ (up to a minute sometimes).
-/// Thankfully, calculating views/visitors/comments takes a much shorter time. (~2s, which is still suuuuuper long, but acceptable.)
-/// We don't want to wait a whole minute to display the rest of the data, so we fetch the likes separately.
-public struct StatsLikesSummaryTimeIntervalData {
-
-    public let period: StatsPeriodUnit
-    public let periodEndDate: Date
-
-    public let summaryData: [StatsSummaryData]
-
-    public init(period: StatsPeriodUnit,
-                periodEndDate: Date,
-                summaryData: [StatsSummaryData]) {
-        self.period = period
-        self.periodEndDate = periodEndDate
-        self.summaryData = summaryData
-    }
-}
-
-extension StatsLikesSummaryTimeIntervalData: StatsTimeIntervalData {
-
-    public static var pathComponent: String {
-        return "stats/visits"
-    }
-
-    public static func queryProperties(with date: Date, period: StatsPeriodUnit, maxCount: Int) -> [String: String] {
-        return ["unit": period.stringValue,
-                "quantity": String(maxCount),
-                "stat_fields": "likes"]
-    }
-
-    public init?(date: Date, period: StatsPeriodUnit, jsonDictionary: [String: AnyObject]) {
-        self.init(date: date, period: period, unit: nil, jsonDictionary: jsonDictionary)
-    }
-
-    public init?(date: Date, period: StatsPeriodUnit, unit: StatsPeriodUnit?, jsonDictionary: [String: AnyObject]) {
-        guard
-            let fieldsArray = jsonDictionary["fields"] as? [String],
-            let data = jsonDictionary["data"] as? [[Any]]
-            else {
-                return nil
-        }
-
-        guard
-            let periodIndex = fieldsArray.firstIndex(of: "period"),
-            let likesIndex = fieldsArray.firstIndex(of: "likes") else {
-                return nil
-        }
-
-        self.period = period
-        self.periodEndDate = date
-        self.summaryData = data.compactMap { StatsSummaryData(dataArray: $0,
-                                                              period: unit ?? period,
-                                                              periodIndex: periodIndex,
-                                                              viewsIndex: nil,
-                                                              visitorsIndex: nil,
-                                                              likesIndex: likesIndex,
-                                                              commentsIndex: nil) }
     }
 }
