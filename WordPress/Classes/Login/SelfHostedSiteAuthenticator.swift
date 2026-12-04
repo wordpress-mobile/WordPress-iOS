@@ -835,11 +835,11 @@ private enum Strings {
         let format = NSLocalizedString(
             "addSite.selfHosted.insecureConnectionAlert.message",
             value:
-                "%@ uses HTTP, which is not encrypted. Your username, password, and site data could be seen by others on the network. Do you want to continue?",
+                "%1$@ uses HTTP, which is not encrypted. Your username, password, and site data could be seen by others on the network. Do you want to continue?",
             comment:
-                "Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. The first argument is the site's host name."
+                "Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name."
         )
-        return String(format: format, host)
+        return String.localizedStringWithFormat(format, host)
     }
 
     static let insecureConnectionContinue = NSLocalizedString(
