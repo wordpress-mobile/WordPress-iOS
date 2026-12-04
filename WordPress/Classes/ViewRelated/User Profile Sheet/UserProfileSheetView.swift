@@ -18,6 +18,11 @@ struct UserProfileSheetView: View {
 
     let onSiteTapped: () -> Void
 
+    /// The height the profile needs, for the popover on iPad to size itself to. Reported
+    /// from the content rather than measured from the scroll view, which takes whatever
+    /// height it is offered and so cannot answer how tall the profile is.
+    var onContentHeightChange: (CGFloat) -> Void = { _ in }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -29,6 +34,11 @@ struct UserProfileSheetView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             // For the grabber, and for the extra inset in the popover on iPad.
             .padding(.top, Constants.topInset)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.size.height
+            } action: { height in
+                onContentHeightChange(height)
+            }
         }
         // Scrolls only when the profile is taller than the sheet, which the medium detent
         // on iPhone can be at the largest text sizes or with a long bio. The popover on

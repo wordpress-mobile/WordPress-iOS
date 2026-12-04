@@ -46,10 +46,12 @@ class UserProfileSheetViewController: UIHostingController<UserProfileSheetView> 
 
         rootView = UserProfileSheetView(
             user: user,
-            subscriptionViewModel: subscriptionViewModel
-        ) { [weak self] in
-            self?.showSite()
-        }
+            subscriptionViewModel: subscriptionViewModel,
+            onSiteTapped: { [weak self] in self?.showSite() },
+            onContentHeightChange: { [weak self] height in
+                self?.updatePreferredContentSize(forContentHeight: height)
+            }
+        )
     }
 
     @MainActor required dynamic init?(coder aDecoder: NSCoder) {
@@ -64,17 +66,17 @@ class UserProfileSheetViewController: UIHostingController<UserProfileSheetView> 
         view.backgroundColor = .systemBackground
     }
 
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-
-        // Sizes the popover on iPad to the profile. Only set on a change, because setting
-        // it lays out again.
-        let size = sizeThatFits(
-            in: CGSize(
-                width: view.bounds.width,
-                height: UIView.layoutFittingCompressedSize.height
-            )
-        )
+    /// Sizes the popover on iPad to the profile, from the height the content reports.
+    ///
+    /// Asking the hosting controller for a fitting size instead would answer the scroll
+    /// view, which takes whatever height it is offered: a compressed proposal collapses
+    /// the popover to an empty strip, and an unbounded one makes it the height of the
+    /// screen. Only set on a change, because setting it lays out again.
+    private func updatePreferredContentSize(forContentHeight height: CGFloat) {
+        guard height > 0 else {
+            return
+        }
+        let size = CGSize(width: view.bounds.width, height: height)
         if preferredContentSize != size {
             preferredContentSize = size
         }
