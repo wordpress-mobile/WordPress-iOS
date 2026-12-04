@@ -2,7 +2,6 @@ import SwiftUI
 import WordPressShared
 import Photos
 import PhotosUI
-import SupportProvidersSDK
 import UniformTypeIdentifiers
 import QuickLook
 import QuickLookThumbnailing
@@ -10,8 +9,8 @@ import AVFoundation
 import WordPressData
 import WordPressUI
 
-struct ZendeskAttachmentsSection: View {
-    @ObservedObject var viewModel: ZendeskAttachmentsSectionViewModel
+struct FeedbackAttachmentsSection: View {
+    @ObservedObject var viewModel: FeedbackAttachmentsSectionViewModel
 
     @State private var selection: [PhotosPickerItem] = []
     @State private var previewURL: URL?
@@ -35,11 +34,12 @@ struct ZendeskAttachmentsSection: View {
             HStack(spacing: 8) {
                 ForEach(viewModel.attachments, content: makeView)
             }
-        }.scrollClipDisabled()
+        }
+        .scrollClipDisabled()
     }
 
-    private func makeView(for attachment: ZendeskAttachmentViewModel) -> some View {
-        ZendeskAttachmentView(viewModel: attachment) {
+    private func makeView(for attachment: FeedbackAttachmentViewModel) -> some View {
+        FeedbackAttachmentView(viewModel: attachment) {
             Section {
                 Button(role: .destructive, action: { removeAttachment(attachment) }) {
                     Label(Strings.removeAttachment, systemImage: "trash")
@@ -52,9 +52,10 @@ struct ZendeskAttachmentsSection: View {
         }
     }
 
-    private func removeAttachment(_ attachment: ZendeskAttachmentViewModel) {
-        if  let item = attachment.id as? PhotosPickerItem,
-            let index = selection.firstIndex(of: item) {
+    private func removeAttachment(_ attachment: FeedbackAttachmentViewModel) {
+        if let item = attachment.id as? PhotosPickerItem,
+            let index = selection.firstIndex(of: item)
+        {
             selection.remove(at: index)
         }
     }
@@ -72,13 +73,13 @@ struct ZendeskAttachmentsSection: View {
 }
 
 @MainActor
-final class ZendeskAttachmentsSectionViewModel: ObservableObject {
-    @Published private(set) var attachments: [ZendeskAttachmentViewModel] = []
+final class FeedbackAttachmentsSectionViewModel: ObservableObject {
+    @Published private(set) var attachments: [FeedbackAttachmentViewModel] = []
 
     func process(selection: [PhotosPickerItem]) {
         var previous = Dictionary(uniqueKeysWithValues: attachments.map { ($0.id, $0) })
         self.attachments = selection.map {
-            previous.removeValue(forKey: $0) ?? ZendeskAttachmentViewModel(item: $0)
+            previous.removeValue(forKey: $0) ?? FeedbackAttachmentViewModel(item: $0)
         }
         previous.values.forEach { $0.cancel() } // Cancel remaining
     }
@@ -88,8 +89,8 @@ final class ZendeskAttachmentsSectionViewModel: ObservableObject {
     }
 }
 
-private struct ZendeskAttachmentView<Actions: View>: View {
-    @ObservedObject var viewModel: ZendeskAttachmentViewModel
+private struct FeedbackAttachmentView<Actions: View>: View {
+    @ObservedObject var viewModel: FeedbackAttachmentViewModel
     @ViewBuilder var actions: () -> Actions
 
     var body: some View {
@@ -110,7 +111,7 @@ private struct ZendeskAttachmentView<Actions: View>: View {
                 .aspectRatio(contentMode: .fill)
 
             switch viewModel.status {
-            case .uploading:
+            case .preparing:
                 Rectangle()
                     .foregroundStyle(Color(uiColor: .systemBackground).opacity(0.75))
                 ProgressView()
@@ -120,7 +121,7 @@ private struct ZendeskAttachmentView<Actions: View>: View {
                 Image(systemName: "exclamationmark.circle.fill")
                     .foregroundStyle(.white, .red)
                     .font(.system(size: 22))
-            case .uploaded:
+            case .ready:
                 if let duration = viewModel.export?.duration, duration > 0 {
                     Image(systemName: "play.circle.fill")
                         .font(.system(size: 20))
@@ -134,26 +135,25 @@ private struct ZendeskAttachmentView<Actions: View>: View {
     }
 }
 
-final class ZendeskAttachmentViewModel: ObservableObject, Identifiable {
+final class FeedbackAttachmentViewModel: ObservableObject, Identifiable {
     let id: AnyHashable
 
     @Published private(set) var thumbnail: Image?
     @Published private(set) var export: MediaExport?
-    @Published private(set) var status: Status = .uploading
+    @Published private(set) var status: Status = .preparing
 
     private var task: Task<Void, Never>?
 
-    var isUploaded: Bool { response != nil }
-
-    var response: ZDKUploadResponse? {
-        guard case .uploaded(let response) = status else { return nil }
-        return response
+    /// The exported file to send, once it's ready.
+    var fileURL: URL? {
+        guard case .ready = status else { return nil }
+        return export?.url
     }
 
     enum Status {
-        case uploading
+        case preparing
         case failed(Error)
-        case uploaded(ZDKUploadResponse)
+        case ready
     }
 
     private let directory = MediaDirectory.temporary(id: UUID())
@@ -175,7 +175,7 @@ final class ZendeskAttachmentViewModel: ObservableObject, Identifiable {
     }
 
     @MainActor private func process(item: PhotosPickerItem) async {
-        status = .uploading
+        status = .preparing
         do {
             let export = try await export(item)
             self.export = export
@@ -188,7 +188,7 @@ final class ZendeskAttachmentViewModel: ObservableObject, Identifiable {
             guard (export.fileSize ?? 0) < Constants.attachmentSizeLimit else {
                 throw SubmitFeedbackAttachmentError.attachmentTooLarge
             }
-            status = .uploaded(try await upload(export))
+            status = .ready
         } catch {
             status = .failed(error)
         }
@@ -208,15 +208,14 @@ final class ZendeskAttachmentViewModel: ObservableObject, Identifiable {
     }
 
     private func makeThumbnail(for export: MediaExport, thumbnailSize: CGSize) async throws -> Image {
-        let thumbnailRequest = QLThumbnailGenerator.Request(fileAt: export.url, size: thumbnailSize, scale: 1, representationTypes: .all)
+        let thumbnailRequest = QLThumbnailGenerator.Request(
+            fileAt: export.url,
+            size: thumbnailSize,
+            scale: 1,
+            representationTypes: .all
+        )
         let preview = try await QLThumbnailGenerator().generateBestRepresentation(for: thumbnailRequest)
         return Image(uiImage: preview.uiImage)
-    }
-
-    private func upload(_ export: MediaExport) async throws -> ZDKUploadResponse {
-        let contentType = UTType(filenameExtension: export.url.pathExtension) ?? .data
-        let data = try Data(contentsOf: export.url)
-        return try await ZendeskUtils.sharedInstance.uploadAttachment(data, contentType: contentType.preferredMIMEType ?? "image/jpeg")
     }
 }
 
@@ -227,9 +226,18 @@ private enum SubmitFeedbackAttachmentError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidAttachment:
-            return NSLocalizedString("zendeskAttachmentsSection.unsupportedAttachmentErrorMessage", value: "Unsupported attachment", comment: "Managing Zendesk attachments")
+            return NSLocalizedString(
+                "zendeskAttachmentsSection.unsupportedAttachmentErrorMessage",
+                value: "Unsupported attachment",
+                comment: "Attachments on the in-app feedback screen"
+            )
         case .attachmentTooLarge:
-            let format = NSLocalizedString("zendeskAttachmentsSection.unsupportedAttachmentErrorMessage", value: "The attachment is too large. The maximum allowed size is %@.", comment: "Managing Zendesk attachments")
+            let format = NSLocalizedString(
+                "feedbackAttachmentsSection.attachmentTooLargeErrorMessage",
+                value: "The attachment is too large. The maximum allowed size is %@.",
+                comment:
+                    "Error shown for an attachment on the in-app feedback screen. %@ is the maximum file size, such as 20 MB."
+            )
             return String(format: format, ByteCountFormatter().string(fromByteCount: Constants.attachmentSizeLimit))
         }
     }
@@ -238,7 +246,7 @@ private enum SubmitFeedbackAttachmentError: Error, LocalizedError {
 private enum Constants {
     static let thumbnailMaxWidth: CGFloat = 120
 
-    static let attachmentSizeLimit: Int64 = 32_000_000
+    static let attachmentSizeLimit: Int64 = 20 * 1024 * 1024
 
     static let imageExportOptions: MediaImageExporter.Options = {
         var options = MediaImageExporter.Options()
@@ -258,7 +266,19 @@ private enum Constants {
 }
 
 private enum Strings {
-    static let addAttachment = NSLocalizedString("zendeskAttachmentsSection.addAttachment", value: "Add Attachments", comment: "Managing Zendesk attachments")
-    static let removeAttachment = NSLocalizedString("zendeskAttachmentsSection.removeAttachment", value: "Remove Attachment", comment: "Managing Zendesk attachments")
-    static let unsupportedAttachmentErrorMessage = NSLocalizedString("zendeskAttachmentsSection.unsupportedAttachmentErrorMessage", value: "Unsupported attachment", comment: "Managing Zendesk attachments")
+    static let addAttachment = NSLocalizedString(
+        "zendeskAttachmentsSection.addAttachment",
+        value: "Add Attachments",
+        comment: "Attachments on the in-app feedback screen"
+    )
+    static let removeAttachment = NSLocalizedString(
+        "zendeskAttachmentsSection.removeAttachment",
+        value: "Remove Attachment",
+        comment: "Attachments on the in-app feedback screen"
+    )
+    static let unsupportedAttachmentErrorMessage = NSLocalizedString(
+        "zendeskAttachmentsSection.unsupportedAttachmentErrorMessage",
+        value: "Unsupported attachment",
+        comment: "Attachments on the in-app feedback screen"
+    )
 }

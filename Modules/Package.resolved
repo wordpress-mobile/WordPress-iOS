@@ -1,5 +1,5 @@
 {
-  "originHash" : "db3030aeba1cc034450c3a6d3aa05089b6650dfbd84f8ecdb5ce3e4293e22288",
+  "originHash" : "b9b4b2e794ffeb67e2b6d20a2d61f7615b7611cb57c8d046c313422163d9c652",
   "pins" : [
     {
       "identity" : "automattic-tracks-ios",
@@ -318,8 +318,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/automattic/wordpress-rs",
       "state" : {
-        "revision" : "9bce9f96372db4b6b0c8e7b2ef4713026cfe2fb5",
-        "version" : "0.11.1"
+        "revision" : "16075b5aa2c13966a34d1fbe09a53d9ee42f3f9d"
       }
     },
     {
