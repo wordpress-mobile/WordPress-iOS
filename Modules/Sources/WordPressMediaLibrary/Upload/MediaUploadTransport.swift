@@ -10,17 +10,34 @@ protocol MediaUploadTransport: Sendable {
     ) async throws -> MediaWithEditContext
 }
 
-struct DefaultMediaUploadTransport: MediaUploadTransport {
-    let client: WordPressClient
+/// Thrown by an upload client provider when it can't produce a client for
+/// the site, for example because the site was removed or its credentials
+/// are missing.
+public enum MediaUploadClientError: LocalizedError, Equatable {
+    case siteUnavailable
 
-    init(client: WordPressClient) {
-        self.client = client
+    public var errorDescription: String? {
+        switch self {
+        case .siteUnavailable: return Strings.uploadErrorSiteUnavailable
+        }
+    }
+}
+
+struct DefaultMediaUploadTransport: MediaUploadTransport {
+    /// Called at the start of every upload. A site's client changes when its
+    /// credentials or transport change, so a client captured when the
+    /// uploader was created can go stale.
+    let clientProvider: @Sendable () async throws -> WordPressClient
+
+    init(clientProvider: @escaping @Sendable () async throws -> WordPressClient) {
+        self.clientProvider = clientProvider
     }
 
     func upload(
         params: MediaCreateParams,
         fulfilling progress: Progress
     ) async throws -> MediaWithEditContext {
+        let client = try await clientProvider()
         let service = try await client.service
         return try await service.uploadMedia(params: params, fulfilling: progress)
     }

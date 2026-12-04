@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-08-19 13:59:22+0000 */
+/* Translation-Revision-Date: 2026-11-11 13:56:07+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: sv_SE */
@@ -996,8 +996,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1371,9 +1369,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Blocket kopierat";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Kopiera länk till kommentaren";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Kopiera URL från urklipp, %s";
 
@@ -1452,6 +1447,9 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "Det gick inte att ansluta. Din webbserver blockerar POST-transaktioner, vilket appen behöver för att kommunicera med webbplatsen. Kontakta ditt webbhotell för att lösa problemet.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "Det gick inte att upprätta en säker anslutning till webbplatsens XML-RPC-ändpunkt.";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "Det gick inte att ladda data. Uppdatera igen senare.";
 
@@ -1497,7 +1495,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Skapa sida";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Skapa webbplats";
 
@@ -1722,8 +1719,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "Domänägare är tvungna att dela sin kontaktinformation i en publik databas över alla domäner. Med hjälp av integritetsskyddet kan vi publicera vår egen information i stället för din och sedan vidarebefordra eventuella meddelanden till dig.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2515,9 +2511,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "Jag är så inspirerad av fotografen Cameron Karstens arbete. Jag kommer att prova dessa tekniker nästa gång";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Jag behöver hjälp med";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP-adress";
 
@@ -2894,12 +2887,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Berätta för mig när det är klart!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Meddela oss din webbplatsadress (URL) och berätta så mycket du kan om problemet, så kommer vi att kontakta dig snart.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Låt oss ordna detta";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Livsstil";
 
@@ -3086,9 +3073,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Hantera insikter";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Hantera webbplats";
 
 /* No comment provided by engineer. */
 "Manual" = "Manuell";
@@ -3298,9 +3282,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "Min webbplats";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "Mina WordPress-webbplatser";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "Mina tio favoritcaféer";
@@ -3601,8 +3582,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "Aviseringen kommer att innehålla ett ord eller en kort fras för inspiration";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4187,8 +4167,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Läs det länkade inlägget";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Läsare";
 
@@ -4769,12 +4748,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Visar inlägget";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Genvägsförslageni för Siri har rensats";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Renda genvägsförslag för Siri";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Webbplats";
 
@@ -5171,17 +5144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Tryck för att visa din webbplats";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Tryck för att besöka webbplatsen för Gravatar i en extern webbläsare";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Taxonomier";
 
 /* Technology site intent topic */
 "Technology" = "Teknologi";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Berätta för oss vilken typ av webbplats du vill göra";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Villkor";
@@ -5257,9 +5224,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "Bilden kunde inte läggas till i mediabiblioteket.";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "De typer av webbplatser som kan skapas";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Det språk på vilket denna webbplats i första hand är skrivet.";
@@ -5425,9 +5389,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Filen är för stor för att laddas upp till din webbplats, eller så saknas stöd för detta mediaformat.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "Det hjälper oss att ge dig olika rekommendationer. Men du är aldrig fastlåst. Alla webbplatser utvecklas!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Denna information hjälper oss att förbättra våra produkter, se till att marknadsföringen till dig är mer relevant, anpassa din upplevelse av WordPress.com och annat som finns beskrivet i vår integritetspolicy.";
@@ -5845,9 +5806,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Uppdaterar";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Om du uppdaterar din profilbild, ditt namn och din information här uppdateras de samtidigt på alla webbplatser som använder Gravatarprofiler.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Uppgradera ditt paket för att ladda upp ljud";
 
@@ -5898,6 +5856,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "Använd temastilar";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "Använd tredjepartsblock (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6168,9 +6129,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Vad vill du göra med denna fil: ladda upp den till webbplatsen och länka till filen i ditt inlägg eller lägga till filens innehåll direkt i inlägget?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Vad är Gravatar?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Vad är ett block?";
 
@@ -6213,38 +6171,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "App-inställningar för WordPress";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "WordPress-appar – appar för alla skärmtyper";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "WordPress-blogg";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "WordPress-hjälp";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "WordPress mediabibliotek";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "Inställningar för WordPress-aviseringar";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "WordPress-aviseringar";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "WordPress-tillägg";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "WordPress-profil";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "WordPress-läsare";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "Uppgifter om WordPress-webbplatsen";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "WordPress-teman";
@@ -6454,9 +6391,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "Dina webbplatser";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "Din WordPress.com-profil drivs med Gravatar.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "Din WordPress.com-webbplats stöder användning av Accelerated Mobile Pages, ett initiativ som leds av Google och som kraftigt snabbar upp sidladdningstider på mobila enheter.";
 
@@ -6510,9 +6444,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Inloggningsuppgifterna till din webbplats används enbart för att installera Jetpack och de kommer inte att sparas.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Din veckosammanfattning är klar, tryck här för mer information!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Du följer denna konversation. Du kommer att få ett e-postmeddelande och en avisering varje gång en ny kommentar publiceras.";
@@ -6734,8 +6665,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Det gick inte att hitta den aktuella webbplatsens URL";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Denna webbplats stöder inte applikationslösenord.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "WordPress.com-webbplatser hanteras via ditt WordPress.com-konto, så applikationslösenord är inte tillgängliga.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Du måste logga in med användare ”%@”";
@@ -6999,12 +6930,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Spara utkast";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Lägg till fler skärmdumpar";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Lägg till skärmdumpar";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Applikationsloggar";
 
@@ -7013,12 +6938,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Applikationsloggar";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Bilaga %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Gräns för bilagor: %1$@ \/ %2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Hej %1$@!";
@@ -7053,23 +6972,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Slutförd";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Är du säker på att du vill avbryta detta meddelande? Du kommer att förlora alla data du har angett";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "Bekräfta avslut";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Är du säker på att du vill ta bort alla loggar?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "Kontaktinformation";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Fortsätt skriva";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Slut på konversation. Inga ytterligare svar är möjliga.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Konversationer";
@@ -7083,20 +6987,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Diagnostik";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Ignorera ändringarna";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Vi skickar ett e-postmeddelande till den här adressen.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Fel vid inläsning av loggar";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Fel vid inläsning av supportkonversationer";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Fel";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Exportera som fil";
@@ -7116,20 +7008,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "Omfattande loggar";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Jag förstår";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Jag behöver hjälp med";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Inkludera applikationsloggar";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Probleminformation";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Senaste uppdatering %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Läser in meddelanden";
@@ -7137,14 +7017,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Läser in robotkonversationer";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Laddar in konversationer";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Läser in diskanvändning";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Laddar in bild";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Läser in senaste innehåll";
@@ -7155,29 +7029,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Laddar in loggar …";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Laddar in meddelanden";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Laddar in videoklipp";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "Loggfiler efter skapandedatum";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Följande loggfiler kommer att laddas upp:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "Upp till sju dagar med loggar sparas.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Meddelande";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Meddelande skickat";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d meddelanden";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Ny robotchatt";
@@ -7194,35 +7053,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Inga loggar hittades";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Öppna ett supportärende";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(Valfritt)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Svara";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Spara som en fil för att dela eller lagra";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Skärmdumpar";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Att lägga till skärmbilder kan hjälpa oss att förstå och lösa ditt problem snabbare.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Skicka";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Skicka loggar direkt till supportteamet";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Skickar";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Skickar meddelande";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Dela";
@@ -7233,47 +7068,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Delar med support!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Webbplatsadress";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Starta en ny konversation med hjälp av knappen ovan";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Ämne";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Kort sammanfattning av ditt problem";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Skicka supportförfrågan";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Supportkonversationer";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Förfrågan skickad!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "Din supportförfrågan har skickats. Vi kommer att svara via e-post så snart vi kan.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Tänker …";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Kontakta support";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Försök igen";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Kan inte ta bort loggar";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Det gick inte att visa konversationen";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Det gick inte att spela upp videoklippet";
@@ -7287,11 +7092,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Det gick inte att läsa in meddelandena";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Kan inte skicka meddelande";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "Lägg till mer information";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Visa";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "Laddar bilaga…";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "%1$d%% matchning";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "Öppna länk: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "Relaterat:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "Denna konversation är stängd. Du kan inte längre svara i den.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "Senast uppdaterad %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "Laddar konversation…";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "Skriv ett meddelande...";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "Skicka";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "Överförd till mänsklig support";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "AI-assistenten skriver";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "Starta en konversation med vårt supportteam för att få hjälp med dina frågor.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "Inga konversationer än";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "Laddar konversationer...";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "Få hjälp";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "Något blev fel. Försök igen senare.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "Något gick fel";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "Just nu";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "Applikationsloggarna är inte tillgängliga just nu.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "Ny konversation";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "Logga in på WordPress.com för att få hjälp av vårt supportteam.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "Kontrollera din internetanslutning och försök igen.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "Inget nätverk tillgängligt";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "Svara";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "Bilagor";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "Lägg till skärmdumpar, videoklipp eller dokument som visar problemet.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "Det gick inte att bifoga filen";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "Bläddra genom filer";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "Fotobibliotek";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "Maximal storlek nådd. Endast %1$d av %2$d filer kommer att skickas";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "Ta bort %1$@";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "Denna fil är för stor för att skicka.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "Dessa filer är för stora för att skicka.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "Avbryt";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "Fortsätt skriva";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "Kassera";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "Ditt meddelande och dess bilagor kommer att försvinna.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "Kassera detta svar?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "Ditt svar skickades inte";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "Försök igen";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "Meddelande";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "OK";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "Valfritt";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "Skicka";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "Skickar...";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "Ditt svar har skickats. Kolla din e-post för uppdateringar.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "Starta konversation";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "AI-assistent";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "Stängd";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "Pågående";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "Löst";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "Okänt";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "Försök igen";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "Arbetar";
@@ -7314,6 +7275,48 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Svar till %1$@";
 
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "Skickar svar";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "Avbryt";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "Ta bort utkast";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "Fortsätt redigera";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "Spara utkast";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "Skicka";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "Att skicka kommer också att godkänna denna kommentar.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "Kommentarer är nu stängda för det här inlägget.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "Kunde inte skicka svar.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "Detta svar har redan publicerats.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "Svar skickat för granskning.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "Svar skickat.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "Lämna ett svar...";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "Svara";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "Ta bort utkast";
 
@@ -7322,6 +7325,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "Spara utkast";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "Kommentar väntar på granskning";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "Misslyckades att skicka kommentar";
@@ -7340,6 +7346,81 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation bar button title */
 "commentCreate.send" = "Skicka";
+
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "Godkänn";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "Ta bort permanent";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "Mer";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "Flytta till Inväntar granskning";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "Svara";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "Återställ";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "Skräppost";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "Papperskorg";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "Detta kan inte ångras.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "Ta bort den här kommentaren permanent?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "Flytta till papperskorgen";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "Flytta denna kommentar till papperskorgen?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "Denna kommentar har svar. Släng den ändå?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "Kunde inte ladda denna kommentar";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "den %@";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "Datum";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "E-post";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "IP-adress";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "Webbplats";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "Åtgärden kunde inte slutföras. Försök igen.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "Som svar till %@";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "Godkänd";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "Inväntar granskning";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "Skräppost";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "Borttagen";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Kasta ändringar";
@@ -7364,6 +7445,51 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "Det gick inte att ångra godkännande av kommentaren";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "Inga kommentarer än";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "Inga godkända kommentarer";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "Inga väntande kommentarer";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "Inga skräppostkommentarer";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "Inga kastade kommentarer";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "Försök igen";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "Kunde inte ladda kommentarer";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "Anonym";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@ på %2$@";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "Kommentarer";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "Alla";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "Godkänd";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "Inväntar granskning";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "Skräppost";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "Papperskorg";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Användarnamnet eller lösenordet som är lagrat i appen kan vara inaktuellt. Ange ditt lösenord i inställningarna och försök igen.";
@@ -7479,6 +7605,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "Klistrat";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "Borttaget";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "Denna åtgärd kan inte ångras.";
 
@@ -7532,18 +7661,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "BETA";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Inga anpassade inläggstyper";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Fäst";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Mer";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Lossa";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Skapa din egen anpassade adminpanel och välj vilka rapporter du vill se. Fokusera på den data du bryr dig mest om.";
@@ -7692,6 +7809,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Lägg till en anpassad CSS-URL här som ska hämtas i läsaren. Om du kör Calypso lokalt kan länken se ut ungefär så här: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "Återställning av prompt för läsarintressen";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Nuvarande värde";
 
@@ -7710,6 +7830,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "Fjärrkonfiguration";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "Prompt för att återställa läsarintressen";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Återställ data";
@@ -7731,6 +7854,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "Visa alla tips";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "Visa skärmen Läsarintressen";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "Utvecklare";
@@ -7926,21 +8052,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Text shown while the editor is loading */
 "editor.loading.title" = "Hämtar redigerare";
-
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "Avfärda";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "Du kan exkludera den här appen från låst läge i Inställningar och sedan öppna redigeraren igen för att återställa all funktionalitet.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "Läs mer";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "Låsningsläge upptäckt";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "Låstläget är aktiverat. Redigeraren kanske inte fungerar korrekt.";
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Misslyckades att infoga media";
@@ -8263,23 +8374,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Välj webbplats";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ flyttar om %2$@";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ flyttar om %2$@";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ flyttar snart";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ flyttar snart";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Drivs med Jetpack";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Skaffa Jetpack-appen";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Prova den nya Jetpack-appen";
@@ -8327,64 +8423,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "Anslut till ditt WordPress.com-konto";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Byt till den nya Jetpack-appen";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Byt till Jetpack-appen";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Läs mer på jetpack.com";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Få aviseringar för nya kommentarer, gilla-markeringar, visningar och mer.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Hitta och följ dina favoritwebbplatser och -communities samt dela ditt innehåll.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Se din trafik öka med användbara insikter och omfattande statistik.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "Statistik och insikter";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Med Jetpack kan du göra mer med din WordPress-webbplats. Att byta är gratis och tar bara en minut.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Förbättra WordPress med Jetpack";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Fortsätt till aviseringar";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "Gör detta senare";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "Statistik, läsare, aviseringar och andra Jetpack-drivna funktioner har tagits bort från WordPress-appen.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Jetpack-funktionerna har flyttats.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Byt till Jetpack-appen för att fortsätta ta emot aviseringar i realtid på din enhet.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Få dina aviseringar med Jetpack-appen";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Byt till Jetpack-appen för att hitta, följa och gilla alla dina favoritwebbplatser och inlägg med läsare.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Följ på vilken webbplats som helst med Jetpack-appen";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack visar statistik, aviseringar med mera för att hjälpa dig bygga dina drömmars WordPress-webbplats och få fler besökare.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Byt till Jetpack-appen för att se insikter och statistik över hur webbplatsens trafik ökar.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Få din statistik med den nya Jetpack-appen";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Bytet är gratis och tar bara en minut.";
@@ -8392,26 +8437,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Fortsätt utan Jetpack";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Jetpack-funktioner flyttas snart.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack visar statistik, aviseringar med mera för att hjälpa dig bygga dina drömmars WordPress-webbplats och få fler besökare.\n\nStödet för att skapa en ny webbplats finns inte kvar i WordPress-appen.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "Statistik, läsare, aviseringar och andra Jetpack-drivna funktioner kommer snart att tas bort från WordPress-appen.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Aviseringar flyttar till Jetpack-appen";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Läsaren flyttar till Jetpack-appen";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "Statistik flyttas till Jetpack-appen";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "Statistik, läsare, aviseringar och andra Jetpack-drivna funktioner kommer att tas bort från WordPress-appen den %@.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Fortsätt till läsare";
@@ -8421,9 +8448,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Din webbplats har Jetpack-tillägget";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Fortsätt utan Jetpack";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Prova den nya Jetpack-appen";
@@ -8455,9 +8479,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "För att använda statistik på din webbplats måste du ansluta tillägget Jetpack till ditt användarkonto.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "Statistik, läsare, aviseringar och andra funktioner kommer snart att flyttas över till Jetpack-mobilappen.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Dölj detta";
 
@@ -8466,9 +8487,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Lås upp din webbplats fulla potential. Få statistik, aviseringar och mer med Jetpack.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Byt till Jetpack";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Påminn mig senare";
@@ -8749,9 +8767,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Föregående period";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Nuvarande besökare online";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "Dubbeltryck för att försöka läsa in statistik igen";
 
@@ -8778,12 +8793,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Dubbeltryck för att visa mer information";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "%1$d besökare online nu";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "%1$d besökare online nu";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Visualisera trender över tid";
@@ -8944,6 +8953,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "Kan visa ofullständiga data";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "Jämförelseperiod";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "Vald period";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "Rader";
@@ -9218,6 +9239,9 @@ Example: Reply to Pamela Nguyen */
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "Det gick inte att markera som skräppost";
 
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "Om en hänvisning markeras som skräppost tas den bort från din hänvisningsstatistik. Din övriga statistik påverkas inte.";
+
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "Markerad som skräppost";
 
@@ -9284,17 +9308,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Besökare";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Besökare nu";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "Annonser";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "Insikter";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "Realtid";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Prenumeranter";
@@ -9407,9 +9425,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Den här webbplatsen använder enskilda Jetpack-tillägg, som inte stöder alla funktioner i appen än. Installera det fullständiga Jetpack-tillägget.";
 
-/* Later today */
-"later today" = "senare idag";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "gilla";
 
@@ -9463,6 +9478,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "Det gick inte att synkronisera media";
+
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "Objektet kunde inte läggas till i mediabiblioteket. Det kan vara för stort för att importera. Försök igen eller ändra storlek på media.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "Det här objektet kan inte läggas till i mediabiblioteket när låst läge är aktiverat.";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "Objektet kunde inte läggas till i mediabiblioteket.";
@@ -9713,8 +9734,14 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "Den valda filen kunde inte hittas.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "Kunde inte konvertera fotot för uppladdning.";
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "Kunde inte konvertera fotot för uppladdning.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "Den valda filen är inte en giltig bild.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "Det gick inte att ta bort platsen från fotot för uppladdning.";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Kunde inte komma åt den valda filen.";
@@ -10052,42 +10079,6 @@ Example: Reply to Pamela Nguyen */
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "Besök webbplats";
 
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "Kom igång";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "Inte redo att byta? Du kan stänga av Ny statistik från menyn Mer på fliken Statistik.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "Navigering och datumväljare finns nu längst ner på skärmen – precis där din tumme är.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "Enklare att nå";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "Välj bland vanliga förinställningar eller ange ett anpassat datumintervall med en jämförelseperiod – allt med ett tryck.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "Valfri period, valfritt intervall";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "Enheter, UTM, platser, WordAds – samma data som du får på WordPress.com.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "På samma nivå som webben";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "Varje nyckeltal visar hur utvecklingen ser ut jämfört med föregående period, så att du alltid vet om du är på väg uppåt.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "Trender i korthet";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "Ett bättre sätt att förstå webbplatsens prestanda – nu aktiverad som standard.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "Ny statistik";
-
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "Inga loggposter inom detta tidsintervall";
 
@@ -10316,7 +10307,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Varning";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "”%1$@” är inte tillgänglig på den här webbplatsen.";
 
 /* Title for the plan selection view */
@@ -10515,6 +10506,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "Uppdatera";
+
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "Det gick inte att lägga till vald media.";
 
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "Inläggsformat har inte konfigurerats för denna webbplats.";
@@ -11099,9 +11093,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Schemalägg";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Skriv ett kort meddelande att dela på sociala medier tillsammans med inlägget";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Etiketter";
 
@@ -11242,9 +11233,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "Kommentarer";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Visar inlägg från webbplatsen";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d gillamarkeringar_";
@@ -11434,6 +11422,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "Prenumerera";
 
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "Prenumererar";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "...visa mer";
+
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "Fler åtgärder";
 
@@ -11572,17 +11566,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Senaste";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "Spara inlägget och kom tillbaka för att läsa det när du vill. Det är endast tillgängligt på den här enheten. Sparade inlägg synkroniseras inte till andra enheter.";
-
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Spara inlägg till senare";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Sparat";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Sparat inlägg borttaget";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Den valda filen är inte en giltig export av sparade inlägg.";
@@ -11616,9 +11604,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "Kunde inte importera den valda filen. Försök igen.";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "Hämtar inlägg %1$d av %2$d…";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d importerad, %2$d hoppades över, %3$d misslyckades.";
@@ -11659,6 +11644,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "Inga nya etiketter att följa";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "Hoppa över";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "Välj dina etiketter";
@@ -11876,6 +11864,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "Versioner";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "Avbryt delning";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "Något gick fel vid läsningen av det du delade. Försök igen.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "Det gick inte att ladda delat innehåll";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "Avfärda";
 
@@ -11884,6 +11881,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "Mediaalternativ";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "OK";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "Ett eller flera delade objekt kunde inte laddas och hoppades över.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "Visst innehåll hoppades över";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "Försök igen";
@@ -12314,6 +12320,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "Få blockredigeraren att se ut som ditt tema.";
 
+/* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
+"siteSettings.themeStyles.footer.gutenbergRequired" = "Installera Gutenberg-tillägget på din webbplats för att aktivera stöd för temastilar.";
+
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "Hämta tredjepartsblock från tillägg som är installerade på din webbplats.";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "Installera Jetpack-tillägget på din webbplats för att aktivera blocksupport från tredje part.";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "Lägg till %1$@";
 
@@ -12392,6 +12407,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "Antalet besökare under de senaste 7 dagarna är samma som under de föregående 7 dagarna.\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "Öppnar inlägget";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "Kommentarer";
 
@@ -12437,8 +12455,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "Hantera statistikkort";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 Populäraste tidpunkten";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "Populäraste tiddpunkten";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "%1$@ av visningarna";
@@ -12448,12 +12466,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Prenumeranter";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Ditt senaste inlägg %1$@ har fått %2$@ gillamarkeringar.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Ditt senaste inlägg %1$@ har fått %2$@ gillamarkering.";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Totalt antal WordPress.com-prenumeranter: %@";
@@ -12698,10 +12710,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Nuvarande";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Är du säker på att du vill ta bort alla aktivitetsloggar?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Ta bort loggar";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12800,6 +12812,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Jetpack Mobile Bot-kopia";
 
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "Få svar från vårt supportteam när som helst";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "Få hjälp";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Ställ en fråga i communityforumet och få hjälp av vår grupp med volontärer.";
 
@@ -12888,6 +12906,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Etiketter";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "Aktiverar";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "Dessa saker kommer att raderas:";
 
@@ -12972,6 +12993,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "Fel";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "Ett fel inträffade när lösenordet skulle uppdateras.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "Fel";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "Biografisk information";

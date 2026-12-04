@@ -9,7 +9,6 @@
 @import WordPressSharedUI;
 
 #import "WordPress-Swift.h"
-NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEmailAndDefaultBlogUpdatedNotification";
 
 @implementation AccountService
 
@@ -62,22 +61,31 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
 {
     NSManagedObjectID * __block accountObjectID = nil;
     [self.coreDataStack.mainContext performBlockAndWait:^{
-        accountObjectID = [[WPAccount lookupWithUsername:remoteUser.username context:self.coreDataStack.mainContext] objectID];
+        accountObjectID = [[self existingAccountForRemoteUser:remoteUser inContext:self.coreDataStack.mainContext] objectID];
     }];
 
+    BOOL __block replacedDefaultAccountToken = NO;
     if (accountObjectID) {
         [self.coreDataStack performAndSaveUsingBlock:^(NSManagedObjectContext *context) {
             WPAccount *account = [context existingObjectWithID:accountObjectID error:nil];
+            // Setting a changed username moves the stored token to it, so do it before replacing the token.
+            account.username = remoteUser.username;
+            NSString *previousToken = account.authToken;
             // Even if we find an account via its userID we should still update
             // its authtoken, otherwise the Authenticator's authtoken fixer won't
             // work.
             account.authToken = authToken;
+            replacedDefaultAccountToken = account.isDefaultWordPressComAccount && ![previousToken isEqualToString:authToken];
         }];
     } else {
         accountObjectID = [self createOrUpdateAccountWithUsername:remoteUser.username authToken:authToken];
     }
 
     [self updateAccountWithID:accountObjectID withUserDetails:remoteUser];
+
+    if (replacedDefaultAccountToken) {
+        [self postDefaultAccountTokenReplacedForAccountID:accountObjectID];
+    }
 
     return accountObjectID;
 }
@@ -180,7 +188,7 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
 }
 
 - (void)createOrUpdateAccountWithAuthToken:(NSString *)authToken
-                                   success:(void (^)(WPAccount * _Nonnull))success
+                                   success:(void (^)(WPAccount * _Nullable))success
                                    failure:(void (^)(NSError * _Nonnull))failure
 {
     WordPressComRestApi *api = [WordPressComRestApi defaultApiWithOAuthToken:authToken userAgent:[WPUserAgent wordPressUserAgent] localeKey:[WordPressComRestApi LocaleKeyDefault]];
@@ -215,7 +223,7 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
             }
         });
     } failure:^(NSError *error) {
-        DDLogError(@"Failed to fetch user details for account %@.  %@", account, error);
+        WPLogError(@"Failed to fetch user details for account %@.  %@", account, error);
         if (failure) {
             failure(error);
         }
@@ -259,7 +267,6 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
     [self.coreDataStack performAndSaveUsingBlock:^(NSManagedObjectContext *context) {
         WPAccount *account = [context existingObjectWithID:objectID error:nil];
         [self updateDefaultBlogIfNeeded:account inContext:context];
-        [[NSNotificationCenter defaultCenter] postNotificationName:WPAccountEmailAndDefaultBlogUpdatedNotification object:nil];
     }];
 }
 
@@ -276,7 +283,7 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
     Blog *defaultBlog = [[account.blogs filteredSetUsingPredicate:predicate] anyObject];
 
     if (!defaultBlog) {
-        DDLogError(@"Error: The Default Blog could not be loaded");
+        WPLogError(@"Error: The Default Blog could not be loaded");
         return;
     }
 
@@ -307,7 +314,7 @@ NSString * const WPAccountEmailAndDefaultBlogUpdatedNotification = @"WPAccountEm
         }
 
         if (purge) {
-            DDLogWarn(@"Removing account since it has no blogs associated and it's not the default account: %@", accountInContext);
+            WPLogWarning(@"Removing account since it has no blogs associated and it's not the default account: %@", accountInContext);
             [context deleteObject:accountInContext];
         }
     }];

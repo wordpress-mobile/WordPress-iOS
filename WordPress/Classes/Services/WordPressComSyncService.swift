@@ -7,9 +7,9 @@ import WordPressKit
 ///
 class WordPressComSyncService {
 
-    private let coreDataStack: CoreDataStackSwift
+    private let coreDataStack: CoreDataStack
 
-    init(coreDataStack: CoreDataStackSwift = ContextManager.shared) {
+    init(coreDataStack: CoreDataStack = ContextManager.shared) {
         self.coreDataStack = coreDataStack
     }
 
@@ -24,6 +24,10 @@ class WordPressComSyncService {
     func syncWPCom(authToken: String, isJetpackLogin: Bool, onSuccess: @escaping (WPAccount) -> Void, onFailure: @escaping (Error) -> Void) {
         let accountService = AccountService(coreDataStack: coreDataStack)
         accountService.createOrUpdateAccount(withAuthToken: authToken, success: { account in
+            guard let account else {
+                onFailure(URLError(.unknown))
+                return
+            }
             self.syncOrAssociateBlogs(account: account, isJetpackLogin: isJetpackLogin, onSuccess: onSuccess, onFailure: onFailure)
         }, failure: { error in
             onFailure(error)
@@ -71,7 +75,7 @@ class WordPressComSyncService {
             /// At this point the user is authed and there is a valid account in core data. Make a note of the error and just dismiss
             /// the vc. There might be some wonkiness due to missing data (blogs, account info) but this will eventually resync.
             ///
-            DDLogError("Error while syncing wpcom account and/or blog details after authenticating. \(String(describing: error))")
+            Loggers.app.error("Error while syncing wpcom account and/or blog details after authenticating. \(String(describing: error))")
             onFailure(error)
         }
 

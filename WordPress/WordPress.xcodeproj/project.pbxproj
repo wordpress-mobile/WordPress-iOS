@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXAggregateTarget section */
+		0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = D53494F78D616808DCB4A45E /* Build configuration list for PBXAggregateTarget "Decrypt Secrets" */;
+			buildPhases = (
+				038B974054F8161836A4FE44 /* Decrypt Secrets */,
+			);
+			dependencies = (
+			);
+			name = "Decrypt Secrets";
+			productName = "Decrypt Secrets";
+		};
 		FFA8E22A1F94E3DE0002170F /* SwiftLint */ = {
 			isa = PBXAggregateTarget;
 			buildConfigurationList = FFA8E22F1F94E3DE0002170F /* Build configuration list for PBXAggregateTarget "SwiftLint" */;
@@ -204,6 +215,7 @@
 		FD3D6D2C1349F5D30061136A /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FD3D6D2B1349F5D30061136A /* ImageIO.framework */; };
 		FF4DEAD8244B56E300ACA032 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF4DEAD7244B56E200ACA032 /* CoreServices.framework */; };
 		FF75933B1BE2423800814D3B /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FF75933A1BE2423800814D3B /* Photos.framework */; };
+		87CF4675F61DB12B80D4B7B0 /* XcodeTarget_ShareExtension in Frameworks */ = {isa = PBXBuildFile; productRef = ABA452B6F09F91F131DBF030 /* XcodeTarget_ShareExtension */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -213,6 +225,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 0107E0B128F97D5000DE87DB;
 			remoteInfo = JetpackStatsWidgets;
+		};
+		0622080DC83F4B988D9A7732 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
 		};
 		0C3313C42E0439A9000C3760 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -227,6 +246,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 0CED016F2D95B897003015CF;
 			remoteInfo = Keystone;
+		};
+		1D5A9F915AFDD37ADAE5B6B3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		24753234306C77300075CFDD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FABB1F8F2602FC2C00C8785C;
+			remoteInfo = Jetpack;
 		};
 		3FCFFAFD2994A949002840C9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -249,6 +282,13 @@
 			remoteGlobalIDString = 1D6058900D05DD3D006BFB54;
 			remoteInfo = WordPress;
 		};
+		67B2B1BD1B72EDCD56E09378 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
 		7358E6BD210BD318002323EB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
@@ -262,6 +302,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 74576671202B558C00F42E40;
 			remoteInfo = WordPressDraftActionExtension;
+		};
+		769D3F36016EAF96E0A6942F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
 		};
 		8096212628E5411400940A5D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -291,7 +338,56 @@
 			remoteGlobalIDString = 932225A61C7CE50300443B02;
 			remoteInfo = WordPressShare;
 		};
+		AC3931C50F6374EE6BE0878B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		B6AD221EACD79608CD4592DA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		B6C4FB8D0B592DC550A800C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		B904E75B46BF37ED7B5187FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		D1DAAEDC31CAA402FE8A1DD8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
+		D59FA597D783ED86B07C8D4B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0A4FB5FE91E0FB8978A881A4;
+			remoteInfo = "Decrypt Secrets";
+		};
 		E16AB93E14D978520047A2E5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1D6058900D05DD3D006BFB54;
+			remoteInfo = WordPress;
+		};
+		AD6041D0D956018F9C526F40 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 29B97313FDCFA39411CA2CEA /* Project object */;
 			proxyType = 1;
@@ -530,6 +626,7 @@
 		24351059264DC1E2009BB2B6 /* Jetpack.release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Jetpack.release.xcconfig; sourceTree = "<group>"; };
 		24351253264DCA08009BB2B6 /* Secrets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Secrets.swift; path = ../Secrets/Secrets.swift; sourceTree = BUILT_PRODUCTS_DIR; };
 		2439B1DB264ECBDF00239130 /* Jetpack.alpha.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Jetpack.alpha.xcconfig; sourceTree = "<group>"; };
+		2475322C306C77300075CFDD /* JetpackUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JetpackUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		24AE9E66264B34E500AC7F15 /* Secrets-example.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Secrets-example.swift"; sourceTree = "<group>"; };
 		24B54FAE2624F8430041B18E /* JetpackRelease-Alpha.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "JetpackRelease-Alpha.entitlements"; sourceTree = "<group>"; };
 		24B54FAF2624F84C0041B18E /* JetpackRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JetpackRelease.entitlements; sourceTree = "<group>"; };
@@ -707,6 +804,7 @@
 		FFE69A281B1BFDE50073C2EB /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		FFE69A291B1BFE050073C2EB /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		FFE69A2A1B1BFE200073C2EB /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		DEE74D844F63002899A86D81 /* ShareExtensionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShareExtensionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -800,6 +898,13 @@
 			);
 			target = E16AB92914D978240047A2E5 /* WordPressTest */;
 		};
+		24753236306C77300075CFDD /* Exceptions for "JetpackUITests" folder in "JetpackUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				JetpackUITests.xctestplan,
+			);
+			target = 2475322B306C77300075CFDD /* JetpackUITests */;
+		};
 		3F1A64F82DA7ABC300786B92 /* Exceptions for "Classes" folder in "Reader" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -856,6 +961,14 @@
 			);
 			target = 932225A61C7CE50300443B02 /* WordPressShareExtension */;
 		};
+		110F444A1D48E0794E0C81F8 /* Exceptions for "Sources" folder in "ShareExtensionTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				UI/MainInterface.storyboard,
+				UI/MainShareViewController.swift,
+			);
+			target = 765836562697A5DAAC03C8CA /* ShareExtensionTests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
@@ -873,6 +986,9 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0C1CB0CD2D95C63C00494A8C /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				110F444A1D48E0794E0C81F8 /* Exceptions for "Sources" folder in "ShareExtensionTests" target */,
+			);
 			path = Sources;
 			sourceTree = "<group>";
 		};
@@ -944,6 +1060,17 @@
 			path = Recoleta;
 			sourceTree = "<group>";
 		};
+		2475322D306C77300075CFDD /* JetpackUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				24753236306C77300075CFDD /* Exceptions for "JetpackUITests" folder in "JetpackUITests" target */,
+			);
+			explicitFolders = (
+				Fixtures,
+			);
+			path = JetpackUITests;
+			sourceTree = "<group>";
+		};
 		24CE57C42CD3375200C7B37D /* Classes */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -966,6 +1093,11 @@
 				0C798C582ED8DD2E0012F3E2 /* Exceptions for "WordPressKitTests" folder in "Compile Sources" phase from "WordPressKitTests" target */,
 			);
 			path = WordPressKitTests;
+			sourceTree = "<group>";
+		};
+		F1A7D37AA7185A4A79E5D0EC /* ShareExtensionTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ShareExtensionTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -1065,6 +1197,13 @@
 				B5AA54D51A8E7510003BDD12 /* WebKit.framework in Frameworks */,
 				93F2E5401E9E5A180050D489 /* libsqlite3.tbd in Frameworks */,
 				FF4DEAD8244B56E300ACA032 /* CoreServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24753229306C77300075CFDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1174,6 +1313,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1A7EECB9E524A4960BB84306 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				87CF4675F61DB12B80D4B7B0 /* XcodeTarget_ShareExtension in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -1183,6 +1330,8 @@
 				0C73A9BD2DAEDFDE00CC0F3A /* KeystoneTests */,
 				0C3313C62E0439A9000C3760 /* MiniatureTests */,
 				4A8280FE2E5FE9B60037E180 /* WordPressKitTests */,
+				F1A7D37AA7185A4A79E5D0EC /* ShareExtensionTests */,
+				2475322D306C77300075CFDD /* JetpackUITests */,
 			);
 			name = Tests;
 			path = ../Tests;
@@ -1220,6 +1369,8 @@
 				0C3313B72E0439A8000C3760 /* Miniature.app */,
 				0C3313C32E0439A9000C3760 /* MiniatureTests.xctest */,
 				4A8280FD2E5FE9B60037E180 /* WordPressKitTests.xctest */,
+				DEE74D844F63002899A86D81 /* ShareExtensionTests.xctest */,
+				2475322C306C77300075CFDD /* JetpackUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1569,6 +1720,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				FD201323F47B01659717FF80 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C3E79892DB164B3000C7072 /* JetpackStatsWidgets */,
@@ -1643,6 +1795,7 @@
 			);
 			dependencies = (
 				0C5A8A7B2D9B22F100C25301 /* PBXTargetDependency */,
+				6DB3D57911FC0C06F3D132CD /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C5A3FAB2D9B1EF400C25301 /* Reader */,
@@ -1695,6 +1848,7 @@
 				93E5284E19A7741A003A1A9C /* Embed Foundation Extensions */,
 				E1C5456F219F10E000896227 /* Copy Gutenberg JS */,
 				4AD953C92C21451800D0EEFA /* Embed Frameworks */,
+				D4763E29E7E134859E3D695B /* Strip Gutenberg App.js */,
 			);
 			buildRules = (
 			);
@@ -1703,6 +1857,7 @@
 				932225B01C7CE50300443B02 /* PBXTargetDependency */,
 				7457667B202B558C00F42E40 /* PBXTargetDependency */,
 				7358E6BE210BD318002323EB /* PBXTargetDependency */,
+				3828A866957B1D2DD25E64C4 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C3C98902DA04EF9009F3BFB /* WordPress */,
@@ -1717,6 +1872,29 @@
 			productName = WordPress;
 			productReference = 1D6058910D05DD3D006BFB54 /* WordPress.app */;
 			productType = "com.apple.product-type.application";
+		};
+		2475322B306C77300075CFDD /* JetpackUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24753233306C77300075CFDD /* Build configuration list for PBXNativeTarget "JetpackUITests" */;
+			buildPhases = (
+				24753228306C77300075CFDD /* Sources */,
+				24753229306C77300075CFDD /* Frameworks */,
+				2475322A306C77300075CFDD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				24753235306C77300075CFDD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				2475322D306C77300075CFDD /* JetpackUITests */,
+			);
+			name = JetpackUITests;
+			packageProductDependencies = (
+			);
+			productName = JetpackUITests;
+			productReference = 2475322C306C77300075CFDD /* JetpackUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		4A8280FC2E5FE9B60037E180 /* WordPressKitTests */ = {
 			isa = PBXNativeTarget;
@@ -1755,6 +1933,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				65CC6335ECE100E214DE55FE /* PBXTargetDependency */,
 			);
 			name = WordPressNotificationServiceExtension;
 			packageProductDependencies = (
@@ -1777,6 +1956,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				27FB1E0DB05514EA97FBA227 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C1CB0CD2D95C63C00494A8C /* Sources */,
@@ -1802,6 +1982,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				0502FF518F1263A191852804 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C1CB0CD2D95C63C00494A8C /* Sources */,
@@ -1827,6 +2008,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				D4295A73403A34F65E19CC82 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C1CB0CD2D95C63C00494A8C /* Sources */,
@@ -1852,6 +2034,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				CF65101CD8CB91DC81A54D2C /* PBXTargetDependency */,
 			);
 			name = JetpackNotificationServiceExtension;
 			packageProductDependencies = (
@@ -1874,6 +2057,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				8852AC3D54E4A0AD8F746230 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C1CB0CD2D95C63C00494A8C /* Sources */,
@@ -1924,6 +2108,7 @@
 				FABB26402602FC2C00C8785C /* Embed Foundation Extensions */,
 				FABB264C2602FC2C00C8785C /* Copy Gutenberg JS */,
 				4AD9555E2C21716A00D0EEFA /* Embed Frameworks */,
+				6D291D5EC84CEC03C7D2E920 /* Strip Gutenberg App.js */,
 			);
 			buildRules = (
 			);
@@ -1933,6 +2118,7 @@
 				8096212728E5411400940A5D /* PBXTargetDependency */,
 				8096219028E55F8600940A5D /* PBXTargetDependency */,
 				80F6D05F28EE88FC00953C1A /* PBXTargetDependency */,
+				48675A72EB62C7BDFF515517 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0C3C988F2DA04EEF009F3BFB /* Jetpack */,
@@ -1947,6 +2133,31 @@
 			productName = WordPress;
 			productReference = FABB26522602FC2C00C8785C /* Jetpack.app */;
 			productType = "com.apple.product-type.application";
+		};
+		765836562697A5DAAC03C8CA /* ShareExtensionTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EB6EFC5B97BE9F4A71F04835 /* Build configuration list for PBXNativeTarget "ShareExtensionTests" */;
+			buildPhases = (
+				D8A03CE97D09AD2FA4FB110F /* Sources */,
+				1A7EECB9E524A4960BB84306 /* Frameworks */,
+				02233A00D94F574B322D07C7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				857CD54C82EA9D5B61F9829F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0C1CB0CD2D95C63C00494A8C /* Sources */,
+				F1A7D37AA7185A4A79E5D0EC /* ShareExtensionTests */,
+			);
+			name = ShareExtensionTests;
+			packageProductDependencies = (
+				ABA452B6F09F91F131DBF030 /* XcodeTarget_ShareExtension */,
+			);
+			productName = ShareExtensionTests;
+			productReference = DEE74D844F63002899A86D81 /* ShareExtensionTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -1992,8 +2203,16 @@
 							};
 						};
 					};
+					2475322B306C77300075CFDD = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = FABB1F8F2602FC2C00C8785C;
+					};
 					4A8280FC2E5FE9B60037E180 = {
 						CreatedOnToolsVersion = 16.4;
+						TestTargetID = 1D6058900D05DD3D006BFB54;
+					};
+					765836562697A5DAAC03C8CA = {
+						CreatedOnToolsVersion = 27.0;
 						TestTargetID = 1D6058900D05DD3D006BFB54;
 					};
 					7358E6B7210BD318002323EB = {
@@ -2110,6 +2329,9 @@
 				0C3313B62E0439A8000C3760 /* Miniature */,
 				0C3313C22E0439A9000C3760 /* MiniatureTests */,
 				4A8280FC2E5FE9B60037E180 /* WordPressKitTests */,
+				0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */,
+				765836562697A5DAAC03C8CA /* ShareExtensionTests */,
+				2475322B306C77300075CFDD /* JetpackUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -2167,6 +2389,13 @@
 				747D09862034837C0085EABF /* WordPressShare.js in Resources */,
 				5D69DBC4165428CA00A2D1F7 /* n.caf in Resources */,
 				4A690C152BA791B100A8E0C5 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2475322A306C77300075CFDD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2258,9 +2487,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		02233A00D94F574B322D07C7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		038B974054F8161836A4FE44 /* Decrypt Secrets */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Decrypt Secrets";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../Scripts/BuildPhases/DecryptSecrets.sh\"\n";
+		};
 		09607CE7281C9CA6002D2E5A /* [Lint] Check AppLocalizedString usage */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -2582,6 +2837,46 @@
 			shellPath = /bin/sh;
 			shellScript = "\"$SRCROOT/../Scripts/BuildPhases/CopyGutenbergJS.sh\"\n";
 		};
+		D4763E29E7E134859E3D695B /* Strip Gutenberg App.js */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Gutenberg App.js";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = "/bin/bash -eu";
+			shellScript = "\"$SRCROOT/../Scripts/BuildPhases/StripGutenbergAppJS.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		6D291D5EC84CEC03C7D2E920 /* Strip Gutenberg App.js */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Strip Gutenberg App.js";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = "/bin/bash -eu";
+			shellScript = "\"$SRCROOT/../Scripts/BuildPhases/StripGutenbergAppJS.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		FFA8E2301F94E3EF0002170F /* SwiftLint */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -2643,6 +2938,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				24351254264DCA08009BB2B6 /* Secrets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		24753228306C77300075CFDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2730,6 +3032,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D8A03CE97D09AD2FA4FB110F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -2737,6 +3046,12 @@
 			isa = PBXTargetDependency;
 			target = 0107E0B128F97D5000DE87DB /* JetpackStatsWidgets */;
 			targetProxy = 0107E0EC28F97E6100DE87DB /* PBXContainerItemProxy */;
+		};
+		0502FF518F1263A191852804 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = D1DAAEDC31CAA402FE8A1DD8 /* PBXContainerItemProxy */;
 		};
 		0C3313C52E0439A9000C3760 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2748,6 +3063,23 @@
 			target = 0CED016F2D95B897003015CF /* Keystone */;
 			targetProxy = 0C5A8A7A2D9B22F100C25301 /* PBXContainerItemProxy */;
 		};
+		27FB1E0DB05514EA97FBA227 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = B904E75B46BF37ED7B5187FD /* PBXContainerItemProxy */;
+		};
+		3828A866957B1D2DD25E64C4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = AC3931C50F6374EE6BE0878B /* PBXContainerItemProxy */;
+		};
+		24753235306C77300075CFDD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FABB1F8F2602FC2C00C8785C /* Jetpack */;
+			targetProxy = 24753234306C77300075CFDD /* PBXContainerItemProxy */;
+		};
 		3FCFFAFE2994A949002840C9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FFA8E22A1F94E3DE0002170F /* SwiftLint */;
@@ -2758,10 +3090,28 @@
 			target = FFA8E22A1F94E3DE0002170F /* SwiftLint */;
 			targetProxy = 3FCFFAFF2994AB25002840C9 /* PBXContainerItemProxy */;
 		};
+		48675A72EB62C7BDFF515517 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = 1D5A9F915AFDD37ADAE5B6B3 /* PBXContainerItemProxy */;
+		};
 		4A8281022E5FE9B60037E180 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1D6058900D05DD3D006BFB54 /* WordPress */;
 			targetProxy = 4A8281012E5FE9B60037E180 /* PBXContainerItemProxy */;
+		};
+		65CC6335ECE100E214DE55FE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = D59FA597D783ED86B07C8D4B /* PBXContainerItemProxy */;
+		};
+		6DB3D57911FC0C06F3D132CD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = 0622080DC83F4B988D9A7732 /* PBXContainerItemProxy */;
 		};
 		7358E6BE210BD318002323EB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2788,15 +3138,44 @@
 			target = 80F6D01F28EE866A00953C1A /* JetpackNotificationServiceExtension */;
 			targetProxy = 80F6D05E28EE88FC00953C1A /* PBXContainerItemProxy */;
 		};
+		8852AC3D54E4A0AD8F746230 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = 769D3F36016EAF96E0A6942F /* PBXContainerItemProxy */;
+		};
 		932225B01C7CE50300443B02 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 932225A61C7CE50300443B02 /* WordPressShareExtension */;
 			targetProxy = 932225AF1C7CE50300443B02 /* PBXContainerItemProxy */;
 		};
+		CF65101CD8CB91DC81A54D2C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = B6C4FB8D0B592DC550A800C3 /* PBXContainerItemProxy */;
+		};
+		D4295A73403A34F65E19CC82 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = 67B2B1BD1B72EDCD56E09378 /* PBXContainerItemProxy */;
+		};
 		E16AB93F14D978520047A2E5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1D6058900D05DD3D006BFB54 /* WordPress */;
 			targetProxy = E16AB93E14D978520047A2E5 /* PBXContainerItemProxy */;
+		};
+		FD201323F47B01659717FF80 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Decrypt Secrets";
+			target = 0A4FB5FE91E0FB8978A881A4 /* Decrypt Secrets */;
+			targetProxy = B6AD221EACD79608CD4592DA /* PBXContainerItemProxy */;
+		};
+		857CD54C82EA9D5B61F9829F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1D6058900D05DD3D006BFB54 /* WordPress */;
+			targetProxy = AD6041D0D956018F9C526F40 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3772,6 +4151,165 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		3F004C7A3022F6B50020B519 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				PRODUCT_NAME = "Decrypt Secrets";
+			};
+			name = Debug;
+		};
+		3F004C7B3022F6B50020B519 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				PRODUCT_NAME = "Decrypt Secrets";
+			};
+			name = Release;
+		};
+		3F004C7C3022F6B50020B519 /* Release-Alpha */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Decrypt Secrets";
+			};
+			name = "Release-Alpha";
+		};
+		24753230306C77300075CFDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.automattic.jetpack.JetpackUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Jetpack;
+			};
+			name = Debug;
+		};
+		24753231306C77300075CFDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.automattic.jetpack.JetpackUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Jetpack;
+			};
+			name = Release;
+		};
+		24753232306C77300075CFDD /* Release-Alpha */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.automattic.jetpack.JetpackUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Jetpack;
+			};
+			name = "Release-Alpha";
 		};
 		4A8281032E5FE9B60037E180 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -5202,6 +5740,77 @@
 			};
 			name = "Release-Alpha";
 		};
+		A6BB59492BE1A39BF1568762 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F14B5F70208E648200439554 /* WordPress.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SDKROOT)/usr/include/libxml2/\"",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.wordpress.ShareExtensionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "WordPressShareExtension/Sources/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WordPress.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WordPress";
+			};
+			name = Debug;
+		};
+		9049A92BA1719835EB696001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F14B5F71208E648200439554 /* WordPress.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SDKROOT)/usr/include/libxml2/\"",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.wordpress.ShareExtensionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "WordPressShareExtension/Sources/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WordPress.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WordPress";
+			};
+			name = Release;
+		};
+		5505EA599A71B43D5CF535FF /* Release-Alpha */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F14B5F73208E648300439554 /* WordPress.alpha.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SDKROOT)/usr/include/libxml2/\"",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.wordpress.ShareExtensionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "WordPressShareExtension/Sources/Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WordPress.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WordPress";
+			};
+			name = Release-Alpha;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -5261,6 +5870,16 @@
 				1D6058940D05DD3E006BFB54 /* Debug */,
 				1D6058950D05DD3E006BFB54 /* Release */,
 				8546B4441BEAD39700193C07 /* Release-Alpha */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		24753233306C77300075CFDD /* Build configuration list for PBXNativeTarget "JetpackUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24753230306C77300075CFDD /* Debug */,
+				24753231306C77300075CFDD /* Release */,
+				24753232306C77300075CFDD /* Release-Alpha */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -5345,6 +5964,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		D53494F78D616808DCB4A45E /* Build configuration list for PBXAggregateTarget "Decrypt Secrets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F004C7A3022F6B50020B519 /* Debug */,
+				3F004C7B3022F6B50020B519 /* Release */,
+				3F004C7C3022F6B50020B519 /* Release-Alpha */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		E16AB93D14D978240047A2E5 /* Build configuration list for PBXNativeTarget "WordPressTest" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -5371,6 +6000,16 @@
 				FFA8E22B1F94E3DE0002170F /* Debug */,
 				FFA8E22C1F94E3DE0002170F /* Release */,
 				FFA8E22E1F94E3DE0002170F /* Release-Alpha */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EB6EFC5B97BE9F4A71F04835 /* Build configuration list for PBXNativeTarget "ShareExtensionTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6BB59492BE1A39BF1568762 /* Debug */,
+				9049A92BA1719835EB696001 /* Release */,
+				5505EA599A71B43D5CF535FF /* Release-Alpha */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -5437,6 +6076,10 @@
 		4A8284AF2E5FECB00037E180 /* XcodeTarget_WordPressKitTests */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = XcodeTarget_WordPressKitTests;
+		};
+		ABA452B6F09F91F131DBF030 /* XcodeTarget_ShareExtension */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = XcodeTarget_ShareExtension;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

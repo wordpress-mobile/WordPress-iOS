@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-07-29 09:59:07+0000 */
+/* Translation-Revision-Date: 2026-11-22 14:15:17+0000 */
 /* Plural-Forms: nplurals=2; plural=n > 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: tr */
@@ -10,7 +10,7 @@
 "\nThis user is registered. Their name, web address, and email address cannot be edited." = "\nBu kullanıcı kayıtlı. Adı, site adresi ve e-posta adresi düzenlenemez.";
 
 /* Message of Delete Site confirmation alert; substitution is site's host. */
-"\nTo confirm, please re-enter your site's address before deleting.\n\n" = "\nSilme işlemini onaylamak için lütfen sitenizin adresini yeniden yazın.\n";
+"\nTo confirm, please re-enter your site's address before deleting.\n\n" = "\nSilme işlemini onaylamak için lütfen sitenizin adresini yeniden yazın.\n\n";
 
 /* Message of Close Account confirmation alert */
 "\nTo confirm, please re-enter your username before closing.\n\n" = "\nOnaylamak için lütfen kapatmadan önce kullanıcı adınızı yeniden yazın.\n\n";
@@ -996,8 +996,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1371,9 +1369,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Kopyalanan blok";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Bağlantıyı yoruma kopyala";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Adresi panodan kopyala, %s";
 
@@ -1452,8 +1447,11 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "Bağlantı kurulamadı. Sunucunuz POST isteklerini engelliyor ve uygulama sitenizle iletişim kurmak için buna gerek duyuyor. Sorunu çözmek için barındırma hizmeti sağlayıcınızla görüşün.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "Sitenizin XML-RPC uç noktasıyla güvenli bir bağlantı kurulamadı.";
+
 /* Content show when the dashboard fails to load */
-"Couldn't load data. Please refresh again later." = "Veri yüklenemedi. Lütfen daha sonra tekrar yenileyin.";
+"Couldn't load data. Please refresh again later." = "Veri yüklenemedi. Lütfen daha sonra yeniden yenileyin.";
 
 /* Error message shown when loading sites failed in the share extension. */
 "Couldn't load sites. Tap to retry." = "Siteler yüklenemedi. Yeniden denemek için dokunun.";
@@ -1497,7 +1495,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Sayfa oluştur";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Site oluştur";
 
@@ -1722,8 +1719,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "Etki alanı sahiplerinin, iletişim bilgilerini tüm etki alanlarının bulunduğu bir veri tabanında herkese açık olarak paylaşmaları gerekir. Gizlilik koruması ile sizin bilgileriniz yerine kendi bilgilerimizi yayınlıyoruz ve herhangi bir iletişimi size gizli tutarak iletiyoruz.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2515,9 +2511,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "Fotoğrafçı Cameron Karsten'in çalışmalarından çok ilham alıyorum. Bu teknikleri bir sonraki adımda deneyeceğim";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Şu konuda yardıma ihtiyacım var";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP adresi";
 
@@ -2894,12 +2887,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Bittiğinde bana haber ver!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Site adresinizi (URL) bize bildirin ve sorunla ilgili bize mümkün olduğunca çok şey anlatın, yakında sizinle iletişime geçeceğiz.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Bunu sıralayalım";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Yaşam tarzı";
 
@@ -3086,9 +3073,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Yönelim yönetimi";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Site yönetimi";
 
 /* No comment provided by engineer. */
 "Manual" = "El ile";
@@ -3298,9 +3282,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "Benim sitem";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "WordPress sitelerim";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "En sevdiğim on kafe";
@@ -3601,8 +3582,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "Bildirimde, ilham almak için bir sözcük veya kısa bir sözcük öbeği bulunur";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4187,8 +4167,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Kaynak yazıyı oku";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Okuyucu";
 
@@ -4769,12 +4748,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Yazıyı görüntüler";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Siri kısayol önerileri başarıyla temizlendi";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Siri kısayol önerilerini temizle";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Site";
 
@@ -5171,17 +5144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Sitenizi görüntülemek için dokunun";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Gravatar sitesini bir dış tarayıcı ile açmak için dokunun";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Sınıflandırmalar";
 
 /* Technology site intent topic */
 "Technology" = "Teknoloji";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Ne tür bir site oluşturmak istediğinizi seçin";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Hükümler ve koşullar";
@@ -5257,9 +5224,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "Görsel ortam kitaplığına eklenemedi.";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "Oluşturulabilecek site türleri";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Bu sitede kullanılan temel dil.";
@@ -5425,9 +5389,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Bu dosya sitenize yüklenemeyecek kadar büyük ya da bu ortam biçimi desteklenmiyor.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "Bu bize tavsiyelerde bulunmamıza yardımcı oluyor. Ancak bu sizi asla kısıtlamaz; tüm siteler gelişir!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Bu bilgiler, ürünlerimizi geliştirmemize, sizin için daha iyi pazarlama yapmamıza, WordPress.com deneyiminizi kişiselleştirmemize ve ayrıntılı olarak gizlilik ilkemizde belirttiğimiz şekilde başka şeyler yapmamıza yardımcı olur.";
@@ -5845,9 +5806,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Güncelleniyor";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Avatarınız, adınız ve hakkında bilgilerinizi güncellerseniz bunlar, Gravatar profillerini kullanan tüm sitelerde güncellenir.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Ses yüklemek için paketinizi yükseltin";
 
@@ -5898,6 +5856,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "Tema stillerini kullan";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "Üçüncü taraf blokları kullanın (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6168,9 +6129,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Bu dosya ile ne yapmak istersiniz: Yükleyip, yazınızın içine bir bağlantı olarak eklemek mi yoksa içeriğini doğrudan yazınıza eklemek mi istersiniz?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Gravatar nedir?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Blok nedir?";
 
@@ -6213,38 +6171,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "WordPress uygulama ayarları";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "WordPress uygulamaları - Her ekran için uygulamalar";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "WordPress bloğu";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "WordPress yardımı";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "WordPress ortam kitaplığı";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "WordPress bildirim ayarları";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "WordPress bildirimleri";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "WordPress eklentileri";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "WordPress profili";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "WordPress okuyucusu";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "WordPress sitesi bilgileri";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "WordPress temaları";
@@ -6454,9 +6391,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "Siteleriniz";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "WordPress.com profiliniz Gravatar tarafından sunulur.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "WordPress.com siteniz mobil aygıtlarda yükleme sürelerini büyük ölçüde hızlandıran yeni bir Google girişimi olan Hızlandırılmış Mobil Sayfalar özelliğini destekler.";
 
@@ -6510,9 +6444,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Sitenizin kimlik doğrulama bilgileri kaydedilmez ve yalnızca güvenli şekilde Jetpack kurmak amacıyla kullanılır.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Haftalık özetiniz hazır, ayrıntıları görmek için buraya dokunun!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Bu yazışmayı takip ediyorsunuz. Yeni bir yorum yapıldığında e-posta ve bildirim alacaksınız.";
@@ -6608,6 +6539,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Yorum Ekle";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Sunucunuz uygulama şifreleri ile oturum açılmasını engelliyor. Yardım için barındırma sağlayıcınızla iletişime geçin.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Oturum açma iptal edildi";
 
@@ -6621,7 +6555,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "addSite.selfHosted.mismatchUser" = "Lütfen oturum açmış bir kullanıcı ile giriş yapın. Kullanıcı adı: %@";
 
 /* Error message shown when failing to save a self-hosted site to user's device */
-"addSite.selfHosted.savingSiteFailure" = "WordPress sitesi kaydedilemiyor, lütfen daha sonra tekrar deneyin.";
+"addSite.selfHosted.savingSiteFailure" = "WordPress sitesi kaydedilemiyor, lütfen daha sonra yeniden deneyin.";
 
 /* Title of the page to add a self-hosted site */
 "addSite.selfHosted.title" = "Kullanıcı Tarafından Barındırılan Site Ekleyin";
@@ -6634,6 +6568,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Sitenin XML-RPC uç noktası belirlenemedi";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Bu uygulama, kullanıcıların 13 yaşında veya daha büyük olmasını gerektirir. Apple Hesabınız 13 yaşın altında olduğunu bildirdiğinden oturumunuz kapatıldı ve siteleriniz bu cihazdan kaldırıldı.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Bu uygulama, kullanıcıların 13 yaşında veya daha büyük olmasını gerektirir. Apple Hesabınız 13 yaşın altında olduğunu bildirdiğinden oturum açamazsınız.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Yaş gereksinimi karşılanmıyor";
 
 /* Age between dates equaling one hour. */
 "an hour" = "bir saat";
@@ -6705,7 +6648,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "applicationPassword.item.creationDate" = "Oluşturma Tarihi";
 
 /* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Bu uygulama şifresi şu anda uygulama tarafından kullanılıyor.";
+"applicationPassword.item.currentlyInUse" = "Bu uygulama parolası şu anda uygulama tarafından kullanılıyor.";
 
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Son Kullanılma";
@@ -6734,8 +6677,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Mevcut site URL'si bulunamıyor";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Bu site Uygulama Şifrelerini desteklemiyor.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "WordPress.com siteleri WordPress.com hesabınız üzerinden yönetildiğinden uygulama parolaları kullanılamaz.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "\"%@\" adlı kullanıcı olarak oturum açmanız gerekir";
@@ -6744,7 +6687,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "applicationPasswordRepository.error.restApiInaccessible" = "Sitenin REST API'sine erişilemiyor";
 
 /* Error message when application password creation fails for unknown reasons */
-"applicationPasswordRepository.error.unknown" = "Uygulama şifresi oluşturulamıyor";
+"applicationPasswordRepository.error.unknown" = "Uygulama parolası oluşturulamıyor";
 
 /* Error message when the username cannot be found for application password creation */
 "applicationPasswordRepository.error.usernameNotFound" = "Site için kullanıcı adı bulunamadı";
@@ -6999,12 +6942,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Taslağı Kaydet";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Daha Fazla Ekran Görüntüsü Ekle";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Ekran Görüntüleri Ekle";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Uygulama Günlükleri";
 
@@ -7013,12 +6950,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Uygulama Günlükleri";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Ek %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Ek Sınırı: %1$@\/%2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Selam %1$@!";
@@ -7053,23 +6984,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Tamamla";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Bu mesajı iptal etmek istediğinizden emin misiniz? Girdiğiniz tüm verileri kaybedeceksiniz";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "İptali Onayla";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Tüm günlükleri silmek istediğinizden emin misiniz?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "İletişim Bilgisi";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Yazmaya Devam Edin";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Sohbetin sonu. Başka yanıt mümkün değil.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Sohbetler";
@@ -7083,20 +6999,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Tanı";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Değişiklikleri İptal Et";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Size bu adresten e-posta göndereceğiz.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Günlükler yüklenirken hata oluştu";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Destek sohbetleri yüklenirken hata oluştu";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Hata";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Dosya olarak dışa aktar";
@@ -7116,20 +7020,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "Kapsamlı Günlükler";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Anladım";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Şu konuda yardıma ihtiyacım var";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Uygulama günlüklerini dahil et";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Sorun Ayrıntıları";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Son güncellenme: %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Mesajlar Yükleniyor";
@@ -7137,14 +7029,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Robot Sohbetleri Yükleniyor";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Sohbetler Yükleniyor";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Disk Kullanımı Yükleniyor";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Görsel Yükleniyor";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "En son içerik yükleniyor";
@@ -7155,29 +7041,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Günlükler yükleniyor...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Mesajlar Yükleniyor";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Video Yükleniyor";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "Oluşturma tarihine göre günlük dosyaları";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Şu günlük dosyaları karşıya yüklenecek:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "Yedi güne kadar olan günlükler kaydedilir.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Mesaj";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Mesaj Gönderildi";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d Mesaj";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Yeni Robot Sohbeti";
@@ -7194,35 +7065,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Günlük Bulunamadı";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Bir Destek Bileti Aç";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(İsteğe bağlı)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Yanıtla";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Paylaşılacak veya depolanacak bir dosya olarak kaydet";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Ekran görüntüleri";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Ekran görüntüsü eklemek, sorununuzu daha hızlı anlamamıza ve çözmemize yardımcı olabilir.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Gönder";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Kayıtları doğrudan destek ekibine gönderin";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Gönderiliyor";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Mesaj Gönderiliyor";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Paylaş";
@@ -7233,47 +7080,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Destekle paylaşılıyor!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Site Adresi";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/siteniz.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Yukarıdaki düğmeyi kullanarak yeni bir sohbet başlatın";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Konu";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Sorununuzun kısa bir özeti";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Destek Talebi Gönder";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Destek Sohbetleri";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Talep gönderildi!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "Destek talebiniz başarıyla gönderildi. Mümkün olan en kısa sürede e-posta yoluyla yanıt vereceğiz.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Düşünüyor...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Desteğe Başvurun";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Yeniden Dene";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Günlükler silinemedi";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Sohbet görüntülenemiyor";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Video görüntülenemiyor";
@@ -7287,11 +7104,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Mesajlar Yüklenemiyor";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Mesaj gönderilemiyor";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "Daha fazla bilgi ekle";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Görüntüle";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "Ek dosya yükleniyor…";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "%%%1$d eşleşme";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "Bağlantıyı aç: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "İlgili:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "Bu sohbet kapatıldı. Artık yanıt veremezsiniz.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "Son güncelleme: %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "Sohbet yükleniyor…";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "Bir ileti yazın…";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "Gönder";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "İnsan desteğine aktarıldı";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "AI asistanı yazıyor";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "Sorularınızla ilgili yardım almak için destek ekibimizle bir sohbet başlatın.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "Henüz sohbet yok";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "Sohbetler yükleniyor…";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "Yardım alın";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "Bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "Bir terslik çıktı";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "Şimdi";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "Uygulama günlükleri şu anda kullanılamıyor.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "Yeni sohbet";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "Destek ekibimizden yardım almak için WordPress.com'da oturum açın.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "İnternet bağlantınızı kontrol edin ve yeniden deneyin.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "Kullanılabilir ağ yok";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "Yanıtla";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "Ekler";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "Sorunu gösteren ekran görüntüleri, videolar veya belgeler ekleyin.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "Dosya eklenemedi";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "Dosyalara göz at";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "Fotoğraf kütüphanesi";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "Maksimum boyuta ulaşıldı. Seçilen %2$d dosyadan sadece %1$d dosya gönderilecek";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "Kaldır: %1$@";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "Bu dosya gönderilemeyecek kadar büyük.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "Bu dosyalar gönderilemeyecek kadar büyük.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "İptal";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "Yazmaya devam et";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "Vazgeç";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "İletiniz ve ekleri kaybolacak.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "Bu yanıt silinsin mi?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "Yanıtınız gönderilmedi";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "Yeniden dene";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "İleti";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "TAMAM";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "İsteğe bağlı";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "Gönder";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "Gönderiliyor...";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "Yanıtınız gönderildi. Güncellemeler için e-postanızı kontrol edin.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "Sohbeti başlat";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "AI asistanı";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "Kapalı";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "Devam ediyor";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "Çözüldü";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "Bilinmiyor";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "Yeniden deneyin";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "Çalışılıyor";
@@ -7314,6 +7287,63 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "%1$@ için yanıt verin";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Değişiklikler kaydediliyor";
+
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "Yanıt gönderiliyor";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "İptal";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "Taslağı sil";
+
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Değişiklikleri İptal Et";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "Düzenlemeye devam et";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Kaydet";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "Taslak olarak kaydet";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "Gönder";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "Göndermek bu yorumu da onaylar.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "Bu yazı için yorumlar kapalı.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Değişiklikler kaydedilemedi.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "Yanıt gönderilemedi.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "Bu yanıt zaten gönderildi.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "Yanıt denetime gönderildi.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "Yanıt gönderildi.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "Bir yanıt bırakın…";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Yorumu Düzenleyin";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "Yanıtla";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "Taslağı Sil";
 
@@ -7322,6 +7352,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "Taslağı Kaydet";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "Yorum inceleme bekliyor";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "Yorum gönderilemedi";
@@ -7341,6 +7374,84 @@ Example: Reply to Pamela Nguyen */
 /* Navigation bar button title */
 "commentCreate.send" = "Gönder";
 
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "Onayla";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "Kalıcı olarak sil";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Düzenle";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "Fazlası";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "Bekleyene taşı";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "Yanıtla";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "Geri yükle";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "İstenmeyen olarak işaretle";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "Çöpe at";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "Bu işlem geri alınamaz.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "Bu yorum kalıcı olarak silinsin mi?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "Çöp kutusuna taşı";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "Bu yorum çöpe taşınsın mı?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "Bu yorumun yanıtları var. Yine de çöpe taşınsın mı?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "Bu yorum yüklenemedi";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "%@ yazısında";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "Tarih";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "E-posta";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "IP adresi";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "İnternet sitesi";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "Bu işlem tamamlanamadı. Lütfen yeniden deneyin.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "%@ kişisine yanıt olarak";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "Onaylanan";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "Onay bekleyen";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "İstenmeyen";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "Çöpe atıldı";
+
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Değişiklikleri İptal Et";
 
@@ -7359,11 +7470,101 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "Yorum beğenilemedi";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Onay bekleyen yorumları incele";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "İncele";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "İnceleme tamamlandı";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "%1$d yorum denetlendi.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "%1$d yorum denetlendi.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "Bu oturumda denetlenen yorum yok.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d \/ %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Atla";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "%1$d atlandı.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "%1$d yorum atlandı.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "%1$d yorum atlandı.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "Bekleyenleri incele";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Yorum çöpe atılırken hata oluştu";
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "Yorum onayı kaldırılırken hata oluştu";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "Henüz yorum yok";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "Onaylanmış bir yorum yok";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "Bekleyen bir yorum yok";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "İstenmeyen yorum yok";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "Çöpte yorum yok";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "Yeniden deneyin";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "Yorumlar yüklenemedi";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "Anonim";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%2$@ için %1$@";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "Yorumlar";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "Tümü";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "Onaylandı";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "Onay bekliyor";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "İstenmeyen";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "Çöp";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Sonuç yok";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Yorumlarda ara";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Uygulamada kayıtlı kullanıcı adı veya parolanın süresi geçmiş olabilir. Lütfen ayarlardan parolanızı yeniden yazıp yeniden deneyin.";
@@ -7479,6 +7680,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "Yapışkan";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "Çöpe taşındı";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "Bu işlem geri alınamaz.";
 
@@ -7532,18 +7736,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "BETA";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Özel Gönderi Türü Yok";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Sabitle";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Daha Fazla";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Sabitlemeyi kaldır";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Kendi özelleştirilmiş panonuzu oluşturun ve görmek istediğiniz raporları seçin. Sizi en çok ilgilendiren verilere odaklanın.";
@@ -7692,6 +7884,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Okuyucuya yüklenecek özel CSS adresini buraya yazın. Yerel olarak Calypso çalıştırıyorsanız şu şekilde olabilir: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "Okuyucu ilgi alanları istemi sıfırlandı";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Geçerli değer";
 
@@ -7710,6 +7905,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "Uzaktan yapılandırma";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "Okuyucu ilgi alanları istemini sıfırla";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Verileri Sıfırla";
@@ -7731,6 +7929,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "Tüm İpuçlarını Göster";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "Okuyucu ilgi alanları ekranını göster";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "Geliştirici";
@@ -7764,6 +7965,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Domain management buy domain card title */
 "domain.management.buy.card.title" = "Yalnızca etki alanı satın alın";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expired Jan 1, 2023'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiredDate.label" = "Süre sonu: %1$@";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expires on Oct 17, 2027'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiresOn.label" = "Süre sonu: %1$@";
 
 /* Label indicating that a domain name registration has no expiry date. */
 "domain.management.card.neverExpires.label" = "Süresi asla bitmez";
@@ -7915,32 +8122,47 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Daha Fazla Göster";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Düzenlemeye devam etmek için düzenleyiciyi yeniden yükleyin.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Düzenleyiciyi yeniden yükle";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Düzenleyici çalışmayı durdurdu";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Düzenleyici Hatası";
 
 /* Text shown while the editor is loading */
 "editor.loading.title" = "Düzenleyici Yükleniyor";
 
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "Kapat";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "Bu uygulamayı Ayarlar'dan Kilitleme Modunun dışında bırakabilir ve tüm işlevselliği geri yüklemek için düzenleyiciyi yeniden açabilirsiniz.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "Daha Fazla Bilgi Edinin";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "Kilitleme Modu Algılandı";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "Kilitleme Modu etkinleştirildi. Düzenleyici doğru şekilde çalışmayabilir.";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Ortam eklenemedi";
 
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Seçilen ortam yüklenemedi. Bu cihaza tam olarak indirilmemiş olabilir.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Yakalanan ortam işlenemedi.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Bazı ortamlar eklenemedi";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "%1$d öge yüklenemedi ve atlandı. Bu cihaza tam olarak indirilmemiş olabilirler.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "1 öge yüklenemedi ve atlandı. Bu cihaza tam olarak indirilmemiş olabilir.";
+
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Tümü";
+
+/* Plural label displaying the number of patterns in a category. %1$d is a placeholder for the number of patterns. */
+"editor.patterns.count.plural" = "%1$d desen";
+
+/* Singular label displaying the number of patterns in a category */
+"editor.patterns.count.singular" = "1 desen";
 
 /* Context menu action to insert a pattern */
 "editor.patterns.insertPattern" = "Model Ekle";
@@ -8204,7 +8426,7 @@ Example: Reply to Pamela Nguyen */
 "intelligence.unavailableView.appleIntelligenceUnvailable.title" = "Apple Intelligence Kullanılamıyor";
 
 /* Description shown when the AI model is not ready */
-"intelligence.unavailableView.preparingModel.description" = "Yapay zeka modeli indiriliyor veya hazırlanıyor. Lütfen birazdan tekrar deneyin.";
+"intelligence.unavailableView.preparingModel.description" = "Yapay zeka modeli indiriliyor veya hazırlanıyor. Lütfen birazdan yeniden deneyin.";
 
 /* Title shown when the AI model is not ready */
 "intelligence.unavailableView.preparingModel.title" = "Model hazırlanıyor...";
@@ -8251,23 +8473,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Site seçin";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ %2$@ içinde taşınıyor";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ %2$@ içinde taşınıyor";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ yakında taşınıyor";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ yakında taşınıyor";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Jetpack destekli";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Jetpack uygulamasını edinin";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Yeni Jetpack uygulamasını deneyin";
@@ -8315,64 +8522,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "WordPress.com hesabınıza bağlanın";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Yeni Jetpack uygulamasına geçin";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Jetpack uygulamasına geçin";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Jetpack.com sitesinden ayrıntılı bilgi alın";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Yeni yorumlar, beğeniler, görüntülemeler ve daha fazlası için bildirim alın.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Beğendiğiniz siteleri ve toplulukları bulup takip edin ve içeriğinizi paylaşın.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Yararlı bilgiler ve kapsamlı istatistiklerle trafiğinizin büyümesini izleyin.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "İstatistikler ve yönelimler";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack, WordPress sitenizle daha fazlasını yapmanızı sağlar. Geçiş ücretsizdir ve yalnızca bir dakika sürer.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "WordPress sitenizi Jetpack ile güçlendirin";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Bildirimlere geç";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "Bunu daha sonra yap";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "İstatistikler, okuyucu, bildirimler ve diğer Jetpack özellikleri, WordPress uygulamasından kaldırıldı.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Jetpack özellikleri taşındı.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Aygıtınızdan gerçek zamanlı bildirimleri almayı sürdürmek için Jetpack uygulamasına geçin.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Bildirimlerinizi Jetpack uygulamasıyla alın";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Okuyucu ile tüm beğendiğiniz siteleri ve yazıları bulmak, takip etmek ve beğenmek için Jetpack uygulamasına geçin.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Jetpack uygulamasıyla istediğiniz siteye abone olun";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack, hayalinizdeki WordPress sitesini oluşturmanıza ve büyütmenize yardımcı olacak istatistikleri, bildirimleri ve diğer özellikleri sağlar.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "İstatistikler ve bilgilerle sitenizin trafiğinin büyümesini izlemek için Jetpack uygulamasına geçin.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Yeni Jetpack uygulamasını kullanarak istatistiklerinizi alın";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Geçiş ücretsizdir ve yalnızca bir dakika sürer.";
@@ -8380,26 +8536,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Jetpack olmadan ilerle";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Jetpack özellikleri yakında taşınıyor.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack, hayallerinizdeki WordPress sitesini oluşturmanıza ve büyütmenize yardımcı olacak istatistikleri, bildirimleri ve diğer özellikleri sağlar.\n\nWordPress uygulaması artık yeni bir site oluşturmayı desteklemiyor.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "İstatistikler, okuyucu, bildirimler ve diğer Jetpack özellikleri, yakında WordPress uygulamasından kaldırılacak.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Bildirimler Jetpack uygulamasına taşınıyor";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Okuyucu, Jetpack uygulamasına taşınıyor";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "İstatistikler Jetpack uygulamasına taşınıyor";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "İstatistikler, okuyucu, bildirimler ve diğer Jetpack özellikleri, %@ tarihinde WordPress uygulamasından kaldırılacak.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Okuyucuya geç";
@@ -8409,9 +8547,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Sitenizde Jetpack eklentisi var";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Jetpack olmadan ilerle";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Yeni Jetpack uygulamasını deneyin";
@@ -8443,9 +8578,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "Sitenizde istatistikleri kullanmak için Jetpack eklentisini kullanıcı hesabınızla bağlamanız gerekecek.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "İstatistikler, okuyucu, bildirimler ve diğer özellikler, yakında Jetpack mobil uygulamasına taşınacak.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Bunu gizle";
 
@@ -8454,9 +8586,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Sitenizin tüm potansiyelini ortaya çıkarın. Jetpack ile istatistikler, okuyucu, bildirimler ve daha fazlasını alın.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Jetpack kullanmaya geç";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Daha sonra hatırlat";
@@ -8594,7 +8723,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackSocial.error.learnMore" = "Daha fazla bilgi";
 
 /* Error shown when a social sharing network call fails. */
-"jetpackSocial.error.network" = "Ağ hatası. Lütfen bağlantınızı kontrol edip tekrar deneyin.";
+"jetpackSocial.error.network" = "Ağ hatası. Lütfen bağlantınızı kontrol edip yeniden deneyin.";
 
 /* Error when the WP.com account has no authorized keyring for a given service. %1$@ is the service label (e.g. 'Mastodon'). */
 "jetpackSocial.error.noKeyringForService" = "%1$@ için bağlı hesap yok.";
@@ -8603,10 +8732,10 @@ Example: Reply to Pamela Nguyen */
 "jetpackSocial.error.noPagesForFacebook" = "Facebook bağlantısı hiçbir Sayfa bulamıyor. Publicize, Facebook Profillerine bağlanamaz; yalnızca yayımlanmış Sayfalara bağlanabilir.";
 
 /* Error shown when the WP.com auth token is missing or invalid. */
-"jetpackSocial.error.notAuthenticated" = "Sosyal hesapları yönetmek için tekrar giriş yapmanız gerekiyor.";
+"jetpackSocial.error.notAuthenticated" = "Sosyal hesapları yönetmek için yeniden giriş yapmanız gerekiyor.";
 
 /* Generic fallback error for social sharing. */
-"jetpackSocial.error.unknown" = "Bir sorun oluştu. Lütfen tekrar deneyin.";
+"jetpackSocial.error.unknown" = "Bir sorun oluştu. Lütfen yeniden deneyin.";
 
 /* Status text for a broken / invalid / refresh-failed connection. */
 "jetpackSocial.manageConnections.brokenStatus" = "İlgilenilmesi gerekiyor";
@@ -8737,9 +8866,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Önceki dönem";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Mevcut ziyaretçiler çevrimiçi";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "İstatistikleri yüklemeyi yeniden denemek için çift dokunun";
 
@@ -8767,12 +8893,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Daha fazla ayrıntı görüntülemek için çift dokunun";
 
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "Şu anda %1$d ziyaretçi çevrimiçi";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "Şu anda %1$d ziyaretçi çevrimiçi";
-
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Zaman içindeki eğilimleri görselleştirin";
 
@@ -8796,10 +8916,10 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.addChart.topListOption" = "En İyi Liste";
 
 /* Plural item count for archive sections. %1$d is the number. */
-"jetpackStats.archiveSections.itemCount.plural" = "%1$d öğe";
+"jetpackStats.archiveSections.itemCount.plural" = "%1$d öge";
 
 /* Singular item count for archive sections. %1$d is the number. */
-"jetpackStats.archiveSections.itemCount.singular" = "%1$d öğe";
+"jetpackStats.archiveSections.itemCount.singular" = "%1$d öge";
 
 /* Title for the author details screen */
 "jetpackStats.authorDetails.title" = "Yazar";
@@ -8932,6 +9052,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "Eksik veri gösterebilir";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "Karşılaştırma dönemi";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "Seçilen dönem";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "Satırlar";
@@ -9206,6 +9338,9 @@ Example: Reply to Pamela Nguyen */
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "İstenmeyen olarak işaretlenemedi";
 
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "Bu yönlendireni istenmeyen olarak işaretlemek, onu yönlendiren istatistiklerinizden kaldırır. Diğer istatistikleriniz bundan etkilenmez.";
+
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "İstenmeyen Olarak İşaretlendi";
 
@@ -9272,17 +9407,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Ziyaretçiler";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Şu Anki Ziyaretçiler";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "Reklamlar";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "İçgörüler";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "Gerçek Zamanlı";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Aboneler";
@@ -9395,9 +9524,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Bu sitede, henüz uygulamanın tüm özelliklerini desteklemeyen ayrı Jetpack eklentileri kullanılıyor. Lütfen tam Jetpack eklentisini kurun.";
 
-/* Later today */
-"later today" = "bugün daha sonra";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "beğen";
 
@@ -9414,13 +9540,13 @@ Example: Reply to Pamela Nguyen */
 "login.appPasswordReAuth.cancelButton" = "İptal Et";
 
 /* Description explaining why the user needs to re-authenticate */
-"login.appPasswordReAuth.description" = "Uygulamaya atanan uygulama parolası artık profilinizde yok.\nUygulamanın kullanacağı yeni bir uygulama şifresi oluşturmak için lütfen tekrar oturum açın.";
+"login.appPasswordReAuth.description" = "Uygulamaya atanan uygulama parolası artık profilinizde yok.\nUygulamanın kullanacağı yeni bir uygulama parolası oluşturmak için lütfen yeniden oturum açın.";
 
 /* Button to start the re-authentication process */
 "login.appPasswordReAuth.signInButton" = "Oturum Aç";
 
 /* Title shown when the application password is invalid */
-"login.appPasswordReAuth.title" = "Geçersiz uygulama şifresi";
+"login.appPasswordReAuth.title" = "Geçersiz uygulama parolası";
 
 /* Indicating that referrer was marked as spam */
 "marked as spam" = "istenmeyen olarak işaretlendi";
@@ -9451,6 +9577,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "Ortam eşitlenemedi";
+
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "Bu öge ortam kitaplığına eklenemedi. İçe aktarılamayacak kadar büyük olabilir. Lütfen yeniden deneyin veya ortam dosyasını yeniden boyutlandırın.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "Kilit kipi açıkken bu öge ortam kitaplığına eklenemez.";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "Öge Ortam kitaplığına eklenemedi";
@@ -9543,7 +9675,7 @@ Example: Reply to Pamela Nguyen */
 "mediaLibrary.empty.message" = "Henüz ortam yok";
 
 /* Button label to retry loading after an error */
-"mediaLibrary.error.retry" = "Tekrar dene";
+"mediaLibrary.error.retry" = "Yeniden dene";
 
 /* Fallback filename stem for external media when the picker provides no usable name */
 "mediaLibrary.externalMedia.defaultStem" = "Harici Ortam";
@@ -9687,10 +9819,10 @@ Example: Reply to Pamela Nguyen */
 "mediaLibrary.upload.banner.mixed" = "%1$d · %2$d karşıya yükleme başarısız oldu";
 
 /* Banner shown above the grid while uploads are in flight. %1$d is the count. */
-"mediaLibrary.upload.banner.uploadingOnly" = "%1$d öğe karşıya yükleniyor";
+"mediaLibrary.upload.banner.uploadingOnly" = "%1$d öge karşıya yükleniyor";
 
 /* Banner shown above the grid while a single upload is in flight. %1$d is the count (1). */
-"mediaLibrary.upload.banner.uploadingOnly.single" = "%1$d öğe karşıya yükleniyor";
+"mediaLibrary.upload.banner.uploadingOnly.single" = "%1$d öge karşıya yükleniyor";
 
 /* Error shown when a picked file's type is not in the blog's allowed list. */
 "mediaLibrary.upload.error.disallowedType" = "Bu dosya türünün sitenize yüklenmesine izin verilmiyor.";
@@ -9701,8 +9833,14 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "Seçilen dosya bulunamadı.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "Fotoğraf karşıya yüklenmek üzere dönüştürülemedi.";
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "Fotoğraf karşıya yüklenmek üzere dönüştürülemedi.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "Seçilen dosya geçerli bir görsel değil.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "Yükleme için fotoğraftaki konum bilgisi kaldırılamadı.";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Seçilen dosyaya erişilemedi.";
@@ -9859,6 +9997,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Jetpack uygulamasında artık WordPress uygulamasının tüm özellikleri ile istatistikler, okuyucu, bildirimler ve diğer özellikler bulunuyor.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Jetpack uygulaması WordPress uygulamasının tüm işlevlerine ve şimdi İstatistikler, Bildirimler ve daha fazlasına özel erişime sahiptir.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Geçiş ücretsizdir ve yalnızca bir dakika sürer.";
@@ -10039,42 +10180,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "Siteye git";
-
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "Başlarken";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "Henüz geçiş yapmaya hazır değil misiniz? İstatistikler sekmesindeki Daha Fazla menüsünden Yeni İstatistikler özelliğini kapatabilirsiniz.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "Navigasyon ve tarih seçici artık ekranın alt kısmında, tam baş parmağınızın bulunduğu yerde yer alıyor.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "Erişimi Daha Kolay";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "Tek bir dokunuşla yaygın ön ayarlar arasından seçim yapın veya karşılaştırma süresiyle özel bir tarih aralığı belirleyin.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "Herhangi Bir Dönem, Herhangi Bir Aralık";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "Cihazlar, UTM, konumlar, WordAds - WordPress.com’da aldığınız verilerin aynısı.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "Web ile Eş Düzeyde";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "Her bir ölçüm, bir önceki döneme kıyasla nasıl bir eğilim gösterdiğini ortaya koyar, böylece her zaman büyüyüp büyümediğinizi bilirsiniz.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "Eğilimlere Genel Bakış";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "Sitenizin performansını anlamanın daha iyi bir yolu - artık varsayılan olarak açık.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "Yeni İstatistikler";
 
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "Bu zaman aralığında bir günlük kaydı yok";
@@ -10304,7 +10409,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Uyarı";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "\"%1$@\" bu sitede kullanılamıyor.";
 
 /* Title for the plan selection view */
@@ -10471,6 +10576,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Görsel Düzenleyici";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "İlerle";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Ayrıl";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Şimdi ayrılırsanız ortam yükleme gibi devam eden işlemler durur ve sayfanıza eklenmez.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Şimdi ayrılırsanız ortam yükleme gibi devam eden işlemler durur ve gönderinize eklenmez.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Sayfanız henüz hazır değil";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Gönderiniz henüz hazır değil";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "Düzenleyicide ortam yükleme gibi bir işlem hâlâ devam ediyor. Devam ederseniz sayfanızda eksik veya bozuk olabilir.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "Düzenleyicide ortam yükleme gibi bir işlem hâlâ devam ediyor. Devam ederseniz gönderinizde eksik veya bozuk olabilir.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Görüntüle";
 
@@ -10504,6 +10633,9 @@ Example: Reply to Pamela Nguyen */
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "Güncelle";
 
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "Seçilen ortam eklenemedi.";
+
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "Gönderi biçimleri bu site için yapılandırılmamış.";
 
@@ -10529,7 +10661,7 @@ Example: Reply to Pamela Nguyen */
 "postFromAudio.done" = "Tamam";
 
 /* The AI failed to understand the request for any reasons */
-"postFromAudio.errorMessage.cantUnderstandRequest" = "Talep işlenirken bazı sorunlar oluştu. Lütfen daha sonra tekrar deneyin.";
+"postFromAudio.errorMessage.cantUnderstandRequest" = "Talep işlenirken bazı sorunlar oluştu. Lütfen daha sonra yeniden deneyin.";
 
 /* The screen subtitle in the error state */
 "postFromAudio.errorMessage.generic" = "Bir sorun oluştu";
@@ -10580,7 +10712,7 @@ Example: Reply to Pamela Nguyen */
 "postList.deletePermanently.alertMessage" = "\"%@\" sayfasını kalıcı olarak silmek istediğinizden emin misiniz?";
 
 /* An error message */
-"postList.errorUnsyncedChangesMessage" = "Uygulama, sunucuda önceden yapılan değişiklikleri yüklüyor. Lütfen daha sonra tekrar deneyin.";
+"postList.errorUnsyncedChangesMessage" = "Uygulama, sunucuda önceden yapılan değişiklikleri yüklüyor. Lütfen daha sonra yeniden deneyin.";
 
 /* A generic error message title */
 "postList.genericErrorMessage" = "Bir sorun oluştu";
@@ -10800,19 +10932,19 @@ Example: Reply to Pamela Nguyen */
 "postSettings.parentPage.topLevel" = "Üst seviye";
 
 /* Accessibility label for hide password button */
-"postSettings.passwordEntry.hidePassword" = "Şifreyi gizle";
+"postSettings.passwordEntry.hidePassword" = "Parolayı gizle";
 
 /* Instructions for password entry */
-"postSettings.passwordEntry.instructions" = "Bu gönderiyi korumak için bir şifre girin. Yalnızca şifreye sahip kullanıcılar bunu görüntüleyebilecek.";
+"postSettings.passwordEntry.instructions" = "Bu gönderiyi korumak için bir parola girin. Yalnızca şifreye sahip kullanıcılar bunu görüntüleyebilecek.";
 
 /* Navigation title for password entry screen */
-"postSettings.passwordEntry.navigationTitle" = "Şifre Girin";
+"postSettings.passwordEntry.navigationTitle" = "Parola Girin";
 
 /* Placeholder for password field */
-"postSettings.passwordEntry.placeholder" = "Şifre girin";
+"postSettings.passwordEntry.placeholder" = "Parola girin";
 
 /* Accessibility label for show password button */
-"postSettings.passwordEntry.showPassword" = "Şifreyi göster";
+"postSettings.passwordEntry.showPassword" = "Parolayı göster";
 
 /* Label for the pending review toggle in Post Settings */
 "postSettings.pendingReview.label" = "İnceleme Bekliyor";
@@ -10881,13 +11013,13 @@ Example: Reply to Pamela Nguyen */
 "postSettings.statusPicker.navigationTitle" = "Durum ve Görünürlük";
 
 /* Label showing the current password */
-"postSettings.statusPicker.passwordLabel" = "Şifre";
+"postSettings.statusPicker.passwordLabel" = "Parola";
 
 /* Toggle label for password protection */
-"postSettings.statusPicker.passwordProtected" = "Şifre Korumalı";
+"postSettings.statusPicker.passwordProtected" = "Parola Korumalı";
 
 /* Subtitle for password protected toggle */
-"postSettings.statusPicker.passwordProtectedSubtitle" = "Sadece şifreyi bilenlere görünür";
+"postSettings.statusPicker.passwordProtectedSubtitle" = "Sadece parolayı bilenlere görünür";
 
 /* Label for schedule date row */
 "postSettings.statusPicker.scheduleDate" = "Tarih";
@@ -10983,10 +11115,10 @@ Example: Reply to Pamela Nguyen */
 "postVisibility.private.title" = "Gizli";
 
 /* Details for a 'Password Protected' privacy setting */
-"postVisibility.protected.details" = "Herkes tarafından görülebilir ancak şifre gerektirir";
+"postVisibility.protected.details" = "Herkes tarafından görülebilir ancak parola gerektirir";
 
 /* Title for a 'Password Protected' privacy setting */
-"postVisibility.protected.title" = "Şifre korumalı";
+"postVisibility.protected.title" = "Parola korumalı";
 
 /* Details for a 'Public' (default) privacy setting */
 "postVisibility.public.details" = "Herkes tarafından görülebilir";
@@ -11061,7 +11193,7 @@ Example: Reply to Pamela Nguyen */
 "prepublishing.discardChanges.title" = "Değişiklikler İptal Edilsin Mi?";
 
 /* Details for a publish button state in the pre-publishing sheet; count as a parameter */
-"prepublishing.mediaUploadFailedDetails" = "%@ öğe karşıya yüklenemedi";
+"prepublishing.mediaUploadFailedDetails" = "%@ öge karşıya yüklenemedi";
 
 /* Title for a publish button state in the pre-publishing sheet */
 "prepublishing.mediaUploadFailedTitle" = "Ortam dosyası yüklenemedi";
@@ -11087,9 +11219,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Zamanla";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Gönderinin yanında sosyal medyada paylaşmak için kısa bir mesaj yazın";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Etiketler";
 
@@ -11097,10 +11226,10 @@ Example: Reply to Pamela Nguyen */
 "prepublishing.title" = "Yayımcılık";
 
 /* Details label for a publish button state in the pre-publishing sheet */
-"prepublishing.uploadMediaManyItemsRemaining" = "%@ öğe kaldı";
+"prepublishing.uploadMediaManyItemsRemaining" = "%@ öge kaldı";
 
 /* Details label for a publish button state in the pre-publishing sheet */
-"prepublishing.uploadMediaOneItemRemaining" = "%@ öğe kaldı";
+"prepublishing.uploadMediaOneItemRemaining" = "%@ öge kaldı";
 
 /* Title for a publish button state in the pre-publishing sheet */
 "prepublishing.uploadingMedia" = "Ortam dosyası yükleniyor";
@@ -11230,9 +11359,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "Yorumlar";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Sitedeki yazıları görüntüler";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d beğeni_";
@@ -11392,6 +11518,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Bildirimler";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Yer işareti";
 
@@ -11413,8 +11542,20 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility hint for the site header */
 "reader.post.buttonSite.accessibilityHint" = "Site ayrıntılarını açar";
 
+/* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
+"reader.post.header.author.a11yHint" = "Yazarın profilini görüntüler";
+
+/* Accessibility hint for the site name in the reader post header. Tapping it shows the site's posts. */
+"reader.post.header.site.a11yHint" = "Sitedeki gönderileri gösterir";
+
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "Abone Ol";
+
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "Abone olundu";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "…devamını görüntüle";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "Daha fazla işlem";
@@ -11554,8 +11695,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Son";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "Bu gönderiyi kaydedin ve istediğiniz zaman okumak için geri gelin. Yalnızca bu cihazda kullanılabilir; kaydedilen gönderiler diğer cihazlarla senkronize olmaz.";
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "1.000 kaydedilmiş yazı sınırına ulaştınız. Daha fazla kaydetmek için bazılarını kaldırın.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Bu gönderiyi kaydedin ve dilediğiniz zaman okumak için geri dönün. Kaydedilmiş yazılar, aynı WordPress.com hesabında oturum açmış cihazlarınız arasında eşitlenir.";
 
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Gönderileri Sonrası İçin Kaydet";
@@ -11563,11 +11707,35 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Kaydedildi";
 
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Kaydedilen gönderi kaldırıldı";
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Listenize kaydetmek için bir gönderideki yer işareti simgesine dokunun.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Kaydedilmiş bir yazı yok";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Kaydedilmiş yazılarınız yüklenemedi";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Seçilen dosya geçerli bir kaydedilen gönderi dışa aktarma dosyası değil.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d gönderi yalnızca bu cihaza kaydedildi. Hesabınızda en fazla 1.000 kaydedilmiş yazı tutulabilir. Yer açmak için bazılarını kaldırın.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "%1$d gönderi yalnızca bu cihaza kaydedildi. Hesabınızda en fazla 1.000 kaydedilmiş yazı tutulabilir. Yer açmak için bazılarını kaldırın.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Kaydedilmiş yazılar sınırına ulaşıldı";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d yorum";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d yorum";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "Kaydedildi: %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Kaydedilen gönderi ayarları";
@@ -11582,7 +11750,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.savedPosts.settings.exportEmpty" = "Dışa aktarılacak kaydedilmiş gönderi yok.";
 
 /* Error message when export of saved Reader posts fails */
-"reader.savedPosts.settings.exportError" = "Kaydedilen gönderiler dışa aktarılamadı. Lütfen tekrar deneyin.";
+"reader.savedPosts.settings.exportError" = "Kaydedilen gönderiler dışa aktarılamadı. Lütfen yeniden deneyin.";
 
 /* Status text shown while the saved Reader posts export file is being prepared */
 "reader.savedPosts.settings.exportingStatus" = "Dışa aktarma hazırlanıyor…";
@@ -11597,19 +11765,28 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.savedPosts.settings.importCompleteTitle" = "İçe Aktarma Tamamlandı";
 
 /* Error message when import of saved Reader posts fails */
-"reader.savedPosts.settings.importError" = "Seçilen dosya içe aktarılamıyor. Lütfen tekrar deneyin.";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "%1$d\/%2$d gönderisi getiriliyor…";
+"reader.savedPosts.settings.importError" = "Seçilen dosya içe aktarılamıyor. Lütfen yeniden deneyin.";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d içe aktarıldı, %2$d atlandı, %3$d başarısız oldu.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Gönderiler hesabınıza kaydediliyor…";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Kaydedilen Gönderiler";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Kaydedilen gönderileri içe veya dışa aktarmak için WordPress.com'da oturum açın.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Kaydedilen Gönderiler";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Kaldır";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Gönderi, kaydedilmiş yazılarınızdan kaldırılamadı.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Geçmişi Temizle";
@@ -11641,6 +11818,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "Takip edilecek yeni etiket yok";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "Atla";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "Etiketlerinizi seçin";
@@ -11737,6 +11917,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "%@ takibini bırak";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "Hakkında";
 
 /* Field title */
 "reader.userProfile.site" = "Site";
@@ -11858,6 +12041,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "Revizyonlar";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "Paylaşımı iptal et";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "Paylaştığınız içeriği okurken bir sorun oluştu. Lütfen yeniden deneyin.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "Paylaşılan içerik yüklenemiyor";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "Kapat";
 
@@ -11866,6 +12058,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "Ortam seçenekleri";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "TAMAM";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "Paylaşılan bir veya daha fazla öge yüklenemedi ve atlandı.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "Bazı içerikler atlandı";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "Yeniden dene";
@@ -12089,6 +12290,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Etki alanı seçin";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Ücretsiz başlatın ve istediğiniz zaman özel bir alan adına yükseltin.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Ücretsiz başlat";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "%1$@ ile ücretsiz başlayın";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Ekle";
 
@@ -12296,6 +12506,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "Blok düzenleyiciyi temanız gibi gösterin.";
 
+/* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
+"siteSettings.themeStyles.footer.gutenbergRequired" = "Tema stili desteğini etkinleştirmek için sitenize Gutenberg eklentisini yükleyin.";
+
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "Sitenize kurulu eklentilerden üçüncü taraf bloklar yükleyin.";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "Üçüncü taraf blok desteğini etkinleştirmek için sitenize Jetpack eklentisini yükleyin.";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "%1$@ ekle";
 
@@ -12374,6 +12593,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "Son 7 gün içindeki ziyaretçileriniz önceki 7 günle aynı.\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "Yazıyı açar";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "Yorumlar";
 
@@ -12419,8 +12641,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "İstatistik kartları yönetimi";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 En yoğun zaman";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "En popüler zaman";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "Görüntülenme oranı: %1$@";
@@ -12431,11 +12653,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Aboneler";
 
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Son yazınız %1$@ %2$@ beğeni aldı.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Son yazınız %1$@ %2$@ beğeni aldı.";
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "En yeni gönderideki beğeniler %1$@: %2$@";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Toplam WordPress.com Abonesi: %@";
@@ -12680,10 +12899,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Mevcut";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Tüm etkinlik kayıtlarını silmek istediğinizden emin misiniz?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Kayıtları Sil";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12691,6 +12910,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Yedi güne kadar olan kayıtlar kaydedilir.";
+
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "%1$@ Destek ekibinden yapay zekâ ile sohbet ediyorsunuz.";
 
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Etkinleştir";
@@ -12782,6 +13004,51 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Jetpack Mobil Bot yazışması";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Uygulamanın arka planda ne yaptığını öğrenin.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Uygulama Günlükleri";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Tanı";
+
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "Destek ekibimizden istediğiniz zaman yanıt alın";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "Yardım alın";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "Nasıl yardımcı olabiliriz?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Başlamanıza yardımcı olacak belgeler ve eğitimler.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Yardım Merkezi";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Destek profili yükleniyor";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Destek profili";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Destek sohbetine erişmek için WordPress.com'a giriş yapın.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "WordPress.com'da oturum açın";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Sorunları tanılamaya yardımcı olacak araçlar";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Sistem durumu raporu";
+
+/* Title of the support screen. */
+"support.root.title" = "Destek";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Topluluk forumunda bir soru sorun ve gönüllü grubumuzdan yardım alın.";
 
@@ -12856,10 +13123,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "tags.empty.title" = "Etiket Yok";
 
 /* Error message when tag data is invalid */
-"tags.error.invalid_tag" = "Etiket bilgileri geçersiz. Lütfen tekrar deneyin.";
+"tags.error.invalid_tag" = "Etiket bilgileri geçersiz. Lütfen yeniden deneyin.";
 
 /* Error message when the tags service cannot connect to the remote site */
-"tags.error.no_remote_service" = "Sitenize bağlanılamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.";
+"tags.error.no_remote_service" = "Sitenize bağlanılamadı. Lütfen bağlantınızı kontrol edip yeniden deneyin.";
 
 /* Button to remove a selected tag. %1$@ is the tag name. */
 "tags.remove.button" = "%1$@ öğesini kaldır";
@@ -12869,6 +13136,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Etiketler";
+
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "Etkinleştiriliyor";
 
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "şu ögeler silinecek:";
@@ -12955,6 +13225,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "Hata";
 
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "Parola güncellenirken bir hata oluştu.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "Hata";
+
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "Biyografik Bilgi";
 
@@ -12971,19 +13247,19 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "userDetails.emailAddressFieldTitle" = "E-posta Adresi";
 
 /* The message in the alert that appears when setting a new password on the user profile */
-"userDetails.newPasswordAlertMessage" = "Bu kullanıcı için yeni şifre girin";
+"userDetails.newPasswordAlertMessage" = "Bu kullanıcı için yeni parola girin";
 
 /* The 'Role' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.roleFieldTitle" = "Rol";
 
 /* The 'Set New Password' button on the user profile – matches what's in /wp-admin/profile.php */
-"userDetails.setNewPasswordActionTitle" = "Yeni Şifre Belirle";
+"userDetails.setNewPasswordActionTitle" = "Yeni Parola Belirle";
 
 /* The placeholder text for the 'New Password' field on the user profile */
-"userDetails.textField.placeholder.newPassword" = "Yeni şifre";
+"userDetails.textField.placeholder.newPassword" = "Yeni parola";
 
 /* The placeholder text for the 'Confirm New Password' field on the user profile */
-"userDetails.textField.placeholder.newPasswordConfirmation" = "Yeni şifreyi doğrula";
+"userDetails.textField.placeholder.newPasswordConfirmation" = "Yeni parolayı doğrula";
 
 /* The 'Website' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.websiteFieldTitle" = "Web sitesi";
@@ -13190,13 +13466,13 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "wpComLogin.error.accessDenied" = "Erişim reddedildi. WordPress.com'da oturum açmayı onaylamanız gerekir.";
 
 /* Error message when user signs in with an different account than the account that's alredy signed in. The first argument is the current signed-in account email address */
-"wpComLogin.error.alreadySignedIn" = "Zaten %@ e-posta adresiyle oturum açtınız. Lütfen tekrar oturum açın.";
+"wpComLogin.error.alreadySignedIn" = "Zaten %@ e-posta adresiyle oturum açtınız. Lütfen yeniden oturum açın.";
 
 /* Error message when failing to load user details during WordPress.com login */
 "wpComLogin.error.fetchUser" = "Kullanıcı ayrıntıları yüklenemedi";
 
 /* Error message when failing to load account's site after signing in */
-"wpComLogin.error.loadingSites" = "Hesabınızın siteleri yüklenemiyor. Lütfen daha sonra tekrar deneyin.";
+"wpComLogin.error.loadingSites" = "Hesabınızın siteleri yüklenemiyor. Lütfen daha sonra yeniden deneyin.";
 
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Lütfen %@ e-posta adresiyle oturum açın";

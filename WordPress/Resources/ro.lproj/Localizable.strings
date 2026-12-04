@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-08-19 12:26:53+0000 */
+/* Translation-Revision-Date: 2026-11-20 13:04:09+0000 */
 /* Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n == 0 || n % 100 >= 2 && n % 100 <= 19) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ro */
@@ -996,8 +996,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1371,9 +1369,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Bloc copiat";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Copiază legătura în comentariu";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Plasează URL-ul din clipbord, %s";
 
@@ -1452,6 +1447,9 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "Nu am putut face conexiunea. Gazda ta blochează cererile POST, dar aplicația are nevoie de ele pentru a comunica cu site-ul tău. Te rog să contactezi serviciul tău de găzduire pentru a rezolva această problemă.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "Nu am putut să stabilesc o conexiune securizată la punctul-final XML-RPC al site-ului tău.";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "Nu am putut să încarc datele. Te rog să reîmprospătezi mai târziu.";
 
@@ -1497,7 +1495,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Creează o pagină";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Creează un site";
 
@@ -1722,8 +1719,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "Proprietarii de domenii trebuie să partajeze informațiile de contact într-o bază de date publică a tuturor domeniilor. Cu protecția de confidențialitate, publicăm propriile informații în loc de ale tale și îți trimitem privat toate comunicările.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2515,9 +2511,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "M-au inspirat foarte mult lucrările fotografului Cameron Karsten. Voi încerca aceste tehnici pe viitor";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Am nevoie de ajutor cu";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "Adresă IP";
 
@@ -2894,12 +2887,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Anunță-mă când este gata!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Dă-ne adresa site-ului tău (URL) și spune-ne cât mai multe despre problemă și te vom contacta în curând.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Hai să rezolvăm asta";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Stil de viață";
 
@@ -3086,9 +3073,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Administrează Perspective";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Administrează site-ul";
 
 /* No comment provided by engineer. */
 "Manual" = "Manual";
@@ -3298,9 +3282,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "Site-ul meu";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "Site-urile mele în WordPress";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "Primele zece cafenele, pe gustul meu";
@@ -3601,8 +3582,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "Notificarea va include un cuvânt sau o frază scurtă pentru inspirație";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4187,8 +4167,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Citește articolul sursă";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Cititor";
 
@@ -4769,12 +4748,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Arată articolul";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Sugestiile scurtăturilor de la Siri s-au șters cu succes.";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Șterge sugestiile scurtăturilor de la Siri";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Site";
 
@@ -5171,17 +5144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Atinge pentru a-ți vedea site-ul";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Atinge pentru a vizita site-ul Gravatar într-un navigator extern";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Taxonomii";
 
 /* Technology site intent topic */
 "Technology" = "Tehnologie";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Spune-ne ce fel de site vrei să creezi";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Termeni și condiții";
@@ -5257,9 +5224,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "Imaginea nu a putut fi adăugată în Biblioteca media.";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "Tipurile de site care pot fi create";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Limba principală în care este scris acest site.";
@@ -5425,9 +5389,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Acest fișier este prea mare pentru a fi încărcat pe site-ul tău sau nu suportă acest format în media.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "Acest lucru ne ajută să facem recomandări. Dar nu trebuie să te limitezi la ele - toate site-urile evoluează!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Aceste informații ne ajută să ne îmbunătățim produsele, să facem un marketing mai relevant pentru tine, să-ți personalizăm experiența WordPress.com și altele, așa cum am detaliat în politica noastră de confidențialitate.";
@@ -5845,9 +5806,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Actualizez";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Actualizarea aici a avatarului, numelui și informațiilor despre tine, va face actualizarea lor și pe toate site-urile care folosesc profiluri Gravatar.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Pentru a încărca fișiere audio, actualizează-ți planul";
 
@@ -6171,9 +6129,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Ce vrei să faci cu acest fișier: îl încarci și adaugi o legătură la fișier în articolul tău sau adaugi conținutul fișierului direct în articol?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Ce este Gravatar?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Ce este un bloc?";
 
@@ -6216,38 +6171,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "Setări aplicații WordPress";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "Aplicații WordPress - aplicații pentru orice tip de ecran";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "Blog WordPress ";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "Ajutor WordPress";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "Bibliotecă Media WordPress";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "Setări notificări WordPress";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "Notificări WordPress";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "Module WordPress";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "Profil WordPress";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "Cititor WordPress";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "Detalii site WordPress";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "Teme WordPress";
@@ -6457,9 +6391,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "Site-urile tale";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "Profilul tău WordPress.com este propulsat de Gravatar.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "Site-ul tău WordPress.com suportă folosirea Paginilor accelerate pentru mobil, o inițiativă condusă de Google care accelerează dramatic timpii de încărcare pe dispozitivele mobile.";
 
@@ -6513,9 +6444,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Datele de conectare ale site-ului tău web nu vor fi stocate și sunt folosite numai cu scopul de a instala Jetpack.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Rezumat tău săptămânal este pregătit, atinge aici pentru a-l vedea!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Urmărești această conversație. Vei primi un email și o notificare ori de câte ori apare un nou comentariu.";
@@ -6611,6 +6539,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Adaugă un comentariu";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Serverul tău blochează autentificarea cu parole pentru aplicație. Contactează furnizorul de găzduire pentru ajutor.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Autentificarea a fost anulată";
 
@@ -6637,6 +6568,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Nu am putut să determin punctul-final XML-RPC pentru site";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Această aplicație are nevoie de utilizatori care să aibă 13 ani sau mai mult. Contul tău Apple raportează o vârstă sub 13 ani, deci ai fost dezautentificat și site-urile tale au fost înlăturate de pe acest dispozitiv.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Această aplicație are nevoie de utilizatori care să aibă cel puțin 13 ani. Contul tău Apple indică o vârstă sub 13 ani, deci nu te poți autentifica.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Cerința pentru vârstă nu este îndeplinită";
 
 /* Age between dates equaling one hour. */
 "an hour" = "o oră";
@@ -6737,8 +6677,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Nu pot să găsesc URL-ul site-ului curent";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Acest site nu acceptă Parole pentru aplicații.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "Site-urile WordPress.com sunt administrate prin contul tău WordPress.com, deci parolele pentru aplicații nu sunt disponibile.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Trebuie să te autentifici ca utilizatorul „%@”";
@@ -7002,12 +6942,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Salvează ciorna";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Adaugă mai multe capturi ecran";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Adaugă capturi ecran";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Jurnale aplicație";
 
@@ -7016,12 +6950,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Jurnale aplicație";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Atașament %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Limită pentru atașamente: %1$@\/%2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Bună %1$@!";
@@ -7056,23 +6984,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Finalizată";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Sigur vrei să anulezi acest mesaj? Vei pierde toate datele pe care le-ai introdus";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "Confirmă anularea";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Sigur vrei să ștergi toate jurnalele?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "Informații de contact";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Continuă să scrii";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Sfârșitul conversației. Nu mai sunt posibile alte răspunsuri.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Conversații";
@@ -7086,20 +6999,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Diagnosticare";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Renunță la modificări";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Îți vom trimite un email la această adresă.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Eroare la încărcarea jurnalelor";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Eroare la încărcarea conversațiilor cu suportul";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Eroare";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Exportă ca fișier";
@@ -7119,20 +7020,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "Jurnale extinse";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Am înțeles";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Am nevoie de ajutor cu";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Include jurnalele aplicației";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Detalii problemă";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Ultima actualizare %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Încarc mesajele";
@@ -7140,14 +7029,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Încarc conversațiile cu botul";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Încarc conversațiile";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Încarc utilizarea discului";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Încarc imaginea";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Încarc ultimul conținut";
@@ -7158,29 +7041,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Încarc jurnalele...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Încarc mesajele";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Încarc videoul";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "Fișiere jurnal după data creării";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Vor fi încărcate următoarele fișiere jurnal:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "Jurnalele sunt salvate pentru o perioadă de până la șapte zile.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Mesaj";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Am trimis mesajul";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d mesaje";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Chatbot nou";
@@ -7197,35 +7065,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Nu am găsit niciun jurnal";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Deschide un tichet pentru suport";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(opțional)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Răspunde";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Salvează ca un fișier pentru partajare sau stocare";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Capturi ecran";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Adăugarea unor capturi ecran ne poate ajuta să înțelegem și să rezolvăm mai repede problema.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Trimite";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Trimite jurnalele direct echipei pentru suport";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Trimit";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Trimit mesajul";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Partajează";
@@ -7236,47 +7080,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Partajează cu suportul!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Adresă site";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Începe o conversație nouă folosind butonul de mai sus";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Subiect";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Un scurt rezumat al problemei";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Trimite cererea pentru suport";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Conversații cu suportul";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Am trimis cererea!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "Cererea ta pentru suport a fost trimisă cu succes. Îți vom răspunde prin email cât mai repede posibil.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Gândesc...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Contactează suportul";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Încearcă din nou";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Nu pot să șterg jurnalele";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Nu pot să afișez conversația";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Nu pot să afișez videoul";
@@ -7290,11 +7104,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Nu pot să încarc mesaje";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Nu pot să trimit mesajul";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "Adaugă mai multe informații";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Vezi";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "Încarc atașamentul...";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "Potrivire %1$d%%";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "Deschide legătura: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "Similare:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "Această conversație este închisă. Nu mai poți să dai un răspuns.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "Ultima actualizare %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "Încarc conversația...";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "Scrie un mesaj...";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "Trimite";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "Transferată la suportul asigurat de oameni";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "Asistentul AI scrie";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "Începe o conversație cu echipa noastră pentru suport ca să primești ajutor la întrebările tale.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "Nicio conversație până acum";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "Încarc conversațiile...";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "Primești ajutor";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "Ceva nu a mers bine. Te rog să reîncerci mai târziu.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "Ceva nu a mers bine";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "Chiar acum";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "Momentan jurnalele aplicației nu sunt disponibile.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "Conversație nouă";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "Autentifică-te în WordPress.com pentru a primi ajutor de la echipa noastră pentru suport.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "Verifică conexiunea la internet și încearcă din nou.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "Nu este disponibilă nicio rețea";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "Răspunde";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "Atașamente";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "Adaugă capturi ecran, videouri sau documente care arată problema.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "Nu pot să atașez fișierul";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "Răsfoiește fișierele";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "Bibliotecă fotografii";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "Ai ajuns la dimensiunea maximă. Numai %1$d din %2$d fișiere vor fi trimise";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "Înlătură %1$@";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "Acest fișier este prea mare pentru a fi trimis.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "Aceste fișiere sunt prea mari pentru a fi trimise.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "Anulează";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "Continuă să scrii";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "Renunță";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "Mesajul și atașamentele lui se vor pierde.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "Renunți la acest răspuns?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "Răspunsul tău nu a fost trimis";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "Încearcă din nou";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "Mesaj";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "OK";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "Opțional";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "Trimite";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "Trimit...";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "Răspunsul a fost trimis. Verifică-ți emailul pentru actualizări.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "Începe conversația";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "Asistent AI";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "Închisă";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "În desfășurare";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "Rezolvată";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "Necunoscută";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "Încearcă din nou";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "Lucrez";
@@ -7317,6 +7287,63 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Răspunde-i lui %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Salvez modificările";
+
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "Trimit răspunsul";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "Anulează";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "Șterge ciorna";
+
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Renunță la modificări";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "Continuă editarea";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Salvează";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "Salvează ciorna";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "Trimite";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "De asemenea, trimiterea va aproba acest comentariu.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "Comentariile la acest articol sunt închise.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Salvarea modificărilor a eșuat.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "Trimiterea răspunsului a eșuat.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "Acest răspuns a fost deja publicat.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "Răspunsul este trimis pentru moderare.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "Am trimis răspunsul.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "Lasă un răspuns...";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Editează comentariul";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "Răspuns";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "Șterge ciorna";
 
@@ -7325,6 +7352,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "Salvează ciorna";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "Comentariul așteaptă o verificare";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "Trimiterea comentariului a eșuat";
@@ -7344,6 +7374,84 @@ Example: Reply to Pamela Nguyen */
 /* Navigation bar button title */
 "commentCreate.send" = "Trimite";
 
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "Aprobă";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "Șterge definitiv";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Editează";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "Mai multe";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "Mută la în așteptare";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "Răspunde";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "Restaurează";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "Spam";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "Aruncă la gunoi";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "Acest lucru nu poate fi anulat.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "Ștergi definitiv acest comentariu?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "Aruncă la gunoi";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "Arunci acest comentariu la gunoi?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "Acest comentariu are răspunsuri. Îl arunci la gunoi oricum?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "Nu am putut să încarc acest comentariu";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "pe %@";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "Dată";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "Email";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "Adresă IP";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "Site web";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "Acea acțiune nu a putut fi finalizată. Te rog să încerci din nou.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "Ca răspuns la %@";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "Aprobat";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "În așteptare";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "Spam";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "Aruncat la gunoi";
+
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Renunță la modificări";
 
@@ -7362,11 +7470,101 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "Aprecierea comentariului a eșuat";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Verifică comentariile în așteptare";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "Verifică";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "Verificarea este finalizată";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "Am moderat %1$d comentarii.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "Am moderat %1$d comentariu.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "Nu există comentarii moderate în această sesiune.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d din %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Omite";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "Am omis %1$d.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "Am omis %1$d comentarii.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "Am omis %1$d comentariu.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "În așteptare pentru verificare";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Eroare la aruncarea la gunoi a comentariului";
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "Eroare la refuzarea comentariului";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "Niciun comentariu până acum";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "Niciun comentariu aprobat";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "Niciun comentariu în așteptare";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "Niciun comentariu spam";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "Niciun comentariu la gunoi";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "Încearcă din nou";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "Nu am putut să încarc comentariile";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "Anonim";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@ pe %2$@";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "Comentarii";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "Toate";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "Aprobate";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "În așteptare";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "Spam";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "Aruncate la gunoi";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Niciun rezultat";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Caută comentarii";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Numele de utilizator sau parola stocate în aplicație pot fi învechite. Te rog reintrodu parola ta în setări și încearcă din nou.";
@@ -7482,6 +7680,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "Reprezentative";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "Aruncat la gunoi";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "Această acțiune nu poate fi anulată.";
 
@@ -7535,18 +7736,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "BETA";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Niciun tip de articol personalizat";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Fixează";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Mai multe";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Anulează fixarea";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Creează-ți propriul panou de control personalizat și alege ce rapoarte vrei să vezi. Axează-te pe datele care te interesează cel mai mult.";
@@ -7695,6 +7884,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Adaugă aici URL-ul pentru CSS-ul personalizat care să fie încărcat în Cititor. Dacă rulezi Calypso local, ar trebuie să fi ceva de genul: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "Resetare mesaj Domenii de interes în Cititor";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Valoare curentă";
 
@@ -7713,6 +7905,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "Configurare la distanță";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "Resetează mesajul Domenii de interes în Cititor";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Resetează datele";
@@ -7734,6 +7929,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "Arată toate sfaturile";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "Afișează ecranul Domenii de interes în Cititor";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "Dezvoltator";
@@ -7924,29 +8122,38 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Arată mai multe";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Reîncarcă editorul pentru a continua editarea.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Reîncarcă editorul";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Editorul a încetat să funcționeze";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Eroare la editor";
 
 /* Text shown while the editor is loading */
 "editor.loading.title" = "Încarc editorul";
 
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "Închide";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "Poți să excluzi această aplicație din Modul blocare în Setări, apoi redeschide editorul pentru a restaura funcționalitatea completă.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "Învață mai multe";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "Am detectat Modul blocare";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "Modul blocare este activat. Probabil editorul nu o să funcționeze corect.";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Inserarea elementului media a eșuat";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Elementul Media selectat nu a putut fi încărcat. Probabil nu a fost descărcat complet pe acest dispozitiv.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Elementul Media capturat nu a putut fi procesat.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Unele elemente Media nu au putut fi inserate";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "%1$d elemente nu au putut fi încărcate și au fost omise. Probabil nu au fost descărcate complet pe acest dispozitiv.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "Un element nu a putut fi încărcat și a fost omis. Probabil nu a fost descărcat complet pe acest dispozitiv.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Toate";
@@ -8266,23 +8473,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Selectează site-ul";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ se mută în %2$@";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ se mută în %2$@";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ se mută în curând";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ se mută în curând";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Propulsat de Jetpack";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Ia aplicația Jetpack";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Încearcă noua aplicație Jetpack";
@@ -8330,64 +8522,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "Conectează-ți contul WordPress.com";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Comută la noua aplicație Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Comută la aplicația Jetpack";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Află mai multe la jetpack.com";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Primești notificări pentru comentarii noi, aprecieri, vizualizări și multe altele.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Găsește, urmărește site-urile și comunitățile preferate și partajează conținutul tău.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Urmărești creșterea traficului cu informații generale utile și statistici comprehensive.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "Statistici și privire generală";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack îți permite să realizezi mai multe cu site-ul tău WordPress. Este gratuit și instalarea durează numai un minut.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Îmbunătățește WordPress cu Jetpack";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Continuă cu Notificări";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "Fă asta mai târziu";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "Statistici, Cititor, Notificări și alte funcționalități propulsate de Jetpack au fost înlăturate din aplicația WordPress.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Funcționalitățile Jetpack s-au mutat.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Comută la aplicația Jetpack pentru a continua să primești notificări în timp real pe dispozitivul tău.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Cu aplicația Jetpack, primești notificări";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Comută la aplicația Jetpack pentru a găsi, urmări și aprecia toate site-urile și articolele tale preferate din Cititor.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Cu aplicația Jetpack, te abonezi la orice site";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack oferă statistici, notificări și multe altele pentru a te ajuta să construiești și să dezvolți site-ul WordPress la care visezi.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Comută la aplicația Jetpack pentru a urmări creșterea traficului de pe site cu statistici și informații generale.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Cu aplicația Jetpack, îți vezi statisticile";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Comutarea este gratuită și durează numai un minut.";
@@ -8395,26 +8536,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Continuă fără Jetpack";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Funcționalitățile Jetpack se mută în curând.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack oferă statistici, notificări și multe altele pentru a te ajuta să construiești și să dezvolți site-ul WordPress la care visezi.\nAplicația WordPress nu mai permite crearea unui site nou.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "În curând, Statistici, Cititor, Notificări și alte funcționalități propulsate de Jetpack vor fi înlăturate din aplicația WordPress.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Notificările au fost mutate în Jetpack";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Cititorul a fost mutat în aplicația Jetpack";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "Statisticile au fost mutate în aplicația Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "Statistici, Cititor, Notificări și alte funcționalități propulsate de Jetpack vor fi înlăturate din aplicația WordPress pe %@.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Continuă cu Cititor";
@@ -8424,9 +8547,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Site-ul tău are modulul Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Continuă fără Jetpack";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Încearcă noua aplicație Jetpack";
@@ -8458,9 +8578,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "Ca să folosești statisticile pe site-ul tău, trebuie să conectezi modulul Jetpack la contul tău de utilizator.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "În curând, Statistici, Cititor, Notificări și alte funcționalități se vor muta în aplicația Jetpack pentru mobil.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Ascunde asta";
 
@@ -8469,9 +8586,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Deblochează întregul potențial al site-ului tău. Cu Jetpack, ai Statistici, Cititor, Notificări și multe altele.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Comută la Jetpack";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Amintește-mi mai târziu";
@@ -8752,9 +8866,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Perioada anterioară";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Vizitatori online acum";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "Atinge de două ori pentru a reîncerca încărcarea statisticilor";
 
@@ -8781,12 +8892,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Atinge de două ori pentru a vedea mai multe detalii.";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "%1$d vizitator online acum";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "%1$d vizitatori online acum";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Vizualizează tendințele în cursul timpului";
@@ -8947,6 +9052,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "S-ar putea să arate date incomplete";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "Perioadă pentru comparație";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "Perioada selectată";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "Linii";
@@ -9177,7 +9294,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.postDetails.noLikesYet" = "Nicio apreciere până acum";
 
 /* Must be short! Label for email open rate metric */
-"jetpackStats.postDetails.openRate" = "Rată de deschidere";
+"jetpackStats.postDetails.openRate" = "Rată de deschideri";
 
 /* Shows when the post was published. %1$@ is the formatted date. */
 "jetpackStats.postDetails.published" = "Publicat %1$@";
@@ -9220,6 +9337,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "Marcarea ca spam a eșuat";
+
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "Marcarea acestui referent ca fiind spam îl înlătură din statisticile pentru referenți. Celelalte statistici nu sunt afectate.";
 
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "Marcat ca spam";
@@ -9287,17 +9407,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Vizitatori";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Vizitatori acum";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "Reclame";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "Privire generală";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "În timp real";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Abonați";
@@ -9410,9 +9524,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Acest site folosește module Jetpack individuale, care încă nu suportă toate funcționalitățile aplicației. Te rog instalează modulul complet Jetpack.";
 
-/* Later today */
-"later today" = "azi, mai târziu";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "aprecieri";
 
@@ -9466,6 +9577,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "Nu pot să sincronizez elementele media";
+
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "Acest element nu a putut fi adăugat în biblioteca Media. Probabil este prea mare pentru a fi importat. Te rugăm să încerci din nou sau să redimensionezi elementul Media.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "Acest element nu poate fi adăugat în biblioteca Media cât timp este activat Mod blocare.";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "Elementul nu a putut fi adăugat în biblioteca Media";
@@ -9716,8 +9833,14 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "Fișierul selectat nu a putut fi găsit.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "Nu am putut să convertesc fotografia pentru încărcare.";
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "Nu am putut să convertesc fotografia pentru încărcare.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "Fișierul selectat nu este o imagine validă.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "Nu am putut să înlătur locația din fotografia pentru încărcare.";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Nu am putut să accesez fișierul selectat.";
@@ -9874,6 +9997,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Aplicația Jetpack are toate funcționalitățile aplicației WordPress, cu acces exclusiv la Statistici, Cititor, Notificări și altele.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Aplicația Jetpack are toate funcționalitățile aplicației WordPress, cu acces exclusiv la Statistici, Notificări și altele.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Comutarea este gratuită și durează numai un minut.";
@@ -10054,42 +10180,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "Vizitează site-ul";
-
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "Începe";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "Nu ești gata să le vezi? Poți să dezactivezi Statistici noi în meniul Mai multe din fila Statistici.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "Navigarea și selectorul de date sunt acum în partea de jos a ecranului - exact acolo unde ai degetul.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "Mai ușor de accesat";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "Alegi dintre presetările comune sau setezi un interval de date personalizat cu o perioadă de comparație - totul cu o singură atingere.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "Orice perioadă, orice interval";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "Dispozitive, UTM, locații, WordAds - aceleași date de care beneficiezi pe WordPress.com.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "La egalitate cu web-ul";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "Fiecare valoare metrică arată tendința în comparație cu perioada anterioară, astfel știi întotdeauna dacă te dezvolți.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "Tendințe dintr-o privire";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "O modalitate mai bună de a înțelege performanța pe site-ul tău - acum activată implicit.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "Statistici noi";
 
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "Nu există intrări în jurnal în această perioadă de timp";
@@ -10319,7 +10409,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Avertizare";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "„%1$@” nu este disponibil pe acest site.";
 
 /* Title for the plan selection view */
@@ -10485,6 +10575,30 @@ Example: Reply to Pamela Nguyen */
 
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Editor vizual";
+
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "Continuă";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Părăsește";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Dacă părăsești acum, orice este încă în desfășurare, cum ar fi o încărcare media, se oprește și este posibil să nu fie adăugată în pagina ta.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Dacă părăsești acum, orice este încă în desfășurare, cum ar fi o încărcare media, se oprește și este posibil să nu fie adăugată în articolul tău.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Pagina ta nu este încă gata";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Articolul tău nu este încă gata";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "Ceva în editor, cum ar fi o încărcare media, este încă în desfășurare. Dacă continui, este posibil să lipsească sau să fie deteriorată în pagina ta.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "Ceva în editor, cum ar fi o încărcare media, este încă în desfășurare. Dacă continui, este posibil să lipsească sau să fie deteriorată în articolul tău.";
 
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Vezi";
@@ -11105,9 +11219,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Programează";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Scrie un mesaj scurt pe care să-l partajezi pe media socială împreună cu articolul";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Etichete";
 
@@ -11249,9 +11360,6 @@ Example: Reply to Pamela Nguyen */
 /* Navigation title */
 "reader.comments.title" = "Comentarii";
 
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Vezi articolele de pe site";
-
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d aprecieri_";
 
@@ -11302,7 +11410,7 @@ but tapping on this button will remove their like from the post. */
 "reader.discover.channel.forYou" = "Pentru tine";
 
 /* Header view channel (filter) */
-"reader.discover.channel.freshlyPresed" = "Proaspăt publicate";
+"reader.discover.channel.freshlyPresed" = "Freshly Pressed";
 
 /* Header view channel (filter) */
 "reader.discover.channel.latest" = "Ultimele";
@@ -11410,6 +11518,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Notificări";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Pune un semn de carte";
 
@@ -11444,7 +11555,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.post.header.subscribed" = "Abonat";
 
 /* Appended to the truncated excerpt in the reader post header to indicate more content is available */
-"reader.post.header.viewMore" = "u{2026}vezi mai multe";
+"reader.post.header.viewMore" = "... vezi mai multe";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "Mai multe acțiuni";
@@ -11584,8 +11695,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Recente";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "Salvează acest articol și te poți întoarce să-l citești oricând vrei. El va fi disponibil numai pe acest dispozitiv - articolele salvate nu sunt sincronizate pe alte dispozitive.";
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "Ai ajuns limita maximă de 1.000 de articole salvate. Înlătură câteva ca să salvezi altele.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Salvează acest articol și te întorci oricând vrei să îl citești. Articolele salvate se sincronizează cu dispozitivele tale înregistrate în același cont WordPress.com.";
 
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Salvează articole pentru mai târziu";
@@ -11593,11 +11707,35 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Salvate";
 
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Am înlăturat articolul salvat";
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Atinge iconul semn de carte într-un articol ca să îl salvezi în lista ta.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Nu ai salvat niciun articol";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Nu am putut să încarc articolele salvate";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Fișierul selectat nu este un export valid de articole salvate.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d articole sunt salvat numai pe acest dispozitiv. Contul tău păstrează până la 1.000 de articole salvate. Înlătură câteva pentru a face loc.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "Articolul %1$d este salvat numai pe acest dispozitiv. Contul tău păstrează până la 1.000 de articole salvate. Înlătură câteva pentru a face loc.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Ai ajuns limita maximă de articole salvate";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d comentarii";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d comentariu";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "Salvate pe %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Setări pentru articole salvate";
@@ -11629,17 +11767,26 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "Nu am putut să import fișierul selectat. Te rog să încerci din nou.";
 
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "Preiau %1$d articole din %2$d…";
-
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "Am importat %1$d, am omis %2$d, %3$d au eșuat.";
+
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Salvez articolele în contul tău...";
 
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Articole salvate";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Autentifică-te în WordPress.com pentru a importa sau exporta articole salvate.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Articole salvate";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Înlătură";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Nu am putut să înlătur articolul din articole salvate.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Șterge istoricul";
@@ -11671,6 +11818,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "Nu sunt etichete noi de urmărit";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "Omite";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "Alege etichetele";
@@ -11768,6 +11918,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "Anulează urmărirea %@";
 
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "Despre";
+
 /* Field title */
 "reader.userProfile.site" = "Site";
 
@@ -11823,7 +11976,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "relatedPostsSettings.preview1.details" = "în „dispozitive mobile”";
 
 /* Text for related post cell preview */
-"relatedPostsSettings.preview1.title" = "Este disponibilă o importantă actualizare pentru iPhone\/iPad";
+"relatedPostsSettings.preview1.title" = "Acum este disponibilă o actualizare importantă pentru iPhone\/iPad";
 
 /* Text for related post cell preview */
 "relatedPostsSettings.preview2.details" = "în „Aplicații”";
@@ -11888,6 +12041,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "Revizii";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "Anulează partajarea";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "Ceva nu a mers bine la citirea conținutului partajat. Te rugăm să încerci din nou.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "Nu pot să încarc conținutul partajat";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "Închide";
 
@@ -11896,6 +12058,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "Opțiuni media";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "OK";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "Unul sau mai multe elemente partajate nu au putut fi încărcate și au fost omise.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "O parte din conținut a fost omisă";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "Încearcă din nou";
@@ -12118,6 +12289,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Selectează domeniul";
+
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Începe cu gratuit și actualizezi oricând la un nume de domeniu personalizat.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Începe cu gratuit";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "Începe gratuit cu %1$@";
 
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Adaugă";
@@ -12413,6 +12593,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "Vizitatorii din ultimele 7 zile sunt identici ca număr cu vizitatorii din 7 zile anterioare.\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "Deschide articolul";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "Comentarii";
 
@@ -12458,8 +12641,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "Administrează cardurile cu statistici";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 Cea mai populară oră";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "Cea mai populară oră";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "%1$@ din vizualizări";
@@ -12470,11 +12653,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Abonați";
 
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Ultimul tău articol %1$@ a avut %2$@ aprecieri.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Ultimul tău articol %1$@ a avut %2$@ apreciere.";
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "Aprecieri la ultimul articol %1$@: %2$@";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Total abonați WordPress.com: %@";
@@ -12719,10 +12899,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Actual";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Sigur vrei să ștergi toate jurnalele de activități?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Șterge jurnalele";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12730,6 +12910,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Jurnalele sunt salvate pentru o perioadă de până la șapte zile.";
+
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "Discuți cu o AI de la serviciul pentru suport %1$@.";
 
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Activează";
@@ -12821,6 +13004,51 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Transcriere bot Jetpack Mobile";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Află ce face aplicația sub capotă.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Jurnale aplicație";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Diagnosticare";
+
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "Primești răspunsuri de la echipa noastră pentru suport, oricând";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "Primești ajutor";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "Cum te putem ajuta?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Documentație și tutoriale care te ajută să începi.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Centru pentru ajutor";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Încarc profilul pentru suport";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Profil pentru suport";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Autentifică-te în WordPress.com pentru a accesa discuțiile pentru suport.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "Autentifică-te în WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Unelte care ajută la diagnosticarea problemelor";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Raport stare sistem";
+
+/* Title of the support screen. */
+"support.root.title" = "Suport";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Pune o întrebare pe forumul comunității și obține ajutor de la grupul nostru de voluntari.";
 
@@ -12909,6 +13137,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Etichete";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "Activez";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "aceste elemente vor fi șterse:";
 
@@ -12993,6 +13224,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "Eroare";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "A fost o eroare la actualizarea parolei.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "Eroare";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "Informații biografice";

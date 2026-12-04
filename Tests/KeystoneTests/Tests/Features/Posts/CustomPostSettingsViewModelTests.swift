@@ -247,11 +247,11 @@ private func makePostWithDisabledConnection(
     let additionalFields = try WpAdditionalFields.fromJsonString(json: json)
     return AnyPostWithEditContext(
         id: PostId(1),
-        date: "2025-01-01T00:00:00",
+        date: WpDateString(value: "2025-01-01T00:00:00"),
         dateGmt: Date(timeIntervalSince1970: 0),
         guid: PostGuidWithEditContext(raw: nil, rendered: ""),
         link: "https://example.com",
-        modified: "2025-01-01T00:00:00",
+        modified: WpDateString(value: "2025-01-01T00:00:00"),
         modifiedGmt: Date(timeIntervalSince1970: 0),
         slug: "test-post",
         status: status,
@@ -375,61 +375,5 @@ private func makePostTypeDetails(
     if supportsPublicize {
         supports[.custom("publicize")] = .bool(true)
     }
-
-    return PostTypeDetailsWithEditContext(
-        capabilities: [:],
-        description: "",
-        hierarchical: false,
-        viewable: true,
-        labels: makePostTypeLabels(),
-        name: "Test Post Type",
-        slug: slug,
-        supports: PostTypeSupportsMap(map: supports),
-        hasArchive: .bool(false),
-        taxonomies: [],
-        restBase: slug,
-        restNamespace: "wp/v2",
-        visibility: PostTypeVisibility(showInNavMenus: true, showUi: true),
-        icon: nil
-    )
-}
-
-private func makePostTypeLabels() -> PostTypeLabels {
-    PostTypeLabels(
-        name: "",
-        singularName: "",
-        addNew: "",
-        addNewItem: "",
-        editItem: "",
-        newItem: "",
-        viewItem: "",
-        viewItems: "",
-        searchItems: "",
-        notFound: "",
-        notFoundInTrash: "",
-        parentItemColon: nil,
-        allItems: "",
-        archives: "",
-        attributes: "",
-        insertIntoItem: "",
-        uploadedToThisItem: "",
-        featuredImage: "",
-        setFeaturedImage: "",
-        removeFeaturedImage: "",
-        useFeaturedImage: "",
-        filterItemsList: "",
-        filterByDate: "",
-        itemsListNavigation: "",
-        itemsList: "",
-        itemPublished: "",
-        itemPublishedPrivately: "",
-        itemRevertedToDraft: "",
-        itemTrashed: "",
-        itemScheduled: "",
-        itemUpdated: "",
-        itemLink: "",
-        itemLinkDescription: "",
-        menuName: "",
-        nameAdminBar: ""
-    )
+    return .fixture(slug: slug, supports: supports)
 }

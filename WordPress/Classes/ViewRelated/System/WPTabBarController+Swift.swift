@@ -5,31 +5,32 @@ import WordPressUI
 
 // MARK: - Tab Access Tracking
 
-@objc public enum WPTab: Int {
+@objc public enum WPTab: Int, CaseIterable {
     case mySites
     case reader
     case notifications
     case me
-
-    var hasStaticScreen: Bool {
-        switch self {
-        case .reader:
-            return true
-        case .notifications:
-            return true
-        case .mySites:
-            return false
-        case .me:
-            return false
-        }
-    }
 }
 
 extension WPTabBarController {
-    @objc public func didSelectViewController(_ viewController: UIViewController) {
-        if #available(iOS 26.0, *) {
-            tabBarMinimizeBehavior = viewController == self.readerNavigationController ? .onScrollDown : .never
+    /// Whether `tab` shows the Moved-to-Jetpack poster instead of its live screen.
+    func showsPoster(in tab: WPTab) -> Bool {
+        switch tab {
+        case .reader: shouldUseStaticReader
+        case .notifications: shouldUseStaticNotifications
+        case .mySites, .me: false
         }
+    }
+
+    /// Keeps ``tabBarMinimizeBehavior`` in sync with the selected tab.
+    ///
+    /// This is driven from the selection itself rather than from `UITabBarControllerDelegate`.
+    /// UIKit only sends the delegate messages when the user taps the tab bar, so every
+    /// programmatic selection – deep links, push notifications, `reloadTabs`, the key
+    /// commands – would otherwise leave the behavior set for whichever tab was tapped last.
+    @objc public func updateTabBarMinimizeBehavior() {
+        guard #available(iOS 26.0, *) else { return }
+        tabBarMinimizeBehavior = selectedAppTab == .reader ? .onScrollDown : .never
     }
 
     @objc public class func readerLocalizedTitle() -> String {
@@ -37,11 +38,15 @@ extension WPTabBarController {
     }
 
     func showReader(path: ReaderNavigationPath?) {
+        showReader(path: path, animated: true)
+    }
+
+    func showReader(path: ReaderNavigationPath?, animated: Bool) {
         showReaderTab()
         if let path {
-            self.readerPresenter?.navigate(to: path)
+            self.readerPresenter?.navigate(to: path, animated: animated)
         } else { // navigate back to the reader root
-            self.readerPresenter?.navigate(to: .discover)
+            self.readerPresenter?.navigate(to: .discover, animated: animated)
         }
     }
 
@@ -49,7 +54,9 @@ extension WPTabBarController {
         WordPressAuthenticationManager.WPSigninDidFinishNotification
     }
 
-    private static let tabIndexToStatMap: [WPTab: WPAnalyticsStat] = [.mySites: .mySitesTabAccessed, .reader: .readerAccessed]
+    private static let tabToStatMap: [WPTab: WPAnalyticsStat] = [
+        .mySites: .mySitesTabAccessed, .reader: .readerAccessed
+    ]
 
     private struct AssociatedKeys {
         static var shouldTrackTabAccessOnViewDidAppear = 0
@@ -61,27 +68,33 @@ extension WPTabBarController {
             return storedVal as? Bool ?? false
         }
         set(value) {
-            objc_setAssociatedObject(self,
-                                     &AssociatedKeys.shouldTrackTabAccessOnViewDidAppear,
-                                     value,
-                                     .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            objc_setAssociatedObject(
+                self,
+                &AssociatedKeys.shouldTrackTabAccessOnViewDidAppear,
+                value,
+                .OBJC_ASSOCIATION_RETAIN_NONATOMIC
+            )
         }
     }
 
     @objc public func startObserversForTabAccessTracking() {
         let nc = NotificationCenter.default
-        nc.addObserver(self,
-                       selector: #selector(trackTabAccessOnAppDidBecomeActive),
-                       name: UIApplication.didBecomeActiveNotification,
-                       object: nil)
-        nc.addObserver(self,
-                       selector: #selector(resetViewDidAppearFlagOnWPComAccountChange),
-                       name: NSNotification.Name.wpAccountDefaultWordPressComAccountChanged,
-                       object: nil)
+        nc.addObserver(
+            self,
+            selector: #selector(trackTabAccessOnAppDidBecomeActive),
+            name: UIApplication.didBecomeActiveNotification,
+            object: nil
+        )
+        nc.addObserver(
+            self,
+            selector: #selector(resetViewDidAppearFlagOnWPComAccountChange),
+            name: NSNotification.Name.wpAccountDefaultWordPressComAccountChanged,
+            object: nil
+        )
     }
 
     @objc public func trackTabAccessOnAppDidBecomeActive() {
-        trackTabAccessForTabIndex(selectedIndex)
+        trackTabAccessForTab(selectedTab)
     }
 
     /// Reset `shouldTrackTabAccessOnViewDidAppear` if the user has logged out.
@@ -103,7 +116,7 @@ extension WPTabBarController {
             return
         }
 
-        if trackTabAccessForTabIndex(selectedIndex) {
+        if trackTabAccessForTab(selectedTab) {
             shouldTrackTabAccessOnViewDidAppear = false
         }
     }
@@ -116,7 +129,7 @@ extension WPTabBarController {
     /// - The user selected a different tab
     /// - After logging in (and this VC is shown)
     @objc @discardableResult
-    public func trackTabAccessForTabIndex(_ tabIndex: Int) -> Bool {
+    public func trackTabAccessForTab(_ tab: UITab?) -> Bool {
         // Since this ViewController is a singleton, it can be active **behind** the login view.
         // The `isViewonScreen()` prevents us from tracking this. It also helps us in avoiding
         // tracking events if a modal dialog is shown and the app is placed in the background
@@ -125,12 +138,13 @@ extension WPTabBarController {
             return false
         }
 
-        guard let tabType = WPTab(rawValue: Int(tabIndex)),
-            let stat = WPTabBarController.tabIndexToStatMap[tabType] else {
-                return false
+        guard let tabType = WPTab(tab: tab),
+            let stat = WPTabBarController.tabToStatMap[tabType]
+        else {
+            return false
         }
 
-        if tabType.hasStaticScreen && shouldUseStaticScreens {
+        if showsPoster(in: tabType) {
             return false
         }
 
@@ -140,7 +154,7 @@ extension WPTabBarController {
     }
 
     open override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
-        guard let selectedViewController else {
+        guard let selectedViewController = selectedTab?.viewController else {
             return super.supportedInterfaceOrientations
         }
         return selectedViewController.supportedInterfaceOrientations
@@ -160,7 +174,8 @@ extension WPTabBarController {
 
         // Get the button that corresponds to the selected tab bar item
         guard let index = tabBar.items?.firstIndex(of: item),
-              let button = tabBarButtons[safe: index] else {
+            let button = tabBarButtons[safe: index]
+        else {
             return
         }
 
@@ -177,7 +192,7 @@ extension WPTabBarController {
 
     @objc public func switchNotificationsTabToNotificationSettings() {
         showNotificationsTab()
-        notificationsNavigationController?.popToRootViewController(animated: false)
+        notificationsNavigationController.popToRootViewController(animated: false)
         notificationsViewController?.showNotificationSettings()
     }
 }

@@ -22,11 +22,36 @@ NS_ASSUME_NONNULL_BEGIN
                            userInfo:nil];
 }
 
+- (NSError *)serviceErrorCategoryNotFound
+{
+    return [NSError errorWithDomain:NSStringFromClass([self class])
+                               code:PostCategoryServiceErrorsCategoryNotFound
+                           userInfo:nil];
+}
+
+- (NSError *)serviceErrorNoRemote
+{
+    NSString *description = NSLocalizedStringWithDefaultValue(@"taxonomy.error.noRemote",
+                                                              nil,
+                                                              [NSBundle mainBundle],
+                                                              @"Sign in to WordPress.com again to update this site.",
+                                                              @"Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid.");
+    return [NSError errorWithDomain:NSStringFromClass([self class])
+                               code:PostCategoryServiceErrorsNoRemoteForBlog
+                           userInfo:@{NSLocalizedDescriptionKey: description}];
+}
+
 - (void)syncCategoriesForBlog:(Blog *)blog
                       success:(nullable void (^)(void))success
                       failure:(nullable void (^)(NSError *error))failure
 {
     id<TaxonomyServiceRemote> remote = [self remoteForBlog:blog];
+    if (!remote) {
+        if (failure) {
+            failure([self serviceErrorNoRemote]);
+        }
+        return;
+    }
     NSManagedObjectID *blogID = blog.objectID;
     [remote getCategoriesWithSuccess:^(NSArray *categories) {
                                NSError * __block error = nil;
@@ -58,6 +83,12 @@ NS_ASSUME_NONNULL_BEGIN
                       failure:(nullable void (^)(NSError *error))failure
 {
     id<TaxonomyServiceRemote> remote = [self remoteForBlog:blog];
+    if (!remote) {
+        if (failure) {
+            failure([self serviceErrorNoRemote]);
+        }
+        return;
+    }
     RemoteTaxonomyPaging *paging = [[RemoteTaxonomyPaging alloc] init];
     paging.number = number ?: @(100);
     paging.offset = offset ?: @(0);
@@ -88,8 +119,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)createCategoryWithName:(NSString *)name
         parentCategoryObjectID:(nullable NSManagedObjectID *)parentCategoryObjectID
                forBlogObjectID:(NSManagedObjectID *)blogObjectID
-                       success:(nullable void (^)(PostCategory *category))success
-                       failure:(nullable void (^)(NSError *error))failure
+                       success:(void (^)(PostCategory *category))success
+                       failure:(void (^)(NSError *error))failure
 {
     NSParameterAssert(name != nil);
     Blog * __block blog = nil;
@@ -106,14 +137,19 @@ NS_ASSUME_NONNULL_BEGIN
     }];
 
     id<TaxonomyServiceRemote> remote = [self remoteForBlog:blog];
+    if (!remote) {
+        if (failure) {
+            failure([self serviceErrorNoRemote]);
+        }
+        return;
+    }
     [remote createCategory:remoteCategory
                    success:^(RemotePostCategory *receivedCategory) {
+                       NSError * __block error = nil;
                        [self.coreDataStack performAndSaveUsingBlock:^(NSManagedObjectContext *context) {
                            Blog *blog = [context existingObjectWithID:blogObjectID error:nil];
                            if (!blog) {
-                               if (failure) {
-                                   failure([self serviceErrorNoBlog]);
-                               }
+                               error = [self serviceErrorNoBlog];
                                return;
                            }
                            PostCategory *newCategory = [PostCategory createWithBlogObjectID:blogObjectID inContext:context];
@@ -129,11 +165,23 @@ NS_ASSUME_NONNULL_BEGIN
                                newCategory.parentID = @0;
                            }
                        } completion:^{
-                           if (success) {
+                           // Deliver exactly one callback. `failure` is invoked from the
+                           // main-queue completion (not the background save block) so the
+                           // no-blog path matches the threading of the success path.
+                           if (error) {
+                               failure(error);
+                           } else {
                                PostCategory *newCategory = [PostCategory lookupWithBlogObjectID:blogObjectID
                                                                            categoryID:receivedCategory.categoryID
                                                                             inContext:[self.coreDataStack mainContext]];
-                               success(newCategory);
+                               if (newCategory) {
+                                   success(newCategory);
+                               } else {
+                                   // The category was created remotely but couldn't be
+                                   // resolved locally (e.g. the response had no usable ID).
+                                   // Report failure rather than dropping the callback.
+                                   failure([self serviceErrorCategoryNotFound]);
+                               }
                            }
                            if ([remote isKindOfClass:[TaxonomyServiceRemoteXMLRPC class]]) {
                                // XML-RPC only returns ID, let's fetch the new category as
@@ -180,20 +228,20 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (nullable id<TaxonomyServiceRemote>)remoteForBlog:(Blog *)blog {
-    if ([blog supports:BlogFeatureWpComRESTAPI]) {
-        if (blog.wordPressComRestApi) {
-            return [[TaxonomyServiceRemoteREST alloc] initWithWordPressComRestApi:blog.wordPressComRestApi siteID:blog.dotComID];
-        }
-    } else {
-        // Prefer the core REST API (wp/v2) for self-hosted sites. Some hosts
-        // block the XML-RPC term methods, which breaks categories (#25758).
-        TaxonomyServiceRemoteCoreREST *coreREST = [[TaxonomyServiceRemoteCoreREST alloc] initWithBlog:blog];
-        if (coreREST) {
-            return coreREST;
-        }
-        if (blog.xmlrpcApi) {
-            return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.password];
-        }
+    if ([blog supports:BlogFeatureWpComRESTAPI] && blog.wordPressComRestApi) {
+        return [[TaxonomyServiceRemoteREST alloc] initWithWordPressComRestApi:blog.wordPressComRestApi siteID:blog.dotComID];
+    }
+    if (blog.isMissingRequiredWordPressComToken) {
+        return nil;
+    }
+    // Prefer the core REST API (wp/v2) for self-hosted sites. Some hosts
+    // block the XML-RPC term methods, which breaks categories (#25758).
+    TaxonomyServiceRemoteCoreREST *coreREST = [[TaxonomyServiceRemoteCoreREST alloc] initWithBlog:blog];
+    if (coreREST) {
+        return coreREST;
+    }
+    if (blog.xmlrpcApi) {
+        return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.password];
     }
     return nil;
 }

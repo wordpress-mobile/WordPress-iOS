@@ -58,6 +58,7 @@ struct ChartCard: View {
         .animation(.spring, value: viewModel.isEditing)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Strings.Accessibility.chartContainer)
+        .accessibilityIdentifier("chart_card")
         .sheet(isPresented: $viewModel.isEditing) {
             NavigationStack {
                 ChartCardCustomizationView(chartViewModel: viewModel)
@@ -77,7 +78,7 @@ struct ChartCard: View {
     }
 
     private func makeHeaderViewModel(for metric: SiteMetric) -> ChartCardHeaderView.ViewModel {
-        let data = viewModel.chartData[selectedMetric] ?? mockChartData
+        let data = viewModel.chartData[selectedMetric] ?? viewModel.placeholderChartData(for: selectedMetric)
         return ChartCardHeaderView.ViewModel(
             trend: viewModel.selectedBarTrend ?? .make(data, context: .regular),
             metricTitle: metric.localizedTitle,
@@ -117,16 +118,21 @@ struct ChartCard: View {
 
     @ViewBuilder
     private var chartContentView: some View {
-        if viewModel.isFirstLoad {
-            mainChartView(metric: selectedMetric, data: mockChartData)
-                .redacted(reason: .placeholder)
-                .opacity(0.2)
-                .pulsating()
-        } else if let data = viewModel.chartData[selectedMetric] {
+        let isPlaceholder = viewModel.isFirstLoad
+        let data =
+            isPlaceholder
+            ? viewModel.placeholderChartData(for: selectedMetric)
+            : viewModel.chartData[selectedMetric]
+        if let data {
             if data.isEmpty, data.granularity == .hour {
                 loadingErrorView(with: Strings.Chart.hourlyDataUnavailable)
             } else {
+                // The placeholder and the loaded chart are the same view, so when the data
+                // arrives the placeholder's bars and lines animate to the real values.
                 mainChartView(metric: selectedMetric, data: data)
+                    .redacted(reason: isPlaceholder ? .placeholder : [])
+                    .opacity(isPlaceholder ? 0.2 : 1)
+                    .pulsating(isPlaceholder)
                     .accessibilityIdentifier("chart_card_chart_view")
                     .transition(.opacity.combined(with: .scale(scale: 0.97)))
             }
@@ -155,17 +161,13 @@ struct ChartCard: View {
     }
 
     private func loadingErrorView(with message: String) -> some View {
-        mainChartView(metric: selectedMetric, data: mockChartData)
+        mainChartView(metric: selectedMetric, data: viewModel.placeholderChartData(for: selectedMetric))
             .redacted(reason: .placeholder)
             .grayscale(1)
             .opacity(0.1)
             .overlay {
                 SimpleErrorView(message: message)
             }
-    }
-
-    private var mockChartData: ChartData {
-        ChartData.mock(metric: .views, granularity: dateRange.dateInterval.preferredGranularity, range: dateRange)
     }
 
     // MARK: - Header View
@@ -180,6 +182,7 @@ struct ChartCard: View {
                 .frame(width: 50, height: 50)
         }
         .tint(Color.primary)
+        .accessibilityIdentifier("chart_card_more_button")
     }
 
     @ViewBuilder

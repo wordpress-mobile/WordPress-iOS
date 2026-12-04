@@ -70,10 +70,12 @@ struct SelfHostedSiteAuthenticator {
         case authentication(Error)
         case xmlrpcDisabled(Error)
         case xmlrpcEndpointNotFound
+        case authorizationHeaderBlocked(VerifyIssuedApplicationPasswordError)
         case loadingSiteInfoFailure(Error)
         case savingSiteFailure
         case mismatchedUser(expectedUsername: String)
         case cancelled
+        case ageRestricted
 
         var errorDescription: String? {
             switch self {
@@ -85,6 +87,14 @@ struct SelfHostedSiteAuthenticator {
                     value: "Could not determine the site's XML-RPC endpoint",
                     comment:
                         "Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site"
+                )
+            case .authorizationHeaderBlocked:
+                return NSLocalizedString(
+                    "addSite.selfHosted.authorizationHeaderBlocked",
+                    value:
+                        "Your server is blocking sign-in with application passwords. Contact your hosting provider for help.",
+                    comment:
+                        "Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress."
                 )
             case .loadingSiteInfoFailure:
                 return NSLocalizedString(
@@ -112,6 +122,8 @@ struct SelfHostedSiteAuthenticator {
                     value: "Login has been cancelled",
                     comment: "Error message when user cancels login"
                 )
+            case .ageRestricted:
+                return nil
             case let .xmlrpcDisabled(underlying):
                 if let reason = underlying as? WordPressOrgXMLRPCValidatorError {
                     return reason.localizedDescription
@@ -129,10 +141,12 @@ struct SelfHostedSiteAuthenticator {
     }
 
     private let internalClient: WordPressLoginClient
+    private let ageRequirementController: AgeRequirementAccessControlling?
 
-    init() {
+    init(ageRequirementController: AgeRequirementAccessControlling? = nil) {
         let session = URLSession(configuration: .ephemeral)
         self.internalClient = WordPressLoginClient(urlSession: session)
+        self.ageRequirementController = ageRequirementController
     }
 
     private func trackSuccess(url: String) {
@@ -164,6 +178,7 @@ struct SelfHostedSiteAuthenticator {
         from viewController: UIViewController,
         context: SignInContext
     ) async throws(SignInError) -> TaggedManagedObjectID<Blog> {
+        try refuseIfAgeRestricted(from: viewController)
         let details: AutoDiscoveryAttemptSuccess
         do {
             details = try await internalClient.details(ofSite: site)
@@ -187,6 +202,7 @@ struct SelfHostedSiteAuthenticator {
         from viewController: UIViewController,
         context: SignInContext
     ) async throws(SignInError) -> TaggedManagedObjectID<Blog> {
+        try refuseIfAgeRestricted(from: viewController)
         do {
             let credentials: WpApiApplicationPasswordDetails
             if let parsed = parseCredentialsFromLaunchArguments(),
@@ -201,6 +217,9 @@ struct SelfHostedSiteAuthenticator {
                     password: authenticated.password
                 )
             }
+
+            // Re-check after authentication: the restriction can arrive while the sign-in flow is in progress.
+            try refuseIfAgeRestricted(from: viewController)
 
             let apiRootURL = details.apiRootUrl.asURL()
             let result = try await handle(
@@ -392,12 +411,38 @@ struct SelfHostedSiteAuthenticator {
         }
     }
 
+    /// Throws `.authorizationHeaderBlocked` when wordpress-rs classifies the response as a blocked
+    /// Authorization header. Logs any other failure and returns, so sign-in continues.
+    ///
+    /// Call this only with credentials the site issued moments ago. Some hosts answer a revoked or
+    /// wrong password the same way as a blocked header. Wrong `-ui-test-site-*` launch-argument
+    /// credentials also reach this check and produce the blocked-header error.
+    func verifyIssuedApplicationPassword(
+        _ credentials: WpApiApplicationPasswordDetails,
+        apiRootUrl: ParsedUrl
+    ) async throws(SignInError) {
+        do {
+            try await internalClient.verifyIssuedApplicationPassword(credentials, apiRootUrl: apiRootUrl)
+        } catch {
+            if let error = error as? VerifyIssuedApplicationPasswordError, case .AuthorizationHeaderBlocked = error {
+                logFailure(
+                    "The site's server does not pass the Authorization header, so sign-in cannot continue.",
+                    error: error
+                )
+                throw .authorizationHeaderBlocked(error)
+            }
+            logFailure("Failed to verify the application password. Sign-in will continue.", error: error)
+        }
+    }
+
     private func createSite(
         credentials: WpApiApplicationPasswordDetails,
         apiRootURL: URL,
         apiDiscovery: AutoDiscoveryAttemptSuccess,
         context: SignInContext
     ) async throws(SignInError) -> TaggedManagedObjectID<Blog> {
+        try await verifyIssuedApplicationPassword(credentials, apiRootUrl: apiDiscovery.apiRootUrl)
+
         // We still need to set the `Blog.xmlrpc`, because it's used all across the app.
         let xmlrpc: URL
         do {
@@ -522,6 +567,14 @@ struct SelfHostedSiteAuthenticator {
         return blog
     }
 
+    @MainActor
+    private func refuseIfAgeRestricted(from viewController: UIViewController) throws(SignInError) {
+        let controller = ageRequirementController ?? AgeRequirementCoordinator.shared
+        guard !controller.refuseSignInIfRestricted(from: viewController) else {
+            throw .ageRestricted
+        }
+    }
+
     private func fetchJetpackSite(apiRootURL: URL, credentials: WpApiApplicationPasswordDetails) async -> RemoteBlog? {
         // This endpoint proxies to WP.com public api `site/<site-id>` endpoint. When the site is connected to WP.com,
         // we can use this endpoint to get a full response of `RemoteBlog`, including the "options".
@@ -627,6 +680,8 @@ private extension SelfHostedSiteAuthenticator {
         switch error {
         case let error as AutoDiscoveryAttemptFailure:
             log(error: error)
+        case let error as VerifyIssuedApplicationPasswordError:
+            log(error: error)
         case let error as WpApiError:
             log(error: error)
         case let error as RequestExecutionError:
@@ -673,6 +728,13 @@ private extension SelfHostedSiteAuthenticator {
         }
     }
 
+    func log(error: VerifyIssuedApplicationPasswordError) {
+        switch error {
+        case .AuthorizationHeaderBlocked(_, let error), .Other(let error):
+            log(error: error)
+        }
+    }
+
     func log(error: WpApiError) {
         switch error {
         case .InvalidHttpStatusCode(let statusCode, _, _):
@@ -683,6 +745,8 @@ private extension SelfHostedSiteAuthenticator {
             logRequestExecutionFailure(statusCode: statusCode, reason: reason)
         case .MediaFileNotFound:
             Loggers.login.error("The requested media file was not found.")
+        case .MediaFileUnreadable:
+            Loggers.login.error("The requested media file could not be read.")
         case .ResponseParsingError:
             Loggers.login.error("The WordPress REST API response could not be decoded.")
         case .SiteUrlParsingError:
@@ -704,6 +768,8 @@ private extension SelfHostedSiteAuthenticator {
             logRequestExecutionFailure(statusCode: statusCode, reason: reason)
         case .MediaFileNotFound:
             Loggers.login.error("The requested media file was not found.")
+        case .MediaFileUnreadable:
+            Loggers.login.error("The requested media file could not be read.")
         }
     }
 
@@ -718,7 +784,7 @@ private extension SelfHostedSiteAuthenticator {
     }
 }
 
-private final class EmptyAppNotifier: WpAppNotifier {
+final class EmptyAppNotifier: WpAppNotifier {
     func requestedWithInvalidAuthentication(requestUrl: String) async {
         // Do nothing.
     }

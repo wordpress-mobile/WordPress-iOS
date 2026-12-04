@@ -76,6 +76,7 @@ struct TopListCard: View {
         .scaleEffect(viewModel.isEditing ? 0.95 : 1)
         .animation(.spring, value: viewModel.isEditing)
         .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("top_list_card_\(viewModel.selection.item.rawValue)")
         .animation(.spring, value: viewModel.data.map(ObjectIdentifier.init)) // placing is important
         .sheet(isPresented: $viewModel.isEditing) {
             NavigationStack {
@@ -103,6 +104,7 @@ struct TopListCard: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Strings.Accessibility.cardTitle(viewModel.title))
+        .accessibilityIdentifier("top_list_card_title")
     }
 
     private var mapView: some View {
@@ -138,6 +140,7 @@ struct TopListCard: View {
                         .padding(.vertical, Constants.step0_5)
                 }
                 .fixedSize()
+                .accessibilityIdentifier("top_list_card_location_level_button")
             } else if viewModel.selection.item == .devices {
                 Menu {
                     deviceBreakdownPicker
@@ -191,7 +194,7 @@ struct TopListCard: View {
         .environment(\.context, context)
         .environment(\.router, router)
 
-        router.navigate(to: screen, title: viewModel.selection.item.localizedTitle)
+        router.navigate(to: screen, title: viewModel.selection.localizedScreenTitle)
     }
 
     private var itemTypePicker: some View {
@@ -203,7 +206,8 @@ struct TopListCard: View {
                         selection.item = item
                         let supportedMetric = getSupportedMetrics(for: item)
                         if !supportedMetric.contains(selection.metric),
-                           let metric = supportedMetric.first {
+                            let metric = supportedMetric.first
+                        {
                             selection.metric = metric
                         }
                         viewModel.selection = selection
@@ -241,6 +245,7 @@ struct TopListCard: View {
                 .frame(width: 50, height: 50)
         }
         .tint(Color.primary)
+        .accessibilityIdentifier("top_list_card_more_button")
     }
 
     @ViewBuilder
@@ -262,10 +267,14 @@ struct TopListCard: View {
                 viewModel.selection.options.locationLevel = level
 
                 // Track location level change
-                viewModel.tracker?.send(.locationLevelChanged, properties: [
-                    "from_level": previousLevel.analyticsName,
-                    "to_level": level.analyticsName
-                ])
+                viewModel.tracker?
+                    .send(
+                        .locationLevelChanged,
+                        properties: [
+                            "from_level": previousLevel.analyticsName,
+                            "to_level": level.analyticsName
+                        ]
+                    )
             } label: {
                 Label(level.localizedTitle, systemImage: level.systemImage)
             }
@@ -280,10 +289,14 @@ struct TopListCard: View {
                 viewModel.selection.options.deviceBreakdown = breakdown
 
                 // Track device breakdown change
-                viewModel.tracker?.send(.deviceBreakdownChanged, properties: [
-                    "from_breakdown": previousBreakdown.analyticsName,
-                    "to_breakdown": breakdown.analyticsName
-                ])
+                viewModel.tracker?
+                    .send(
+                        .deviceBreakdownChanged,
+                        properties: [
+                            "from_breakdown": previousBreakdown.analyticsName,
+                            "to_breakdown": breakdown.analyticsName
+                        ]
+                    )
             } label: {
                 Label(breakdown.localizedTitle, systemImage: breakdown.systemImage)
             }
@@ -300,10 +313,14 @@ struct TopListCard: View {
                         viewModel.selection.options.utmParamGrouping = grouping
 
                         // Track UTM parameter grouping change
-                        viewModel.tracker?.send(.utmParamGroupingChanged, properties: [
-                            "from_grouping": previousGrouping.analyticsName,
-                            "to_grouping": grouping.analyticsName
-                        ])
+                        viewModel.tracker?
+                            .send(
+                                .utmParamGroupingChanged,
+                                properties: [
+                                    "from_grouping": previousGrouping.analyticsName,
+                                    "to_grouping": grouping.analyticsName
+                                ]
+                            )
                     } label: {
                         Text(grouping.localizedTitle)
                     }
@@ -375,6 +392,7 @@ struct TopListCard: View {
         .padding(.top, 16)
         .tint(Color.secondary.opacity(0.8))
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityIdentifier("top_list_card_show_all_button")
     }
 
     private var showMoreInlineButton: some View {
@@ -449,15 +467,17 @@ private struct TopListCardPreview: View {
 
     init(item: TopListItemType) {
         self.item = item
-        self._viewModel = StateObject(wrappedValue: TopListViewModel(
-            configuration: TopListCardConfiguration(
-                item: item,
-                metric: item == .fileDownloads ? .downloads : .views
-            ),
-            dateRange: Calendar.demo.makeDateRange(for: .last28Days),
-            service: MockStatsService(),
-            tracker: MockStatsTracker.shared
-        ))
+        self._viewModel = StateObject(
+            wrappedValue: TopListViewModel(
+                configuration: TopListCardConfiguration(
+                    item: item,
+                    metric: item == .fileDownloads ? .downloads : .views
+                ),
+                dateRange: Calendar.demo.makeDateRange(for: .last28Days),
+                service: MockStatsService(),
+                tracker: MockStatsTracker.shared
+            )
+        )
     }
 
     var body: some View {

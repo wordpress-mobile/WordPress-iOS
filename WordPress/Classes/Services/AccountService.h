@@ -9,8 +9,6 @@ NS_ASSUME_NONNULL_BEGIN
 @class RemoteUser;
 @protocol CoreDataStack;
 
-extern NSNotificationName const WPAccountEmailAndDefaultBlogUpdatedNotification;
-
 @interface AccountService : NSObject
 
 @property (nonatomic, strong, readonly) id<CoreDataStack> coreDataStack;
@@ -85,7 +83,7 @@ extern NSNotificationName const WPAccountEmailAndDefaultBlogUpdatedNotification;
  @param failure A failure block.
  */
 - (void)createOrUpdateAccountWithAuthToken:(NSString *)authToken
-                                   success:(void (^)(WPAccount * _Nonnull))success
+                                   success:(void (^)(WPAccount * _Nullable))success
                                    failure:(void (^)(NSError * _Nonnull))failure;
 
 - (NSManagedObjectID *)createOrUpdateAccountWithUserDetails:(RemoteUser *)remoteUser authToken:(NSString *)authToken;

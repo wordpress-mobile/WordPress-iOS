@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-07-28 06:32:36+0000 */
+/* Translation-Revision-Date: 2026-10-20 11:39:49+0000 */
 /* Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: cs_CZ */
@@ -996,8 +996,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1371,9 +1369,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Zkopírovaný blok";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Zkopírovat odkaz na komentář";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Zkopírujte URL adresu ze schránky, %s";
 
@@ -1452,6 +1447,9 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "Nepodařilo se připojit. Váš hostitel blokuje požadavky POST a aplikace je potřebuje, aby mohla komunikovat s vaším webem. Obraťte se na poskytovatele hostingu, aby tento problém vyřešil.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "Nepodařilo se navázat zabezpečené připojení k koncovému bodu XML-RPC vašeho webu.";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "Data nelze načíst. Obnovte prosím stránku později.";
 
@@ -1497,7 +1495,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Vytvořit stránku";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Vytvořit web";
 
@@ -1722,8 +1719,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "Vlastníci domén musí sdílet kontaktní informace ve veřejné databázi všech domén. Díky ochraně soukromí zveřejňujeme namísto vašich vlastních vlastních informací a soukromě vám předáváme veškerou komunikaci.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2515,9 +2511,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "Práce fotografa Camerona Karstena mě tak inspirovala. Tyto techniky budu zkoušet při příštím";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Potřebuji pomoc s";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP adresa";
 
@@ -2894,12 +2887,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Po dokončení mi dejte vědět!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Dejte nám vědět adresu svého webu (URL) a povězte nám co nejvíce o problému a brzy se ozveme.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Pojďme to vyřešit";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Životní styl";
 
@@ -3086,9 +3073,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Spravovat přehled";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Spravovat web";
 
 /* No comment provided by engineer. */
 "Manual" = "Ruční";
@@ -3298,9 +3282,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "Moje weby";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "Moje stránky na WordPressu";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "Moje top desítka kaváren";
@@ -3601,8 +3582,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "Oznámení bude obsahovat slovo nebo krátkou frázi pro inspiraci";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4187,8 +4167,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Přečíst zdrojový příspěvek";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Čtenář";
 
@@ -4769,12 +4748,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Zobrazuje příspěvek";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Úspěšně vymazány návrhy zkratek Siri";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Vymazat návrhy zkratek Siri";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Web";
 
@@ -5171,17 +5144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Klepnutím zobrazíte svůj web";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Klepnutím navštívíte web Gravatar v externím prohlížeči";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Taxonomie";
 
 /* Technology site intent topic */
 "Technology" = "Technologie";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Řekněte nám, jakou stránku byste chtěli vytvořit";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Pravidla a podmínky";
@@ -5257,9 +5224,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "Obrázek nelze přidat do knihovny médií.";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "Druhy webů, které lze vytvořit";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Jazyk ve kterém je tento web primárně napsaný.";
@@ -5425,9 +5389,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Tento soubor je příliš velký na nahrání na váš web nebo nepodporuje tento formát média.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "To nám pomáhá dělat doporučení. Ale nikdy nejste uzamčeni - všechny stránky se vyvíjejí!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Tato informace nám pomáhá zlepšit naše produkty, učinit pro vás marketing relevantnější, přizpůsobit si váš dojem z WordPress.com, a více zmíněné v našich zásadách ochrany osobních údajů.";
@@ -5845,9 +5806,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Aktualizace";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Aktualizace avatara, jména a informací o sobě zde se projeví i na všech webech, které používají profily Gravatar.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Upgradujte svůj plán na nahrávání zvuku";
 
@@ -5898,6 +5856,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "Použít styly motivu";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "Používání bloků třetích stran (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6168,9 +6129,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Co chcete s tímto souborem udělat: nahrát jej a přidat odkaz na soubor do vašeho příspěvku, nebo přidat obsah souboru přímo do příspěvku?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Co je Gravatar?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Co je to blok?";
 
@@ -6213,38 +6171,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "Nastavení aplikace WordPress";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "WordPress Apps – Aplikace pro jakoukoli obrazovku";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "Web vývojářů WordPressu";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "Nápověda WordPress";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "WordPress knihovna médií";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "Nastavení oznámení WordPress";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "Oznámení WordPress";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "WordPress pluginy";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "Profil WordPress";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "WordPress Reader";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "Podrobnosti o webu WordPress";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "WordPress šablony ";
@@ -6454,9 +6391,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "Vaše weby";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "Váš profil WordPress.com je provozován Gravatarem.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "Váš web WordPress.com podporuje použití Accelerated Mobile Pages, iniciativy vedené společností Google, která dramaticky zrychluje časy načítání na mobilních zařízeních.";
 
@@ -6510,9 +6444,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Pověření na vašem webu nebudou uložena a budou použita pouze za účelem instalace Jetpack.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Vaše týdenní shrnutí je připraveno, klepnutím sem zobrazíte podrobnosti!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Sledujete tuto konverzaci. Při každém novém komentáři obdržíte e-mail a upozornění.";
@@ -6734,8 +6665,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Nelze najít URL aktuálního webu";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Tento web nepodporuje aplikační hesla.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "Webové stránky WordPress.com se spravují prostřednictvím vašeho účtu WordPress.com, takže hesla aplikací nejsou k dispozici.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Musíte se přihlásit jako uživatel \\\"%@\"";
@@ -6999,12 +6930,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Uložit koncept";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Přidat další snímky obrazovky";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Přidat snímky obrazovky";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Záznamy aplikace";
 
@@ -7013,12 +6938,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Záznamy aplikace";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Příloha %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Limit příloh: %1$@ \/ %2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Ahoj %1$@!";
@@ -7053,23 +6972,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Dokončit";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Opravdu chcete zrušit tuto zprávu? Ztratíte veškerá data, která jste zadali";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "Potvrdit zrušení";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Opravdu chcete smazat všechny záznamy?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "Kontaktní informace";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Pokračovat v psaní";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Konec konverzace. Další odpovědi již nejsou možné.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Konverzace";
@@ -7083,20 +6987,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Diagnostika";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Zahodit změny";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Zašleme vám e-mail na tuto adresu.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Chyba při načítání záznamů";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Chyba při načítání konverzací podpory";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Chyba";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Exportovat jako soubor";
@@ -7116,20 +7008,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "Podrobné záznamy";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Rozumím";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Potřebuji pomoc s";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Zahrnout záznamy aplikace";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Podrobnosti problému";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Naposledy aktualizováno %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Načítání zpráv";
@@ -7137,14 +7017,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Načítání konverzací s botem";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Načítání konverzací";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Načítání využití disku";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Načítání obrázku";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Načítání nejnovějšího obsahu";
@@ -7155,29 +7029,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Načítání záznamů...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Načítání zpráv";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Načítání videa";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "Soubory záznamů podle data vytvoření";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Následující soubory záznamů budou nahrány:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "Jsou uloženy záznamy až za sedm dní.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Zpráva";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Zpráva odeslána";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d zpráv";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Nový chat s botem";
@@ -7194,35 +7053,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Žádné záznamy nenalezeny";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Otevřít tiket podpory";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(Nepovinné)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Odpovědět";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Uložit jako soubor ke sdílení nebo archivaci";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Snímky obrazovky";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Přidání snímků obrazovky nám může pomoci rychleji pochopit a vyřešit váš problém.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Odeslat";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Odeslat záznamy přímo týmu podpory";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Odesílání";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Odesílání zprávy";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Sdílet";
@@ -7233,47 +7068,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Sdílení s podporou!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Adresa webu";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Zahajte novou konverzaci pomocí tlačítka výše";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Předmět";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Stručný popis vašeho problému";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Odeslat požadavek podpory";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Konverzace s podporou";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Požadavek odeslán!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "Váš požadavek podpory byl úspěšně odeslán. Odpovíme e-mailem co nejdříve.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Přemýšlím...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Kontaktovat podporu";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Zkusit znovu";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Záznamy nelze smazat";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Konverzaci nelze zobrazit";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Video nelze zobrazit";
@@ -7287,11 +7092,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Zprávy nelze načíst";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Zprávu nelze odeslat";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "Přidat další informace";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Zobrazit";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "Načítání přílohy…";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "%1$d%% shoda";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "Otevřít odkaz: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "Související:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "Tento rozhovor je uzavřen. Již na něj nelze odpovídat.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "Poslední aktualizace %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "Načítání konverzace…";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "Napište zprávu…";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "Odeslat";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "Přeneseno do oddělení podpory pro lidi";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "AI asistent právě píše";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "Zahajte konverzaci s naším týmem podpory a získejte pomoc s vašimi dotazy.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "Zatím žádné konverzace";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "Načítání konverzací…";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "Získat pomoc";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "Něco se pokazilo. Zkuste to prosím později.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "Něco se pokazilo";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "právě teď";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "Protokoly aplikace nejsou momentálně k dispozici.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "Nová konverzace";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "Přihlaste se na WordPress.com a získejte pomoc od našeho týmu podpory.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "Zkontrolujte své připojení k internetu a zkuste to znovu.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "Síť není dostupná";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "Odpovědět";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "Přílohy";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "Přidejte snímky obrazovky, videa nebo dokumenty, které problém ilustrují.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "Nelze připojit soubor";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "Vybrat soubory";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "Knihovna fotografií";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "Byla dosažena maximální velikost. Bude odesláno pouze %1$d ze %2$d souborů";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "Odebrat %1$@";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "Tento soubor je příliš velký na to, aby se dal odeslat.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "Tyto soubory jsou příliš velké na to, aby se daly odeslat.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "Zrušit";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "Pište dál";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "Zrušit";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "Vaše zpráva a její přílohy budou ztraceny.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "Mám tuto odpověď smazat?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "Vaše odpověď nebyla odeslána";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "Zkuste to prosím znovu";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "Zpráva";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "Dobře";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "Volitelný";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "Odeslat";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "Odesílám…";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "Vaše odpověď byla odeslána. Sledujte svůj e-mail, kde se dozvíte další informace.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "Zahájit konverzaci";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "AI asistent";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "Zavřeno";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "Probíhá";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "Vyřešeno";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "Neznámé";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "Zkusit znovu";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "Pracuji";
@@ -7314,6 +7275,48 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Odpovědět %1$@";
 
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "Odeslání odpovědi";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "Zrušit";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "Smazat koncept";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "Pokračovat v úpravách";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "Uložit koncept";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "Odeslat";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "Sending tento komentář rovněž schválí.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "K tomuto příspěvku již nelze přidávat komentáře.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "Odeslání odpovědi se nezdařilo.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "Tato odpověď již byla zveřejněna.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "Odpověď byla odeslána ke schválení.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "Odpověď byla odeslána.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "Napsat odpověď…";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "Odpovědět";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "Smazat koncept";
 
@@ -7322,6 +7325,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "Uložit koncept";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "Komentář čeká na schválení";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "Odeslání komentáře se nezdařilo";
@@ -7340,6 +7346,81 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation bar button title */
 "commentCreate.send" = "Odeslat";
+
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "Schválit";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "Trvale smazat";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "Více";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "Přesunout do stavu „Čeká na vyřízení“";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "Odpovědět";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "Obnovit";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "Nevyžádaná pošta";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "Silný";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "To už nejde vzít zpět.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "Chcete tento komentář trvale smazat?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "Přesunout do koše";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "Přesunout tento komentář do koše?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "Tento komentář má odpovědi. Chcete ho i tak smazat?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "Tento komentář se nepodařilo načíst";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "je %@";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "Údaje";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "E-mail";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "IP adresa";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "Webové stránky";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "Tuto akci se nepodařilo dokončit. Zkuste to prosím znovu.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "V odpovědi na %@";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "Schváleno";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "Čeká na vyřízení";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "Nevyžádaná pošta";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "Smazáno";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Zahodit změny";
@@ -7364,6 +7445,51 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "Chyba při zamítnutí komentáře";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "Zatím žádné komentáře";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "Žádné schválené komentáře";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "Žádné čekající komentáře";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "Žádné spamové komentáře";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "Žádné smazané komentáře";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "Zkuste to znovu";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "Nepodařilo se načíst komentáře";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "Anonymní";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@ je %2$@";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "Komentáře";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "Vše";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "Schváleno";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "Čeká na vyřízení";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "Nevyžádaná pošta";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "Silný";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Uživatelské jméno nebo heslo uložené v aplikaci může být zastaralé. Zadejte prosím znovu heslo v nastavení a zkuste to znovu.";
@@ -7479,6 +7605,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "Lepivé";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "Smazané";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "Tuto akci nelze vrátit zpět.";
 
@@ -7532,18 +7661,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "BETA";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Žádné vlastní typy příspěvků";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Připnout";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Více";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Odepnout";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Vytvořte si vlastní přizpůsobený řídicí panel a vyberte, jaké přehledy chcete zobrazit. Zaměřte se na data, na kterých vám nejvíce záleží.";
@@ -7692,6 +7809,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Přidejte sem vlastní URL adresu CSS pro načtení ve Čtečce. Pokud spouštíte Calypso lokálně, může to být například: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "Zájem čtenářů vedl k obnovení";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Aktuální hodnota";
 
@@ -7710,6 +7830,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "Vzdálená konfigurace";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "Vymazat dotaz na zájmy čtenáře";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Obnovit data";
@@ -7731,6 +7854,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "Zobrazit všechny tipy";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "Zobrazit obrazovku se zájmy čtenářů";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "Vývojář";
@@ -7764,6 +7890,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Domain management buy domain card title */
 "domain.management.buy.card.title" = "Jen koupit doménu";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expired Jan 1, 2023'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiredDate.label" = "Vypršela platnost %1$@";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expires on Oct 17, 2027'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiresOn.label" = "Platnost vyprší %1$@";
 
 /* Label indicating that a domain name registration has no expiry date. */
 "domain.management.card.neverExpires.label" = "Nikdy nevyprší";
@@ -7921,26 +8053,17 @@ Example: Reply to Pamela Nguyen */
 /* Text shown while the editor is loading */
 "editor.loading.title" = "Načítání editoru";
 
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "Zavřít";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "V nastavení můžete tuto aplikaci vyloučit z režimu uzamčení a poté editor znovu otevřít, čímž obnovíte plnou funkčnost.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "Další informace";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "Zjištěn režim uzamčení";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "Je zapnutý režim uzamčení. Editor nemusí fungovat správně.";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Vložení média se nezdařilo";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Vše";
+
+/* Plural label displaying the number of patterns in a category. %1$d is a placeholder for the number of patterns. */
+"editor.patterns.count.plural" = "%1$d vzorů";
+
+/* Singular label displaying the number of patterns in a category */
+"editor.patterns.count.singular" = "1 vzor";
 
 /* Context menu action to insert a pattern */
 "editor.patterns.insertPattern" = "Vložit vzor";
@@ -8251,23 +8374,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Vybrat web";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ se přesunou za %2$@";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ se přesune za %2$@";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ se brzy přesunou";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ se brzy přesune";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Poháněno Jetpackem";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Získejte aplikaci Jetpack";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Vyzkoušejte novou aplikaci Jetpack";
@@ -8315,64 +8423,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "Připojit se ke svému účtu WordPress.com";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Přepněte na novou aplikaci Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Přepněte do aplikace Jetpack";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Více se dozvíte na jetpack.com";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Získávejte oznámení pro nové komentáře, to se mi líbí, zobrazení a další.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Najděte a sledujte své oblíbené weby a komunity a sdílejte svůj obsah.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Sledujte, jak vaše návštěvnost roste, pomocí užitečných statistik a komplexních statistik.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "Statistiky a postřehy";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack vám umožní udělat více s vaším webem WordPress. Přepínání je zdarma a trvá jen minutu.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Dejte WordPressu podporu s Jetpackem";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Pokračujte do oznámení";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "Odložit na později";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "Statistiky, čtečka, upozornění a další funkce poháněné Jetpack byly z aplikace WordPress odstraněny.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Funkce Jetpacku se přesunuly";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Přepněte na aplikaci Jetpack, abyste do svého zařízení i nadále dostávali upozornění v reálném čase.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Získejte oznámení pomocí aplikace Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Přepněte do aplikace Jetpack a najděte, sledujte a lajkujte všechny své oblíbené stránky a příspěvky pomocí aplikace Reader.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Přihlaste se k odběru libovolného webu pomocí aplikace Jetpack";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack poskytuje statistiky, upozornění a další, které vám pomohou vytvořit a rozšířit web WordPress vašich snů.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Přepněte do aplikace Jetpack a sledujte, jak návštěvnost vašeho webu roste pomocí statistik a statistik.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Získejte své statistiky pomocí nové aplikace Jetpack";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Přepínání je zdarma a trvá jen minutu.";
@@ -8380,26 +8437,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Pokračovat bez Jetpacku";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Funkce jetpacku se brzy přesunou.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack poskytuje statistiky, upozornění a další, které vám pomohou vytvořit a rozšířit web WordPress vašich snů.\n\nAplikace WordPress již nepodporuje vytváření nového webu.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "Statistiky, čtečka, upozornění a další funkce poháněné Jetpack budou z aplikace WordPress brzy odstraněny.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Oznámení se přesouvají do Jetpacku";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Reader se přesouvá do aplikace Jetpack";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "Statistiky se přesouvají do aplikace Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "Statistiky, čtečka, upozornění a další funkce poháněné Jetpack budou z aplikace WordPress odstraněny na %@.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Pokračovat do čtečky";
@@ -8409,9 +8448,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Vaše stránky mají plugin Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Pokračujte bez Jetpacku";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Vyzkoušejte novou aplikaci Jetpack";
@@ -8443,9 +8479,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "Pro používání statistik na vašem webu musíte připojit zásuvný modul Jetpack ke svému uživatelskému účtu.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "Statistiky, čtečka, upozornění a další funkce se brzy přesunou do mobilní aplikace Jetpack.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Skrýt";
 
@@ -8454,9 +8487,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Odemkněte plný potenciál svého webu. Získejte statistiky, čtečku, upozornění a další s Jetpack.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Přejděte na Jetpack";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Připomenout později";
@@ -8737,9 +8767,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Předchozí období";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Aktuální návštěvníci online";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "Dvojitým klepnutím zkusíte znovu načíst statistiky";
 
@@ -8766,12 +8793,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Dvojitým klepnutím zobrazíte více podrobností";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "%1$d návštěvník online nyní";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "%1$d návštěvníků online nyní";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Vizualizovat trendy v čase";
@@ -8932,6 +8953,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "Může zobrazovat neúplná data";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "Srovnávací období";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "Vybrané období";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "Čárový";
@@ -9206,6 +9239,9 @@ Example: Reply to Pamela Nguyen */
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "Označení jako spam se nezdařilo";
 
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "Označením tohoto zdroje návštěvnosti jako spamu ho odstraníte ze svých statistik zdrojů návštěvnosti. Ostatní statistiky tím nebudou ovlivněny.";
+
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "Označeno jako spam";
 
@@ -9272,17 +9308,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Návštěvníci";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Návštěvníci nyní";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "Reklamy";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "Přehledy";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "V reálném čase";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Odběratelé";
@@ -9395,9 +9425,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Tento web používá individuální zásuvné moduly Jetpack, které zatím nepodporují všechny funkce aplikace. Nainstalujte prosím plný zásuvný modul Jetpack.";
 
-/* Later today */
-"later today" = "Dnes později";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "líbí se";
 
@@ -9451,6 +9478,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "Synchronizace médií se nezdařila";
+
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "Tuto položku nebylo možné přidat do knihovny médií. Je možné, že je příliš velká na import. Zkuste to prosím znovu nebo změňte velikost souboru.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "Tuto položku nelze přidat do knihovny médií, pokud je zapnutý režim uzamčení.";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "Položku nelze přidat do mediální knihovny";
@@ -9701,8 +9734,14 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "Vybraný soubor nebyl nalezen.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "Nepodařilo se převést fotografii pro nahrání.";
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "Fotografii se nepodařilo převést pro nahrání.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "Vybraný soubor není platný obrázek.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "Nepodařilo se mi odstranit údaje o místě z fotografie před jejím nahráním.";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Nepodařilo se získat přístup k vybranému souboru.";
@@ -10040,42 +10079,6 @@ Example: Reply to Pamela Nguyen */
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "Navštívit web";
 
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "Začít";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "Ještě nejste připraveni na změnu? Funkci „Nové statistiky“ můžete deaktivovat v nabídce „Více“ na záložce „Statistiky“.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "Navigační prvky a výběr data se nyní nacházejí ve spodní části obrazovky – přesně tam, kde máte palec.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "Snadnější dostupnost";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "Vyberte si z běžných předvoleb nebo nastavte vlastní časové rozmezí s porovnávacím obdobím – vše jediným klepnutím.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "Jakékoli období, jakýkoli rozsah";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "Zařízení, UTM, lokality, WordAds – stejná data, jaká získáváte na WordPress.com.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "Na stejné úrovni jako web";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "Každý ukazatel zobrazuje, jak se vyvíjí ve srovnání s předchozím obdobím, takže vždy víte, zda rostete.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "Přehled trendů";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "Lepší způsob, jak porozumět výkonu vašeho webu – nyní zapnutý ve výchozím nastavení.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "Nové statistiky";
-
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "Žádné záznamy v tomto časovém rozsahu";
 
@@ -10304,7 +10307,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Upozornění";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "\\\"%1$@\\\" není na tomto webu dostupné.";
 
 /* Title for the plan selection view */
@@ -10503,6 +10506,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "Aktualizovat";
+
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "Vybrané médium se nepodařilo přidat.";
 
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "Formáty příspěvků pro tento web nebyly nakonfigurovány.";
@@ -11087,9 +11093,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Plánovat";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Napište krátkou zprávu ke sdílení na sociálních sítích spolu s příspěvkem";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Štítky";
 
@@ -11230,9 +11233,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "Komentáře";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Zobrazuje příspěvky z webu";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d to se mi líbí_";
@@ -11413,8 +11413,20 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility hint for the site header */
 "reader.post.buttonSite.accessibilityHint" = "Otevře podrobnosti webu";
 
+/* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
+"reader.post.header.author.a11yHint" = "Zobrazit profil autora";
+
+/* Accessibility hint for the site name in the reader post header. Tapping it shows the site's posts. */
+"reader.post.header.site.a11yHint" = "Zobrazit příspěvky z webu";
+
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "Přihlásit se k odběru";
+
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "Přihlášen k odběru";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "…zobrazit více";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "Další akce";
@@ -11554,17 +11566,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Nedávné";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "Uložte tento příspěvek a přečtěte si ho, kdy se vám zachce. Bude dostupný pouze v tomto zařízení – uložené příspěvky se nesynchronizují s jinými zařízeními.";
-
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Uložit příspěvky na později";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Uloženo";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Uložený příspěvek odstraněn";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Vybraný soubor není platným exportem uložených příspěvků.";
@@ -11598,9 +11604,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "Vybraný soubor se nepodařilo importovat. Zkuste to prosím znovu.";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "Načítání příspěvku %1$d z %2$d…";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d importováno, %2$d přeskočeno, %3$d se nezdařilo.";
@@ -11641,6 +11644,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "Žádné nové štítky ke sledování";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "Loď";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "Vyberte své štítky";
@@ -11858,6 +11864,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "Revize";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "Zrušit sdílení";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "Při načítání obsahu, který jste sdíleli, došlo k chybě. Zkuste to prosím znovu.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "Nelze načíst sdílený obsah";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "Odmítnout";
 
@@ -11866,6 +11881,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "Nastavení médií";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "Dobře";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "Jednu nebo více sdílených položek se nepodařilo načíst, a proto byly přeskočeny.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "Část obsahu byla přeskočena";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "Zkusit znovu";
@@ -12296,6 +12320,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "Přizpůsobte editor bloků svému motivu.";
 
+/* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
+"siteSettings.themeStyles.footer.gutenbergRequired" = "Nainstalujte si na svůj web plugin Gutenberg, abyste aktivovali podporu stylů šablony.";
+
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "Načíst bloky třetích stran z pluginů nainstalovaných na vašem webu.";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "Nainstalujte si na svůj web plugin Jetpack, abyste aktivovali podporu bloků od třetích stran.";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "Přidat %1$@";
 
@@ -12374,6 +12407,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "Počet návštěvníků za posledních 7 dní je stejný jako za předchozích 7 dní.\nVaši návštěvníci za posledních 7 dní jsou stejní jako za předchozích 7 dní.\n\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "Otevře příspěvek";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "Komentáře";
 
@@ -12419,8 +12455,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "Správa karet statistik";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 Nejoblíbenější čas";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "Nejoblíbenější čas";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "%1$@ zobrazení";
@@ -12430,12 +12466,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Odběratelé";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Váš nejnovější příspěvek %1$@ obdržel %2$@ to se mi líbí.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Váš nejnovější příspěvek %1$@ obdržel %2$@ to se mi líbí.";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Celkem odběratelů WordPress.com: %@";
@@ -12680,10 +12710,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Aktuální";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Opravdu chcete smazat všechny záznamy aktivit?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Smazat záznamy";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12782,6 +12812,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Přepis bota Jetpack Mobile";
 
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "Získejte odpovědi od našeho týmu podpory, kdykoli budete potřebovat";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "Získat pomoc";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Položte otázku v komunitním fóru a získejte pomoc od naší skupiny dobrovolníků.";
 
@@ -12870,6 +12906,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Štítky";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "Aktivace";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "tyto položky budou smazány:";
 
@@ -12954,6 +12993,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "Chyba";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "Při aktualizaci hesla došlo k chybě.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "Chyba";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "Biografické informace";

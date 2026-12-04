@@ -6,6 +6,8 @@ import WordPressData
 import WordPressShared
 import WordPressAPI
 import WordPressCore
+import WordPressMediaLibrary
+import WordPressUI
 
 // MARK: - BlogDetailsViewController (Misc)
 
@@ -77,7 +79,7 @@ extension BlogDetailsViewController {
         trackEvent(.openedPosts, from: source)
 
         if blog.usesCustomPostTypeViewsForPostsAndPages {
-            showPinnedPostType(.posts)
+            showPostType(.post)
             return
         }
 
@@ -90,7 +92,7 @@ extension BlogDetailsViewController {
         trackEvent(.openedPages, from: source)
 
         if blog.usesCustomPostTypeViewsForPostsAndPages {
-            showPinnedPostType(.pages)
+            showPostType(.page)
             return
         }
 
@@ -99,7 +101,7 @@ extension BlogDetailsViewController {
         presentationDelegate?.presentBlogDetailsViewController(controller)
     }
 
-    public func showCustomPostTypes() {
+    func showPostType(_ postType: PostTypeReference) {
         let feature = NSLocalizedString(
             "applicationPasswordRequired.feature.customPosts",
             value: "Custom Post Types",
@@ -111,34 +113,9 @@ extension BlogDetailsViewController {
             source: "custom_post_types",
             presentingViewController: self
         ) { [blog, weak self] client in
-            CustomPostTypesView(
-                blog: blog,
-                service: CustomPostTypeService(client: client, blog: blog),
-                presentingViewController: self
-            )
-        }
-        let controller = UIHostingController(rootView: rootView)
-        controller.navigationItem.largeTitleDisplayMode = .never
-        presentationDelegate?.presentBlogDetailsViewController(controller)
-    }
-
-    func showPinnedPostType(_ postType: PinnedPostType) {
-        let feature = NSLocalizedString(
-            "applicationPasswordRequired.feature.customPosts",
-            value: "Custom Post Types",
-            comment: "Feature name for managing custom post types in the app"
-        )
-        let rootView = ApplicationPasswordRequiredView(
-            blog: blog,
-            localizedFeatureName: feature,
-            source: "custom_post_types",
-            presentingViewController: self
-        ) { [blog, weak self] client in
-            PinnedPostTypeView<CustomPostTabView>(
-                blog: blog,
-                service: CustomPostTypeService(client: client, blog: blog),
-                postType: postType,
-                presentingViewController: self
+            PostTypeResolverView<CustomPostTabView>(
+                service: CustomPostTypeService(client: client),
+                postType: postType
             ) { resolved in
                 CustomPostTabView(
                     client: client,
@@ -162,10 +139,7 @@ extension BlogDetailsViewController {
         if !showPicker,
             let v2 = MediaLibraryRouting.makeViewController(
                 for: blog,
-                baseAnalyticsProperties: [
-                    WPAppAnalyticsKeyTapSource: source.string,
-                    WPAppAnalyticsKeyTabSource: "site_menu"
-                ]
+                baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
             )
         {
             presentationDelegate?.presentBlogDetailsViewController(v2)
@@ -174,6 +148,20 @@ extension BlogDetailsViewController {
         trackEvent(.openedMediaLibrary, from: source)
         let controller = SiteMediaViewController(blog: blog, showPicker: showPicker)
         presentationDelegate?.presentBlogDetailsViewController(controller)
+    }
+
+    func makeMediaLibraryV2View(from source: BlogDetailsNavigationSource) -> MediaLibraryScreen? {
+        MediaLibraryRouting.makeView(
+            for: blog,
+            baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
+        )
+    }
+
+    private func mediaLibraryV2AnalyticsProperties(from source: BlogDetailsNavigationSource) -> [String: Any] {
+        [
+            WPAppAnalyticsKeyTapSource: source.string,
+            WPAppAnalyticsKeyTabSource: "site_menu"
+        ]
     }
 
     public func showSettings(from source: BlogDetailsNavigationSource) {
@@ -190,7 +178,7 @@ extension BlogDetailsViewController {
             settingsVC.navigationItem.rightBarButtonItem = UIBarButtonItem(
                 systemItem: .done,
                 primaryAction: UIAction { [weak self] _ in
-                    self?.tableView?.deselectSelectedRowWithAnimation(true)
+                    self?.tableViewModel?.clearSelection()
                     self?.dismiss(animated: true, completion: nil)
                 }
             )
@@ -266,12 +254,7 @@ extension BlogDetailsViewController {
 
     public func showComments(from source: BlogDetailsNavigationSource) {
         if let v2 = CommentsRouting.makeViewController(for: blog) {
-            let properties: [String: Any] = [
-                WPAppAnalyticsKeyTapSource: source.string,
-                WPAppAnalyticsKeyTabSource: "site_menu",
-                "is_v2": "1"
-            ]
-            WPAppAnalytics.track(.openedComments, properties: properties, blog: blog)
+            trackCommentsV2Opened(from: source)
             presentationDelegate?.presentBlogDetailsViewController(v2)
             return
         }
@@ -305,6 +288,15 @@ extension BlogDetailsViewController {
         } else {
             presentationDelegate?.presentBlogDetailsViewController(commentsVC)
         }
+    }
+
+    func trackCommentsV2Opened(from source: BlogDetailsNavigationSource) {
+        let properties: [String: Any] = [
+            WPAppAnalyticsKeyTapSource: source.string,
+            WPAppAnalyticsKeyTabSource: "site_menu",
+            "is_v2": "1"
+        ]
+        WPAppAnalytics.track(.openedComments, properties: properties, blog: blog)
     }
 
     public func showPlugins() {
@@ -398,11 +390,7 @@ extension BlogDetailsViewController {
             onClose: nil
         )
 
-        let navigationController = UINavigationController(rootViewController: webViewController)
-        if traitCollection.userInterfaceIdiom == .pad {
-            navigationController.modalPresentationStyle = .fullScreen
-        }
-        present(navigationController, animated: true, completion: nil)
+        presentCoveringWindow(webViewController)
     }
 
     public func showViewAdmin() {
@@ -441,7 +429,7 @@ extension BlogDetailsViewController {
             source: "application_passwords",
             presentingViewController: self
         ) {
-            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0))
+            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0, blog: self.blog))
         }
         presentationDelegate?.presentBlogDetailsViewController(UIHostingController(rootView: view))
     }
@@ -455,7 +443,7 @@ extension BlogDetailsViewController {
             WPAppAnalyticsKeyTapSource: source.string,
             WPAppAnalyticsKeyTabSource: "site_menu"
         ]
-        if event == .statsAccessed, FeatureFlag.newStats.enabled {
+        if event == .statsAccessed, RemoteFeatureFlag.newStats.enabled() {
             properties[WPAnalyticsEvent.isNewStatsKey] = "1"
         }
         WPAppAnalytics.track(event, properties: properties, blog: blog)
@@ -482,7 +470,6 @@ public enum BlogDetailsNavigationSource: Int {
         case .notification: "notification"
         case .shortcut: "shortcut"
         case .todayStatsCard: "todays_stats_card"
-        default: ""
         }
     }
 }

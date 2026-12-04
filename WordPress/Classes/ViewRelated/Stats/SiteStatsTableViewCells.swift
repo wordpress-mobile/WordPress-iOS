@@ -47,7 +47,7 @@ struct ViewsVisitorsRow: StatsHashableImmuTableRow {
     typealias CellType = ViewsVisitorsLineChartCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let segmentsData: [StatsSegmentedControlData]
@@ -82,7 +82,7 @@ struct SubscriberChartRow: StatsHashableImmuTableRow {
     typealias CellType = StatsSubscribersChartCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let action: ImmuTableAction? = nil
@@ -112,7 +112,7 @@ struct CellHeaderRow: StatsHashableImmuTableRow {
     typealias CellType = StatsCellHeader
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let statSection: StatSection?
@@ -138,7 +138,7 @@ struct TableFooterRow: HashableImmutableRow {
     typealias CellType = StatsTableFooter
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let action: ImmuTableAction? = nil
@@ -159,7 +159,7 @@ struct GrowAudienceRow: StatsHashableImmuTableRow {
     typealias CellType = GrowAudienceCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let hintType: GrowAudienceCell.HintType
@@ -193,7 +193,7 @@ struct CustomizeInsightsRow: ImmuTableRow {
     typealias CellType = CustomizeInsightsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     weak var siteStatsInsightsDelegate: SiteStatsInsightsDelegate?
@@ -217,7 +217,17 @@ struct LatestPostSummaryRow: StatsHashableImmuTableRow {
     let summaryData: StatsLastPostInsight?
     let chartData: StatsPostDetails?
     weak var siteStatsInsightsDelegate: SiteStatsInsightsDelegate?
-    let action: ImmuTableAction? = nil
+    var action: ImmuTableAction? {
+        guard let url = summaryData?.url else {
+            return nil
+        }
+
+        let delegate = siteStatsInsightsDelegate
+        return { [weak delegate] _ in
+            WPAppAnalytics.track(.statsItemTappedLatestPostSummaryPost)
+            delegate?.displayWebViewWithURL?(url)
+        }
+    }
     let statSection: StatSection?
 
     func configureCell(_ cell: UITableViewCell) {
@@ -238,7 +248,7 @@ struct PostingActivityRow: StatsHashableImmuTableRow {
     typealias CellType = PostingActivityCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let monthsData: [[PostingStreakEvent]]
@@ -264,7 +274,7 @@ struct TabbedTotalsStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TabbedTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let tabsData: [TabData]
@@ -299,7 +309,7 @@ struct TopTotalsInsightStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TopTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let itemSubtitle: String
@@ -337,7 +347,7 @@ struct TwoColumnStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TwoColumnCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let dataRows: [StatsTwoColumnRowData]
@@ -474,7 +484,7 @@ struct PeriodEmptyCellHeaderRow: ImmuTableRow {
     typealias CellType = StatsCellHeader
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let action: ImmuTableAction? = nil
@@ -494,7 +504,7 @@ struct TopTotalsPeriodStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TopTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let itemSubtitle: String
@@ -543,7 +553,7 @@ struct TopTotalsNoSubtitlesPeriodStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TopTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let dataRows: [StatsTotalRowData]
@@ -669,7 +679,7 @@ struct TopTotalsPostStatsRow: StatsHashableImmuTableRow {
     typealias CellType = TopTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let itemSubtitle: String
@@ -706,7 +716,7 @@ struct PostStatsEmptyCellHeaderRow: StatsHashableImmuTableRow {
     typealias CellType = StatsCellHeader
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let action: ImmuTableAction? = nil
@@ -733,7 +743,7 @@ struct DetailDataRow: HashableImmutableRow {
     typealias CellType = DetailDataCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let rowData: StatsTotalRowData
@@ -766,7 +776,7 @@ struct DetailExpandableRow: HashableImmutableRow {
     typealias CellType = DetailDataCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let rowData: StatsTotalRowData
@@ -775,6 +785,10 @@ struct DetailExpandableRow: HashableImmutableRow {
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
     let expanded: Bool
+    /// How many earlier top-level rows in the same list have the same name as this row or, for a
+    /// nested row, as the top-level row it sits under. The Stats API can list two entries with
+    /// the same name, and the diffable table rejects equal rows.
+    var copyIndex = 0
     let action: ImmuTableAction? = nil
 
     func configureCell(_ cell: UITableViewCell) {
@@ -795,7 +809,8 @@ struct DetailExpandableRow: HashableImmutableRow {
         return lhs.rowData == rhs.rowData &&
             lhs.hideIndentedSeparator == rhs.hideIndentedSeparator &&
             lhs.hideFullSeparator == rhs.hideFullSeparator &&
-            lhs.expanded == rhs.expanded
+            lhs.expanded == rhs.expanded &&
+            lhs.copyIndex == rhs.copyIndex
     }
 }
 
@@ -804,10 +819,19 @@ struct DetailExpandableChildRow: HashableImmutableRow {
     typealias CellType = DetailDataCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let rowData: StatsTotalRowData
+    /// Names of the rows this row is nested under, outermost first. Two expanded parents can
+    /// hold equal children, such as a tag in two tag groups, and the diffable table rejects
+    /// equal rows. Names rather than whole rows, so a parent's new count does not replace
+    /// its unchanged children.
+    let parentNames: [String]
+    /// How many earlier top-level rows have the name of the top-level row this row sits under.
+    /// Expanded rows are keyed by name, so every row with that name expands, and their children
+    /// have the same parent names.
+    var copyIndex = 0
     weak var detailsDelegate: SiteStatsDetailsDelegate?
     let hideIndentedSeparator: Bool
     let hideFullSeparator: Bool
@@ -830,6 +854,8 @@ struct DetailExpandableChildRow: HashableImmutableRow {
 
     static func == (lhs: DetailExpandableChildRow, rhs: DetailExpandableChildRow) -> Bool {
         return lhs.rowData == rhs.rowData &&
+            lhs.parentNames == rhs.parentNames &&
+            lhs.copyIndex == rhs.copyIndex &&
             lhs.hideIndentedSeparator == rhs.hideIndentedSeparator &&
             lhs.hideFullSeparator == rhs.hideFullSeparator &&
             lhs.showImage == rhs.showImage
@@ -840,7 +866,7 @@ struct DetailSubtitlesHeaderRow: HashableImmutableRow {
     typealias CellType = TopTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let itemSubtitle: String
@@ -895,7 +921,7 @@ struct DetailSubtitlesTabbedHeaderRow: HashableImmutableRow {
     typealias CellType = TabbedTotalsCell
 
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(CellType.defaultNib, CellType.self)
+        return ImmuTableCell.class(CellType.self)
     }()
 
     let tabsData: [TabData]
@@ -926,14 +952,14 @@ struct DetailSubtitlesTabbedHeaderRow: HashableImmutableRow {
 
 struct StatsErrorRow: StatsHashableImmuTableRow {
     static let cell: ImmuTableCell = {
-        return ImmuTableCell.nib(StatsStackViewCell.defaultNib, StatsStackViewCell.self)
+        return ImmuTableCell.class(StatsStackViewCell.self)
     }()
     let action: ImmuTableAction? = nil
     let rowStatus: StoreFetchingStatus
     let statType: StatType
     let statSection: StatSection?
 
-    private let noDataRow = StatsNoDataRow.loadFromNib()
+    private let noDataRow = StatsNoDataRow()
 
     // MARK: - Hashable
 

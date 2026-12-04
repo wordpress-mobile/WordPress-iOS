@@ -1,4 +1,3 @@
-import Alamofire
 import AuthenticationServices
 import Foundation
 import UIKit
@@ -20,15 +19,20 @@ struct WordPressDotComAuthenticator {
         case `default`
         // Sign in to an existing account.
         // This is typically used when the app needs to get a new OAuth token because the current one becomes invalid.
-        case reauthentication(accountEmail: String?)
+        // The account is identified by its WordPress.com user ID. The email only prefills the login form, because
+        // the stored email can be outdated: the user may have changed it after the app last synced account details.
+        case reauthentication(userID: NSNumber?, emailHint: String?)
         // Connect a site to Jetpack or sign in to an already connected site.
         case jetpackSite(accountEmail: String?)
+        // Sign in from the support screen, which needs a WordPress.com account.
+        // Unlike `default`, the app isn't reloaded, so the user stays on the support screen.
+        case support
 
         func accountEmail(in context: NSManagedObjectContext) -> String? {
             switch self {
-            case .default:
+            case .default, .support:
                 return nil
-            case let .reauthentication(email), let .jetpackSite(email):
+            case let .reauthentication(_, email), let .jetpackSite(email):
                 return email
             }
         }
@@ -48,14 +52,24 @@ struct WordPressDotComAuthenticator {
     enum SignInError: Error {
         case authentication(AuthenticationError)
         case fetchUser(Error)
-        case mismatchedEmail(expectedEmail: String)
+        /// The user signed in to a different account than the one the context expects. `expectedEmail` is the
+        /// expected account's email, if known.
+        case mismatchedAccount(expectedEmail: String?)
         case alreadySignedIn(signedInAccountEmail: String)
         case loadingSites(Error)
+        case ageRestricted
     }
 
     private static let callbackNotification = Foundation.Notification.Name(
         rawValue: "WordPressDotComAuthenticatorCallbackURL"
     )
+
+    /// A WordPress.com bearer token passed as the `-wpcom-token` launch argument, used to sign a
+    /// Simulator in without the web flow. Falls back to the legacy `-ui-test-wpcom-token` argument.
+    static var launchArgumentToken: String? {
+        let defaults = UserDefaults.standard
+        return defaults.string(forKey: "wpcom-token") ?? defaults.string(forKey: "ui-test-wpcom-token")
+    }
 
     static func redirectURI(for scheme: String) -> String {
         "\(scheme)://oauth2-callback"
@@ -71,24 +85,36 @@ struct WordPressDotComAuthenticator {
     }
 
     let redirectURIScheme: String
-    private let coreDataStack: CoreDataStackSwift
+    private let coreDataStack: CoreDataStack
     private let showProgressHUD: Bool
     private let authenticator: ((URL) throws(AuthenticationError) -> URL)?
+    private let waitForFeatureFlags: @MainActor () async -> Void
+    private let ageRequirementController: AgeRequirementAccessControlling?
 
     private let clientId: String
     private let clientSecret: String
 
+    @MainActor
+    private var ageRequirement: AgeRequirementAccessControlling {
+        ageRequirementController ?? AgeRequirementCoordinator.shared
+    }
+
     init(
-        coreDataStack: CoreDataStackSwift = ContextManager.shared,
+        coreDataStack: CoreDataStack = ContextManager.shared,
         showProgressHUD: Bool = true,
         authenticator: ((URL) throws(AuthenticationError) -> URL)? = nil,
+        ageRequirementController: AgeRequirementAccessControlling? = nil,
         redirectURIScheme: String = BuildSettings.current.appURLScheme,
         clientId: String = BuildSettings.current.secrets.oauth.client,
-        clientSecret: String = BuildSettings.current.secrets.oauth.secret
+        clientSecret: String = BuildSettings.current.secrets.oauth.secret,
+        waitForFeatureFlags: @escaping @MainActor () async -> Void = WordPressDotComAuthenticator
+            .waitForSignInFeatureFlags
     ) {
         self.coreDataStack = coreDataStack
         self.showProgressHUD = showProgressHUD
         self.authenticator = authenticator
+        self.waitForFeatureFlags = waitForFeatureFlags
+        self.ageRequirementController = ageRequirementController
         self.redirectURIScheme = redirectURIScheme
         self.clientId = clientId
         self.clientSecret = clientSecret
@@ -103,6 +129,9 @@ struct WordPressDotComAuthenticator {
         from viewController: UIViewController,
         context: SignInContext
     ) async -> TaggedManagedObjectID<WPAccount>? {
+        guard !ageRequirement.refuseSignInIfRestricted(from: viewController) else {
+            return nil
+        }
         WPAnalytics.track(.wpcomWebSignIn, properties: ["stage": "start"])
         do {
             let account = try await attemptSignIn(from: viewController, context: context)
@@ -131,7 +160,7 @@ struct WordPressDotComAuthenticator {
 
         let token: String
         do {
-            if let tokenLaunchArgument = UserDefaults.standard.string(forKey: "ui-test-wpcom-token") {
+            if let tokenLaunchArgument = Self.launchArgumentToken {
                 token = tokenLaunchArgument
             } else {
                 token = try await authenticate(
@@ -172,13 +201,30 @@ struct WordPressDotComAuthenticator {
             throw .fetchUser(error)
         }
 
-        // Make sure the signed-in account matches the given `accountEmail` argument.
-        if let email = context.accountEmail(in: coreDataStack.mainContext), user.email != email {
-            throw .mismatchedEmail(expectedEmail: email)
+        // Make sure the signed-in account is the expected one.
+        switch context {
+        case .default, .support:
+            break
+        case let .reauthentication(userID, emailHint):
+            if let userID, user.userID != userID {
+                throw .mismatchedAccount(expectedEmail: emailHint)
+            }
+        case let .jetpackSite(email):
+            if let email, user.email != email {
+                throw .mismatchedAccount(expectedEmail: email)
+            }
         }
 
-        if let defaultAccountEmail = defaultAccount?.email, defaultAccountEmail != user.email {
+        if let defaultAccount,
+            !Self.isSameUser(user, as: defaultAccount),
+            let defaultAccountEmail = defaultAccount.email
+        {
             throw .alreadySignedIn(signedInAccountEmail: defaultAccountEmail)
+        }
+
+        // Re-check right before persisting: the restriction can arrive while the sign-in flow is in progress.
+        guard !ageRequirement.refuseSignInIfRestricted(from: viewController) else {
+            throw .ageRestricted
         }
 
         // Save the signed-in account details (and sites) into Core Data.
@@ -194,9 +240,13 @@ struct WordPressDotComAuthenticator {
             let service = WordPressComSyncService(coreDataStack: coreDataStack)
             accountID = try await service.syncWPCom(remoteUser: user, authToken: token, isJetpackLogin: isJetpackLogin)
         } catch {
-            DDLogError("Failed to syncing WP.com account: \(error)")
+            Loggers.app.error("Failed to syncing WP.com account: \(error)")
             throw .loadingSites(error)
         }
+
+        // Saving the account starts a fetch of its feature flags, which can target an account.
+        // Wait for it, so the app UI built after sign-in doesn't use the signed-out values.
+        await waitForFeatureFlags()
 
         // Post a notification if the current signed-in account is set as the default account.
         // Several parts of the app (My Sites, widgets, shortcuts, sidebar) observe this
@@ -210,6 +260,25 @@ struct WordPressDotComAuthenticator {
         }
 
         return accountID
+    }
+
+    /// How long a sign-in waits for the new account's feature flags.
+    static let featureFlagsTimeout: TimeInterval = 2
+
+    /// Waits for the feature-flag fetch that saving the account started (`WordPressAppDelegate`),
+    /// rather than starting another.
+    @MainActor
+    static func waitForSignInFeatureFlags() async {
+        await WordPressAppDelegate.shared?.waitForSignInFeatureFlags(timeout: featureFlagsTimeout)
+    }
+
+    /// Compares user IDs, because the email of an account can change on WordPress.com. Falls back to the email for
+    /// an account stored without a user ID.
+    private static func isSameUser(_ user: RemoteUser, as account: WPAccount) -> Bool {
+        if let userID = account.userID {
+            return user.userID == userID
+        }
+        return user.email == account.email
     }
 
     func present(_ error: SignInError, from viewController: UIViewController) {
@@ -247,12 +316,11 @@ struct WordPressDotComAuthenticator {
             queries["user_email"] = accountEmail
         }
 
-        // Using Alamofire instead of URL to encode query string because URL do not encoded "+" (which may present
-        // in user's email) in query. WP.com treat "+" in URL query as a whitespace, which cause the login page to
-        // prepopulate the email address incorrectly, i.e. "foo+bar@baz.com" shows as "foo bar@baz.com"
-        let authorizeURL = try? URLEncoding.queryString
-            .encode(URLRequest(url: URL(string: "https://public-api.wordpress.com/oauth2/authorize")!), with: queries)
-            .url
+        // Using `HTTPRequestBuilder` instead of `URLQueryItem` to encode query string because `URLQueryItem` does not
+        // encode "+" (which may present in user's email). WP.com treat "+" in URL query as a whitespace, which cause
+        // the login page to prepopulate the email address incorrectly, i.e. "foo+bar@baz.com" shows as "foo bar@baz.com"
+        let authorizeEndpoint = URL(string: "https://public-api.wordpress.com/oauth2/authorize")!
+        let authorizeURL = try? HTTPRequestBuilder(url: authorizeEndpoint).query(queries).build().url
         guard let authorizeURL else { throw .urlError(URLError(.badURL)) }
 
         let callbackURL = try await authorize(
@@ -329,7 +397,7 @@ struct WordPressDotComAuthenticator {
                 callbackURLViaWebAuthenticationSession.send(url)
                 callbackURLViaWebAuthenticationSession.send(completion: .finished)
             } else {
-                DDLogWarn("Error from authentication session: \(String(describing: error))")
+                Loggers.app.warning("Error from authentication session: \(String(describing: error))")
                 callbackURLViaWebAuthenticationSession.send(completion: .failure(.cancelled))
             }
         }
@@ -389,8 +457,6 @@ struct WordPressDotComAuthenticator {
             throw .invalidCallbackURL
         }
 
-        var tokenRequest = URLRequest(url: URL(string: "https://public-api.wordpress.com/oauth2/token")!)
-        tokenRequest.httpMethod = "POST"
         let parameters: [String: String] = [
             "grant_type": "authorization_code",
             "client_id": clientId,
@@ -399,8 +465,12 @@ struct WordPressDotComAuthenticator {
             "code": code
         ]
 
+        let tokenRequest: URLRequest
         do {
-            tokenRequest = try URLEncodedFormParameterEncoder().encode(parameters, into: tokenRequest)
+            tokenRequest = try HTTPRequestBuilder(url: URL(string: "https://public-api.wordpress.com/oauth2/token")!)
+                .method(.post)
+                .body(form: parameters)
+                .build()
         } catch {
             wpAssertionFailure("Unexpected form encoding error", userInfo: ["error": "\(error)"])
             throw .unknown(error)
@@ -424,7 +494,7 @@ struct WordPressDotComAuthenticator {
         } catch let error as DecodingError {
             throw .parsing(error)
         } catch {
-            DDLogError("Failed to parse token request response: \(error)")
+            Loggers.app.error("Failed to parse token request response: \(error)")
             throw .unknown(error)
         }
     }
@@ -476,12 +546,14 @@ private extension WordPressDotComAuthenticator.SignInError {
             return error.alertMessage
         case .fetchUser:
             return Strings.fetchUserError
-        case let .mismatchedEmail(expectedEmail):
-            return Strings.mismatchedEmail(expectedEmail)
+        case let .mismatchedAccount(expectedEmail):
+            return expectedEmail.map(Strings.mismatchedEmail) ?? Strings.mismatchedAccount
         case let .alreadySignedIn(signedInAccountEmail):
             return Strings.alreadySignedIn(signedInAccountEmail)
         case .loadingSites:
             return Strings.loadingSitesError
+        case .ageRestricted:
+            return nil
         }
     }
 }
@@ -539,6 +611,11 @@ private enum Strings {
         value: "Please sign in with email address %@",
         comment:
             "Error message when user signs in with an unexpected email address. The first argument is the expected email address"
+    )
+    static let mismatchedAccount = NSLocalizedString(
+        "wpComLogin.error.mismatchedAccount",
+        value: "Please sign in with the WordPress.com account you used before.",
+        comment: "Error message when user signs in with a different WordPress.com account than the one the app expects"
     )
     static let alreadySignedIn = NSLocalizedString(
         "wpComLogin.error.alreadySignedIn",

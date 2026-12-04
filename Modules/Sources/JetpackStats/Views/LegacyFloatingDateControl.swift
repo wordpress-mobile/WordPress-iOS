@@ -63,6 +63,7 @@ struct LegacyFloatingDateControl: View {
         .tint(Color.primary)
         .menuOrder(.fixed)
         .buttonStyle(.plain)
+        .accessibilityIdentifier("stats_date_range_button")
         .popoverTip(StatsDateRangeTip(), arrowEdge: .bottom)
         .floatingStyle()
     }
@@ -119,6 +120,7 @@ struct LegacyFloatingDateControl: View {
             dateRange.navigate(direction)
         }
         .disabled(isDisabled)
+        .accessibilityIdentifier("stats_date_range_\(direction)_button")
     }
 }
 
@@ -173,11 +175,11 @@ private struct MinimumBottomSafeArea: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(.bottom, bottomInset == 0 ? minPadding : 0)
+            .padding(.bottom, max(minPadding - bottomInset, 0))
             .overlay(
                 GeometryReader { geometry in
-                    Color.clear.onAppear {
-                        self.bottomInset = geometry.safeAreaInsets.bottom
+                    Color.clear.onChange(of: geometry.safeAreaInsets.bottom, initial: true) { _, newValue in
+                        self.bottomInset = newValue
                     }
                 }
             )

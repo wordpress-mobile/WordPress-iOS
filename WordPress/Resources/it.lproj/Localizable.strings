@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-07-29 09:55:46+0000 */
+/* Translation-Revision-Date: 2026-11-04 18:07:29+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: it */
@@ -996,8 +996,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1371,9 +1369,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Blocco copiato";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Copia il link per commentare";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Copia l'URL dagli appunti, %s";
 
@@ -1452,8 +1447,14 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "Impossibile connettersi. L'host sta bloccando le richieste POST, ma queste sono necessarie per la corretta comunicazione dell'app con il sito. Contatta il fornitore del servizio di hosting per risolvere questo problema.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "Impossibile stabilire una connessione sicura con l'endpoint XML-RPC del tuo sito.";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "Impossibile caricare i dati. Aggiorna nuovamente la pagina più tardi.";
+
+/* Error message shown when loading sites failed in the share extension. */
+"Couldn't load sites. Tap to retry." = "Impossibile caricare i siti. Tocca per riprovare.";
 
 /* Error message when tag loading failed */
 "Couldn't load tags. Tap to retry." = "I tag non possono essere caricati. Tocca per riprovare. ";
@@ -1494,7 +1495,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Crea pagina";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Crea sito";
 
@@ -1719,8 +1719,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "I proprietari del dominio devono condividere le informazioni di contatto in un database pubblico di tutti i domini. Con la Protezione della privacy, pubblichiamo le nostre informazioni al posto delle tue e ti inoltriamo privatamente qualsiasi comunicazione.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2512,9 +2511,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "Sono ispirato dal lavoro del fotografo Cameron Karsten. Proverò queste tecniche durante il mio prossimo";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Ho bisogno di aiuto con";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "Indirizzo IP";
 
@@ -2891,12 +2887,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Informami una volta terminata l'operazione.";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Inserisci l'indirizzo del tuo sito (URL) e parlaci in dettaglio del problema: ti contatteremo al più presto.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Mettiamo ordine";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Stile di vita";
 
@@ -3083,9 +3073,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Gestisci insight";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Gestisci il sito";
 
 /* No comment provided by engineer. */
 "Manual" = "Manuale";
@@ -3295,9 +3282,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "Il mio sito";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "I miei siti in WordPress";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "La Top Ten dei bar";
@@ -3598,8 +3582,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "La notifica includerà una parola o una breve frase da cui trarre ispirazione";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4184,8 +4167,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Leggi l'articolo sorgente";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Reader";
 
@@ -4766,12 +4748,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Mostra l’articolo";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "I suggerimenti per le scorciatoie di Siri sono stati cancellati";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Cancella i suggerimenti per le scorciatoie di Siri";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Sito";
 
@@ -5168,17 +5144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Tocca per visualizzare il tuo sito";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Tocca per visitare il sito web di Gravatar in un browser esterno";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Tassonomie";
 
 /* Technology site intent topic */
 "Technology" = "Tecnologia";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Raccontaci quale tipologia di sito desideri realizzare";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Termini e condizioni";
@@ -5254,9 +5224,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "L'immagine non può essere aggiuntoa alla libreria dei media. ";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "Tipi di siti che puoi creare";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "La lingua con cui è scritto principalmente il sito.";
@@ -5422,9 +5389,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Il file è troppo grande per essere caricato sul tuo sito o non supporta il formato multimediale.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "Questo ci aiuta nelle raccomandazioni. Ma non sarai mai bloccato: tutti i siti crescono!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Queste informazioni ci aiutano a migliorare i prodotti, offrire proposte di marketing più pertinenti, personalizzare l’esperienza WordPress.com e molto altro, come indicato nel dettaglio nella nostra informativa sulla privacy.";
@@ -5842,9 +5806,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Aggiornamento in corso";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Aggiornando il tuo avatar, il nome e le informazioni personali qui, verranno aggiornati anche su tutti i siti che utilizzano i profili Gravatar.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Aggiorna il piano per caricare audio";
 
@@ -5895,6 +5856,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "Usa gli stili del tema";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "Usa blocchi di terze parti (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6165,9 +6129,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Cosa desideri fare con questo file: caricarlo e aggiungere un link al file nel tuo articolo o aggiungere i contenuti del file direttamente nell'articolo?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Cos'è Gravatar?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Che cos'è un blocco?";
 
@@ -6210,38 +6171,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "Impostazioni dell’app WordPress";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "App WordPress: app per qualsiasi schermata";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "WordPress blog";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "Assistenza WordPress";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "WordPress Libreria Media";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "Impostazioni di notifica WordPress";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "Notifiche WordPress";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "Plugin WordPress";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "Profilo WordPress";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "Reader WordPress";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "Dettagli del sito WordPress";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "Temi WordPress";
@@ -6451,9 +6391,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "I tuoi siti";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "Il tuo profilo WordPress.com è gestito da Gravatar.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "Il sito WordPress.com supporta l'utilizzo di Accelerated Mobile Pages, un'iniziativa introdotta da Google che migliora sensibilmente la velocità di caricamento su dispositivi mobili.";
 
@@ -6507,9 +6444,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Le credenziali del tuo sito web non verranno archiviate e saranno utilizzate solamente per installare Jetpack.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Il tuo resoconto settimanale è pronto, tocca qui per visualizzare i dettagli.";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Stai seguendo questa conversazione. Riceverai una email e una notifica da qualsiasi luogo venga scritto un nuovo commento.";
@@ -6731,8 +6665,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Impossibile trovare l'url del sito corrente";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Questo sito non supporta le password per le applicazioni.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "I siti WordPress.com sono gestiti tramite il tuo account WordPress.com, quindi le password per applicazioni non sono disponibili.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Devi accedere con l'utente \"%@\"";
@@ -6948,6 +6882,24 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Badge title in site list */
 "blogList.siteBadge.staging" = "Staging";
 
+/* Number of blogging reminders per week. %1$d is the count. Plural category: few. */
+"blogging.reminders.weeklyCount|==|plural.few" = "%1$d volte a settimana";
+
+/* Number of blogging reminders per week. %1$d is the count. Plural category: many. */
+"blogging.reminders.weeklyCount|==|plural.many" = "%1$d volte a settimana";
+
+/* Number of blogging reminders per week. %1$d is the count. Plural category: one. */
+"blogging.reminders.weeklyCount|==|plural.one" = "%1$d volta a settimana";
+
+/* Number of blogging reminders per week. %1$d is the count. Plural category: other. */
+"blogging.reminders.weeklyCount|==|plural.other" = "%1$d volte a settimana";
+
+/* Number of blogging reminders per week. %1$d is the count. Plural category: two. */
+"blogging.reminders.weeklyCount|==|plural.two" = "%1$d volte a settimana";
+
+/* Number of blogging reminders per week. %1$d is the count. Plural category: zero. */
+"blogging.reminders.weeklyCount|==|plural.zero" = "%1$d volte a settimana";
+
 /* Verb. Dismisses the blogging prompt notification. */
 "bloggingPrompt.pushNotification.customActionDescription.dismiss" = "Ignora";
 
@@ -6978,12 +6930,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Salva bozza";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Aggiungi altri screenshot";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Screenshot";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Log applicazione";
 
@@ -6992,12 +6938,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Log applicazione";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Allegato %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Limite allegato: %1$@ \/ %2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Ciao, %1$@!";
@@ -7032,23 +6972,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Completata";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Desideri annullare questo messaggio? Perderai tutti i dati inseriti";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "Conferma cancellazione";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Desideri eliminare tutti i log?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "Informazioni di contatto";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Continua a scrivere";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Fine della conversazione. Non sono possibili ulteriori risposte.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Conversazioni";
@@ -7062,20 +6987,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Diagnostica";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Rimuovi le modifiche";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Ti invieremo un'e-mail a questo indirizzo.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Errore durante il caricamento dei log";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Errore durante il caricamento delle conversazioni di supporto";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Errore";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Esporta come file";
@@ -7095,20 +7008,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "Registrazioni estese";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Ricevuto";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Ho bisogno di aiuto con";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Includi log applicazione";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Dettagli del problema";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Ultimo aggiornamento %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Caricamento dei messaggi in corso";
@@ -7116,14 +7017,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Caricamento delle conversazioni dei bot";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Caricamento delle conversazioni";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Caricamento dell'utilizzo del disco";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Caricamento dell'immagine";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Caricamento del contenuto più recente";
@@ -7134,29 +7029,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Caricamento dei log...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Caricamento dei messaggi in corso";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Caricamento dei video";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "File di log per data di creazione";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Verranno caricati i seguenti file di log:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "I file di log vengono salvati per massimo sette giorni.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Messaggio";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Messaggio inviato";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d messaggi";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Nuova chat del bot";
@@ -7173,35 +7053,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Nessun log trovato";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Apri un ticket di supporto";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(Opzionale)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Rispondi";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Salva come file da condividere o archiviare";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Screenshot";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Allegare degli screenshot può aiutarci a capire e risolvere il tuo problema più velocemente.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Invia";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Invia i log direttamente al team di supporto";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Invio in corso";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Invio del messaggio";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Condividi";
@@ -7212,47 +7068,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Condivisione con il supporto!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Indirizzo del sito";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Inizia una nuova conversazione usando il pulsante sopra";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Oggetto";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Breve riassunto del problema";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Invia la richiesta di supporto";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Conversazioni del supporto";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Richiesta inviata!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "La tua richiesta di supporto è stata inviata correttamente. Ti risponderemo al più presto via e-mail.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Sto pensando…";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Contatta il supporto";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Riprova";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Impossibile eliminare i log";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Impossibile visualizzare la conversazione";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Impossibile visualizzare il video";
@@ -7266,11 +7092,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Impossibile caricare i messaggi";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Impossibile inviare il messaggio";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "Aggiungi altre info";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Visualizza";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "Caricamento allegato...";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "Corrispondenza del %1$d%%";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "Apri link: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "Correlati:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "Questa conversazione è chiusa. Non puoi più rispondere.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "Ultimo aggiornamento %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "Caricamento della conversazione...";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "Invia un messaggio…";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "Invia";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "Trasferito al supporto umano";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "L'Assistente IA sta digitando";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "Avvia una conversazione con il nostro team di assistenza per ricevere aiuto con le tue domande.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "Ancora nessuna conversazione";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "Caricamento delle conversazioni...";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "Richiedi supporto";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "Si è verificato un problema. Riprova più tardi.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "Si è verificato un problema";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "In questo momento";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "I log delle applicazioni non sono disponibili in questo momento.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "Nuova conversazione";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "Accedi a WordPress.com per ricevere assistenza dal nostro team di supporto.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "Controlla la tua connessione a Internet e riprova.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "Nessuna rete disponibile";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "Rispondi";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "Allegati";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "Aggiungi screenshot, video o documenti che mostrano il problema.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "Impossibile allegare il file";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "Sfoglia i file";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "Libreria fotografica";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "Dimensione massima raggiunta. Solo %1$d di %2$d file inviati";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "Rimuovi %1$@";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "Questo file è troppo grande per essere inviato.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "Questi file sono troppo grandi per essere inviati.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "Annulla";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "Continua a scrivere";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "Annulla";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "Il messaggio e i relativi allegati andranno persi.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "Eliminare questa risposta?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "La tua risposta non è stata inviata";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "Riprova";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "Messaggio";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "OK";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "Opzionale";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "Invia";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "Invio in corso...";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "La risposta è stata inviata. Controlla la tua e-mail per aggiornamenti.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "Inizia la conversazione";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "Assistente IA";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "Chiuso";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "In corso";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "Risolto";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "Sconosciuto";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "Riprova";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "In elaborazione";
@@ -7293,6 +7275,48 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Rispondi a %1$@";
 
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "Invio della risposta";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "Annulla";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "Elimina bozza";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "Continua a modificare";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "Salva bozza";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "Invia";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "L'invio approverà anche questo commento.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "I commenti per questo articolo sono chiusi.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "Impossibile inviare la risposta.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "Questa risposta è già stata pubblicata.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "Risposta inviata per la moderazione.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "Risposta inviata.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "Rispondi…";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "Rispondi";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "Elimina bozza";
 
@@ -7301,6 +7325,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "Salva bozza";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "Il commento è in attesa di revisione";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "Impossibile inviare il commento";
@@ -7319,6 +7346,81 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation bar button title */
 "commentCreate.send" = "Invia";
+
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "Approva";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "Elimina in modo permanente";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "Altro";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "Sposta in In sospeso";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "Rispondi";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "Ripristina";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "Spam";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "Cestino";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "Questa operazione non può essere annullata.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "Eliminare definitivamente questo commento?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "Sposta nel cestino";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "Spostare questo commento nel cestino?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "Questo commento ha delle risposte. Eliminarlo lo stesso?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "Impossibile caricare il commento";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "il giorno %@";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "Data";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "E-mail";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "Indirizzo IP";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "Sito web";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "Impossibile completare l'azione. Riprova.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "In risposta a %@";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "Approvata";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "In sospeso";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "Spam";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "Spostato nel cestino";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Annulla modifiche";
@@ -7343,6 +7445,51 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "Errore durante la rimozione dell'approvazione del commento";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "Non c'è ancora nessun commento";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "Nessun commento approvato";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "Nessun commento in sospeso";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "Nessun commento spam";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "Nessun commento nel cestino";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "Riprova";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "Impossibile caricare i commenti";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "Anonimo";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@ su %2$@";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "Commenti";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "Tutti";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "Approvata";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "In sospeso";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "Spam";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "Cestino";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "L'aggiornamento della password memorizzata o del nome utente memorizzato nell'app potrebbe non essere stato eseguito. Inserisci nuovamente la password nelle impostazioni e riprova.";
@@ -7379,6 +7526,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Create Sheet button title */
 "createSheet.postFromAudio" = "Articolo dall'audio";
+
+/* Success notice shown after a new draft custom post is created on the server. */
+"customPost.notice.draftSaved" = "Bozza salvata";
+
+/* Success notice shown after a custom post is published on the server. */
+"customPost.notice.postPublished" = "Articolo pubblicato";
+
+/* Success notice shown after an existing custom post is updated on the server. */
+"customPost.notice.postUpdated" = "Articolo aggiornato";
 
 /* Error message shown when the post was modified by another user while editing */
 "customPostEditor.error.conflict.message" = "L'articolo che stai cercando di salvare è stato modificato nel frattempo.";
@@ -7449,6 +7605,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "In evidenza";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "Spostato nel cestino";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "Questa azione non può essere annullata.";
 
@@ -7502,18 +7661,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "BETA";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Nessun Tipo di articolo personalizzato";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Fissa";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Altro";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Rimuovi";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Crea la tua bacheca personalizzata e scegli quali rapporti visualizzare. Concentrati sui dati che ti interessano di più.";
@@ -7662,6 +7809,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Aggiungi un URL CSS personalizzato qui per caricarlo nel Reader Se stai usando Calypso in locale, può essere qualcosa come: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "Reimposta il prompt degli interessi del lettore";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Valore attuale";
 
@@ -7680,6 +7830,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "Configurazione remota";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "Reimposta il prompt degli interessi del lettore";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Ripristina i dati";
@@ -7701,6 +7854,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "Mostra tutti i suggerimenti";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "Mostra la schermata degli interessi del lettore";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "Sviluppatore";
@@ -7734,6 +7890,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Domain management buy domain card title */
 "domain.management.buy.card.title" = "Basta acquistare un dominio";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expired Jan 1, 2023'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiredDate.label" = "Scaduto il giorno %1$@";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expires on Oct 17, 2027'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiresOn.label" = "Scade il giorno %1$@";
 
 /* Label indicating that a domain name registration has no expiry date. */
 "domain.management.card.neverExpires.label" = "Nessuna scadenza";
@@ -7891,23 +8053,17 @@ Example: Reply to Pamela Nguyen */
 /* Text shown while the editor is loading */
 "editor.loading.title" = "Caricamento dell'Editor";
 
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "Puoi escludere questa app dalla modalità di blocco nelle Impostazioni, quindi riaprire l'editor per ripristinare tutte le funzionalità.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "Scopri di più";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "Modalità di blocco rilevata";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "La modalità di blocco è attivata. L'editor potrebbe non funzionare correttamente.";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Inserimento file multimediali non riuscito";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Tutti";
+
+/* Plural label displaying the number of patterns in a category. %1$d is a placeholder for the number of patterns. */
+"editor.patterns.count.plural" = "%1$d pattern";
+
+/* Singular label displaying the number of patterns in a category */
+"editor.patterns.count.singular" = "1 pattern";
 
 /* Context menu action to insert a pattern */
 "editor.patterns.insertPattern" = "Inserisci pattern";
@@ -7920,6 +8076,24 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Senza categoria";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$ld parole";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$ld parole";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$ld parola";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$ld parole";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$ld parole";
+
+/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$ld parole";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "ad esempio 1122334455";
@@ -8200,23 +8374,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Seleziona sito";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ si stanno trasferendo in %2$@";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ si sta trasferendo in %2$@";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ si trasferiranno presto";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ si trasferirà presto";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Con tecnologia Jetpack";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Ottieni l'app di Jetpack";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Prova la nuova app Jetpack";
@@ -8264,64 +8423,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "Connettiti al tuo account WordPress.com";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Passa alla nuova app Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Passa alla app Jetpack";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Maggiori informazioni su jetpack.com";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Ricevi notifiche per nuovi commenti, Mi piace, visualizzazioni e altro ancora.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Trova e segui i tuoi siti e le community preferiti e condividi i tuoi contenuti.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Osserva la crescita del tuo traffico con informazioni utili e statistiche complete.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "Statistiche e panoramica";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack ti permette di fare di più con il tuo sito WordPress. Il passaggio è gratuito e richiede solo un minuto.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Dai una spinta a WordPress con Jetpack";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Continua in Notifiche";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "Fallo più tardi";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "Statistiche, Reader, Notifiche e altre funzionalità basate su Jetpack sono state rimosse dall'app WordPress.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Le funzionalità di Jetpack sono state trasferite.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Passa all'app Jetpack per continuare a ricevere notifiche in tempo reale sul tuo dispositivo.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Ricevi le tue notifiche con l'app Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Passa all'app Jetpack per trovare, seguire e mettere mi piace a tutti i tuoi siti e post preferiti con Reader.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Abbonati a qualsiasi sito con l'app Jetpack";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack fornisce statistiche, notifiche e altro per aiutarti a costruire e far crescere il sito WordPress dei tuoi sogni.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Passa all'app Jetpack per vedere crescere il traffico del tuo sito con statistiche e approfondimenti.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Ottieni le statistiche usando la nuova app di Jetpack";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Il passaggio è gratuito e richiede solo un minuto.";
@@ -8329,26 +8437,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Continua senza Jetpack";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Le funzionalità di Jetpack si trasferiranno presto.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack fornisce statistiche, notifiche e altro per aiutarti a costruire e far crescere il sito WordPress dei tuoi sogni.\n\nL'app WordPress non supporta più la creazione di un nuovo sito.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "Statistiche, Reader, Notifiche e altre funzionalità collegate a Jetpack saranno presto rimosse dall'app WordPress.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Le notifiche passano all'app Jetpack";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Reader passa all'app Jetpack";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "Le Statistiche passano all'app Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "Statistiche, Reader, Notifiche e altre funzionalità collegate a Jetpack saranno presto rimosse dall'app WordPress su %@.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Continua in Reader";
@@ -8358,9 +8448,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Il tuo sito ha il plugin Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Continua senza Jetpack";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Prova la nuova app Jetpack";
@@ -8392,9 +8479,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "Per utilizzare le statistiche sul tuo sito, dovrai collegare il plugin Jetpack al tuo account utente.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "Statistiche, Reader, Notifiche e altre funzionalità passeranno presto all'app mobile Jetpack.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Nascondi";
 
@@ -8403,9 +8487,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Sblocca tutto il potenziale del tuo sito web. Ottieni Statistiche, Reader, Notifiche e altro con Jetpack.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Passa a Jetpack";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Ricordamelo più tardi";
@@ -8686,9 +8767,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Periodo precedente";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Visitatori attualmente online";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "Tocca due volte per ricaricare le statistiche";
 
@@ -8715,12 +8793,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Tocca due volte per mostrare più dettagli";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "%1$d visitatore online ora";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "%1$d visitatori online ora";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Visualizza l'andamento nel tempo";
@@ -8881,6 +8953,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "Potrebbe mostrare dati incompleti";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "Periodo di confronto";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "Periodo selezionato";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "Linee";
@@ -9087,7 +9171,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.postDetails.dailyAverage" = "Media giornaliera";
 
 /* Title for email metrics card */
-"jetpackStats.postDetails.emailMetrics" = "E-mail";
+"jetpackStats.postDetails.emailMetrics" = "Email";
 
 /* Must be short!Label for emails sent metric */
 "jetpackStats.postDetails.emailsSent" = "E-mail inviate";
@@ -9155,6 +9239,9 @@ Example: Reply to Pamela Nguyen */
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "Impossibile contrassegnare come spam";
 
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "Contrassegnando questo referrer come spam, lo eliminerai dalle tue statistiche sui referrer. Le altre statistiche non subiscono alcuna variazione.";
+
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "Contrassegnato come spam";
 
@@ -9221,17 +9308,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Visitatori";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Visitatori attuali";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "Annunci";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "Panoramica";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "In tempo reale";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Abbonati";
@@ -9344,9 +9425,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Questo sito utilizza singoli plugin Jetpack, che non supportano ancora tutte le funzionalità dell'app. Installa il plugin Jetpack completo.";
 
-/* Later today */
-"later today" = "Più tardi";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "mi piace";
 
@@ -9401,6 +9479,12 @@ Example: Reply to Pamela Nguyen */
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "Impossibile sincronizzare gli elementi multimediali";
 
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "L'elemento non può essere aggiunto alla Libreria media. Potrebbe essere troppo grande per essere importato. Riprova o ridimensiona l'elemento multimediale.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "Questo elemento non può essere aggiunto alla libreria multimediale quando la Modalità blocco è attiva.";
+
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "L'elemento non può essere aggiunto alla Libreria multimediale";
 
@@ -9436,6 +9520,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Add-menu item that opens the system file picker. */
 "mediaLibrary.addMenu.chooseFile" = "Scegli file";
+
+/* Add-menu item that opens the system photo library picker. */
+"mediaLibrary.addMenu.photoLibrary" = "Libreria fotografica";
+
+/* Add-menu item that opens the camera in photo mode. */
+"mediaLibrary.addMenu.takePhoto" = "Scatta una foto";
+
+/* Add-menu item that opens the camera in video mode. */
+"mediaLibrary.addMenu.takeVideo" = "Fai un video";
+
+/* Accessibility label for the toolbar + button that opens the Add menu. */
+"mediaLibrary.addMenu.title" = "Aggiungi";
 
 /* Button name in the more menu */
 "mediaLibrary.aspectRatioGrid" = "Griglia proporzioni";
@@ -9635,8 +9731,23 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked video exceeds the duration cap configured for the blog. */
 "mediaLibrary.upload.error.durationCap" = "Questo video supera la durata massima consentita dal tuo sito.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "Impossibile convertire la foto per il caricamento.";
+/* Error shown when a picked file no longer exists on disk. */
+"mediaLibrary.upload.error.fileNotFound" = "Impossibile trovare il file selezionato.";
+
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "Impossibile convertire la foto per il caricamento.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "Il file selezionato non è un'immagine valida.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "Impossibile rimuovere la posizione dalla foto per il caricamento.";
+
+/* Error shown when iOS denies access to a file picked via Files. */
+"mediaLibrary.upload.error.securityScopedAccess" = "Impossibile accedere al file selezionato.";
+
+/* Error shown when no UTType can be derived from the picker output. */
+"mediaLibrary.upload.error.unknownContentType" = "Impossibile determinare il tipo di file.";
 
 /* Error shown when AVAssetExportSession fails before upload. %1$@ is the underlying error description. */
 "mediaLibrary.upload.error.videoExport" = "Impossibile preparare il video per il caricamento: %1$@";
@@ -9649,6 +9760,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Display name used for camera-captured videos in the Uploads queue. */
 "mediaLibrary.upload.fallback.cameraVideo" = "Video della fotocamera";
+
+/* Display name used when a picked photo has no source filename. */
+"mediaLibrary.upload.fallback.photo" = "Foto";
 
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Continua a caricare";
@@ -9670,6 +9784,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Riprova tutti non riuscito";
+
+/* Button to dismiss the modally-presented Uploads queue screen. */
+"mediaLibrary.uploads.close" = "Chiudi";
+
+/* Per-row action: remove a failed upload from the queue. */
+"mediaLibrary.uploads.dismiss" = "Ignora";
+
+/* Per-row action: retry a failed upload. */
+"mediaLibrary.uploads.retry" = "Riprova";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Carica";
@@ -9956,42 +10079,6 @@ Example: Reply to Pamela Nguyen */
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "Visualizza il sito";
 
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "Inizia";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "Non è il momento di cambiare? Puoi disattivare le Nuove statistiche dal menu Altro nella scheda Statistiche.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "Navigazione e selezione data ora sono nella parte inferiore dello schermo, proprio dove si trova il tuo pollice.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "Più facile da raggiungere";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "Scegli tra i valori predefiniti comuni o imposta un intervallo di date personalizzato con un periodo di confronto: tutto in un tocco.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "Qualsiasi periodo, qualsiasi intervallo";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "Dispositivi, UTM, posizioni, WordAds: gli stessi dati che ottieni su WordPress.com.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "Alla pari con il web";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "Ogni indicatore mostra l'andamento rispetto al periodo precedente, così saprai sempre se stai crescendo.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "Le tendenze in un colpo d'occhio";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "Un modo migliore per comprendere le prestazioni del tuo sito: ora attivo per impostazione predefinita.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "Nuove statistiche";
-
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "Non ci sono voci di registro in questo intervallo di tempo";
 
@@ -10220,7 +10307,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Attenzione";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "\"%1$@\" non è disponibile su questo sito.";
 
 /* Title for the plan selection view */
@@ -10419,6 +10506,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "Aggiorna";
+
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "Non è stato possibile aggiungere i media selezionati.";
 
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "I formati articolo non sono stati configurati per questo sito.";
@@ -11003,9 +11093,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Pianifica";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Scrivi un breve messaggio da condividere sui social media insieme all'articolo";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Tag";
 
@@ -11146,9 +11233,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "Commenti";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Visualizza articoli dal sito";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d Mi piace_";
@@ -11329,8 +11413,20 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility hint for the site header */
 "reader.post.buttonSite.accessibilityHint" = "Apre i dettagli del sito";
 
+/* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
+"reader.post.header.author.a11yHint" = "Visualizza il profilo dell'autore";
+
+/* Accessibility hint for the site name in the reader post header. Tapping it shows the site's posts. */
+"reader.post.header.site.a11yHint" = "Visualizza articoli dal sito";
+
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "Abbonati";
+
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "Abbonato";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "...visualizza altro";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "Altre azioni";
@@ -11470,17 +11566,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Recente";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "Salva questo articolo e torna a leggerlo quando vorrai. Sarà disponibile solo su questo dispositivo: gli articoli salvati non vengono sincronizzati su altri dispositivi.";
-
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Salva articoli per dopo";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Salvato";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Articolo salvato eliminato";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Il file selezionato non è un file di esportazione valido degli articoli salvati.";
@@ -11514,9 +11604,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "Impossibile importare il file selezionato. Riprova.";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "Recupero dell'articolo %1$d di %2$d…";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d importati, %2$d saltati, %3$d falliti.";
@@ -11557,6 +11644,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "Nessun nuovo tag da seguire";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "Salta";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "Scegli i tuoi tag";
@@ -11774,6 +11864,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "Revisioni";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "Annulla condivisione";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "Si è verificato un errore durante la lettura di ciò che hai condiviso. Riprova.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "Impossibile caricare i contenuti condivisi";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "Ignora";
 
@@ -11782,6 +11881,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "Opzioni media";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "OK";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "Impossibile caricare uno o più elementi condivisi: sono stati ignorati.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "Alcuni contenuti sono stati saltati";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "Riprova";
@@ -12212,6 +12320,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "Rendi l'editor a blocchi simile al tuo tema.";
 
+/* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
+"siteSettings.themeStyles.footer.gutenbergRequired" = "Installa il plugin Gutenberg sul tuo sito per attivare il supporto dello stile del tema.";
+
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "Carica blocchi di terze parti dai plugin installati sul tuo sito.";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "Installa il plugin Jetpack sul tuo sito per attivare il supporto del blocco di terze parti.";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "Aggiungi %1$@";
 
@@ -12290,6 +12407,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "I tuoi visitatori negli ultimi 7 giorni sono gli stessi dei 7 giorni precedenti.\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "Apre l'articolo";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "Commenti";
 
@@ -12335,8 +12455,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "Gestisci schede delle statistiche";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 Ora più popolare";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "Momento di massima popolarità";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "%1$@ di visualizzazioni";
@@ -12346,12 +12466,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Iscritti";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Il tuo ultimo articolo %1$@ ha ricevuto %2$@ mi piace.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Il tuo ultimo articolo %1$@ ha ricevuto %2$@ mi piace.";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Abbonati totali di WordPress.com: %@";
@@ -12396,7 +12510,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "stats.subscribers.emailsSummary.column.title" = "Ultime e-mail";
 
 /* Stats 'Emails' card header */
-"stats.subscribers.emailsSummaryCard.title" = "E-mail";
+"stats.subscribers.emailsSummaryCard.title" = "Email";
 
 /* Stats 'Subscriber Growth' card header, contains a chart showing the progression in the number of subscribers */
 "stats.subscribers.growthChart.title" = "Crescita abbonati";
@@ -12507,7 +12621,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "subscriberDetails.fieldName.statsClickedEmails" = "Clic effettuato";
 
 /* Form field name (has to be short!) */
-"subscriberDetails.fieldName.statsEmailCount" = "E-mail";
+"subscriberDetails.fieldName.statsEmailCount" = "Email";
 
 /* Form field name (has to be short!) */
 "subscriberDetails.fieldName.statsOpenedEmails" = "Aperta";
@@ -12596,10 +12710,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Attuale";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Desideri eliminare tutti i log attività?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Elimina log";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12698,6 +12812,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Trascrizione del bot di Jetpack per dispositivi mobili";
 
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "Ottieni risposte dal nostro team di supporto, in qualsiasi momento";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "Richiedi supporto";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Fai una domanda nel forum della community e lasciati aiutare dal nostro gruppo di volontari.";
 
@@ -12786,6 +12906,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Tag";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "Attivazione";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "questi elementi verranno eliminati:";
 
@@ -12870,6 +12993,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "Errore";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "Si è verificato un errore durante la modifica della password.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "Errore";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "Informazione biografiche";

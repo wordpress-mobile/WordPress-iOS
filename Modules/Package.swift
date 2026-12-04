@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "Modules",
     platforms: [
-        .iOS(.v17),
+        .iOS(.v18),
         .macOS(.v14)
     ],
     products: XcodeSupport.products + [
@@ -13,6 +13,7 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "FormattableContentKit", targets: ["FormattableContentKit"]),
         .library(name: "GutenbergProcessors", targets: ["GutenbergProcessors"]),
+        .library(name: "HTTPFixtures", targets: ["HTTPFixtures"]),
         .library(name: "JetpackStats", targets: ["JetpackStats"]),
         .library(name: "JetpackSocial", targets: ["JetpackSocial"]),
         .library(name: "JetpackStatsWidgetsCore", targets: ["JetpackStatsWidgetsCore"]),
@@ -20,6 +21,7 @@ let package = Package(
         .library(name: "ShareExtensionCore", targets: ["ShareExtensionCore"]),
         .library(name: "SFHFKeychainUtils", targets: ["SFHFKeychainUtils"]),
         .library(name: "Support", targets: ["Support"]),
+        .library(name: "TextBundle", targets: ["TextBundle"]),
         .library(name: "WordPressFlux", targets: ["WordPressFlux"]),
         .library(name: "WordPressShared", targets: ["WordPressShared"]),
         .library(name: "WordPressUI", targets: ["WordPressUI"]),
@@ -34,7 +36,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-ios", from: "4.4.0"),
-        .package(url: "https://github.com/Alamofire/Alamofire", from: "5.9.1"),
         .package(url: "https://github.com/AliSoftware/OHHTTPStubs", from: "9.1.0"),
         .package(url: "https://github.com/apple/swift-collections", from: "1.0.0"),
         .package(url: "https://github.com/apple/swift-log.git", from: "1.5.2"),
@@ -54,7 +55,6 @@ let package = Package(
         .package(url: "https://github.com/automattic/SVProgressHUD", branch: "master"),
 
         .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.19"),
-        .package(url: "https://github.com/wordpress-mobile/FSInteractiveMap", from: "0.3.0"),
         .package(url: "https://github.com/wordpress-mobile/MediaEditor-iOS", from: "1.3.0"),
         .package(url: "https://github.com/wordpress-mobile/NSObject-SafeExpectations", from: "0.0.6"),
         .package(url: "https://github.com/wordpress-mobile/wpxmlrpc", from: "0.9.0"),
@@ -63,10 +63,10 @@ let package = Package(
             revision: "b34794c9a3f32312e1593d4a3d120572afa0d010"
         ),
         .package(url: "https://github.com/zendesk/support_sdk_ios", from: "8.0.3"),
-        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.19.0"),
+        .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.21.0"),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
-            exact: "0.6.0"
+            exact: "0.11.1"
         ),
         .package(
             url: "https://github.com/Automattic/color-studio",
@@ -80,7 +80,8 @@ let package = Package(
             name: "AsyncImageKit",
             dependencies: [
                 .product(name: "Collections", package: "swift-collections"),
-                .product(name: "Gifu", package: "Gifu")
+                .product(name: "Gifu", package: "Gifu"),
+                .product(name: "Logging", package: "swift-log")
             ]
         ),
         .target(
@@ -116,6 +117,10 @@ let package = Package(
             // Set to v5 to avoid @Sendable warnings and errors
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
+        // Answers the app's requests from fixtures, for the UI tests. Every file is wrapped in
+        // `#if UI_TEST_HTTP_FIXTURES`, so the module is empty unless the build sets that
+        // condition, and the app that ships has none of it. See docs/ui-tests.md.
+        .target(name: "HTTPFixtures"),
         .target(
             name: "JetpackStats",
             dependencies: [
@@ -154,7 +159,8 @@ let package = Package(
                 "WordPressUI",
                 "WordPressCore",
                 .product(name: "WordPressAPI", package: "wordpress-rs"),
-                .product(name: "Logging", package: "swift-log")
+                .product(name: "Logging", package: "swift-log"),
+                .product(name: "Collections", package: "swift-collections")
             ]
         ),
         .testTarget(
@@ -200,7 +206,8 @@ let package = Package(
                 //  "_OBJC_CLASS_$_DDLog", referenced from:
                 //       in SharedCoreDataStack.o
                 .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
-                .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack")
+                .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
+                .product(name: "Logging", package: "swift-log")
             ],
             resources: [.process("Resources/Extensions.xcdatamodeld")]
         ),
@@ -218,7 +225,9 @@ let package = Package(
             name: "Support",
             dependencies: [
                 "AsyncImageKit",
-                "WordPressCoreProtocols"
+                "DesignSystem",
+                "WordPressCoreProtocols",
+                "WordPressUI"
             ]
         ),
         .target(name: "TextBundle"),
@@ -233,6 +242,7 @@ let package = Package(
             dependencies: [
                 "WordPressCoreProtocols",
                 "WordPressShared",
+                .product(name: "Logging", package: "swift-log"),
                 .product(name: "WordPressAPI", package: "wordpress-rs")
             ]
         ),
@@ -338,14 +348,13 @@ let package = Package(
                 "FormattableContentKit",
                 "SFHFKeychainUtils",
                 "WordPressShared",
-                "WordPressSharedUI",
                 "WordPressKit",
-                "WordPressUI",
                 .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
                 .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
                 .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
                 .product(name: "NSURL-IDN", package: "NSURL-IDN"),
-                .product(name: "WordPressAPI", package: "wordpress-rs")
+                .product(name: "WordPressAPI", package: "wordpress-rs"),
+                .product(name: "Logging", package: "swift-log")
             ],
             resources: [.process("Resources")],
             swiftSettings: [
@@ -371,6 +380,7 @@ let package = Package(
             ],
             resources: [.process("Resources")]
         ),
+        .testTarget(name: "HTTPFixturesTests", dependencies: ["HTTPFixtures"]),
         .testTarget(name: "JetpackStatsTests", dependencies: ["JetpackStats"]),
         .testTarget(
             name: "JetpackStatsWidgetsCoreTests",
@@ -421,7 +431,11 @@ let package = Package(
         ),
         .testTarget(
             name: "WordPressUIUnitTests",
-            dependencies: [.target(name: "WordPressUI"), .target(name: "WordPressSharedUI")],
+            dependencies: [
+                .target(name: "WordPressUI"),
+                .target(name: "WordPressSharedUI"),
+                .product(name: "OHHTTPStubsSwift", package: "OHHTTPStubs")
+            ],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .testTarget(name: "WordPressCoreTests", dependencies: [.target(name: "WordPressCore")]),
@@ -435,6 +449,13 @@ let package = Package(
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .testTarget(name: "WordPressReaderTests", dependencies: [.target(name: "WordPressReader")]),
+        .testTarget(
+            name: "SupportTests",
+            dependencies: [
+                .target(name: "Support"),
+                .target(name: "WordPressCoreProtocols")
+            ]
+        ),
         .testTarget(
             name: "JetpackSocialTests",
             dependencies: [
@@ -504,7 +525,8 @@ enum XcodeSupport {
             .product(name: "SVProgressHUD", package: "SVProgressHUD"),
             .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             .product(name: "Aztec", package: "AztecEditor-iOS"),
-            .product(name: "WordPressEditor", package: "AztecEditor-iOS")
+            .product(name: "WordPressEditor", package: "AztecEditor-iOS"),
+            .product(name: "Logging", package: "swift-log")
         ]
 
         let testDependencies: [Target.Dependency] = [
@@ -519,6 +541,7 @@ enum XcodeSupport {
             "BuildSettingsKit",
             "FormattableContentKit",
             "GutenbergProcessors",
+            "HTTPFixtures",
             "JetpackSocial",
             "JetpackStats",
             "JetpackStatsWidgetsCore",
@@ -539,7 +562,6 @@ enum XcodeSupport {
             "WordPressCore",
             "WordPressKit",
             "WordPressData",
-            .product(name: "Alamofire", package: "Alamofire"),
             .product(name: "AutomatticAbout", package: "AutomatticAbout-swift"),
             .product(name: "AutomatticTracks", package: "Automattic-Tracks-iOS"),
             .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
@@ -547,7 +569,6 @@ enum XcodeSupport {
             .product(name: "CocoaLumberjackSwiftLogBackend", package: "CocoaLumberjack"),
             .product(name: "DGCharts", package: "Charts"),
             .product(name: "Down", package: "Down"),
-            .product(name: "FSInteractiveMap", package: "FSInteractiveMap"),
             .product(name: "Gifu", package: "Gifu"),
             .product(name: "Gravatar", package: "Gravatar-SDK-iOS"),
             .product(name: "GravatarUI", package: "Gravatar-SDK-iOS"),
@@ -641,7 +662,7 @@ enum XcodeSupport {
                     //       in AppExtensionsService.o
                     .product(name: "CocoaLumberjack", package: "CocoaLumberjack"),
                     .product(name: "CocoaLumberjackSwift", package: "CocoaLumberjack"),
-                    .product(name: "WordPressAPI", package: "wordpress-rs")
+                    .product(name: "Logging", package: "swift-log")
                 ]
             )
         ]

@@ -1,4 +1,4 @@
-import UIKit
+import Foundation
 
 @objc public protocol WPContentSyncHelperDelegate: NSObjectProtocol {
     func syncHelper(_ syncHelper: WPContentSyncHelper, syncContentWithUserInteraction userInteraction: Bool, success: ((_ hasMore: Bool) -> Void)?, failure: ((_ error: NSError) -> Void)?)
@@ -78,7 +78,7 @@ public class WPContentSyncHelper: NSObject {
             self?.syncContentEnded()
         }, failure: {
             [weak self] (error: NSError) in
-            DDLogInfo("Error syncing more: \(error)")
+            Loggers.app.info("Error syncing more: \(error)")
             self?.syncContentEnded(error: true)
         })
 

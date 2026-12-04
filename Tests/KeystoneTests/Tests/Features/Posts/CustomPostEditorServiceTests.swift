@@ -281,72 +281,10 @@ private func makeService(
     return CustomPostEditorService(
         blog: blog,
         post: post,
-        details: makePostTypeDetails(),
+        details: .fixture(),
         client: client,
         wpService: wpService,
         initialSettings: initialSettings
-    )
-}
-
-private func makePostTypeDetails() -> PostTypeDetailsWithEditContext {
-    PostTypeDetailsWithEditContext(
-        capabilities: [:],
-        description: "",
-        hierarchical: false,
-        viewable: true,
-        labels: makePostTypeLabels(),
-        name: "Test Post Type",
-        slug: "test_post_type",
-        supports: PostTypeSupportsMap(map: [
-            .title: .bool(true),
-            .editor: .bool(true)
-        ]),
-        hasArchive: .bool(false),
-        taxonomies: [],
-        restBase: "test_post_type",
-        restNamespace: "wp/v2",
-        visibility: PostTypeVisibility(showInNavMenus: true, showUi: true),
-        icon: nil
-    )
-}
-
-private func makePostTypeLabels() -> PostTypeLabels {
-    PostTypeLabels(
-        name: "",
-        singularName: "",
-        addNew: "",
-        addNewItem: "",
-        editItem: "",
-        newItem: "",
-        viewItem: "",
-        viewItems: "",
-        searchItems: "",
-        notFound: "",
-        notFoundInTrash: "",
-        parentItemColon: nil,
-        allItems: "",
-        archives: "",
-        attributes: "",
-        insertIntoItem: "",
-        uploadedToThisItem: "",
-        featuredImage: "",
-        setFeaturedImage: "",
-        removeFeaturedImage: "",
-        useFeaturedImage: "",
-        filterItemsList: "",
-        filterByDate: "",
-        itemsListNavigation: "",
-        itemsList: "",
-        itemPublished: "",
-        itemPublishedPrivately: "",
-        itemRevertedToDraft: "",
-        itemTrashed: "",
-        itemScheduled: "",
-        itemUpdated: "",
-        itemLink: "",
-        itemLinkDescription: "",
-        menuName: "",
-        nameAdminBar: ""
     )
 }
 
@@ -358,11 +296,11 @@ private func makeRemotePost(
 ) -> AnyPostWithEditContext {
     AnyPostWithEditContext(
         id: PostId(1),
-        date: "2025-01-01T00:00:00",
+        date: WpDateString(value: "2025-01-01T00:00:00"),
         dateGmt: Date(timeIntervalSince1970: 0),
         guid: PostGuidWithEditContext(raw: nil, rendered: ""),
         link: "https://example.com",
-        modified: "2025-01-01T00:00:00",
+        modified: WpDateString(value: "2025-01-01T00:00:00"),
         modifiedGmt: Date(timeIntervalSince1970: 0),
         slug: "test-post",
         status: .draft,

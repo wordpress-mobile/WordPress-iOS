@@ -53,13 +53,27 @@ class MediaVideoExporter: MediaExporter {
         var description: String {
             switch self {
             case .failedGeneratingVideoPreviewImage:
-                return NSLocalizedString("Video Preview Unavailable", comment: "Message shown if a video preview image is unavailable while the video is being uploaded.")
+                return NSLocalizedString(
+                    "Video Preview Unavailable",
+                    comment: "Message shown if a video preview image is unavailable while the video is being uploaded."
+                )
             case .videoExportSessionCancelled:
-                return NSLocalizedString("Video export canceled.", comment: "Message shown if a video export is canceled by the user.")
+                return NSLocalizedString(
+                    "Video export canceled.",
+                    comment: "Message shown if a video export is canceled by the user."
+                )
             case .videoLimitExceeded:
-                return NSLocalizedString("mediaExporter.videoLimitExceededError", value: "Uploading videos longer than 5 minutes requires a paid plan.", comment: "Message of an alert informing users that the video they are trying to select is not allowed.")
+                return NSLocalizedString(
+                    "mediaExporter.videoLimitExceededError",
+                    value: "Uploading videos longer than 5 minutes requires a paid plan.",
+                    comment:
+                        "Message of an alert informing users that the video they are trying to select is not allowed."
+                )
             default:
-                return NSLocalizedString("The video could not be added to the Media Library.", comment: "Message shown when a video failed to load while trying to add it to the Media library.")
+                return NSLocalizedString(
+                    "The video could not be added to the Media Library.",
+                    comment: "Message shown when a video failed to load while trying to add it to the Media library."
+                )
             }
         }
     }
@@ -82,7 +96,10 @@ class MediaVideoExporter: MediaExporter {
         self.init(url: nil, session: session, filename: filename)
     }
 
-    @discardableResult public func export(onCompletion: @escaping OnMediaExport, onError: @escaping (MediaExportError) -> Void) -> Progress {
+    @discardableResult public func export(
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping (MediaExportError) -> Void
+    ) -> Progress {
         if let url {
             return exportVideo(atURL: url, onCompletion: onCompletion, onError: onError)
         } else if let session {
@@ -93,29 +110,78 @@ class MediaVideoExporter: MediaExporter {
 
     /// Exports a known video at a URL asynchronously.
     ///
-    @discardableResult func exportVideo(atURL url: URL, onCompletion: @escaping OnMediaExport, onError: @escaping OnExportError) -> Progress {
-        let asset = AVURLAsset(url: url)
-        guard asset.isExportable else {
-            onError(exporterErrorWith(error: VideoExportError.videoAssetWasDetectedAsNotExportable))
-            return Progress.discreteCompletedProgress()
+    @discardableResult func exportVideo(
+        atURL url: URL,
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping OnExportError
+    ) -> Progress {
+        let progress = Progress.discreteProgress(totalUnitCount: MediaExportProgressUnits.done)
+        report(progress: progress, onCompletion: onCompletion, onError: onError) {
+            let asset = AVURLAsset(url: url)
+            guard let isExportable = try? await asset.load(.isExportable), isExportable else {
+                throw VideoExportError.videoAssetWasDetectedAsNotExportable
+            }
+            guard let session = AVAssetExportSession(asset: asset, presetName: self.options.exportPreset) else {
+                throw VideoExportError.failedToInitializeVideoExportSession
+            }
+            return try await self.exportVideo(with: session, filename: url.lastPathComponent, progress: progress)
         }
-
-        guard let session = AVAssetExportSession(asset: asset, presetName: options.exportPreset) else {
-            onError(exporterErrorWith(error: VideoExportError.failedToInitializeVideoExportSession))
-            return Progress.discreteCompletedProgress()
-        }
-        return exportVideo(with: session,
-                    filename: url.lastPathComponent,
-                    onCompletion: onCompletion,
-                    onError: onError)
+        return progress
     }
 
     /// Configures an AVAssetExportSession and exports the video asynchronously.
     ///
-    @discardableResult func exportVideo(with session: AVAssetExportSession, filename: String?, onCompletion: @escaping OnMediaExport, onError: @escaping OnExportError) -> Progress {
-        if let limit = options.durationLimit, CMTimeGetSeconds(session.asset.duration) > limit {
-            onError(VideoExportError.videoLimitExceeded)
-            return Progress()
+    @discardableResult func exportVideo(
+        with session: AVAssetExportSession,
+        filename: String?,
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping OnExportError
+    ) -> Progress {
+        let progress = Progress.discreteProgress(totalUnitCount: MediaExportProgressUnits.done)
+        report(progress: progress, onCompletion: onCompletion, onError: onError) {
+            try await self.exportVideo(with: session, filename: filename, progress: progress)
+        }
+        return progress
+    }
+
+    /// Runs `export` in a task and reports its result through the callbacks.
+    ///
+    /// Cancelling `progress` cancels the task.
+    private func report(
+        progress: Progress,
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping OnExportError,
+        export: @escaping () async throws -> MediaExport
+    ) {
+        let task = Task {
+            do {
+                onCompletion(try await export())
+            } catch {
+                // A cancelled task can throw errors other than `CancellationError`,
+                // e.g. a cancelled `isExportable` load reads as "not exportable".
+                // Callers such as Aztec only treat `videoExportSessionCancelled`
+                // as a cancellation.
+                let exportError: MediaExportError =
+                    progress.isCancelled
+                    ? VideoExportError.videoExportSessionCancelled : exporterErrorWith(error: error)
+                fail(progress, with: exportError, onError: onError)
+            }
+        }
+        progress.cancellationHandler = {
+            task.cancel()
+        }
+    }
+
+    private func exportVideo(
+        with session: AVAssetExportSession,
+        filename: String?,
+        progress: Progress
+    ) async throws -> MediaExport {
+        // The synchronous `AVAsset.duration` this replaces returned zero when the
+        // asset couldn't be read, which let the export go ahead.
+        let duration = (try? await session.asset.load(.duration)) ?? .zero
+        if let limit = options.durationLimit, CMTimeGetSeconds(duration) > limit {
+            throw VideoExportError.videoLimitExceeded
         }
 
         var outputType = options.preferredExportVideoType ?? supportedExportFileTypes.first!
@@ -126,63 +192,83 @@ class MediaVideoExporter: MediaExporter {
              of the exporter's own supported types within the session's.
              Ideally we return the first type, as an order of preference from supportedExportFileTypes.
             */
-            guard let supportedType = supportedExportFileTypes.first(where: { session.supportedFileTypes.contains(AVFileType(rawValue: $0)) }) else {
+            guard
+                let supportedType = supportedExportFileTypes.first(where: {
+                    session.supportedFileTypes.contains(AVFileType(rawValue: $0))
+                })
+            else {
                 // No supported types available, throw an error.
-                onError(exporterErrorWith(error: VideoExportError.videoExportSessionDoesNotSupportVideoOutputType))
-                return Progress.discreteCompletedProgress()
+                throw VideoExportError.videoExportSessionDoesNotSupportVideoOutputType
             }
             outputType = supportedType
         }
 
         // Generate a URL for exported video.
-        let mediaURL: URL
-        do {
-            mediaURL = try mediaFileManager.makeLocalMediaURL(
-                withFilename: filename ?? "video",
-                fileExtension: UTType(outputType)?.preferredFilenameExtension
-            )
-        } catch {
-            onError(exporterErrorWith(error: error))
-            return Progress.discreteCompletedProgress()
-        }
-        session.outputURL = mediaURL
-        session.outputFileType = AVFileType(rawValue: outputType)
+        let mediaURL = try mediaFileManager.makeLocalMediaURL(
+            withFilename: filename ?? "video",
+            fileExtension: UTType(outputType)?.preferredFilenameExtension
+        )
         session.shouldOptimizeForNetworkUse = true
 
         // Configure metadata filter for sharing, if we need to remove location data.
         if options.stripsGeoLocationIfNeeded {
             session.metadataItemFilter = AVMetadataItemFilter.forSharing()
         }
-        let progress = Progress.discreteProgress(totalUnitCount: MediaExportProgressUnits.done)
-        progress.cancellationHandler = {
-            session.cancelExport()
-        }
-        let observer = VideoSessionProgressObserver(videoSession: session, progressHandler: { value in
-            progress.completedUnitCount = Int64(Float(MediaExportProgressUnits.done) * value)
-        })
 
-        session.exportAsynchronously {
-            observer.stop()
-            guard session.status == .completed else {
-                if let error = session.error {
-                    onError(self.exporterErrorWith(error: error))
-                } else {
-                    if session.status == .cancelled {
-                        onError(VideoExportError.videoExportSessionCancelled)
-                    } else {
-                        onError(VideoExportError.failedExportingVideoDuringExportSession)
-                    }
+        try await export(session, to: mediaURL, as: AVFileType(rawValue: outputType), progress: progress)
+
+        let pixelSize = await mediaURL.videoPixelSize
+        progress.completedUnitCount = MediaExportProgressUnits.done
+        return MediaExport(
+            url: mediaURL,
+            fileSize: mediaURL.fileSize,
+            width: pixelSize.width,
+            height: pixelSize.height,
+            duration: CMTimeGetSeconds(duration)
+        )
+    }
+
+    /// Runs the export, holding any cancel until the session is seen in `.exporting`.
+    ///
+    /// A cancel in the first microseconds of an export can trap inside
+    /// `states(updateInterval:)`, or leave the export stuck with no callback.
+    /// `export(to:as:)` runs in an unstructured task, so cancelling the caller
+    /// doesn't cancel the session straight away. The gate cancels that task instead.
+    private func export(
+        _ session: AVAssetExportSession,
+        to url: URL,
+        as fileType: AVFileType,
+        progress: Progress
+    ) async throws {
+        try Task.checkCancellation()
+        let export = Task { try await session.export(to: url, as: fileType) }
+        let gate = ExportCancelGate { export.cancel() }
+        try await withTaskCancellationHandler {
+            let observer = Task {
+                for await state in session.states(updateInterval: 0.1) {
+                    guard case .exporting(let exportProgress) = state else { continue }
+                    progress.completedUnitCount = Int64(
+                        Double(MediaExportProgressUnits.done) * exportProgress.fractionCompleted
+                    )
+                    gate.sessionIsExporting()
                 }
-                return
             }
-            progress.completedUnitCount = MediaExportProgressUnits.done
-            onCompletion(MediaExport(url: mediaURL,
-                                          fileSize: mediaURL.fileSize,
-                                          width: mediaURL.pixelSize.width,
-                                          height: mediaURL.pixelSize.height,
-                                          duration: session.asset.duration.seconds))
+            defer { observer.cancel() }
+            try await export.value
+        } onCancel: {
+            gate.requestCancel()
         }
-        return progress
+        // The export can finish before a held cancel is sent.
+        try Task.checkCancellation()
+    }
+
+    /// Reports a failure and marks the progress as finished.
+    ///
+    /// The progress is finished because the callers used to return an already
+    /// completed progress when the export failed before the session started.
+    private func fail(_ progress: Progress, with error: MediaExportError, onError: OnExportError) {
+        progress.completedUnitCount = progress.totalUnitCount
+        onError(error)
     }
 
     /// Generate and export a preview image for a known video at the URL, local file or remote resource.
@@ -192,41 +278,77 @@ class MediaVideoExporter: MediaExporter {
     /// - imageOptions: ImageExporter options for the generated thumbnail image.
     ///
     @discardableResult
-    func exportPreviewImageForVideo(atURL url: URL, imageOptions: MediaImageExporter.Options?, onCompletion: @escaping OnMediaExport, onError: @escaping OnExportError) -> Progress {
-        let asset = AVURLAsset(url: url)
-        guard asset.isExportable else {
-            onError(exporterErrorWith(error: VideoExportError.videoAssetWasDetectedAsNotExportable))
-            return Progress.discreteCompletedProgress()
+    func exportPreviewImageForVideo(
+        atURL url: URL,
+        imageOptions: MediaImageExporter.Options?,
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping OnExportError
+    ) -> Progress {
+        let progress = Progress.discreteProgress(totalUnitCount: MediaExportProgressUnits.done)
+        progress.isCancellable = true
+        Task {
+            let asset = AVURLAsset(url: url)
+            guard let isExportable = try? await asset.load(.isExportable), isExportable else {
+                self.fail(
+                    progress,
+                    with: self.exporterErrorWith(error: VideoExportError.videoAssetWasDetectedAsNotExportable),
+                    onError: onError
+                )
+                return
+            }
+            self.generatePreviewImage(
+                for: asset,
+                imageOptions: imageOptions,
+                progress: progress,
+                onCompletion: onCompletion,
+                onError: onError
+            )
         }
+        return progress
+    }
+
+    private func generatePreviewImage(
+        for asset: AVAsset,
+        imageOptions: MediaImageExporter.Options?,
+        progress: Progress,
+        onCompletion: @escaping OnMediaExport,
+        onError: @escaping OnExportError
+    ) {
         let generator = AVAssetImageGenerator(asset: asset)
         if let imageOptions, let maxSize = imageOptions.maximumImageSize {
             generator.maximumSize = CGSize(width: maxSize, height: maxSize)
         }
         generator.appliesPreferredTrackTransform = true
-        let progress = Progress.discreteProgress(totalUnitCount: MediaExportProgressUnits.done)
-        progress.isCancellable = true
         progress.cancellationHandler = { () in
             generator.cancelAllCGImageGeneration()
         }
-        generator.generateCGImagesAsynchronously(forTimes: [NSValue(time: CMTimeMake(value: 0, timescale: 1))],
-                                                 completionHandler: { _, cgImage, _, _, _ in
-                                                    progress.completedUnitCount = MediaExportProgressUnits.halfDone
-                                                    guard let cgImage else {
-                                                        onError(VideoExportError.failedGeneratingVideoPreviewImage)
-                                                        return
-                                                    }
-                                                    let image = UIImage(cgImage: cgImage)
-                                                    let exporter = MediaImageExporter(image: image, filename: UUID().uuidString)
-                                                    if let imageOptions {
-                                                        exporter.options = imageOptions
-                                                    }
-                                                    exporter.mediaDirectoryType = self.mediaDirectoryType
-                                                    let imageProgress = exporter.export(
-                                                                         onCompletion: onCompletion,
-                                                                         onError: onError)
-                                                    progress.addChild(imageProgress, withPendingUnitCount: MediaExportProgressUnits.halfDone)
-        })
-        return progress
+        // The progress can be cancelled while the asset properties load, before
+        // the handler above is in place.
+        guard !progress.isCancelled else {
+            fail(progress, with: VideoExportError.failedGeneratingVideoPreviewImage, onError: onError)
+            return
+        }
+        generator.generateCGImagesAsynchronously(
+            forTimes: [NSValue(time: CMTimeMake(value: 0, timescale: 1))],
+            completionHandler: { _, cgImage, _, _, _ in
+                progress.completedUnitCount = MediaExportProgressUnits.halfDone
+                guard let cgImage else {
+                    onError(VideoExportError.failedGeneratingVideoPreviewImage)
+                    return
+                }
+                let image = UIImage(cgImage: cgImage)
+                let exporter = MediaImageExporter(image: image, filename: UUID().uuidString)
+                if let imageOptions {
+                    exporter.options = imageOptions
+                }
+                exporter.mediaDirectoryType = self.mediaDirectoryType
+                let imageProgress = exporter.export(
+                    onCompletion: onCompletion,
+                    onError: onError
+                )
+                progress.addChild(imageProgress, withPendingUnitCount: MediaExportProgressUnits.halfDone)
+            }
+        )
     }
 
     /// Returns the supported UTType identifiers for the video exporter.
@@ -245,33 +367,35 @@ class MediaVideoExporter: MediaExporter {
     }
 }
 
-fileprivate class VideoSessionProgressObserver {
+/// Runs a cancel only after the session has been seen in `.exporting`.
+private final class ExportCancelGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private let cancel: @Sendable () -> Void
+    private var cancelRequested = false
+    private var exporting = false
+    private var cancelSent = false
 
-    let videoSession: AVAssetExportSession
-    let progressHandler: (Float) -> ()
-    var interrupt: Bool
-
-    init(videoSession: AVAssetExportSession, progressHandler: @escaping (Float) -> ()) {
-        self.videoSession = videoSession
-        self.progressHandler = progressHandler
-        interrupt = false
-        self.work()
+    init(cancel: @escaping @Sendable () -> Void) {
+        self.cancel = cancel
     }
 
-    private func work() {
-        DispatchQueue.global().asyncAfter(deadline: DispatchTime.now() + DispatchTimeInterval.milliseconds(100)) {
-            self.progressHandler(self.videoSession.progress)
-            if self.videoSession.progress != 1 && !self.interrupt {
-                self.work()
-            }
+    func requestCancel() {
+        update { cancelRequested = true }
+    }
+
+    func sessionIsExporting() {
+        update { exporting = true }
+    }
+
+    private func update(_ change: () -> Void) {
+        let send: Bool = lock.withLock {
+            change()
+            guard cancelRequested, exporting, !cancelSent else { return false }
+            cancelSent = true
+            return true
         }
-    }
-
-    func stop() {
-        interrupt = true
-    }
-
-    deinit {
-        interrupt = true
+        if send {
+            cancel()
+        }
     }
 }

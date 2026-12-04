@@ -101,8 +101,8 @@ extension WordPressAuthenticationManager {
             let account = await WordPressDotComAuthenticator()
                 .signIn(
                     from: presenter,
-                    context: signedInAccount?.email
-                        .flatMap { .reauthentication(accountEmail: $0) }
+                    context: signedInAccount
+                        .map { .reauthentication(userID: $0.userID, emailHint: $0.email) }
                         ?? .default
                 )
 
@@ -149,7 +149,7 @@ extension WordPressAuthenticationManager {
         guard let currentBlog = RootViewCoordinator.sharedPresenter.currentlyVisibleBlog(),
             currentBlog.objectID == blogId.objectID
         else {
-            DDLogWarn("Requested sign in to a site that is not the currently visible one")
+            Loggers.app.warning("Requested sign in to a site that is not the currently visible one")
             return
         }
 

@@ -1,4 +1,5 @@
 import UIKit
+import WordPressUI
 
 final class JetpackLandingScreenView: UIView {
 
@@ -46,13 +47,13 @@ final class JetpackLandingScreenView: UIView {
             stackView.leadingAnchor.constraint(equalTo: readableContentGuide.leadingAnchor, constant: insets.leading),
             stackView.trailingAnchor.constraint(equalTo: readableContentGuide.trailingAnchor, constant: -insets.trailing)
         ])
-    }
 
-    // MARK: - Layout Lifecycle
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        self.updateLabelsTextAttributes()
+        registerForTraitChanges([
+            UITraitHorizontalSizeClass.self,
+            UITraitUserInterfaceStyle.self
+        ]) { (self: Self, _: UITraitCollection) in
+            self.updateLabelsTextAttributes()
+        }
     }
 
     // MARK: - Label Factory
@@ -72,7 +73,7 @@ final class JetpackLandingScreenView: UIView {
             return nil
         }
         let attributedString = NSMutableAttributedString(string: text)
-        attributedString.addAttributes(attributesForLabel(atIndex: index, traits: traits), range: NSMakeRange(0, text.utf16.count))
+        attributedString.addAttributes(attributesForLabel(atIndex: index, traits: traits))
         return attributedString
     }
 

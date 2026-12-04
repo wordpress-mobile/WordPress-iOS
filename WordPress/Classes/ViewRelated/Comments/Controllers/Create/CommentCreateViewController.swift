@@ -1,4 +1,5 @@
 import UIKit
+import WordPressData
 import WordPressUI
 
 final class CommentCreateViewController: UIViewController {
@@ -15,6 +16,9 @@ final class CommentCreateViewController: UIViewController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    /// Called after the composer is dismissed following a successful send.
+    var onCommentPosted: ((TaggedManagedObjectID<Comment>) -> Void)?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -64,10 +68,14 @@ final class CommentCreateViewController: UIViewController {
         Task { @MainActor in
             do {
                 let text = await editorVC.text
-                try await viewModel.save(content: text)
+                let commentID = try await viewModel.save(content: text)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 NotificationCenter.default.post(name: .ReaderCommentModifiedNotification, object: nil)
-                presentingViewController?.dismiss(animated: true)
+                presentingViewController?
+                    .dismiss(animated: true) {
+                        self.showModerationNoticeIfNeeded(for: commentID)
+                        self.onCommentPosted?(commentID)
+                    }
             } catch {
                 setLoading(false)
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
@@ -80,6 +88,15 @@ final class CommentCreateViewController: UIViewController {
         navigationItem.rightBarButtonItem = isLoading ? .activityIndicator : makeSendButton()
         navigationItem.leftBarButtonItem?.isEnabled = !isLoading
         editorVC.isEnabled = !isLoading
+    }
+
+    private func showModerationNoticeIfNeeded(for commentID: TaggedManagedObjectID<Comment>) {
+        guard let comment = try? ContextManager.shared.mainContext.existingObject(with: commentID),
+            !comment.isApproved()
+        else {
+            return
+        }
+        Notice(title: Strings.commentHeldForModeration).post()
     }
 
     @objc private func buttonCancelTapped() {
@@ -105,9 +122,10 @@ final class CommentCreateViewController: UIViewController {
         if viewModel.canSaveDraft {
             alert.addActionWithTitle(Strings.closeConfirmationAlertSaveDraft, style: .default) { [weak self] _ in
                 self?.viewModel.saveDraft(content)
-                self?.presentingViewController?.dismiss(animated: true) {
-                    UINotificationFeedbackGenerator().notificationOccurred(.success)
-                }
+                self?.presentingViewController?
+                    .dismiss(animated: true) {
+                        UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    }
             }
         }
         alert.popoverPresentationController?.barButtonItem = navigationItem.leftBarButtonItem
@@ -117,14 +135,24 @@ final class CommentCreateViewController: UIViewController {
     private func setupNavigationBar() {
         title = viewModel.title
 
-        navigationItem.leftBarButtonItem = UIBarButtonItem(title: SharedStrings.Button.cancel, style: .plain, target: self, action: #selector(buttonCancelTapped))
+        navigationItem.leftBarButtonItem = UIBarButtonItem(
+            title: SharedStrings.Button.cancel,
+            style: .plain,
+            target: self,
+            action: #selector(buttonCancelTapped)
+        )
 
         navigationItem.rightBarButtonItem = makeSendButton()
         navigationItem.rightBarButtonItem?.isEnabled = false
     }
 
     private func makeSendButton() -> UIBarButtonItem {
-        let button = UIBarButtonItem(title: Strings.send, style: .done, target: self, action: #selector(buttonSendTapped))
+        let button = UIBarButtonItem(
+            title: Strings.send,
+            style: .done,
+            target: self,
+            action: #selector(buttonSendTapped)
+        )
         button.accessibilityIdentifier = "button_send_comment"
         button.tintColor = UIAppColor.tint
         return button
@@ -146,8 +174,29 @@ extension CommentCreateViewController: CommentEditorViewControllerDelegate {
 
 private enum Strings {
     static let send = NSLocalizedString("commentCreate.send", value: "Send", comment: "Navigation bar button title")
-    static let failedToSend = NSLocalizedString("commentCreate.failedToSentComment", value: "Failed to send comment", comment: "Error title")
-    static let closeConfirmationAlertCancel = NSLocalizedString("commentCreate.closeConfirmationAlert.keepEditing", value: "Keep Editing", comment: "Button to keep the changes in an alert confirming discaring changes")
-    static let closeConfirmationAlertDelete = NSLocalizedString("commentCreate.closeConfirmationAlert.deleteDraft", value: "Delete Draft", comment: "Button in an alert confirming discaring a new draft")
-    static let closeConfirmationAlertSaveDraft = NSLocalizedString("commentCreate.closeConfirmationAlert.saveDraft", value: "Save Draft", comment: "Button in an alert confirming saving a new draft")
+    static let failedToSend = NSLocalizedString(
+        "commentCreate.failedToSentComment",
+        value: "Failed to send comment",
+        comment: "Error title"
+    )
+    static let commentHeldForModeration = NSLocalizedString(
+        "commentCreate.commentHeldForModeration",
+        value: "Comment is awaiting review",
+        comment: "Toast title shown after successfully submitting a comment"
+    )
+    static let closeConfirmationAlertCancel = NSLocalizedString(
+        "commentCreate.closeConfirmationAlert.keepEditing",
+        value: "Keep Editing",
+        comment: "Button to keep the changes in an alert confirming discaring changes"
+    )
+    static let closeConfirmationAlertDelete = NSLocalizedString(
+        "commentCreate.closeConfirmationAlert.deleteDraft",
+        value: "Delete Draft",
+        comment: "Button in an alert confirming discaring a new draft"
+    )
+    static let closeConfirmationAlertSaveDraft = NSLocalizedString(
+        "commentCreate.closeConfirmationAlert.saveDraft",
+        value: "Save Draft",
+        comment: "Button in an alert confirming saving a new draft"
+    )
 }

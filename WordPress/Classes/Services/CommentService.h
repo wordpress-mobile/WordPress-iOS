@@ -32,7 +32,7 @@ extern NSUInteger const WPTopLevelHierarchicalCommentsPerPage;
 - (instancetype)init NS_UNAVAILABLE;
 
 // Create reply
-- (void)createReplyForComment:(Comment *)comment content:(NSString *)content completion:(void (^)(Comment *reply))completion;
+- (void)createReplyForComment:(Comment *)comment content:(NSString *)content completion:(void (^)(Comment * _Nullable reply))completion;
 
 // Sync comments
 - (void)syncCommentsForBlog:(Blog *)blog
@@ -102,13 +102,12 @@ extern NSUInteger const WPTopLevelHierarchicalCommentsPerPage;
                                 success:(void (^ _Nullable)(BOOL hasMore, NSNumber * _Nullable totalComments))success
                                 failure:(void (^ _Nullable)(NSError * _Nullable error))failure;
 
-// Sync a list of comments sorted by hierarchy, restricted by the specified number of _top level_ comments.
-// This method is intended to get a small number of comments.
-// Therefore it is restricted to page 1 only.
-- (void)syncHierarchicalCommentsForPost:(ReaderPost *)post
-                       topLevelComments:(NSUInteger)number
-                                success:(void (^ _Nullable)(BOOL hasMore, NSNumber * _Nullable totalComments))success
-                                failure:(void (^ _Nullable)(NSError * _Nullable error))failure;
+// Sync the first top-level comments of a post, with their replies, for the comments snippet.
+// Unlike the paged sync, it keeps cached comments outside the threads it fetched.
+- (void)syncCommentsSnippetForPost:(ReaderPost *)post
+                  topLevelComments:(NSUInteger)number
+                           success:(void (^ _Nullable)(NSNumber * _Nullable totalComments))success
+                           failure:(void (^ _Nullable)(NSError * _Nullable error))failure;
 
 // Get the specified number of top level comments for the specified post.
 // This method is intended to get a small number of comments.
@@ -138,13 +137,13 @@ extern NSUInteger const WPTopLevelHierarchicalCommentsPerPage;
 // Replies
 - (void)replyToPost:(ReaderPost *)post
             content:(NSString *)content
-            success:(void (^ _Nullable)(void))success
+            success:(void (^ _Nullable)(Comment * _Nullable comment))success
             failure:(void (^ _Nullable)(NSError * _Nullable error))failure;
 
 - (void)replyToHierarchicalCommentWithID:(NSNumber *)commentID
                                   post:(ReaderPost *)post
                                  content:(NSString *)content
-                                 success:(void (^ _Nullable)(void))success
+                                 success:(void (^ _Nullable)(Comment * _Nullable comment))success
                                  failure:(void (^ _Nullable)(NSError * _Nullable error))failure;
 
 - (void)replyToCommentWithID:(NSNumber *)commentID

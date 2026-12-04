@@ -990,8 +990,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1362,9 +1360,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "Блокът е копиран";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "Копиране на връзка към коментара";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "Копирайте адреса от междинната памет, %s";
 
@@ -1485,7 +1480,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "Създаване на страница";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "Създаване на сайт";
 
@@ -1710,8 +1704,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "Собствениците на домейни трябва да споделят информация за контакт в публична база данни. Със защита на поверителността, ние ще публикуваме наша информация, вместо вашата, и ще ви препращаме комуникацията към вас.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2503,9 +2496,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "Вдъхновен съм от работата фотографа Камерън Карстен. Ще пробвам тези техники вбъдеще";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "Имам нужда от помощ с";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP адрес";
 
@@ -2882,12 +2872,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "Информирайте ме като приключи!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "Кажете ни адреса на сайта ви и колкото можете повече за проблема. Ние ще се свържем с вас скоро.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "Нека подредим това";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "Начин на живот";
 
@@ -3074,9 +3058,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "Управление на обобщението";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "Управление на сайт";
 
 /* No comment provided by engineer. */
 "Manual" = "Ръчно";
@@ -3583,8 +3564,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "Известието ще включва нещо за вдъхновяване";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4169,8 +4149,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "Вижте източника на публикацията";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "Четец";
 
@@ -4751,12 +4730,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "Показва публикацията";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Успешно са изчистени подсказките на Siri";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Почистване на подсказките на Siri";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "Сайт";
 
@@ -5150,17 +5123,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "Докоснете, за да видите сайта";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "Докоснете за да посетите Gravatar във външен браузър";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "Категоризации";
 
 /* Technology site intent topic */
 "Technology" = "Технологии";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "Кажете ни какъв сайт искате да направите";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "Условия за ползване";
@@ -5236,9 +5203,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "Изображението не може да бъде добавено към Медийната Библиотека";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "Видовете сайтове, които могат да се създадат";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Основния език, който се използва за съдържанието на сайта.";
@@ -5404,9 +5368,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "Файлът е твърде голям за да се качи или е от неподдържан файлов формат.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "Това ще ни помогне да правим препоръки. Не сте вързан - всички сайтове се променят!";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "Информацията ни помага да подобрим нашите продукти, да направим маркетинга по-адекватен, да персонализираме WordPress.com преживяването ви и още, както е обяснено в политиката за поверителност.";
@@ -5824,9 +5785,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "Обновяване";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "Обновяването на аватара, името и личната информация ще ги обнови във всички сайтове, ползващи Gravatar.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Ъпгрейднете плана си за да качвате аудио";
 
@@ -6144,9 +6102,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "Какво искате да направите с този файл: да го качите и да добавите връзка в публикацията или да добавите съдържанието му директно в публикацията?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Какво е Gravatar?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "Какво е блок?";
 
@@ -6409,9 +6364,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "Вашите сайтове";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "Профилът в WordPress.com използва Gravatar.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "Вашият WordPress.com сайт поддържа AMP, инициатива на Google за ускоряване на зареждането на сайтове от мобилни устройства.";
 
@@ -6465,9 +6417,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Данните за достъп към сайта няма да бъдат съхранени и ще се ползват само за инсталиране на Jetpack.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "Седмичното обобщение е готово, вижте подробностите!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "Следвате дискусията. Ще получите имейл и известие, когато има нов коментар.";
@@ -6679,9 +6628,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Не откриваме адреса на текущия сайт";
-
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "Сайтът не поддържа пароли на приложението";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Трябва да влезете с потребителя \"%@\"";
@@ -6906,12 +6852,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "Запазване на чернова";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "Добавяне на още скрийншоти";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "Добавяне на скрийншоти";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "Дневник на приложението";
 
@@ -6920,12 +6860,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "Дневник на приложението";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "Прикачен файл %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "Ограничение за прикачени файлове: %1$@ \/ %2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "Здрасти, %1$@!";
@@ -6960,23 +6894,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "Готово";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "Наистина ли искате да отмените съобщението? Ще изгубите данните, които сте въвели";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "Потвърдете отмяната";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "Наистина ли искате да изтриете всички дневници?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "Информация за контакт";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "Продължете да пишете";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "Край на разговора. Не са възможни нови отговори.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "Разговори";
@@ -6990,38 +6909,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "Диагностика";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "Отмяна на промените";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "Ще ви пратим имейл на този адрес.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Грешка при зареждане на дневниците";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "Грешка при зареждане на разговорите с поддръжката";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "Грешка";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "Експорт като файл";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "Ясно";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "Имам нужда от помощ с";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Включване на дневници от програмата";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "Подробности за проблема";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "Последно обновено %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "Зареждане на съобщенията";
@@ -7029,14 +6924,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "Зареждане на разговорите с бота";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "Зареждане на разговорите";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "Зареждане на ползваното място";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "Зареждане на изображение";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Зареждане на най-новото съдържание";
@@ -7047,29 +6936,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "Зареждане на дневниците...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "Зареждане на съобщенията";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "Зареждане на видео";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "Дневници, подредени по дата на създаване";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "Следните дневници ще бъдат качени:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "Запомнени са до седем дни с дневници.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "Съобщение";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "Съобщението е изпратено";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d Съобщения";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Нов разговор с бот";
@@ -7086,35 +6960,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Не са открити дневници";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "Отваряне на билет за поддръжка";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(По избор)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "Отговор";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "Запазване като файл за споделяне или запазване";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "Скрийншоти";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "Добавянето на скрийншоти може да ни помогне да разберем и оправим проблема по-бързо.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "Изпращане";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "Изпращане на дневниците директно към поддръжката";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "Изпращане";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "Изпращане на съобщение";
 
 /* Button to share content */
 "com.jetpack.support.share" = "Споделяне";
@@ -7125,47 +6975,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "Споделяне с техническата поддръжка!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "Адрес на сайта";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Започнете нов разговор с бутона по-горе";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "Тема";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "Кратко описание на проблема";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "Изпращане на заявка за помощ";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "Разговори с поддръжката";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "Заявката е пратена!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "Вашата заявка за поддръжка е изпратена. Ще ви отговорим по имейл колкото можем по-скоро.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "Мислене...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "Връзка с техническа поддръжка";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "Повторен опит";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "Неуспешно изтриване на дневниците";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "Неуспешно показване на дискусията";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "Неуспешно показване на видео";
@@ -7178,12 +6998,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Неуспешно зареждане на съобщенията";
-
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "Неуспешно изпращане на съобщение";
-
-/* Button to view an attachment */
-"com.jetpack.support.view" = "Преглед";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "Работи";
@@ -7301,18 +7115,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title for trashed posts */
 "customPostTab.trash" = "Кошче";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "Няма персонализирани типове публикации";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "Закачане";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "Още";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "Разкачане";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "Създайте свое персонализирано табло и изберете какво да виждате. Фокусирайте се върху нужните данни.";
@@ -7942,23 +7744,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "Select Site";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@ се местят в %2$@";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@ се мести в %2$@";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@ се местят скоро";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@ се мести скоро";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Задвижвано от Jetapack";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Изтеглете Jetpack приложение";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "Опитайте приложението Jetpack";
@@ -8006,64 +7793,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "Създаване на WordPress.com профил";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "Преминете към Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Преминете към Jetpack";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "Научете повече на jetpack.com";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "Получаване на известия за коментари, харесвания, прегледи и други.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "Намерете и следвайте любимите сайтове и общества. Споделете своето съдържание.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "Наблюдавайте как трафика ви нараства с полезни съвети и статистики.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "Статистика и обобщения";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack ви позволява вършите повече с вашия WordPress сайт. Смяната е безплатна и отнема минута.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Дайте на WordPress подкрепа с Jetpack";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "Към известията";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "По-късно";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "Статистиките, известията, Reader и другите функции от Jetpack са премахнати от WordPress приложението.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Jetpack функциите се преместиха.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "Преминете към Jetpack, за да продължите да получавате известия в реално време.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Вземете известия с Jetpack приложението";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Преминете към Jetpack, за да търсите, следвате и харесвате любимите си сайтове и публикации.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Абонирайте се за всеки сайт с Jetpack";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack осигурява статистики, известия и още, за да ви помогне да изградите WordPress сайта на мечтите си.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Преминете към Jetpack, за да наблюдавате как трафикът ви расте със статистики и обобщения.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "Вземете статистики с новото приложение Jetpack";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "Смяната е безплатна и ще отнеме минутка.";
@@ -8071,26 +7807,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Продължаване без Jetpack";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Функциите от Jetpack се местят скоро.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack предоставя статистики, известия и още, за да ви помогне да развиете WordPress сайта си.\n\nПриложението WordPress вече не поддържа създаването на нов сайт.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "Статистиките, известията, Reader и другите функции от Jetpack ще бъдат премахнати от WordPress приложението.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "Известията се местят в Jetpack";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Reader се мести в приложението Jetpack";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "Статистиките се местят в приложението Jetpack";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "Статистиките, известията, Reader и другите функции от Jetpack ще бъдат премахнати от WordPress приложението на %@.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Продължаване към Reader";
@@ -8100,9 +7818,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Сайтът ви има Jetpack";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Продължаване без Jetpack";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "Опитайте приложението Jetpack";
@@ -8134,9 +7849,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "За да ползвате статистики е нужно да свържете разширението Jetpack с вашия профил.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "Статистиките, известията, Reader и други функции ще се преместят в Jetpack приложението.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "Скриване";
 
@@ -8145,9 +7857,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "Отключете пълния потенциал на сайта. В Jetpack има статистики, известия и Reader.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Преминете към Jetpack";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "Напомняне по-късно";
@@ -8275,9 +7984,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "Предишен период";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "Посетители онлайн в момента";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "Докоснете два пъти за повторен опит за зареждане";
 
@@ -8304,12 +8010,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "Двойно тапване за повече информация";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "%1$d посетител онлайн сега";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "%1$d посетители онлайн сега";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "Показване на трендове";
@@ -8768,14 +8468,8 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "Посетители";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "Посетители сега";
-
 /* Insights tab */
 "jetpackStats.tabs.insights" = "Анализи";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "Реално време";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "Абонати";
@@ -8860,9 +8554,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Този сайт ползва индивидуални Jetpack разширения, които не поддържат всички функции на приложението. Моля, инсталирайте пълния Jetpack.";
-
-/* Later today */
-"later today" = "по-късно днес";
 
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "харесване";
@@ -9443,7 +9134,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "Warning";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "\"%1$@\" не е наличен в този сайт.";
 
 /* Title for the plan selection view */
@@ -10187,9 +9878,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "Планиране";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "Добавете кратко съобщение за споделяне в социалните медии към публикацията";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "Етикети";
 
@@ -10327,9 +10015,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "Коментари";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "Вижте публикациите от сайта";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d харесвания_";
@@ -10638,9 +10323,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Записано";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "Запомнената публикация е отписана";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Изчистване на историята";
@@ -11432,9 +11114,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "Управление на статистически карти";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 Най-популярно време";
-
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "%1$@ прегледи";
 
@@ -11443,12 +11122,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Абонати";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "Последната ви публикация %1$@ има %2$@ харесвания.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "Последната ви публикация %1$@ има %2$@ харесване.";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Общо абонати в WordPress.com: %@";
@@ -11693,10 +11366,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "Текущ";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "Сигурни ли сте, че искате да изтриете всички записи в дневника?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "Изтриване на дневника";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */

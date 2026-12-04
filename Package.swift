@@ -10,13 +10,18 @@ let package = Package(
     name: "WordPressCrossPlatformModules",
     platforms: [
         .macOS(.v14),
-        .iOS(.v17)
+        .iOS(.v18)
     ],
     dependencies: [
         .package(path: "Modules"),
         .package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.13.6")
     ],
     targets: [
+        .testTarget(
+            name: "HTTPFixturesTests",
+            dependencies: [.product(name: "HTTPFixtures", package: "Modules")],
+            path: "Modules/Tests/HTTPFixturesTests"
+        ),
         .testTarget(
             name: "JetpackStatsWidgetsCoreTests",
             dependencies: [.product(name: "JetpackStatsWidgetsCore", package: "Modules")],
@@ -43,7 +48,7 @@ let package = Package(
             path: "Modules/Tests/WordPressSharedTests",
             exclude: [
                 "WordPressShared.xctestplan",
-                "RichContentFormatterTests.swift",
+                "RichContentFormatterUITests.swift",
                 "WPUserAgentTests.swift"
             ],
             swiftSettings: [.swiftLanguageMode(.v5)]
@@ -56,6 +61,11 @@ let package = Package(
             ],
             path: "Modules/Tests/GutenbergProcessorsTests",
             swiftSettings: [.swiftLanguageMode(.v5)]
+        ),
+        .testTarget(
+            name: "TextBundleTests",
+            dependencies: [.product(name: "TextBundle", package: "Modules")],
+            path: "Modules/Tests/TextBundleTests"
         )
     ]
 )

@@ -1,6 +1,6 @@
 import UIKit
-import SafariServices
 import WordPressData
+import WordPressUI
 
 // […]
 final class ReaderReadMoreView: UIView, UIAdaptivePresentationControllerDelegate,
@@ -8,9 +8,11 @@ final class ReaderReadMoreView: UIView, UIAdaptivePresentationControllerDelegate
 { // swiftlint:disable:this opening_brace
     private let textView = UITextView.makeLabel()
     private let infoIconView = UIImageView(image: UIImage(systemName: "info.circle.fill"))
+    private let post: ReaderPost
     private var postURL: URL?
 
     init(post: ReaderPost) {
+        self.post = post
         super.init(frame: .zero)
 
         let visualEffectView = UIVisualEffectView(effect: UIBlurEffect(style: .prominent))
@@ -30,7 +32,7 @@ final class ReaderReadMoreView: UIView, UIAdaptivePresentationControllerDelegate
             ]
         )
         if let postURL = post.permaLink.flatMap(URL.init) {
-            string.addAttribute(.link, value: postURL, range: NSRange(location: 0, length: string.length))
+            string.addAttribute(.link, value: postURL)
             self.postURL = postURL
         }
         textView.attributedText = string
@@ -59,8 +61,12 @@ final class ReaderReadMoreView: UIView, UIAdaptivePresentationControllerDelegate
         guard let postURL else {
             return
         }
-        let safariVC = SFSafariViewController(url: postURL)
-        window?.topmostPresentedViewController?.present(safariVC, animated: true)
+        let webViewController = WebViewControllerFactory.readerPostBrowserController(
+            post: post,
+            url: postURL,
+            source: "reader_read_more"
+        )
+        window?.topmostPresentedViewController?.present(webViewController, animated: true)
     }
 
     @objc private func showInfoTapped() {

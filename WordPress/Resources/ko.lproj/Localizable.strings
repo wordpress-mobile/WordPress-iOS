@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-07-29 09:55:34+0000 */
+/* Translation-Revision-Date: 2026-10-23 11:39:22+0000 */
 /* Plural-Forms: nplurals=1; plural=0; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ko_KR */
@@ -993,8 +993,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1368,9 +1366,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "복사된 블록";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "댓글로 링크 복사";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "클립보드에서 URL 복사, %s";
 
@@ -1449,6 +1444,9 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "연결할 수 없습니다. 호스트에서 POST 요청을 차단하고 있으나 앱에서 회원님의 사이트와 통신하려면 이 요청이 필요합니다. 호스팅 공급업체에 문의하여 이 문제를 해결하세요.";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "사이트의 XML-RPC 엔드포인트에 보안 연결을 설정할 수 없습니다.";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "데이터를 로드할 수 없습니다. 나중에 다시 새로 고침을 해보세요.";
 
@@ -1494,7 +1492,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "페이지 만들기";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "사이트 만들기";
 
@@ -1719,8 +1716,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "도메인 소유자는 모든 도메인의 공개 데이터베이스에 있는 연락처 정보를 공유해야 합니다. 개인정보 보호에 따라 회원님의 정보가 아닌 당사의 정보를 공개하며, 회원님이 받을 커뮤니케이션은 비공개적으로 전달합니다.";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2512,9 +2508,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "저는 사진 작가 Cameron Karsten의 작업에서 많은 영감을 받았습니다. 다음 작업에서 이러한 기법을 시도해볼 생각합니다.";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "도움말이 필요한 영역";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP 주소";
 
@@ -2891,12 +2884,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "완료되면 알려주세요!";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "사이트 주소(URL)를 알려주고 문제를 최대한 자세히 설명해 주시면 곧 연락드리겠습니다.";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "상황 정리";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "라이프스타일";
 
@@ -3083,9 +3070,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "인사이트 관리";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "사이트 관리";
 
 /* No comment provided by engineer. */
 "Manual" = "수동";
@@ -3295,9 +3279,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "내 사이트";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "내 워드프레스 사이트";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "상위 10개 카페";
@@ -3598,8 +3579,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "영감을 주는 단어 또는 짧은 구문이 알림에 포함됩니다.";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4184,8 +4164,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "원글 읽기";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "리더";
 
@@ -4766,12 +4745,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "글을 표시합니다.";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Siri 단축키 제안을 지웠습니다.";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Siri 단축키 제안 지우기";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "사이트";
 
@@ -5168,17 +5141,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "눌러서 사이트 보기";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "눌러서 외부 브라우저에서 그라바타 웹사이트 방문";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "분류";
 
 /* Technology site intent topic */
 "Technology" = "기술";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "어떤 종류의 사이트를 만들고 싶으신가요?";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "이용 약관";
@@ -5254,9 +5221,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "이미지를 미디어 라이브러리에 추가할 수 없었습니다.";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "만들 수 있는 사이트 종류";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "이 사이트의 기본 언어입니다.";
@@ -5422,9 +5386,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "이 파일은 너무 커서 사이트에 업로드할 수 없거나 이 미디어 형식을 지원하지 않습니다.";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "의견을 제시해주시는 것이 저희에게 도움이 되지만 절대 고정되어 있는 것은 아닙니다. 모든 사이트는 진화합니다.";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "이 정보는 개인정보 취급방침에 명시된 것처럼 제품을 개선하고, 보다 관련된 마케팅을 제공하며, 워드프레스닷컴 환경을 개인 설정하는 데 도움을 줍니다.";
@@ -5842,9 +5803,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "업데이트 중";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "아바타, 이름 및 소개 정보를 업데이트하면 그라바타 프로필을 사용하는 모든 사이트에서도 업데이트됩니다.";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "오디오를 업로드하려면 요금제를 업그레이드하세요.";
 
@@ -5895,6 +5853,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "테마 스타일 사용";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "서드파티 블록(베타) 사용";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6165,9 +6126,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "이 파일로 무엇을 하고 싶으신가요? 파일을 업로드하고 파일의 링크를 글에 추가하거나, 파일 콘텐츠를 글에 직접 추가하시겠습니까?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "그라바타가 무엇인가요?";
-
 /* No comment provided by engineer. */
 "What is a block?" = "블록이란 무엇인가요?";
 
@@ -6210,38 +6168,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "워드프레스";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "워드프레스 앱 설정";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "WordPress 앱 - 모든 화면에 알맞은 앱";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "워드프레스 블로그";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "워드프레스 도움말";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "워드프레스 미디어 라이브러리";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "워드프레스 알림 설정";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "워드프레스 알림";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "워드프레스 플러그인";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "워드프레스 프로필";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "워드프레스 리더";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "워드프레스 사이트 세부정보";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "워드프레스 테마";
@@ -6451,9 +6388,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "내 사이트";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "워드프레스닷컴 프로필이 그라바타에서 제공됩니다.";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "워드프레스닷컴 사이트에서는 모바일 장치에서 로드 시간을 크게 높여주는 Google 중심의 이니셔티브인 가속 모바일 페이지 사용을 지원합니다.";
 
@@ -6507,9 +6441,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "웹사이트 자격 증명은 저장되지 않으며 젯팩을 설치하는 용도로만 사용됩니다.";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "주간 총정리가 준비되어 있습니다. 여기를 누르면 상세 정보가 표시됩니다!";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "이 대화를 팔로우하는 중입니다. 새 댓글이 작성될 때마다 이메일과 알림이 수신됩니다.";
@@ -6731,8 +6662,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "현재 사이트의 URL을 찾을 수 없습니다.";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "이 사이트에서는 애플리케이션 비밀번호가 지원되지 않습니다.";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "워드프레스닷컴 사이트는 워드프레스닷컴 계정을 통해 관리되므로 애플리케이션 비밀번호를 사용할 수 없습니다.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "사용자 \"%@\"(으)로 로그인해야 합니다.";
@@ -6996,12 +6927,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "임시글 저장";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "스크린샷 더 추가";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "스크린샷 추가";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "애플리케이션 로그";
 
@@ -7010,12 +6935,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "애플리케이션 로그";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "첨부 파일 %@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "첨부 파일 한도: %1$@\/%2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "%1$@ 님, 안녕하세요!";
@@ -7050,23 +6969,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "완료";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "이 메시지를 취소하시겠습니까? 입력한 모든 데이터가 손실됩니다.";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "취소 확정";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "모든 로그를 삭제하시겠습니까?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "연락처 정보";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "계속 작성";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "대화의 끝입니다. 더는 답글을 달 수 없습니다.";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "대화";
@@ -7080,20 +6984,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "진단";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "변경 사항 취소";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "이 주소로 이메일을 보내드리겠습니다.";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "로그 로드 중 오류 발생";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "지원 대화 로드 중 오류 발생";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "오류";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "파일로 내보내기";
@@ -7113,20 +7005,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "상세 로그";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "확인";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "도움말이 필요한 영역";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "애플리케이션 로그 포함";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "문제 상세 정보";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "마지막 업데이트 %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "메시지 로드 중";
@@ -7134,14 +7014,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "봇 대화 로드 중";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "대화 로드 중";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "디스크 사용량 로드 중";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "이미지 로드 중";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "마지막 콘텐츠 로드 중";
@@ -7152,29 +7026,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "로그 로드 중...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "메시지 로드 중";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "비디오 로드 중";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "생성 날짜별 로그 파일";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "다음과 같은 로그 파일이 업로드됩니다.";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "최대 7일 상당의 로그가 저장됩니다.";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "메시지";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "메시지 발송됨";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "메시지 %d개";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "새 봇 채팅";
@@ -7191,35 +7050,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "로그를 찾을 수 없음";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "지원 티켓 접수";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(선택 사항)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "답글";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "공유 또는 저장할 파일로 저장";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "스크린샷";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "스크린샷을 추가하면 문제를 더 빨리 이해하고 해결하는 데 도움이 될 수 있습니다.";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "보내기";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "지원팀에 직접 로그 보내기";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "보내는 중";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "메시지 보내는 중";
 
 /* Button to share content */
 "com.jetpack.support.share" = "공유";
@@ -7230,47 +7065,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "지원팀과 공유 중입니다!";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "사이트 주소";
-
-/* Placeholder for site address field */
-"com.jetpack.support.siteAddressPlaceholder" = "https:\/\/yoursite.com";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "위의 버튼을 사용하여 새 대화 시작";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "주제";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "간략한 문제 요약";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "지원 요청 제출";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "지원 대화";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "요청이 발송되었습니다!";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "지원 요청이 발송되었습니다. 최대한 빨리 이메일로 회신하겠습니다.";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "생각 중...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "지원 문의";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "다시 시도";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "로그를 삭제할 수 없음";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "대화를 표시할 수 없음";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "비디오를 표시할 수 없음";
@@ -7284,11 +7089,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "메시지를 로드할 수 없음";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "메시지를 보낼 수 없음";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "정보 더 추가";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "보기";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "첨부파일 로드 중...";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "%1$d%% 일치";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "링크 열기: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "관련:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "이 대화는 마감되었습니다. 더는 회신할 수 없습니다.";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "마지막으로 업데이트한 %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "대화 로드 중...";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "메시지 입력 …";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "보내기";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "사람의 지원으로 이전됨";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "AI 도우미가 입력 중";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "지원팀과 대화를 시작하여 질문에 대한 도움말을 받으세요.";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "아직 대화 없음";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "대화 로드 중...";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "도움말 이용";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "문제가 발생했습니다. 나중에 다시 시도해 보세요.";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "문제가 발생했음";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "지금";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "지금은 애플리케이션 로그를 사용할 수 없습니다.";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "새 대화";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "워드프레스닷컴에 로그인하여 지원팀의 도움말을 이용하세요.";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "인터넷 연결을 확인하고 다시 시도하세요.";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "사용 가능한 네트워크 없음";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "답글";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "첨부파일";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "문제를 보여주는 스크린샷, 비디오 또는 문서를 추가하세요.";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "파일을 첨부할 수 없음";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "파일 찾아보기";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "사진 라이브러리";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "최대 크기에 도달했습니다. %1$d\/%2$d개 파일만 보내게 됨";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "%1$@ 제거";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "이 파일은 너무 커서 보낼 수 없습니다.";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "이러한 파일은 너무 커서 보낼 수 없습니다.";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "취소";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "계속 쓰기";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "취소";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "메시지와 첨부파일을 상실하게 됩니다.";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "이 답글을 취소할까요?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "답글이 발송되지 않았음";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "다시 시도";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "메시지";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "확인";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "선택 사항";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "보내기";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "보내는 중...";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "답글이 발송되었습니다. 이메일에서 업데이트 내용을 확인하세요.";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "대화 시작";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "AI 도우미";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "마감됨";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "진행 중";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "해결됨";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "알 수 없음";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "다시 시도";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "작업 중";
@@ -7311,6 +7272,48 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "%1$@에 회신";
 
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "답글 발송 중";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "취소";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "임시글 삭제";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "계속 편집하기";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "임시글 저장";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "보내기";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "보내면 이 댓글도 승인됩니다.";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "이 글에 대한 댓글은 마감되었습니다.";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "답글을 보내지 못했습니다.";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "이 답글은 이미 게시되었습니다.";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "검토용으로 제출한 답글입니다.";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "답글을 보냈습니다.";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "답글을 남겨 주세요...";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "답글";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "임시글 삭제";
 
@@ -7319,6 +7322,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "임시글 저장";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "댓글이 검토 대기 중";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "댓글을 보내지 못했습니다.";
@@ -7337,6 +7343,81 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation bar button title */
 "commentCreate.send" = "보내기";
+
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "승인";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "영구적으로 삭제";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "더 보기";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "대기 중으로 이동";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "답글";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "복원";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "스팸";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "휴지통";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "실행하면 취소할 수 없습니다.";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "이 댓글을 영구적으로 삭제할까요?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "휴지통으로 이동";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "이 댓글을 휴지통으로 이동할까요?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "이 댓글에는 답글이 있습니다. 그래도 휴지통으로 이동할까요?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "댓글을 로드할 수 없습니다.";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "%@ 대상";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "날짜";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "이메일";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "IP 주소";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "웹사이트";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "해당 조치를 완료할 수 없습니다. 다시 시도해 주세요.";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "%@에 대한 답글 내용";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "승인됨";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "대기 중";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "스팸";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "휴지통으로 이동함";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "변경 사항 취소";
@@ -7361,6 +7442,51 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "댓글 승인 취소 중 오류 발생";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "아직 댓글 없음";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "승인한 댓글 없음";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "대기 중인 댓글 없음";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "스팸 댓글 없음";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "휴지통으로 이동한 댓글 없음";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "다시 시도";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "댓글을 로드할 수 없음";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "익명";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@(%2$@)";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "댓글";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "전체";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "승인됨";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "대기 중";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "스팸";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "휴지통";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "앱에 저장된 사용자 이름 또는 비밀번호가 만료되었을 수 있습니다. 설정에서 비밀번호를 재입력 후 다시 시도해 보세요.";
@@ -7476,6 +7602,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "붙박이";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "휴지통으로 이동함";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "이 작업은 취소할 수 없습니다.";
 
@@ -7529,18 +7658,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "베타";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "사용자 정의 글 유형 없음";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "고정";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "더 보기";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "고정 해제";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "나만의 사용자 정의 알림판을 만들고 보고 싶은 보고서를 선택하세요. 가장 중요한 데이터에 집중하세요.";
@@ -7689,6 +7806,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "리더에서 불러올 사용자 정의 CSS URL을 여기에 추가하세요. Calypso를 로컬에서 실행하는 경우 다음과 같을 수 있습니다. http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "독자 관심사 프롬프트 초기화됨";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "현재 값";
 
@@ -7707,6 +7827,9 @@ Example: Reply to Pamela Nguyen */
 /* Remote Config Debug Menu screen title
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "원격 구성";
+
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "독자 관심사 프롬프트 초기화";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "데이터 재설정";
@@ -7728,6 +7851,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "모든 팁 보기";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "리더 관심사 화면 표시";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "개발자";
@@ -7761,6 +7887,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Domain management buy domain card title */
 "domain.management.buy.card.title" = "도메인만 구매";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expired Jan 1, 2023'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiredDate.label" = "%1$@ 만료됨";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expires on Oct 17, 2027'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiresOn.label" = "%1$@에 만료";
 
 /* Label indicating that a domain name registration has no expiry date. */
 "domain.management.card.neverExpires.label" = "만료 기간 없음";
@@ -7918,26 +8050,17 @@ Example: Reply to Pamela Nguyen */
 /* Text shown while the editor is loading */
 "editor.loading.title" = "편집기 로딩";
 
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "무시";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "설정의 잠금 모드에서 이 앱을 제외한 다음에 편집기를 다시 열어 전체 기능을 복원할 수 있습니다.";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "더 알아보기";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "잠금 모드 감지됨";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "잠금 모드가 활성화되었습니다. 편집기가 올바르게 작동하지 않을 수 있습니다.";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "미디어 삽입 실패";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "모두";
+
+/* Plural label displaying the number of patterns in a category. %1$d is a placeholder for the number of patterns. */
+"editor.patterns.count.plural" = "%1$d개의 패턴";
+
+/* Singular label displaying the number of patterns in a category */
+"editor.patterns.count.singular" = "1개의 패턴";
 
 /* Context menu action to insert a pattern */
 "editor.patterns.insertPattern" = "패턴 삽입";
@@ -8248,23 +8371,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "사이트 선택";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%2$@에서 %1$@ 이동 중";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%2$@에서 %1$@ 이동 중";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "곧 %@ 이동 예정";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "곧 %@ 이동 예정";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "젯팩 제공";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "젯팩 앱 받기";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "새로운 젯팩 앱 체험하기";
@@ -8312,64 +8420,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "워드프레스닷컴 계정에 연결";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "새 젯팩 앱으로 전환";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "젯팩 앱으로 전환";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "jetpack.com에서 더 알아보기";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "새 댓글, 좋아요, 조회수 등에 대한 알림을 받으세요.";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "즐겨 찾는 사이트와 커뮤니티를 찾아서 팔로우하고, 자신의 콘텐츠를 공유하세요.";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "유용한 인사이트와 포괄적인 통계를 통해 트래픽 증가를 지켜보세요.";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "통계 및 인사이트";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "젯팩을 통해 워드프레스 사이트에서 더 많은 작업을 수행할 수 있습니다. 전환은 무료이며 1분밖에 걸리지 않습니다.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "젯팩으로 워드프레스 성능 향상";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "알림으로 계속";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "나중에 하겠습니다.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "통계, 리더, 알림 및 기타 젯팩에서 제공되는 기능이 워드프레스 앱에서 제거되었습니다.";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "젯팩 기능이 제거되었습니다.";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "젯팩 앱으로 전환하여 계속 기기에서 실시간 알림을 받으세요.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "젯팩 앱으로 알림 받기";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "젯팩 앱으로 전환하여 리더를 통해 좋아하는 모든 사이트와 글을 찾고, 팔로우하고, 좋아요를 표시하세요.";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "젯팩 앱으로 사이트 구독";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "젯팩에서는 꿈꾸는 워드프레스 사이트 제작 및 성장에 도움이 되는 통계, 알림 등이 제공됩니다.";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "젯팩 앱으로 전환하여 통계와 인사이트를 통해 사이트의 트래픽 증가를 지켜보세요.";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "새 젯팩 앱을 사용하여 통계 받기";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "전환은 무료이며 1분밖에 걸리지 않습니다.";
@@ -8377,26 +8434,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "젯팩 없이 계속";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "젯팩 기능이 곧 이동합니다.";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "젯팩에서는 꿈꾸는 워드프레스 사이트 제작 및 성장에 도움이 되는 통계, 알림 등이 제공됩니다.\n\n워드프레스 앱에서는 이제 새 사이트 생성이 지원되지 않습니다.";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "통계, 리더, 알림 및 기타 젯팩에서 제공되는 기능이 조만간 워드프레스 앱에서 제거됩니다.";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "젯팩으로 알림 이동 중";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "젯팩 앱으로 리더 이동 중";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "젯팩 앱으로 통계 이동 중";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "통계, 리더, 알림 및 기타 젯팩에서 제공되는 기능이 %@에 워드프레스 앱에서 제거됩니다.";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "리더로 계속";
@@ -8406,9 +8445,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "사이트에 젯팩 플러그인 있음";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "젯팩 없이 계속";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "새로운 젯팩 앱 체험하기";
@@ -8440,9 +8476,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "사이트에서 통계를 사용하려면 젯팩 플러그인을 해당 사용자 계정에 연결해야 합니다.";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "통계, 리더, 알림 및 기타 기능이 곧 젯팩 모바일 앱으로 이동합니다.";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "숨기기";
 
@@ -8451,9 +8484,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "사이트의 전체 잠재력을 잠금 해제하세요. 젯팩으로 통계, 리더, 알림 등을 이용하세요.";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "젯팩으로 전환";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "나중에 다시 알림";
@@ -8734,9 +8764,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "이전 기간";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "현재 온라인 방문자";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "두 번 눌러 통계 로딩 다시 시도";
 
@@ -8763,12 +8790,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "두 번 눌러 추가 상세 정보 보기";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "지금 온라인 방문자 %1$d명";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "지금 온라인 방문자 %1$d명";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "시간별 추세 시각화";
@@ -8929,6 +8950,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "미완료 데이터가 표시될 수 있음";
+
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "비교 기간";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "선택한 기간";
 
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "줄";
@@ -9203,6 +9236,9 @@ Example: Reply to Pamela Nguyen */
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "스팸으로 표시 실패";
 
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "참조자를 스팸으로 표시하면 참조자 통계에서 해당 참조자가 제거됩니다. 다른 통계는 영향을 받지 않습니다.";
+
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "스팸으로 표시됨";
 
@@ -9239,6 +9275,9 @@ Example: Reply to Pamela Nguyen */
 /* Search terms data type */
 "jetpackStats.siteDataTypes.searchTerms" = "검색어";
 
+/* UTM campaign tracking data type */
+"jetpackStats.siteDataTypes.utm" = "UTM";
+
 /* Videos data type */
 "jetpackStats.siteDataTypes.videos" = "비디오";
 
@@ -9266,17 +9305,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "방문자";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "지금 방문자 수";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "광고";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "인사이트";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "실시간";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "구독자";
@@ -9389,9 +9422,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "이 사이트에서는 개별 젯팩 플러그인을 사용하고 있어서 아직 앱의 모든 기능이 지원되지 않습니다. 전체 젯팩 플러그인을 설치하세요.";
 
-/* Later today */
-"later today" = "오늘 중";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "좋아요";
 
@@ -9446,6 +9476,12 @@ Example: Reply to Pamela Nguyen */
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "미디어 동기화 불가";
 
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "이 아이템을 미디어 라이브러리에 추가할 수 없습니다. 너무 커서 가져오지 못할 수도 있습니다. 다시 시도하거나 미디어 크기를 조정해 보세요.";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "잠금 모드가 켜져 있는 동안에는 이 아이템을 미디어 라이브러리에 추가할 수 없습니다.";
+
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "아이템을 미디어 라이브러리에 추가할 수 없습니다";
 
@@ -9454,6 +9490,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of an alert informing users that the video they are trying to select is not allowed. */
 "mediaExporter.videoLimitExceededError" = "5분을 초과하는 비디오를 업로드하려면 유료 요금제가 필요합니다.";
+
+/* Accessibility label for an audio cell. %1$@ is the creation date. */
+"mediaLibrary.accessibility.audio" = "오디오, %1$@";
+
+/* Accessibility label for a document cell. %1$@ is the filename, or the creation date if filename can't be derived. */
+"mediaLibrary.accessibility.document" = "문서, %1$@";
 
 /* Accessibility label for a cell whose underlying media couldn't be loaded */
 "mediaLibrary.accessibility.error" = "미디어 로드 실패";
@@ -9689,8 +9731,14 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "선택한 파일을 찾을 수 없습니다.";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "업로드할 사진을 변환할 수 없습니다.";
+/* Error shown when re-encoding an image (e.g. HEIC to JPEG) fails before upload. */
+"mediaLibrary.upload.error.imageEncode" = "업로드용 사진을 변환할 수 없습니다.";
+
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "선택한 파일은 유효한 이미지가 아닙니다.";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "업로드할 사진에서 위치를 제거할 수 없습니다.";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "선택한 파일에 접근할 수 없습니다.";
@@ -9902,6 +9950,9 @@ Example: Reply to Pamela Nguyen */
 /* Noun. Links to a blog's Jetpack Backups screen. */
 "mySite.menu.backup" = "백업";
 
+/* Noun. Links to a blog's Blaze screen. */
+"mySite.menu.blaze" = "Blaze";
+
 /* Noun. Title. Links to the blog's Comments screen. */
 "mySite.menu.comments" = "댓글";
 
@@ -10009,42 +10060,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "사이트 방문";
-
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "시작하기";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "아직 준비가 되지 않으셨나요? 통계 탭의 추가 메뉴에서 새 통계를 끌 수 있습니다.";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "탐색과 날짜 선택기는 이제 엄지 손가락이 위치하는 화면 하단에 위치합니다.";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "더 쉽게 도달";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "한 번 눌러서 공통 사전 설정 중에서 선택하거나 비교 기간으로 사용자 정의 날짜 범위를 설정할 수 있습니다.";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "모든 기간, 모든 범위";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "기기, UTM, 위치, WordAds 등 워드프레스닷컴에서 받는 것과 동일한 데이터가 제공됩니다.";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "웹과 동등한 데이터";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "모든 지표는 이전 기간 대비 추세를 보여주기 때문에 성장 여부를 항상 알 수 있습니다.";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "한 눈에 살펴보는 추세";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "이제 사이트 성능을 더 효과적으로 이해할 수 있는 기능을 기본적으로 사용할 수 있습니다.";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "새 통계";
 
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "이 시간 범위 내에 로그 항목 없음";
@@ -10274,7 +10289,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "경고";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "\"%1$@\"은(는) 이 사이트에서 사용할 수 없습니다.";
 
 /* Title for the plan selection view */
@@ -10473,6 +10488,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "업데이트";
+
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "선택한 미디어를 추가할 수 없습니다.";
 
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "이 사이트의 글 형식이 구성되지 않았습니다.";
@@ -11057,9 +11075,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "일정";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "간단한 메시지를 작성하여 글과 함께 소셜 미디어에서 공유";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "태그";
 
@@ -11200,9 +11215,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "댓글";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "사이트의 글 미리보기";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_좋아요 %1$d개_";
@@ -11383,8 +11395,20 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility hint for the site header */
 "reader.post.buttonSite.accessibilityHint" = "사이트 상세 정보가 열립니다.";
 
+/* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
+"reader.post.header.author.a11yHint" = "글쓴이의 프로필 보기";
+
+/* Accessibility hint for the site name in the reader post header. Tapping it shows the site's posts. */
+"reader.post.header.site.a11yHint" = "사이트의 글 보기";
+
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "구독";
+
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "구독됨";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "…더 보기";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "추가 작업";
@@ -11524,17 +11548,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "최근";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "이 글을 저장하고 원할 때마다 돌아와서 다시 읽으세요. 글은 이 기기에서만 읽을 수 있습니다. 저장된 글은 다른 기기와 동기화되지 않습니다.";
-
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "나중에 보기 위해 글 저장";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "저장됨";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "저장한 글 제거됨";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "선택한 파일은 유효한 저장된 글 내보내기 파일이 아닙니다.";
@@ -11568,9 +11586,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "선택한 파일을 가져올 수 없습니다. 다시 시도해 주세요.";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "글 %2$d개 중 %1$d개를 가져오는 중...";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d 가져옴, %2$d 건너뜀, %3$d 실패함.";
@@ -11611,6 +11626,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "팔로우할 새 태그가 없음";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "건너뛰기";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "태그 선택";
@@ -11828,6 +11846,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "리비전";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "공유 취소";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "공유한 내용을 읽는 중 문제가 발생했습니다. 다시 시도해 주세요.";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "공유한 콘텐츠를 로드할 수 없음";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "해제";
 
@@ -11836,6 +11863,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "미디어 옵션";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "확인";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "공유한 아이템 하나 이상을 로드할 수 없어서 건너뛰었습니다.";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "일부 콘텐츠를 건너뛰었음";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "다시 시도";
@@ -12266,6 +12302,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "블록 편집기를 테마와 비슷하게 만듭니다.";
 
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "사이트에 설치된 플러그인에서 서드파티 블록을 로드합니다.";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "사이트에 젯팩 플러그인을 설치하여 서드파티 블록 지원을 활성화하세요.";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "%1$@ 추가";
 
@@ -12344,6 +12386,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "최근 7일의 방문자 수가 이전 7일과 동일합니다.\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "글 열기";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "댓글";
 
@@ -12389,8 +12434,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "통계 카드 관리";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 가장 인기 있는 시간";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "가장 인기 있는 시간";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "조회수의 %1$@";
@@ -12400,12 +12445,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "구독자";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "최신 글%1$@에 %2$@개의 좋아요가 있습니다.";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "최신 글 %1$@에 %2$@개의 좋아요가 있습니다.";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "총 워드프레스닷컴 구독자: %@";
@@ -12650,10 +12689,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "현재";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "모든 활동 로그를 삭제하시겠습니까?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "로그 삭제";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12752,6 +12791,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "젯팩 모바일 봇 대본";
 
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "언제든지 지원팀의 답변 이용";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "도움말 이용";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "커뮤니티 포럼에서 질문하고 자원봉사자 그룹으로부터 도움말을 받으세요.";
 
@@ -12840,6 +12885,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "태그";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "활성화하기";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "다음 항목이 삭제됩니다.";
 
@@ -12924,6 +12972,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "오류";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "비밀번호 업데이트 중 오류가 발생했습니다.";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "오류";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "개인 정보";

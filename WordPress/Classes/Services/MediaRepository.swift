@@ -10,10 +10,10 @@ final class MediaRepository {
         case unknown
     }
 
-    private let coreDataStack: CoreDataStackSwift
+    private let coreDataStack: CoreDataStack
     private let remoteFactory: MediaServiceRemoteFactory
 
-    init(coreDataStack: CoreDataStackSwift, remoteFactory: MediaServiceRemoteFactory = .init()) {
+    init(coreDataStack: CoreDataStack, remoteFactory: MediaServiceRemoteFactory = .init()) {
         self.coreDataStack = coreDataStack
         self.remoteFactory = remoteFactory
     }
@@ -92,6 +92,10 @@ private extension MediaRepository {
     public func remote(for blog: Blog) throws -> MediaServiceRemote {
         if blog.supports(.wpComRESTAPI), let dotComID = blog.dotComID, let api = blog.wordPressComRestApi {
             return MediaServiceRemoteREST(wordPressComRestApi: api, siteID: dotComID)
+        }
+
+        if blog.isMissingRequiredWordPressComToken {
+            throw MediaRepository.Error.remoteAPIUnavailable
         }
 
         // We use WordPress.com API for media management instead of WordPress core REST API to ensure

@@ -85,6 +85,7 @@ final class PersonViewController: UITableViewController {
         super.viewDidLoad()
 
         WPStyleGuide.configureAutomaticHeightRows(for: tableView)
+        tableView.accessibilityIdentifier = "person_table_view"
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -254,7 +255,7 @@ private extension PersonViewController {
 
     func deleteUser() {
         guard let user else {
-            DDLogError("Error: Only Users can be deleted here")
+            Loggers.app.error("Error: Only Users can be deleted here")
             assertionFailure()
             return
         }
@@ -273,7 +274,7 @@ private extension PersonViewController {
 
     func deleteViewer() {
         guard let viewer, isViewer else {
-            DDLogError("Error: Only Viewers can be deleted here")
+            Loggers.app.error("Error: Only Viewers can be deleted here")
             assertionFailure()
             return
         }
@@ -315,13 +316,13 @@ private extension PersonViewController {
 
     func updateUserRole(_ newRole: String) {
         guard let user else {
-            DDLogError("Error: Only Users have Roles!")
+            Loggers.app.error("Error: Only Users have Roles!")
             assertionFailure()
             return
         }
 
         guard let service else {
-            DDLogError("Couldn't instantiate People Service")
+            Loggers.app.error("Couldn't instantiate People Service")
             return
         }
 
@@ -544,7 +545,7 @@ extension PersonViewController {
         else {
             return nil
         }
-        let textProvider = JetpackBrandingTextProvider(screen: JetpackBadgeScreen.person)
+        let textProvider = JetpackBrandingTextProvider()
         return JetpackButton.makeBadgeView(title: textProvider.brandingText(),
                                            target: self,
                                            selector: #selector(jetpackButtonTapped))

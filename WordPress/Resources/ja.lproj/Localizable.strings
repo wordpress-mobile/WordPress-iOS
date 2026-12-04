@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-07-29 09:55:34+0000 */
+/* Translation-Revision-Date: 2026-10-23 09:58:09+0000 */
 /* Plural-Forms: nplurals=1; plural=0; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ja_JP */
@@ -993,8 +993,6 @@ translators: %s: Block name e.g. \"Image block\" */
    Cancel button
    Cancel button label
    Cancel button.
-   Cancel button. Site creation modal popover.
-   Cancel copying link to comment button title
    Cancel editing an image
    Cancel Insight management action sheet.
    Cancel registering a domain
@@ -1368,9 +1366,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* No comment provided by engineer. */
 "Copied block" = "コピーしたブロック";
 
-/* Copy link to oomment button title */
-"Copy Link to Comment" = "コメントへのリンクをコピー";
-
 /* translators: Copy URL from the clipboard, https://sample.url */
 "Copy URL from the clipboard, %s" = "クリップボードから URL (%s) をコピーします";
 
@@ -1449,6 +1444,9 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Message to show to user when he tries to add a self-hosted site but the host returned a 405 error, meaning that the host is blocking POST requests on /xmlrpc.php file. */
 "Couldn't connect. Your host is blocking POST requests, and the app needs that in order to communicate with your site. Please contact your hosting provider to solve this problem." = "接続できませんでした。 ご利用のホスティングサービスは POST 要求をブロックしていますが、アプリはあなたのサイトとの通信に POST 要求を必要としています。 この問題を解決するには、ホスティングサービスに連絡してください。";
 
+/* Error message shown when the discovered XML-RPC endpoint is not served over HTTPS even though the site address uses HTTPS. */
+"Couldn't establish a secure connection to your site's XML-RPC endpoint." = "サイトの XML-RPC エンドポイントへの安全な接続を確立できませんでした。";
+
 /* Content show when the dashboard fails to load */
 "Couldn't load data. Please refresh again later." = "データを読み込めませんでした。 後ほど、再読み込みしてください。";
 
@@ -1494,7 +1492,6 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create Page" = "ページを作成";
 
 /* Button to progress to the next step
-   Site creation. Step 1. Screen title
    Title for the button to progress with creating the site with the selected design. */
 "Create Site" = "サイトを作成";
 
@@ -1719,8 +1716,7 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Register Domain - Privacy Protection section header description */
 "Domain owners have to share contact information in a public database of all domains. With Privacy Protection, we publish our own information instead of yours and privately forward any communication to you." = "ドメイン所有者は、すべてのドメインのパブリックデータベースで連絡先情報を共有する必要があります。プライバシー保護では、お客様に関する情報の代わりに弊社に関する情報を公開し、お客様にはプライベートにコミュニケーションを転送します。";
 
-/* A done button
-   Done button title
+/* Done button title
    Done editing an image
    Done. Action.
    Menu button title for finishing editing the Menu name.
@@ -2512,9 +2508,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Example post content used in the login prologue screens. */
 "I am so inspired by photographer Cameron Karsten's work. I will be trying these techniques on my next" = "写真家の Cameron Karsten 氏の作品にはとても感銘を受けました。 この技術を今度試すつもりです";
 
-/* Text on the support form to refer to what area the user has problem with. */
-"I need help with" = "サポートが必要な領域";
-
 /* Describes the IP address section in the comment detail screen. */
 "IP address" = "IP アドレス";
 
@@ -2891,12 +2884,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Title for the button that will dismiss this view. */
 "Let me know when finished!" = "完了時間を知らせてください !";
 
-/* Message info on the support screen. */
-"Let us know your site address (URL) and tell us as much as you can about the problem, and we will be in touch soon." = "サイトアドレス (URL) をお知らせいただき、問題について可能な限り詳しくご説明ください。折り返しご連絡いたします。";
-
-/* Title to let the user know what do we want on the support screen. */
-"Let’s get this sorted" = "問題を解決しましょう";
-
 /* Lifestyle site intent topic */
 "Lifestyle" = "ライフスタイル";
 
@@ -3083,9 +3070,6 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Accessibility label for button that displays Manage Insight options. */
 "Manage Insight" = "インサイトを管理";
-
-/* Return to blog screen action when theme activation succeeds */
-"Manage site" = "サイトの管理";
 
 /* No comment provided by engineer. */
 "Manual" = "手動";
@@ -3295,9 +3279,6 @@ translators: %s: Block name e.g. \"Image block\" */
    The accessibility value of the my site tab.
    Title of My Site tab */
 "My Site" = "マイサイト";
-
-/* Siri Suggestion to open My Sites */
-"My Sites in WordPress" = "WordPress での参加サイト";
 
 /* Example post title used in the login prologue screens. */
 "My Top Ten Cafes" = "私のお気に入りカフェトップ10";
@@ -3598,8 +3579,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Description of the blogging prompts feature on the Blogging Reminders Settings screen. */
 "Notification will include a word or short phrase for inspiration" = "通知にはヒントになる言葉や短いフレーズが記載されます";
 
-/* Name of the Notifications feature.
-   Notifications 3D Touch Shortcut
+/* Notifications 3D Touch Shortcut
    Notifications tab bar item accessibility label
    Notifications View Controller title
    Noun. Name of the Notifications feature
@@ -4181,8 +4161,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Displayed at the footer of a Pingback Notification. */
 "Read the source post" = "元の投稿を読む";
 
-/* Name of the Reader feature.
-   Noun. Name of the Reader feature
+/* Noun. Name of the Reader feature
    The accessibility value of the Reader tab. */
 "Reader" = "購読ブログ";
 
@@ -4763,12 +4742,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for a match/mention on a post notification. */
 "Shows the post" = "投稿を表示";
 
-/* Notice displayed to the user after clearing the Siri activity donations. */
-"Siri Reset Confirmation" = "Siri のショートカット候補を削除しました";
-
-/* Label for button that clears user activities donated to Siri. */
-"Siri Reset Prompt" = "Siri のショートカット候補を削除";
-
 /* Header for a single site, shown in Notification user profile. */
 "Site" = "サイト";
 
@@ -5165,17 +5138,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility hint for button used to view the user's site */
 "Tap to view your site" = "タップしてサイトを表示";
 
-/* Accessibility hint, informing user the button can be used to visit the Gravatar website. */
-"Tap to visit the Gravatar website in an external browser" = "タップして外部ブラウザーで Gravatar のサイトにアクセス";
-
 /* Label for viewing the custom taxonomies */
 "Taxonomies" = "タクソノミー";
 
 /* Technology site intent topic */
 "Technology" = "テクノロジー";
-
-/* Create site, step 1. Select type of site. Title */
-"Tell us what kind of site you'd like to make" = "どのようなサイトを作りたいか教えてください";
 
 /* The underlined title sentence */
 "Terms and Conditions" = "利用規約";
@@ -5251,9 +5218,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
 "The image could not be added to the Media Library." = "画像をメディアライブラリに追加できませんでした。";
-
-/* Accessibility hint for list */
-"The kinds of sites that can be created" = "作成可能なサイトの種類";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "ブログを書くときに使う主な言語。";
@@ -5419,9 +5383,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Message to show to user when media upload failed because server doesn't support media type */
 "This file is too large to upload to your site or it does not support this media format." = "このファイルは、大きすぎるためサイトにアップロードできないか、またはサポートされていないメディア形式です。";
-
-/* Create site, step 1. Select type of site. Subtitle */
-"This helps us make recommendations. But you're never locked in -- all sites evolve!" = "これによっておすすめを提案しやすくなりますが、縛られることはありません。すべてのサイトは進化していくものです。";
 
 /* Informational text for the privacy policy link */
 "This information helps us improve our products, make marketing to you more relevant, personalize your WordPress.com experience, and more as detailed in our privacy policy." = "この情報は、製品を改善し、マーケティングをより関連性の高いものとし、WordPress.com の利用をパーソナライズするのに役立ちます。さらに詳しくは、個人情報保護方針をご覧ください。";
@@ -5839,9 +5800,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Updating label title */
 "Updating" = "更新";
 
-/* Text in the profile editing page. Lets the user know about the consequences of their profile editing actions and how this relates to Gravatar. */
-"Updating your avatar, name and about info here will also update it across all sites that use Gravatar profiles." = "自分のアバター、名前、概要情報をこちらで更新すると、Gravatar プロフィールを使用するすべてのサイトにも更新が反映されます。";
-
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "プランをアップグレードして音声をアップロードする";
 
@@ -5892,6 +5850,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Option to enable theme styles in the block editor */
 "Use theme styles" = "テーマスタイルを使用";
+
+/* Option to load blocks provided by plugins installed on the site */
+"Use third-party blocks (beta)" = "サードパーティのブロックを使用 (ベータ)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -6156,9 +6117,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title displayed via UIAlertController when a user inserts a document into a post. */
 "What do you want to do with this file: upload it and add a link to the file into your post, or add the contents of the file directly to the post?" = "このファイルで行う操作:アップロードし、そのファイルへのリンクを投稿に追加するか、ファイルのコンテンツを直接投稿を追加しますか ?";
 
-/* This is a link that takes the user to the external Gravatar website */
-"What is Gravatar?" = "Gravatar とは";
-
 /* No comment provided by engineer. */
 "What is a block?" = "ブロックとは";
 
@@ -6201,38 +6159,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of Stats section that shows WordPress.com followers. */
 "WordPress" = "WordPress";
 
-/* Siri Suggestion to open App Settings */
-"WordPress App Settings" = "WordPress アプリ設定";
-
 /* Subject line for when sharing the app with others through mail or any other activity types that support contains a subject field. */
 "WordPress Apps - Apps for any screen" = "WordPress アプリ - さまざまな画面で利用できるアプリ";
 
 /* Settings for a Wordpress Blog */
 "WordPress Blog" = "WordPress ブログ";
 
-/* Siri Suggestion to open Support */
-"WordPress Help" = "WordPress ヘルプ";
-
 /* Accessibility label for selecting an image or video from the user's WordPress media library on formatting toolbar. */
 "WordPress Media Library" = "WordPress メディアライブラリ";
 
-/* Siri Suggestion to open Notification Settings */
-"WordPress Notification Settings" = "WordPress 通知設定";
-
-/* Siri Suggestion to open Notifications */
-"WordPress Notifications" = "WordPress 通知";
-
 /* Downloadable/Restorable items: WordPress Plugins */
 "WordPress Plugins" = "WordPress プラグイン";
-
-/* Siri Suggestion to open Me tab */
-"WordPress Profile" = "WordPress プロフィール";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Reader" = "WordPress Reader";
-
-/* Siri Suggestion to open My Sites */
-"WordPress Site Details" = "WordPress サイト詳細";
 
 /* Downloadable/Restorable items: WordPress Themes */
 "WordPress Themes" = "WordPress テーマ";
@@ -6442,9 +6379,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Displayed in the Notification Settings View */
 "Your Sites" = "自分のサイト";
 
-/* Text in the profile editing page. Let the user know that their profile is managed by Gravatar. */
-"Your WordPress.com profile is powered by Gravatar." = "WordPress.com のプロフィールでは Gravatar を活用できます。";
-
 /* Footer for AMP Traffic Site Setting, should match Calypso. */
 "Your WordPress.com site supports the use of Accelerated Mobile Pages, a Google-led initiative that dramatically speeds up loading times on mobile devices." = "ご利用の WordPress.com サイトでは Accelerated Mobile Pages の使用がサポートされています。これは、モバイル機器でのロード時間を劇的に短縮する Google の取り組みです。";
 
@@ -6498,9 +6432,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "サイトの証明書は保存されず、Jetpack インストールの目的のみに使用されます。";
-
-/* Prompt displayed as part of the stats Weekly Roundup push notification. */
-"Your weekly roundup is ready, tap here to see the details!" = "1週間のまとめを確認するには、こちらをタップしてください。";
 
 /* Describes the expected behavior when the user disables in-app notifications in Reader Comments. */
 "You’re following this conversation. You will receive an email and a notification whenever a new comment is made." = "この会話をフォロー中です。 新しいコメントが投稿されると、メールと通知が届きます。";
@@ -6722,8 +6653,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "現在のサイトの URL を見つけることができません";
 
-/* Error message shown when the site doesn't support Application Passwords feature */
-"applicationPasswordMigration.error.unsupported" = "このサイトはアプリケーションパスワードをサポートしていません。";
+/* Message shown when a WordPress.com site can't use Application Passwords */
+"applicationPasswordMigration.error.unsupported" = "WordPress.com サイトは WordPress.com アカウントで管理されているため、アプリケーションのパスワードは使用できません。";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "ユーザー「%@」でログインする必要があります";
@@ -6981,12 +6912,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Post Editor / Button in the 'More' menu */
 "classicEditor.moreMenu.saveDraft" = "下書きを保存";
 
-/* Button to add more screenshots */
-"com.jetpack.support.addMoreScreenshots" = "スクリーンショットをさらに追加";
-
-/* Button to add screenshots */
-"com.jetpack.support.addScreenshots" = "スクリーンショットを追加";
-
 /* Header for application logs section */
 "com.jetpack.support.applicationLogs" = "アプリケーションログ";
 
@@ -6995,12 +6920,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Navigation title for application logs screen */
 "com.jetpack.support.applicationLogsTitle" = "アプリケーションログ";
-
-/* Format string for attachment identifier */
-"com.jetpack.support.attachment" = "添付ファイル%@";
-
-/* Format string for attachment size limit. %1$@ is current size, %2$@ is maximum size */
-"com.jetpack.support.attachmentLimit" = "添付ファイルの上限: %1$@ \/ %2$@";
 
 /* Bot greeting message. %1$@ is the user's name */
 "com.jetpack.support.botGreeting" = "%1$@さん、こんにちは！";
@@ -7035,23 +6954,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when cache clearing is complete */
 "com.jetpack.support.complete" = "完了";
 
-/* Confirmation message when canceling a draft */
-"com.jetpack.support.confirmCancelMessage" = "このメッセージをキャンセルしてもよいですか ? 入力したデータはすべて失われます";
-
-/* Title for alert confirming cancellation */
-"com.jetpack.support.confirmCancellation" = "キャンセルを実行";
-
 /* Confirmation dialog title when deleting all logs */
 "com.jetpack.support.confirmDeleteAllLogs" = "すべてのログを削除してもよいですか ?";
-
-/* Section title for contact information */
-"com.jetpack.support.contactInformation" = "連絡先情報";
-
-/* Button to continue editing a message */
-"com.jetpack.support.continueWriting" = "執筆を続行";
-
-/* Message shown at end of closed support conversation */
-"com.jetpack.support.conversationEnded" = "以上で会話を終了します。 これ以上返信することはできません。";
 
 /* Navigation title for bot conversations list */
 "com.jetpack.support.conversations" = "会話";
@@ -7065,20 +6969,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Navigation title for diagnostics screen */
 "com.jetpack.support.diagnosticsTitle" = "診断";
 
-/* Button to discard changes in a draft message */
-"com.jetpack.support.discardChanges" = "変更を破棄";
-
-/* Notice explaining where support will send email responses */
-"com.jetpack.support.emailNotice" = "このアドレスにメールでお知らせします。";
-
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "ログの読み込みエラー";
-
-/* Error message when support conversations fail to load */
-"com.jetpack.support.errorLoadingSupportConversations" = "サポート会話の読み込みエラー";
-
-/* Title for error alerts */
-"com.jetpack.support.errorTitle" = "エラー";
 
 /* Option to export log as a file */
 "com.jetpack.support.exportAsFile" = "ファイルとしてエクスポート";
@@ -7098,20 +6990,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Link title to view extensive logs */
 "com.jetpack.support.extensiveLogs" = "詳細ログ";
 
-/* Button to dismiss alerts. */
-"com.jetpack.support.gotIt" = "OK";
-
-/* Text on the support form to refer to what area the user has problem with. */
-"com.jetpack.support.iNeedHelp" = "サポートが必要な領域";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "アプリケーションログを含める";
-
-/* Section title for issue details */
-"com.jetpack.support.issueDetails" = "問題の詳細";
-
-/* Format string for when conversation was last updated */
-"com.jetpack.support.lastUpdated" = "最終更新日時: %@";
 
 /* Progress message while loading conversation messages */
 "com.jetpack.support.loadingBotConversationMessages" = "メッセージを読み込んでいます";
@@ -7119,14 +6999,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading bot conversations */
 "com.jetpack.support.loadingBotConversations" = "ボットの会話を読み込んでいます";
 
-/* Progress text while loading support conversations */
-"com.jetpack.support.loadingConversations" = "会話を読み込んでいます";
-
 /* Progress message while loading disk usage information */
 "com.jetpack.support.loadingDiskUsage" = "ディスク使用量を読み込んでいます";
-
-/* Progress message while loading an image attachment */
-"com.jetpack.support.loadingImage" = "画像を読み込んでいます";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "最新のコンテンツを読み込んでいます";
@@ -7137,29 +7011,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Progress message while loading log files */
 "com.jetpack.support.loadingLogs" = "ログを読み込んでいます...";
 
-/* Progress text while loading conversation messages */
-"com.jetpack.support.loadingMessages" = "メッセージを読み込んでいます";
-
 /* Progress message while loading a video attachment */
 "com.jetpack.support.loadingVideo" = "動画を読み込んでいます";
 
 /* Section header for log files sorted by date */
 "com.jetpack.support.logFilesByDate" = "ログファイル (作成日順)";
 
-/* Text indicating which log files will be included in the support request */
-"com.jetpack.support.logFilesToUpload" = "次のログファイルがアップロードされます:";
-
 /* Footer text explaining log retention policy */
 "com.jetpack.support.logRetentionNotice" = "最大7日間分のログが保存されます。";
-
-/* Section header for message text input */
-"com.jetpack.support.message" = "メッセージ";
-
-/* Success message when reply is sent successfully */
-"com.jetpack.support.messageSent" = "メッセージを送信しました";
-
-/* Format string for number of messages in conversation */
-"com.jetpack.support.messagesCount" = "%d件のメッセージ";
 
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "ボットの新しいチャット";
@@ -7176,35 +7035,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "ログが見つかりません";
 
-/* Button to open a support ticket */
-"com.jetpack.support.openSupportTicket" = "サポートチケットを開く";
-
-/* Text indicating a field is optional */
-"com.jetpack.support.optional" = "(オプション)";
-
-/* Navigation title for replying to a support conversation */
-"com.jetpack.support.reply" = "返信";
-
 /* Description for saving log as a file */
 "com.jetpack.support.saveAsFile" = "ファイル形式で保存して共有または保存";
 
-/* Label for screenshots section */
-"com.jetpack.support.screenshots" = "スクリーンショット";
-
-/* Description for screenshots section */
-"com.jetpack.support.screenshotsDescription" = "スクリーンショットを添付すると、問題の把握と解決がスムーズになります。";
-
-/* Button to send a message or reply */
-"com.jetpack.support.send" = "送信";
-
 /* Description for sending logs to support */
 "com.jetpack.support.sendLogsToSupport" = "サポートチームにログを直接送信";
-
-/* Progress text while sending a message */
-"com.jetpack.support.sending" = "送信中";
-
-/* Progress message shown while sending a message */
-"com.jetpack.support.sendingMessage" = "メッセージを送信しています";
 
 /* Button to share content */
 "com.jetpack.support.share" = "共有";
@@ -7215,44 +7050,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Message shown when sharing log with support */
 "com.jetpack.support.sharingWithSupport" = "サポートと共有しています";
 
-/* Site Address title on the support form */
-"com.jetpack.support.siteAddress" = "サイトのアドレス";
-
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "上のボタンを使用して新しい会話を開始します";
 
-/* Subject title on the support form */
-"com.jetpack.support.subject" = "件名";
-
-/* Placeholder for subject field */
-"com.jetpack.support.subjectPlaceholder" = "問題の簡単な概要";
-
-/* Button title to submit a support request. */
-"com.jetpack.support.submitRequest" = "サポートリクエストを送信";
-
-/* Navigation title for the support conversations list */
-"com.jetpack.support.supportConversations" = "サポートの会話";
-
-/* Title for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSent" = "リクエストを送信しました。";
-
-/* Message for the alert after the support request is created. */
-"com.jetpack.support.supportRequestSentMessage" = "サポートリクエストは正常に送信されました。 できるだけ早くメールで返信いたします。";
-
 /* Progress message shown while bot is thinking */
 "com.jetpack.support.thinking" = "考えています...";
-
-/* Title of the view for contacting support. */
-"com.jetpack.support.title" = "サポートに連絡";
 
 /* Button to retry a failed operation */
 "com.jetpack.support.tryAgain" = "もう一度試す";
 
 /* Error title when log deletion fails */
 "com.jetpack.support.unableToDeleteLogs" = "ログを削除できません";
-
-/* Error message when conversation cannot be displayed */
-"com.jetpack.support.unableToDisplayConversation" = "会話を表示できません";
 
 /* Error title when video cannot be loaded or played */
 "com.jetpack.support.unableToDisplayVideo" = "動画を表示できません";
@@ -7266,11 +7074,167 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "メッセージを読み込めません";
 
-/* Error title when message sending fails */
-"com.jetpack.support.unableToSendMessage" = "メッセージを送信できません";
+/* Button to add more information to a support conversation that is waiting for a Happiness Engineer. */
+"com.jetpack.support.unified.addMoreInfo" = "情報をさらに追加";
 
-/* Button to view an attachment */
-"com.jetpack.support.view" = "表示";
+/* Shown while an attachment of a support message is loading. */
+"com.jetpack.support.unified.conversation.attachment.loading" = "添付ファイルを読み込み中…";
+
+/* How closely a page matches the AI Assistant's answer. %1$d is a percentage, like 87. */
+"com.jetpack.support.unified.conversation.attachment.matchScore" = "%1$d%% 一致";
+
+/* Accessibility label of a page the AI Assistant used for its answer. %1$@ is the page title. */
+"com.jetpack.support.unified.conversation.attachment.openLink" = "リンクを開く: %1$@";
+
+/* Introduces the pages the AI Assistant used to answer, listed under its answer. */
+"com.jetpack.support.unified.conversation.attachment.related" = "関連:";
+
+/* Shown at the end of a support conversation that can't accept replies. */
+"com.jetpack.support.unified.conversation.closed" = "この会話は終了しています。 今後は返信できません。";
+
+/* Time a support conversation was last updated. %1$@ is a time, like '2 days ago'. */
+"com.jetpack.support.unified.conversation.lastUpdated" = "最終更新: %1$@";
+
+/* Shown while a support conversation is loading. */
+"com.jetpack.support.unified.conversation.loading" = "会話を読み込み中…";
+
+/* Placeholder of the field used to write a message to the AI Assistant. */
+"com.jetpack.support.unified.conversation.messagePlaceholder" = "メッセージを入力…";
+
+/* Button that sends the message written for the AI Assistant. */
+"com.jetpack.support.unified.conversation.send" = "送信";
+
+/* Shown in a conversation where the AI Assistant handed the question to the support team. */
+"com.jetpack.support.unified.conversation.transferred" = "人間のサポートに移管されました";
+
+/* Announced while waiting for the AI Assistant to answer. */
+"com.jetpack.support.unified.conversation.typing" = "AI アシスタントが入力しています";
+
+/* Message shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.message" = "サポートチームとの会話を開始して、質問に対するサポートを受けます。";
+
+/* Title shown when the user has no support conversations. */
+"com.jetpack.support.unified.conversations.empty.title" = "まだ会話がありません";
+
+/* Shown while the user's support conversations are loading. */
+"com.jetpack.support.unified.conversations.loading" = "会話を読み込み中…";
+
+/* Title of the screen listing the user's support conversations. */
+"com.jetpack.support.unified.conversations.title" = "ヘルプ";
+
+/* Message shown when a support request fails. */
+"com.jetpack.support.unified.error.message" = "エラーが発生しました。 しばらくしてからもう一度お試しください。";
+
+/* Title shown when support conversations can't be loaded. */
+"com.jetpack.support.unified.error.title" = "エラーが発生しました";
+
+/* Time of a support conversation or message that was updated less than a minute ago. */
+"com.jetpack.support.unified.justNow" = "たった今";
+
+/* Shown when a support reply can't be sent because its logs couldn't be uploaded. */
+"com.jetpack.support.unified.logs.unavailable" = "アプリケーションログは現在利用できません。";
+
+/* Button that starts a new support conversation with the AI Assistant. */
+"com.jetpack.support.unified.newConversation" = "新しい会話";
+
+/* Shown when support conversations can't be loaded because the user isn't logged in to WordPress.com. */
+"com.jetpack.support.unified.notLoggedIn.message" = "WordPress.com にログインして、サポートチームのサポートを受けてください。";
+
+/* Message shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.message" = "インターネット接続を確認して、もう一度お試しください。";
+
+/* Title shown when support conversations can't be loaded because the device is offline. */
+"com.jetpack.support.unified.offline.title" = "利用可能なネットワークがありません";
+
+/* Button to reply to a support conversation when a Happiness Engineer is waiting for the user's answer. */
+"com.jetpack.support.unified.reply" = "返信";
+
+/* Title of the part of the reply form where files are attached. */
+"com.jetpack.support.unified.reply.attachments" = "添付ファイル";
+
+/* Explains what to attach to a reply to the support team. */
+"com.jetpack.support.unified.reply.attachments.anyTypeDescription" = "問題を示すスクリーンショット、動画、ドキュメントを追加します。";
+
+/* Title of the message shown when a picked file can't be attached to a reply. */
+"com.jetpack.support.unified.reply.attachments.failed" = "ファイルを添付できません";
+
+/* Option that attaches documents and other files to a reply by browsing the device. */
+"com.jetpack.support.unified.reply.attachments.fromFiles" = "ファイルを参照";
+
+/* Option that attaches photos and videos from the photo library to a reply. */
+"com.jetpack.support.unified.reply.attachments.fromPhotoLibrary" = "フォトライブラリ";
+
+/* Says how many attachments fit in a reply. %1$d is how many are sent, %2$d how many were picked. */
+"com.jetpack.support.unified.reply.attachments.partial" = "最大サイズに達しました。 %1$d\/%2$d件のファイルのみが送信されます";
+
+/* Button that takes a file off a reply. %1$@ is the file name. */
+"com.jetpack.support.unified.reply.attachments.remove" = "%1$@ を削除";
+
+/* Shown when the only file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.one" = "このファイルは大きすぎて送信できません。";
+
+/* Shown when every file picked for a reply is over the upload limit on its own. */
+"com.jetpack.support.unified.reply.attachments.tooLarge.other" = "これらのファイルは大きすぎて送信できません。";
+
+/* Button that closes the form used to reply to the support team. */
+"com.jetpack.support.unified.reply.cancel" = "キャンセル";
+
+/* Button that goes back to the reply form instead of throwing away an unsent reply. */
+"com.jetpack.support.unified.reply.discard.cancel" = "記入を続ける";
+
+/* Button that throws away an unsent reply to the support team. */
+"com.jetpack.support.unified.reply.discard.confirm" = "破棄";
+
+/* Explains what is lost by closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.message" = "メッセージと添付ファイルは失われます。";
+
+/* Title of the confirmation shown when closing the reply form with an unsent reply. */
+"com.jetpack.support.unified.reply.discard.title" = "この返信を破棄しますか ?";
+
+/* Title of the message shown when a reply to the support team couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.title" = "返信が送信されませんでした";
+
+/* Button that opens the reply form again after a reply couldn't be sent. */
+"com.jetpack.support.unified.reply.failed.tryAgain" = "もう一度試す";
+
+/* Title of the field where the user writes a reply to the support team. */
+"com.jetpack.support.unified.reply.message" = "メッセージ";
+
+/* Button that dismisses a message about a reply that couldn't be sent. */
+"com.jetpack.support.unified.reply.ok" = "OK";
+
+/* Marks a part of the reply form the user doesn't have to fill in. */
+"com.jetpack.support.unified.reply.optional" = "オプション";
+
+/* Button that sends the reply written for the support team. */
+"com.jetpack.support.unified.reply.send" = "送信";
+
+/* Shown on the reply button while the reply is being sent to the support team. */
+"com.jetpack.support.unified.reply.sending" = "送信中…";
+
+/* Shown after a reply to the support team has been sent. */
+"com.jetpack.support.unified.reply.sent" = "返信を送信しました。 メールをチェックして最新情報を確認してください。";
+
+/* Button that starts the user's first support conversation. */
+"com.jetpack.support.unified.startConversation" = "会話を始める";
+
+/* Badge on a support conversation that is handled by the AI Assistant. */
+"com.jetpack.support.unified.status.aiAssistant" = "AI アシスタント";
+
+/* Badge on a support conversation that is closed and can no longer be replied to. */
+"com.jetpack.support.unified.status.closed" = "終了";
+
+/* Badge on a support conversation that a Happiness Engineer is handling. */
+"com.jetpack.support.unified.status.ongoing" = "進行中";
+
+/* Badge on a support conversation that has been solved. */
+"com.jetpack.support.unified.status.solved" = "解決済み";
+
+/* Badge on a support conversation whose status is not recognized. */
+"com.jetpack.support.unified.status.unknown" = "不明";
+
+/* Button to try loading the support conversations again. */
+"com.jetpack.support.unified.tryAgain" = "もう一度試す";
 
 /* Progress message shown during cache clearing operation */
 "com.jetpack.support.working" = "処理しています";
@@ -7293,6 +7257,48 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "%1$@ への返信";
 
+/* VoiceOver announcement made when a reply starts sending */
+"commentComposer.accessibility.sending" = "返信を送信中";
+
+/* Button label to cancel composing or editing a comment */
+"commentComposer.action.cancel" = "キャンセル";
+
+/* Button label to delete a saved draft */
+"commentComposer.action.deleteDraft" = "下書きを削除";
+
+/* Button label to continue editing instead of discarding changes */
+"commentComposer.action.keepEditing" = "編集を続行";
+
+/* Button label to save the current text as a draft */
+"commentComposer.action.saveDraft" = "下書きを保存";
+
+/* Button label to send a new reply */
+"commentComposer.action.send" = "送信";
+
+/* Note explaining that sending a reply will also approve the pending comment */
+"commentComposer.approveNote" = "送信すると、このコメントも承認されます。";
+
+/* Error message shown when comments are disabled for the post */
+"commentComposer.error.closed" = "この投稿へのコメントは終了しました。";
+
+/* Error message shown when sending a reply fails */
+"commentComposer.error.replyFailed" = "返信を送信できませんでした。";
+
+/* Notice shown when attempting to post a reply that was already submitted */
+"commentComposer.notice.replyAlreadyPosted" = "この返信はすでに投稿されています。";
+
+/* Notice shown when a reply is submitted and awaiting moderation */
+"commentComposer.notice.replyPending" = "返信を承認のために送信しました。";
+
+/* Notice shown after a reply is successfully sent */
+"commentComposer.notice.replySent" = "返信を送信しました。";
+
+/* Placeholder text in the composer text input field */
+"commentComposer.placeholder" = "返信を残す…";
+
+/* Title of the compose screen for replying to a comment */
+"commentComposer.title.reply" = "返信";
+
 /* Button in an alert confirming discaring a new draft */
 "commentCreate.closeConfirmationAlert.deleteDraft" = "下書きを削除";
 
@@ -7301,6 +7307,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Button in an alert confirming saving a new draft */
 "commentCreate.closeConfirmationAlert.saveDraft" = "下書きを保存";
+
+/* Toast title shown after successfully submitting a comment */
+"commentCreate.commentHeldForModeration" = "コメントはレビュー待ちです";
 
 /* Error title */
 "commentCreate.failedToSentComment" = "コメントを送信できませんでした";
@@ -7319,6 +7328,81 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation bar button title */
 "commentCreate.send" = "送信";
+
+/* Moderation toolbar button that approves a pending comment */
+"commentDetail.action.approve" = "承認";
+
+/* Moderation toolbar button that permanently deletes a comment */
+"commentDetail.action.deletePermanently" = "完全に削除";
+
+/* Accessibility label for the overflow menu button on the comment detail screen */
+"commentDetail.action.moreActions" = "詳細";
+
+/* Moderation menu item that returns an approved comment to the pending state */
+"commentDetail.action.moveToPending" = "保留中に移動";
+
+/* Button label to reply to a comment on the detail screen */
+"commentDetail.action.reply" = "返信";
+
+/* Moderation toolbar button that restores a comment from spam or trash */
+"commentDetail.action.restore" = "復元";
+
+/* Moderation toolbar button that marks a comment as spam */
+"commentDetail.action.spam" = "スパム";
+
+/* Moderation toolbar button that moves a comment to the trash */
+"commentDetail.action.trash" = "ゴミ箱";
+
+/* Confirmation message shown before permanently deleting a comment */
+"commentDetail.confirm.deleteMessage" = "この操作は元に戻すことができません。";
+
+/* Confirmation title shown before permanently deleting a comment */
+"commentDetail.confirm.deleteTitle" = "このコメントを完全に削除しますか ?";
+
+/* Confirmation button that trashes a comment */
+"commentDetail.confirm.trashButton" = "ゴミ箱に移動";
+
+/* Confirmation title shown before trashing a comment whose reply count is unknown */
+"commentDetail.confirm.trashGeneric" = "このコメントをゴミ箱に移動しますか ?";
+
+/* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
+"commentDetail.confirm.trashHasReplies" = "このコメントには返信があります。 ゴミ箱に移動しますか ?";
+
+/* Error state title when the comment detail fails to load */
+"commentDetail.error.title" = "このコメントを読み込めませんでした";
+
+/* Secondary line under the comment author. %@ is the post title the comment was left on. */
+"commentDetail.header.onPost" = "%@";
+
+/* Label for the full comment date row in the author info sheet */
+"commentDetail.info.date" = "日付";
+
+/* Label for the author email row in the author info sheet */
+"commentDetail.info.email" = "メールアドレス";
+
+/* Label for the author IP address row in the author info sheet */
+"commentDetail.info.ipAddress" = "IP アドレス";
+
+/* Label for the author website row in the author info sheet */
+"commentDetail.info.website" = "サイト";
+
+/* Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry */
+"commentDetail.moderation.failed" = "その操作を完了できませんでした。 もう一度お試しください。";
+
+/* Prefix of the parent-comment strip. %@ is the parent comment's author name. */
+"commentDetail.parent.inReplyTo" = "%@への返信";
+
+/* Status label on the comment detail screen for an approved comment */
+"commentDetail.status.approved" = "承認済み";
+
+/* Status label for a comment awaiting moderation, on the comment detail screen and in the list */
+"commentDetail.status.pending" = "保留中";
+
+/* Status label on the comment detail screen for a comment marked as spam */
+"commentDetail.status.spam" = "スパム";
+
+/* Status label on the comment detail screen for a trashed comment */
+"commentDetail.status.trash" = "ゴミ箱に移動済み";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "変更を破棄";
@@ -7343,6 +7427,51 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the error notice shown when unapproving a comment fails. */
 "comments.unapprove.error.title" = "コメント承認解除エラー";
+
+/* Empty state message on the All tab */
+"commentsList.empty.all" = "コメントはまだありません";
+
+/* Empty state message on the Approved tab */
+"commentsList.empty.approved" = "承認済みのコメントはありません";
+
+/* Empty state message on the Pending tab */
+"commentsList.empty.pending" = "保留中のコメントはありません";
+
+/* Empty state message on the Spam tab */
+"commentsList.empty.spam" = "スパムコメントはありません";
+
+/* Empty state message on the Trash tab */
+"commentsList.empty.trash" = "ゴミ箱内にコメントはありません";
+
+/* Button label to retry loading comments after an error */
+"commentsList.error.retry" = "もう一度試す";
+
+/* Error state title when the comments list fails to load */
+"commentsList.error.title" = "コメントを読み込めませんでした";
+
+/* Author name shown when a comment has no author name */
+"commentsList.row.anonymousAuthor" = "匿名";
+
+/* Comment row headline. %1$@ is the comment author, %2$@ is the post title. */
+"commentsList.row.authorOnPost" = "%1$@ (%2$@)";
+
+/* Title for the comments list screen */
+"commentsList.screen.title" = "コメント";
+
+/* Tab title showing pending and approved comments */
+"commentsList.tab.all" = "すべて";
+
+/* Tab title showing approved comments */
+"commentsList.tab.approved" = "承認済み";
+
+/* Tab title showing comments awaiting moderation */
+"commentsList.tab.pending" = "保留中";
+
+/* Tab title showing comments marked as spam */
+"commentsList.tab.spam" = "スパム";
+
+/* Tab title showing trashed comments */
+"commentsList.tab.trash" = "ゴミ箱";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "アプリに格納されているユーザー名またはパスワードが古い可能性があります。 設定にパスワードを再度入力して、もう一度お試しください。";
@@ -7455,6 +7584,9 @@ Example: Reply to Pamela Nguyen */
 /* Badge shown in the post list for sticky posts */
 "customPostList.badge.sticky" = "先頭固定表示";
 
+/* Badge shown in the post list for a post that has been moved to the trash */
+"customPostList.badge.trashed" = "ゴミ箱に移動済み";
+
 /* Message for the confirmation alert when permanently deleting a post */
 "customPostList.deleteConfirmation.message" = "この操作を取り消すことはできません。";
 
@@ -7508,18 +7640,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Badge label indicating that custom post type support is a beta feature. Displayed next to the navigation title. */
 "customPostType.navigation.betaBadge" = "ベータ";
-
-/* Empty state message when there are no custom post types to display */
-"customPostTypes.emptyState.message" = "カスタム投稿タイプなし";
-
-/* Accessibility label for the button to pin a custom post type */
-"customPostTypes.pin.accessibilityLabel" = "固定";
-
-/* Title for the Custom Post Types screen */
-"customPostTypes.title" = "詳細";
-
-/* Accessibility label for the button to unpin a custom post type */
-"customPostTypes.unpin.accessibilityLabel" = "固定を解除";
 
 /* Customize Insights description */
 "customizeInsightsCell.content" = "カスタマイズされたダッシュボードを作成して、表示するレポートを選択します。 最も重視するデータに集中できます。";
@@ -7668,6 +7788,9 @@ Example: Reply to Pamela Nguyen */
 /* Hint for the reader CSS URL field */
 "debugMenu.readerHit" = "Reader に読み込まれるカスタム CSS URL をここに追加します。 Calypso をローカル環境で実行している場合、次のようになります: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
+/* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
+"debugMenu.readerInterestsPromptReset" = "読者の興味のプロンプトのリセット";
+
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "現在の値";
 
@@ -7687,6 +7810,9 @@ Example: Reply to Pamela Nguyen */
    Remote Config debug menu title */
 "debugMenu.remoteConfig.title" = "リモート設定";
 
+/* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
+"debugMenu.resetReaderInterestsPrompt" = "読者の興味のプロンプトをリセット";
+
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "データをリセット";
 
@@ -7700,10 +7826,16 @@ Example: Reply to Pamela Nguyen */
 "debugMenu.section.settings" = "設定";
 
 /* Debug Menu section title */
+"debugMenu.section.tipKit" = "チップキット";
+
+/* Debug Menu section title */
 "debugMenu.section.webView" = "ウェブビュー";
 
 /* Debug Menu action for TipKit */
 "debugMenu.showAllTips" = "すべてのヒントを表示";
+
+/* Debug menu action that presents the Reader select interests screen */
+"debugMenu.showReaderInterests" = "読者の興味の画面を表示";
 
 /* Title for debug menu screen */
 "debugMenu.title" = "開発者";
@@ -7737,6 +7869,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Domain management buy domain card title */
 "domain.management.buy.card.title" = "ドメインだけを購入";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expired Jan 1, 2023'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiredDate.label" = "%1$@に期限が切れました";
+
+/* The expiry line of the domain card in All Domains screen, e.g. 'Expires on Oct 17, 2027'. %1$@ is the formatted expiry date. */
+"domain.management.card.expiresOn.label" = "%1$@に期限切れ";
 
 /* Label indicating that a domain name registration has no expiry date. */
 "domain.management.card.neverExpires.label" = "期限なし";
@@ -7894,26 +8032,17 @@ Example: Reply to Pamela Nguyen */
 /* Text shown while the editor is loading */
 "editor.loading.title" = "エディターの読み込み中";
 
-/* Button title to dismiss the Lockdown Mode warning */
-"editor.lockdownMode.dismiss" = "閉じる";
-
-/* Instructions for excluding the app from Lockdown Mode */
-"editor.lockdownMode.excludeHint" = "「設定」でこのアプリを「ロックダウンモード」から除外し、エディターを再度開くと、すべての機能を復元できます。";
-
-/* Button title to learn more about Lockdown Mode */
-"editor.lockdownMode.learnMore" = "さらに詳しく";
-
-/* Title shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.title" = "ロックダウンモードを検出しました";
-
-/* Warning shown when Lockdown Mode may affect the editor */
-"editor.lockdownMode.warning" = "ロックダウンモードが有効になっています。 エディターが正しく動作しない可能性があります。";
-
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "メディアの挿入に失敗しました";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "すべて";
+
+/* Plural label displaying the number of patterns in a category. %1$d is a placeholder for the number of patterns. */
+"editor.patterns.count.plural" = "%1$d個のパターン";
+
+/* Singular label displaying the number of patterns in a category */
+"editor.patterns.count.singular" = "1個のパターン";
 
 /* Context menu action to insert a pattern */
 "editor.patterns.insertPattern" = "パターンを挿入";
@@ -8224,23 +8353,8 @@ Example: Reply to Pamela Nguyen */
 /* This text is used when the user is configuring the iOS widget to suggest them to select the site to configure the widget for */
 "ios-widget.gpCwrM" = "サイトを選択";
 
-/* Title of a badge indicating when a feature in plural form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Notifications are moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.plural" = "%1$@が%2$@で移動します";
-
-/* Title of a badge indicating when a feature in singular form will be removed. First argument is the feature name. Second argument is the number of days/weeks it will be removed in. Ex: Reader is moving in 2 weeks */
-"jetpack.branding.badge_banner.moving_in.singular" = "%1$@が%2$@で移動します";
-
-/* Title of a badge indicating that a feature in plural form will be removed soon. First argument is the feature name. Ex: Notifications are moving soon */
-"jetpack.branding.badge_banner.moving_soon.plural" = "%@がまもなく移動します";
-
-/* Title of a badge indicating that a feature in singular form will be removed soon. First argument is the feature name. Ex: Reader is moving soon */
-"jetpack.branding.badge_banner.moving_soon.singular" = "%@がまもなく移動します";
-
 /* Title of the Jetpack powered badge. */
 "jetpack.branding.badge_banner.title" = "Jetpack 提供";
-
-/* Title of the Jetpack powered badge. */
-"jetpack.branding.badge_banner.title.phase2" = "Jetpack アプリを入手";
 
 /* Button title of the Jetpack powered overlay. */
 "jetpack.branding.overlay.button.title" = "新しい Jetpack アプリを試す";
@@ -8288,64 +8402,13 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.step.user.title" = "WordPress.com アカウントに連携";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.early.switch.title" = "新しい Jetpack アプリに切り替える";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.late.switch.title" = "Jetpack アプリに切り替える";
 
 /* Title of a button that displays a blog post in a web view. */
 "jetpack.fullscreen.overlay.learnMore" = "詳細は jetpack.com をご覧ください";
 
-/* Description of the Notifications feature. */
-"jetpack.fullscreen.overlay.newUsers.notifications.subtitle" = "新しいコメントや「いいね」、表示数などの通知を受信できます。";
-
-/* Description of the Reader feature. */
-"jetpack.fullscreen.overlay.newUsers.reader.subtitle" = "お気に入りのサイトやコミュニティを見つけてフォローし、コンテンツを共有できます。";
-
-/* Description of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.subtitle" = "便利な統計概要と包括的な統計情報で、トラフィックの成長を確認できます。";
-
-/* Name of the Statistics feature. */
-"jetpack.fullscreen.overlay.newUsers.stats.title" = "統計情報と統計概要";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.subtitle" = "Jetpack を使用すれば、WordPress でさらなる機能を利用できます。 切り替えは無料で、数分で終わります。";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.newUsers.title" = "Jetpack で WordPress をレベルアップ";
-
 /* Title of a button that dismisses an overlay and displays the Notifications screen. */
 "jetpack.fullscreen.overlay.notifications.continue.title" = "通知に進む";
-
-/* Title of a button that dismisses an overlay that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.general.continue.title" = "後で実行する";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.subtitle" = "統計、Reader、通知などの Jetpack 機能は、WordPress アプリから削除されました。";
-
-/* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseFour.title" = "Jetpack 機能が移動しました。";
-
-/* Subtitle of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.subtitle" = "お使いの端末でリアルタイムの通知を引き続き受信するには、Jetpack アプリに移行してください。";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.notifications.title" = "Jetpack アプリで通知を受け取る";
-
-/* Subtitle of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.subtitle" = "Jetpack アプリに切り替えると、Reader を使用してお気に入りのサイトや投稿をすべて検索、フォロー、「いいね」できます。";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.reader.title" = "Jetpack アプリで任意のサイトを購読";
-
-/* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.siteCreation.subtitle" = "Jetpack は統計、通知などの機能を提供し、理想の WordPress サイトの構築と成長をサポートします。";
-
-/* Subtitle of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.subtitle" = "Jetpack アプリに切り替えて、統計と統計概要を使用してサイトのトラフィックの増加を確認してください。";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseOne.stats.title" = "新しい Jetpack アプリを使用して統計を入手する";
 
 /* A footnote in a screen displayed when the user accesses a Jetpack powered feature from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.footnote" = "切り替えは無料で、数分で終わります。";
@@ -8353,26 +8416,8 @@ Example: Reply to Pamela Nguyen */
 /* Title of a button that dismisses an overlay that showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseThree.general.continue.title" = "Jetpack なしで連携";
 
-/* Title of a screen that showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseThree.general.title" = "Jetpack 機能はまもなく移動します。";
-
 /* Subtitle of a screen displayed when the user trys creating a new site from the WordPress app. The screen showcases the Jetpack app. */
 "jetpack.fullscreen.overlay.phaseTwo.siteCreation.subtitle" = "Jetpack は統計、通知などの機能を提供し、理想の WordPress サイトの構築と成長をサポートします。\n\nWordPress アプリは現在、新しいサイトの作成をサポートしていません。";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.fallbackSubtitle" = "統計、Reader、通知などの Jetpack 機能は、まもなく WordPress アプリから削除されます。";
-
-/* Title of a screen displayed when the user accesses the Notifications screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.notifications.title" = "通知は Jetpack アプリに移動しています";
-
-/* Title of a screen displayed when the user accesses the Reader screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.reader.title" = "Reader は Jetpack アプリに移動しています";
-
-/* Title of a screen displayed when the user accesses the Stats screen from the WordPress app. The screen showcases the Jetpack app. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.stats.title" = "統計は Jetpack アプリに移動しています";
-
-/* Subtitle of a screen displayed when the user accesses a Jetpack-powered feature from the WordPress app. The '%@' characters are a placeholder for the date the features will be removed. */
-"jetpack.fullscreen.overlay.phaseTwoAndThree.subtitle" = "統計、Reader、通知などの Jetpack 機能は、%@に WordPress アプリから削除されます。";
 
 /* Title of a button that dismisses an overlay and displays the Reader screen. */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Reader に進む";
@@ -8382,9 +8427,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "ご利用のサイトには Jetpack プラグインが設定されています";
-
-/* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
-"jetpack.fullscreen.overlay.siteCreation.continue.title" = "Jetpack なしで続行";
 
 /* Title of a button that navigates the user to the Jetpack app if installed, or to the app store. */
 "jetpack.fullscreen.overlay.siteCreation.switch.title" = "新しい Jetpack アプリを試す";
@@ -8416,9 +8458,6 @@ Example: Reply to Pamela Nguyen */
 /* Message asking the user if they want to set up Jetpack from stats by connecting their user account */
 "jetpack.install.connectUser.stats.description" = "サイトで統計情報を使用するには、Jetpack プラグインをユーザーアカウントに連携する必要があります。";
 
-/* Description inside a menu card communicating that features are moving to the Jetpack app. */
-"jetpack.menuCard.description" = "統計、Reader、通知などの機能は、まもなく Jetpack モバイルアプリに移動します。";
-
 /* Menu item title to hide the card. */
 "jetpack.menuCard.hide" = "非表示";
 
@@ -8427,9 +8466,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Description inside a menu card prompting users to switch to the Jetpack app. */
 "jetpack.menuCard.newUsers.title" = "サイトの可能性を十分に引き出すことができます。 Jetpack で統計、Reader、通知などを利用できます。";
-
-/* Title of a button prompting users to switch to the Jetpack app. */
-"jetpack.menuCard.phaseFour.title" = "Jetpack に切り替える";
 
 /* Menu item title to hide the card for now and show it later. */
 "jetpack.menuCard.remindLater" = "後で再通知";
@@ -8548,6 +8584,9 @@ Example: Reply to Pamela Nguyen */
 /* Section header on the connection detail screen. */
 "jetpackSocial.connectionDetail.settingsHeader" = "設定";
 
+/* Dismiss button in the social connection update failure alert. */
+"jetpackSocial.connectionDetail.updateFailedDismiss" = "OK";
+
 /* Title of the alert shown when updating a social connection setting fails. */
 "jetpackSocial.connectionDetail.updateFailedTitle" = "連携を更新できませんでした";
 
@@ -8598,6 +8637,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Confirmation alert title. %1$@ is the connected account's display name. */
 "jetpackSocial.manageConnections.deleteConfirmTitle" = "%1$@ の連携を解除してもよいですか ?";
+
+/* Dismiss button in the disconnect failure alert. */
+"jetpackSocial.manageConnections.deleteFailedDismiss" = "OK";
 
 /* Title of the alert shown when disconnecting a social connection fails. */
 "jetpackSocial.manageConnections.deleteFailedTitle" = "連携を解除できません";
@@ -8701,9 +8743,6 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for previous period navigation button */
 "jetpackStats.accessibility.previousPeriod" = "前の期間";
 
-/* Accessibility label for realtime visitor count */
-"jetpackStats.accessibility.realtimeVisitorCount" = "現在のオンライン訪問者数";
-
 /* Accessibility hint for retry action */
 "jetpackStats.accessibility.retryLoadingStats" = "ダブルタップして統計情報の読み込みを再試行します";
 
@@ -8730,12 +8769,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Accessibility hint for items that can show more details */
 "jetpackStats.accessibility.viewMoreDetails" = "ダブルタップして詳細を表示します";
-
-/* Singular visitor count. %1$d is the number. */
-"jetpackStats.accessibility.visitorNow" = "現在%1$d人の訪問者がオンライン";
-
-/* Plural visitors count. %1$d is the number. */
-"jetpackStats.accessibility.visitorsNow" = "現在%1$d人の訪問者がオンライン";
 
 /* Chart option description */
 "jetpackStats.addChart.chartDescription" = "トレンドの推移を可視化";
@@ -8894,6 +8927,18 @@ Example: Reply to Pamela Nguyen */
 /* Shown when current period data might be incomplete */
 "jetpackStats.chart.incompleteData" = "不完全なデータが表示される可能性があります";
 
+/* Accessibility label for a chart legend item. %1$@ is the period type and %2$@ is the date range. */
+"jetpackStats.chart.legend.accessibilityLabel" = "%1$@: %2$@";
+
+/* Chart legend label for a comparison period. %1$@ is the comparison type and %2$@ is its date range. */
+"jetpackStats.chart.legend.comparisonLabel" = "%1$@ · %2$@";
+
+/* Accessibility label for the comparison chart period */
+"jetpackStats.chart.legend.comparisonPeriod" = "比較期間";
+
+/* Accessibility label for the selected chart period */
+"jetpackStats.chart.legend.selectedPeriod" = "選択した期間";
+
 /* Line chart type */
 "jetpackStats.chart.lineChart" = "折れ線";
 
@@ -9008,6 +9053,9 @@ Example: Reply to Pamela Nguyen */
 /* Menu item for custom date range picker */
 "jetpackStats.datePicker.customRangeMenu" = "カスタム範囲...";
 
+/* From date label */
+"jetpackStats.datePicker.from" = "開始日";
+
 /* Compare with same period last year option */
 "jetpackStats.datePicker.lastYear" = "去年";
 
@@ -9029,6 +9077,9 @@ Example: Reply to Pamela Nguyen */
 /* Explanation of how stats are reported in site time zone */
 "jetpackStats.datePicker.siteTimeZoneDescription" = "統計はサイトのタイムゾーンで報告および表示されます。 訪問者が自身のタイムゾーンで火曜日にサイトを訪れても、サイトのタイムゾーンでは月曜日であれば、その訪問は月曜日として記録されます。";
 
+/* To date label */
+"jetpackStats.datePicker.to" = "終了日";
+
 /* Message explaining how to use the date range control */
 "jetpackStats.dateRangeTip.message" = "最近の日、週、月、年を表示するか、カスタムの日付範囲を選択します。";
 
@@ -9040,6 +9091,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Device breakdown by platform/OS */
 "jetpackStats.deviceBreakdowns.operatingSystem" = "オペレーティングシステム";
+
+/* Device breakdown by screen size */
+"jetpackStats.deviceBreakdowns.screensize" = "画面サイズ";
 
 /* Section title for the list of child links */
 "jetpackStats.externalLinkDetails.childLinks" = "サブリンク";
@@ -9113,6 +9167,9 @@ Example: Reply to Pamela Nguyen */
 /* Must be short! Label for email open rate metric */
 "jetpackStats.postDetails.openRate" = "開封率";
 
+/* Shows when the post was published. %1$@ is the formatted date. */
+"jetpackStats.postDetails.published" = "%1$@に公開済み";
+
 /* Title for recent weeks activity heatmap */
 "jetpackStats.postDetails.recentWeeks" = "最近の週";
 
@@ -9151,6 +9208,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when marking a referrer as spam fails */
 "jetpackStats.referrerDetails.markAsSpamError" = "スパムとしてマークできませんでした";
+
+/* Explanation shown below the button to mark a referrer as spam */
+"jetpackStats.referrerDetails.markAsSpamExplanation" = "このリファラーをスパムとしてマークすると、リファラーの統計から削除できます。 他の統計には影響しません。";
 
 /* Label shown when a referrer is already marked as spam */
 "jetpackStats.referrerDetails.markedAsSpam" = "スパムとしてマーク";
@@ -9215,17 +9275,11 @@ Example: Reply to Pamela Nguyen */
 /* Site visitors metric */
 "jetpackStats.siteMetrics.visitors" = "訪問者";
 
-/* Current active visitors metric */
-"jetpackStats.siteMetrics.visitorsNow" = "現在の訪問者";
-
 /* Ads tab */
 "jetpackStats.tabs.ads" = "広告";
 
 /* Insights tab */
 "jetpackStats.tabs.insights" = "統計概要";
-
-/* Realtime tab */
-"jetpackStats.tabs.realtime" = "リアルタイム";
 
 /* Subscribers tab */
 "jetpackStats.tabs.subscribers" = "購読者";
@@ -9338,9 +9392,6 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "このサイトが使用している個々の Jetpack プラグインは、まだアプリのすべての機能をサポートしていません。 完全な Jetpack プラグインをインストールしてください。";
 
-/* Later today */
-"later today" = "今日あとで";
-
 /* Displayed in the confirmation alert when marking like notifications as read. */
 "like" = "いいね";
 
@@ -9383,6 +9434,9 @@ Example: Reply to Pamela Nguyen */
 /* Message for email verification card */
 "me.verifyEmail.message.noEmail" = "メールアドレスを確認してアカウントの安全を確保し、より多くの機能を利用します。\n受信箱で確認メールが届いていることを確認するか、「%@」をクリックして新しいメールを受信します。";
 
+/* Message for email verification card with email address */
+"me.verifyEmail.message.withEmail" = "メールアドレスを確認してアカウントの安全を確保し、より多くの機能を利用します。\n%1$@ の受信箱で確認メールが届いていることを確認するか、「%2$@」をクリックして新しいメールを受信します。";
+
 /* Title for email verification card */
 "me.verifyEmail.title" = "メールアドレスを確認";
 
@@ -9391,6 +9445,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of error prompt shown when a sync fails. */
 "media.syncFailed" = "メディアを同期できません";
+
+/* Error shown when a selected photo or video can't be loaded from the device for upload. */
+"mediaExporter.error.cannotLoadItem" = "この項目をメディアライブラリに追加できませんでした。 インポートするには大きすぎる可能性があります。 もう一度試すか、メディアのサイズを変更してください。";
+
+/* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
+"mediaExporter.error.lockdownMode" = "ロックダウンモードがオンの間は、この項目をメディアライブラリに追加できません。";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unknown" = "項目をメディアライブラリに追加できませんでした。";
@@ -9638,8 +9698,11 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when a picked file no longer exists on disk. */
 "mediaLibrary.upload.error.fileNotFound" = "選択したファイルが見つかりませんでした。";
 
-/* Error shown when HEIC-to-JPEG conversion fails before upload. */
-"mediaLibrary.upload.error.heicConversion" = "写真をアップロード用に変換できませんでした。";
+/* Error shown when picked or downloaded bytes do not decode as an image. */
+"mediaLibrary.upload.error.invalidImage" = "選択したファイルは有効な画像ではありません。";
+
+/* Error shown when stripping GPS/location metadata from an image fails and the Remove Location setting is on. */
+"mediaLibrary.upload.error.locationStrip" = "アップロードする写真から位置情報を削除できませんでした。";
 
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "選択したファイルにアクセスできませんでした。";
@@ -9959,42 +10022,6 @@ Example: Reply to Pamela Nguyen */
 /* Menu title for the visit site option */
 "mySite.siteActions.visitSite" = "サイトを表示";
 
-/* Button to confirm to switch to the New Stats announcement screen */
-"newStats.announcement.continueButton" = "開始する";
-
-/* Disclosure at the bottom of the New Stats announcement screen, informing users they can opt out */
-"newStats.announcement.disclosure" = "切り替える準備がまだですか ? 「統計情報」タブの「その他」メニューで新しい統計をオフにできます。";
-
-/* Feature description: navigation moved to the bottom for thumb-friendly access */
-"newStats.announcement.feature.bottomNav.description" = "ナビゲーションと日付ピッカーが画面の一番下に表示されるようになり、親指で操作しやすくなりました。";
-
-/* Feature title: navigation moved to the bottom */
-"newStats.announcement.feature.bottomNav.title" = "より操作しやすく";
-
-/* Feature description: flexible date picker with presets, custom ranges, and comparisons */
-"newStats.announcement.feature.datePicker.description" = "共通のプリセットから選択することも、比較期間でカスタムの日付範囲を設定することも、すべて1回のタップで可能です。";
-
-/* Feature title: flexible date picker */
-"newStats.announcement.feature.datePicker.title" = "どんな期間も、どんな範囲も";
-
-/* Feature description: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.description" = "WordPress.com で取得するのと同じデータを端末、UTM、位置情報、WordAds で利用できます。";
-
-/* Feature title: feature parity with the web version of Stats */
-"newStats.announcement.feature.parity.title" = "ウェブ版と同等のデータを";
-
-/* Feature description: trends shown for all metrics with comparison to previous period */
-"newStats.announcement.feature.trends.description" = "すべての指標が前の期間と比較した傾向を表示するため、成長の程度をいつでも把握できます。";
-
-/* Feature title: trends visible for all metrics */
-"newStats.announcement.feature.trends.title" = "傾向を瞬時に把握";
-
-/* Subtitle for the New Stats announcement screen */
-"newStats.announcement.subtitle" = "サイトのパフォーマンスを把握する優れた方法です。現在はデフォルトでオンになっています。";
-
-/* Title for the New Stats announcement screen */
-"newStats.announcement.title" = "新しい統計";
-
 /* A no results message displayed on the atomic logs screen. */
 "noLogs.empty" = "この時間範囲にはログエントリーはありません";
 
@@ -10223,7 +10250,7 @@ Example: Reply to Pamela Nguyen */
 /* A title for the log severity level */
 "phpLogs.severityWarning" = "警告";
 
-/* Error message when a pinned custom post type cannot be found. %1$@ is the post type name. */
+/* Error message when a post type cannot be found on the site. %1$@ is the post type slug, e.g. 'post'. */
 "pinnedPostType.error.notFound" = "「%1$@」はこのサイトでは利用できません。";
 
 /* Title for the plan selection view */
@@ -10422,6 +10449,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title for the update button in the post editor navigation bar */
 "postEditor.updateButton.title" = "更新";
+
+/* Error shown when creating a post from media without a usable remote URL. */
+"postEditorRouter.invalidMedia" = "選択したメディアを追加できませんでした。";
 
 /* Empty state description when no post formats are available */
 "postFormatPicker.emptyState.description" = "このサイトには投稿フォーマットが設定されていません。";
@@ -10730,6 +10760,9 @@ Example: Reply to Pamela Nguyen */
 /* Accessibility label for show password button */
 "postSettings.passwordEntry.showPassword" = "パスワードを表示";
 
+/* Label for the pending review toggle in Post Settings */
+"postSettings.pendingReview.label" = "保留中のレビュー";
+
 /* Label for the permalink field in Post Settings */
 "postSettings.permalink.label" = "パーマリンク";
 
@@ -10991,9 +11024,6 @@ Example: Reply to Pamela Nguyen */
 /* Primary button label in the pre-publishing shee */
 "prepublishing.schedule" = "予約";
 
-/* Placeholder text for the message field in Social Sharing */
-"prepublishing.socialAccounts.messagePlaceholder" = "投稿に添える短いメッセージを書いてソーシャルメディアで共有します";
-
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.tags" = "タグ";
 
@@ -11134,9 +11164,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Navigation title */
 "reader.comments.title" = "コメント";
-
-/* Accessibility hint to inform that the author section can be tapped to see posts from the site. */
-"reader.detail.header.authorInfo.a11y.hint" = "サイトからの投稿を表示します";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
 "reader.detail.likes.plural" = "_%1$d件の「いいね」_";
@@ -11317,8 +11344,20 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Accessibility hint for the site header */
 "reader.post.buttonSite.accessibilityHint" = "サイト詳細を開く";
 
+/* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
+"reader.post.header.author.a11yHint" = "投稿者のプロフィールを表示します";
+
+/* Accessibility hint for the site name in the reader post header. Tapping it shows the site's posts. */
+"reader.post.header.site.a11yHint" = "サイトからの投稿を表示します";
+
 /* Button in the reader post header to subscribe to the site */
 "reader.post.header.subscribe" = "購読";
+
+/* Button in the reader post header showing the user is subscribed to the site */
+"reader.post.header.subscribed" = "購読済み";
+
+/* Appended to the truncated excerpt in the reader post header to indicate more content is available */
+"reader.post.header.viewMore" = "…詳細を表示";
 
 /* Button accessibility label */
 "reader.post.moreMenu.accessibilityLabel" = "その他の操作";
@@ -11458,17 +11497,11 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "最近";
 
-/* Body text of alert informing users about the Reader Save for Later feature. */
-"reader.saveForLaterAlert.description" = "この投稿を保存し、後で時間のあるときに読むことができます。 保存した投稿はこの端末でのみ利用できます。他の端末とは同期されません。";
-
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "後で読むために投稿を保存";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "保存済み";
-
-/* Notification title for when saved post is removed */
-"reader.savedPostRemovedNotificationTitle" = "保存済みの投稿が削除されました";
 
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "選択したファイルは、有効な保存済みの投稿エクスポートではありません。";
@@ -11502,9 +11535,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Error message when import of saved Reader posts fails */
 "reader.savedPosts.settings.importError" = "選択したファイルをインポートできませんでした。 もう一度お試しください。";
-
-/* Progress text during import. %1$d is current post number, %2$d is total. */
-"reader.savedPosts.settings.importProgress" = "%1$d\/%2$d件の投稿を取得しています…";
 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "インポート済み%1$d件、スキップ済み%2$d件、失敗%3$d件。";
@@ -11545,6 +11575,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Message shown when there are no new topics to follow. */
 "reader.select.tags.no.results.follow.title" = "フォローする新しいタグはありません";
+
+/* Button title. Lets the user continue without selecting any tags. */
+"reader.select.tags.skip" = "スキップ";
 
 /* Reader select interests subtitle label text */
 "reader.select.tags.subtitle" = "タグを選択する";
@@ -11753,6 +11786,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Post revisions list screen title */
 "revisions.title" = "リビジョン";
 
+/* Share extension error dialog dismiss button, which closes the extension. */
+"shareExtension.contentError.dismiss" = "共有をキャンセル";
+
+/* Share extension error dialog message, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.message" = "共有した内容の読み取りでエラーが発生しました。 もう一度お試しください。";
+
+/* Share extension error dialog title, shown when nothing could be read from what the user shared. */
+"shareExtension.contentError.title" = "共有コンテンツを読み込めませんでした";
+
 /* User action to dismiss media options. */
 "shareExtension.editor.attachmentActions.dismiss" = "閉じる";
 
@@ -11761,6 +11803,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for action sheet with media options. */
 "shareExtension.editor.attachmentActions.title" = "メディア設定";
+
+/* Share extension notice dismiss button. */
+"shareExtension.partialError.dismiss" = "OK";
+
+/* Share extension notice message, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.message" = "1つ以上の共有アイテムが読み込めず、スキップされました。";
+
+/* Share extension notice title, shown when some — but not all — shared items failed to load. */
+"shareExtension.partialError.title" = "一部のコンテンツがスキップされました";
 
 /* Share extension error dialog retry button label. */
 "shareModularViewController.retryAlert.accept" = "再試行";
@@ -12188,6 +12239,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Explanation for the option to enable theme styles when the feature is available */
 "siteSettings.themeStyles.footer.enabled" = "ブロックエディターをテーマと同じ外観にします。";
 
+/* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
+"siteSettings.themeStyles.footer.gutenbergRequired" = "サイトに Gutenberg プラグインをインストールして、テーマスタイル対応を有効化します。";
+
+/* Explanation for the option to load blocks provided by plugins installed on the site */
+"siteSettings.thirdPartyBlocks.footer.enabled" = "サイトにインストールされているプラグインからサードパーティのブロックを読み込みます。";
+
+/* Explanation appended to the 'Use third-party blocks' footer when the site can't support the feature */
+"siteSettings.thirdPartyBlocks.footer.unsupported" = "サイトに Jetpack プラグインをインストールして、サードパーティのブロック対応を有効化します。";
+
 /* Format string for adding a new taxonomy term. %1$@ is the taxonomy name. */
 "siteTaxonomy.addNew.format" = "%1$@を追加";
 
@@ -12266,6 +12326,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
 "stats.insights.label.visitors.sevenDays.same" = "過去7日間の訪問者数は、その前の7日間と同じでした。\n";
 
+/* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
+"stats.insights.latestPostSummary.card.accessibilityHint" = "投稿を開きます";
+
 /* Title for Comments count in Latest Post Summary stats card. */
 "stats.insights.latestPostSummary.comments" = "コメント";
 
@@ -12311,8 +12374,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title of the Stats Insights Management screen */
 "stats.insights.management.title" = "統計カードを管理";
 
-/* Insights 'Most Popular Time' header. Fire emoji should remain part of the string. */
-"stats.insights.mostPopularCard.title" = "🔥 最も人気のある時間";
+/* Insights 'Most Popular Time' header. */
+"stats.insights.mostPopularCard.title" = "最も人気のある時間";
 
 /* Label showing the percentage of views to a user's site which fall on a particular day. */
 "stats.insights.mostPopularCard.viewsNumber" = "表示数の %1$@";
@@ -12322,12 +12385,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "購読者";
-
-/* A hint shown to the user in stats informing the user how many likes one of their posts has received. The %1$@ placeholder will be replaced with the title of a post, the %2$@ with the number of likes. */
-"stats.insights.totalLikes.guideText.plural" = "最新の投稿 %1$@ が%2$@回「いいね」されました。";
-
-/* A hint shown to the user in stats informing the user that one of their posts has received a like. The %1$@ placeholder will be replaced with the title of a post, and the %2$@ will be replaced by the numeral one. */
-"stats.insights.totalLikes.guideText.singular" = "最新の投稿 %1$@ が%2$@回「いいね」されました。";
 
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "WordPress.com 購読者総数: %@";
@@ -12566,10 +12623,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Label for the current activity log file in the list. */
 "support.activityLogs.currentLogTilte" = "現在";
 
-/* Message shown in the alert when attempting to clear old activity logs. */
+/* Message shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.message" = "すべてのアクティビティログを削除してもよいですか ?";
 
-/* Title shown in the alert when attempting to clear old activity logs. */
+/* Title shown in the alert when attempting to delete all activity logs. */
 "support.activityLogs.deleteLogsAlert.title" = "ログを削除";
 
 /* Title shown in the navigation bar of the Activity Logs screen. */
@@ -12668,6 +12725,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Jetpack モバイルのボットのトランスクリプト";
 
+/* Description of the row that opens the support conversations. */
+"support.root.getHelp.detail" = "いつでもサポートチームから回答を得られます";
+
+/* Title of the row that opens the support conversations with the AI Assistant and support team. */
+"support.root.getHelp.title" = "ヘルプ";
+
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "コミュニティーフォーラムで質問して、ボランティアグループからサポートを受けましょう。";
 
@@ -12756,6 +12819,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "タグ";
 
+/* Accessibility label for the spinner shown while a theme is being activated */
+"themeBrowser.cell.activating" = "有効化しています";
+
 /* Header of delete screen section listing things that will be deleted. */
 "these items will be deleted:" = "次の項目が削除されます:";
 
@@ -12840,6 +12906,12 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* The title of the alert that appears when deleting a user */
 "userDetails.alert.deleteUserErrorAlertTitle" = "エラー";
+
+/* The message in the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertMessage" = "パスワードの更新時にエラーが発生しました。";
+
+/* The title of the alert that appears when setting a new password fails */
+"userDetails.alert.passwordErrorAlertTitle" = "エラー";
 
 /* The 'Biographical Info' field of the user profile – matches what's in /wp-admin/profile.php */
 "userDetails.bioFieldTitle" = "プロフィール情報";

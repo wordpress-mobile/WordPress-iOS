@@ -81,13 +81,6 @@ public class MeViewController: UITableViewController {
         registerUserActivity()
     }
 
-    public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-
-        // Required to update the tableview cell disclosure indicators
-        reloadViewModel()
-    }
-
     @objc fileprivate func accountDidChange() {
         reloadViewModel()
     }
@@ -102,8 +95,10 @@ public class MeViewController: UITableViewController {
         // based on if there's a header or not.
         if let account {
             headerView.update(with: MeHeaderViewModel(account: account))
+            tableView.tableHeaderView = headerView
+        } else {
+            tableView.tableHeaderView = nil
         }
-        tableView.tableHeaderView = headerView
 
         // Then we'll reload the table view model (prompting a table reload)
         handler.viewModel = tableViewModel(with: account)
@@ -169,6 +164,8 @@ public class MeViewController: UITableViewController {
             title: RowTitles.support,
             icon: UIImage(named: "wpl-help")?.withRenderingMode(.alwaysTemplate),
             tintColor: .label,
+            // The indicator is driven by the legacy Zendesk unread count, which no longer
+            // applies. Only the old support flow clears it, so the new flow leaves it alone.
             showIndicator: ZendeskUtils.showSupportNotificationIndicator,
             accessoryType: accessoryType,
             action: pushHelp())
@@ -306,7 +303,7 @@ public class MeViewController: UITableViewController {
 
     func pushHelp() -> ImmuTableAction {
         return { [unowned self] _ in
-            if FeatureFlag.newSupport.enabled == true {
+            if RemoteFeatureFlag.newSupport.enabled() {
                 let controller = RootSupportViewController(dataProvider: SupportDataProvider.shared)
                 self.showOrPushController(controller)
             } else {
@@ -463,7 +460,7 @@ public class MeViewController: UITableViewController {
                 let _ = try await [refreshDetails, refreshSettings]
                 self.reloadViewModel()
             } catch {
-                DDLogError("\(error.localizedDescription)")
+                Loggers.app.error("\(error.localizedDescription)")
             }
         }
     }
@@ -631,7 +628,7 @@ extension MeViewController {
               JetpackBrandingVisibility.all.enabled else {
             return nil
         }
-        let textProvider = JetpackBrandingTextProvider(screen: JetpackBadgeScreen.me)
+        let textProvider = JetpackBrandingTextProvider()
         return JetpackButton.makeBadgeView(title: textProvider.brandingText(),
                                            target: self,
                                            selector: #selector(jetpackButtonTapped))

@@ -1,13 +1,27 @@
 import SwiftUI
 
 struct CommentsListView: View {
+    @State private var selectedComment: CommentListItem?
+
     @ObservedObject var viewModel: CommentsListViewModel
     @ObservedObject var titleResolver: PostTitleResolver
+    let context: CommentDetailContext
+    /// Read here, below the container's `.searchable`, to hide Review while
+    /// the search results cover this list.
+    @Environment(\.isSearching) private var isSearching
+    /// Starts a review session over the loaded pending comments.
+    let review: ([CommentListItem]) -> Void
 
     var body: some View {
         List {
             ForEach(viewModel.items) { item in
-                CommentRowView(item: item, titleState: titleResolver.titleState(for: item.postID))
+                CommentRowButton(
+                    item: item,
+                    titleState: titleResolver.titleState(for: item.postID),
+                    showsPendingStatus: viewModel.filter == .all
+                ) {
+                    selectedComment = item
+                }
             }
             if viewModel.canLoadMore {
                 ProgressView()
@@ -23,13 +37,22 @@ struct CommentsListView: View {
             }
         }
         .listStyle(.plain)
+        .background(CommentDetailLink(selection: $selectedComment, context: context))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if !isSearching && viewModel.canReview {
+                    Button(Strings.Review.review) { review(viewModel.reviewBatch) }
+                        .accessibilityLabel(Strings.Review.reviewAccessibility)
+                }
+            }
+        }
         .refreshable {
             await viewModel.refresh()
         }
         .overlay {
-            if viewModel.isLoadingFirstPage && viewModel.items.isEmpty {
+            if viewModel.state == .loading, viewModel.items.isEmpty {
                 ProgressView()
-            } else if viewModel.firstPageFailed {
+            } else if case .failed = viewModel.state {
                 ContentUnavailableView {
                     Label(Strings.errorTitle, systemImage: "exclamationmark.triangle")
                 } actions: {

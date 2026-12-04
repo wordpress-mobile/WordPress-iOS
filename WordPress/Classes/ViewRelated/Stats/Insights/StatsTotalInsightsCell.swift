@@ -73,11 +73,7 @@ struct StatsTotalInsightsData: Equatable {
                 return nil
             }
 
-            if summary.likesCount == 1 {
-                return totalInsightsGuideAttributedString(text: TextContent.likesTotalGuideTextSingular, title: summary.title, count: 1)
-            } else {
-                return totalInsightsGuideAttributedString(text: TextContent.likesTotalGuideTextPlural, title: summary.title, count: summary.likesCount)
-            }
+            return totalInsightsGuideAttributedString(text: TextContent.likesTotalGuideText, title: summary.title, count: summary.likesCount)
         case .comments:
             return NSAttributedString(string: TextContent.commentsTotalGuideText)
         default:
@@ -91,31 +87,28 @@ struct StatsTotalInsightsData: Equatable {
 
         let attributedString = NSMutableAttributedString(string: formattedString)
 
-        let textRange = NSMakeRange(0, formattedString.count)
-        attributedString.addAttribute(.font, value: UIFont.preferredFont(forTextStyle: .subheadline), range: textRange)
-        attributedString.addAttribute(.foregroundColor, value: UIColor.label, range: textRange)
+        attributedString.addAttributes([
+            .font: UIFont.preferredFont(forTextStyle: .subheadline),
+            .foregroundColor: UIColor.label
+        ])
 
         let titlePlaceholderRange = (text as NSString).range(of: "%1$@")
-        let titleRange = NSMakeRange(titlePlaceholderRange.location, title.count)
+        let titleRange = NSMakeRange(titlePlaceholderRange.location, title.utf16.count)
         attributedString.addAttribute(.foregroundColor, value: UIAppColor.primary, range: titleRange)
 
         let formattedTitleString = String.localizedStringWithFormat(text, title, "%2$@")
         let countPlaceholderRange = (formattedTitleString as NSString).range(of: "%2$@")
-        let countRange = NSMakeRange(countPlaceholderRange.location, countString.count)
+        let countRange = NSMakeRange(countPlaceholderRange.location, countString.utf16.count)
         attributedString.addAttribute(.font, value: UIFont.preferredFont(forTextStyle: .subheadline).bold(), range: countRange)
 
         return attributedString
     }
 
     private enum TextContent {
-        static let likesTotalGuideTextSingular = NSLocalizedString(
-            "stats.insights.totalLikes.guideText.latestPost.singular",
-            value: "The latest post %1$@ has received %2$@ like.",
-            comment: "A hint shown in site stats stating that the site's latest post has received one like. The %1$@ placeholder is the post title, and %2$@ is the numeral one.")
-        static let likesTotalGuideTextPlural = NSLocalizedString(
-            "stats.insights.totalLikes.guideText.latestPost.plural",
-            value: "The latest post %1$@ has received %2$@ likes.",
-            comment: "A hint shown in site stats stating how many likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes.")
+        static let likesTotalGuideText = NSLocalizedString(
+            "stats.insights.totalLikes.guideText.latestPostCount",
+            value: "Likes on the latest post %1$@: %2$@",
+            comment: "A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number.")
         static let commentsTotalGuideText = NSLocalizedString("Tap \"View more\" to see your top commenters.", comment: "A hint shown to the user in stats telling them how to navigate to the Comments detail view.")
     }
 }
@@ -141,6 +134,10 @@ class StatsTotalInsightsCell: StatsBaseCell {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
 
         configureView()
+
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) { (self: Self, _) in
+            self.rebuildGuideViewIfNeeded()
+        }
     }
 
     required init(coder: NSCoder) {
@@ -156,12 +153,6 @@ class StatsTotalInsightsCell: StatsBaseCell {
 
         guideViewLabel.text = ""
         guideView.removeFromSuperview()
-    }
-
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-
-        rebuildGuideViewIfNeeded()
     }
 
     private func configureView() {
@@ -261,6 +252,7 @@ class StatsTotalInsightsCell: StatsBaseCell {
 
         updateGuideView(withGuideText: dataRow.guideText)
         updateComparisonLabel(withCount: dataRow.count, difference: dataRow.difference, percentage: dataRow.percentage)
+        rebuildGuideViewIfNeeded()
     }
 
     private func updateGuideView(withGuideText guideText: NSAttributedString?) {

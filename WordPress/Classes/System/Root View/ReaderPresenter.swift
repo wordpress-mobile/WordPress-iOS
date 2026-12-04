@@ -23,6 +23,10 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
 
     private var selectionObserver: AnyCancellable?
 
+    /// Disabled for programmatic setup, like the initial screen or syncing tabs when the
+    /// iPad split view collapses. A push still animating then prevents it from expanding again.
+    private var isNavigationAnimated = true
+
     public convenience override init() {
         self.init(viewModel: ReaderSidebarViewModel())
     }
@@ -41,20 +45,22 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     }
 
     // TODO: (reader) update to allow seamless transitions between split view and tabs
-    @objc public func prepareForTabBarPresentation() -> UINavigationController {
+    /// Replaces the screens in the Reader tab's `navigationController` with the Reader's first screen.
+    @objc(prepareForTabBarPresentationInNavigationController:)
+    public func prepareForTabBarPresentation(in navigationController: UINavigationController) {
         guard AccountHelper.isDotcomAvailable() else {
-            return UINavigationController(rootViewController: ReaderLoggedOutViewController())
+            navigationController.navigationBar.prefersLargeTitles = false
+            navigationController.setViewControllers([ReaderLoggedOutViewController()], animated: false)
+            return
         }
 
-        sidebar.onViewDidLoad = { [weak self] in
-            self?.showInitialSelection()
-        }
         sidebarViewModel.isCompact = true
         sidebarViewModel.restoreSelection(defaultValue: nil)
-        mainNavigationController = UINavigationController(rootViewController: sidebar) // Loads sidebar lazily
+        mainNavigationController = navigationController
         mainNavigationController.navigationBar.prefersLargeTitles = true
+        mainNavigationController.setViewControllers([sidebar], animated: false) // Loads sidebar lazily
         sidebar.navigationItem.backButtonDisplayMode = .minimal
-        return mainNavigationController
+        observeSelection()
     }
 
     // TODO: (reader) rework
@@ -63,7 +69,7 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     func prepareForLibraryPresentation() -> UIViewController {
         sidebarViewModel.isCompact = true
         sidebar.onViewDidLoad = { [weak self] in
-            self?.showInitialSelection()
+            self?.observeSelection()
         }
         mainNavigationController = UINavigationController(rootViewController: sidebar) // Loads sidebar lazily
         mainNavigationController.navigationBar.prefersLargeTitles = true
@@ -77,9 +83,15 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
 
     // MARK: - Navigation
 
-    func showInitialSelection() {
+    private func observeSelection() {
+        // The initial screen is part of setting up the stack, so it isn't animated.
+        // The publisher emits the current selection synchronously on subscription.
+        isNavigationAnimated = false
+        defer { isNavigationAnimated = true }
+
         // -warning: List occasionally sets the selection to `nil` when switching items.
-        selectionObserver = sidebarViewModel.$selection.compactMap { $0 }
+        selectionObserver = sidebarViewModel.$selection
+            .compactMap { $0 }
             .removeDuplicates { [weak self] in
                 guard $0 == $1, let self, let splitViewController else { return false }
                 self.popMainNavigationController(in: splitViewController)
@@ -89,27 +101,32 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     }
 
     private func configure(for selection: ReaderSidebarItem) {
+        show(makeViewController(for: selection))
+        hideSupplementaryColumnIfNeeded()
+    }
+
+    private func makeViewController(for selection: ReaderSidebarItem) -> UIViewController {
         let source = ScreenTrackingSource(ScreenID.Reader.sidebar)
 
-        let vc: UIViewController = switch selection {
-        case .main(let screen):
-            makeViewController(for: screen)
-        case .allSubscriptions:
-            makeAllSubscriptionsViewController(source: source)
-        case .subscription(let objectID):
-            makeViewController(withTopicID: objectID)
-        case .list(let objectID):
-            makeViewController(withTopicID: objectID)
-        case .tag(let objectID):
-            makeViewController(withTopicID: objectID)
-        case .organization(let objectID):
-             makeViewController(withTopicID: objectID)
-        }
+        let vc: UIViewController =
+            switch selection {
+            case .main(let screen):
+                makeViewController(for: screen)
+            case .allSubscriptions:
+                makeAllSubscriptionsViewController(source: source)
+            case .subscription(let objectID):
+                makeViewController(withTopicID: objectID)
+            case .list(let objectID):
+                makeViewController(withTopicID: objectID)
+            case .tag(let objectID):
+                makeViewController(withTopicID: objectID)
+            case .organization(let objectID):
+                makeViewController(withTopicID: objectID)
+            }
 
         vc.trackingContext.source = source
 
-        show(vc)
-        hideSupplementaryColumnIfNeeded()
+        return vc
     }
 
     private func popMainNavigationController(in splitViewController: UISplitViewController) {
@@ -126,7 +143,9 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         }
     }
 
-    private func makeViewController<T: ReaderAbstractTopic>(withTopicID objectID: TaggedManagedObjectID<T>) -> UIViewController {
+    private func makeViewController<T: ReaderAbstractTopic>(
+        withTopicID objectID: TaggedManagedObjectID<T>
+    ) -> UIViewController {
         do {
             let topic = try viewContext.existingObject(with: objectID)
             return ReaderStreamViewController.controllerWithTopic(topic)
@@ -149,7 +168,10 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
                 return makeErrorViewController() // This should never happen
             }
         case .saved:
-            return ReaderStreamViewController.controllerForContentType(.saved)
+            // Saved posts are kept in the WordPress.com account. The sidebar only lists Saved when
+            // there's an account.
+            return MainActor.assumeIsolated { ReaderSavedPostsViewController.makeIfAvailable() }
+                ?? makeErrorViewController()
         case .search:
             return ReaderSearchViewController()
         case .subscrtipions:
@@ -164,12 +186,17 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     private func makeAllSubscriptionsViewController(source: ScreenTrackingSource? = nil) -> UIViewController {
         let view = ReaderSubscriptionsView { [weak self] selection in
             let streamVC = ReaderStreamViewController.controllerWithTopic(selection)
-            streamVC.trackingContext.source = ScreenTrackingSource(ScreenID.Reader.subscriptions, component: ElementID.Reader.subscriptionCell)
+            streamVC.trackingContext.source = ScreenTrackingSource(
+                ScreenID.Reader.subscriptions,
+                component: ElementID.Reader.subscriptionCell
+            )
             self?.push(streamVC)
         }
-        let hostVC = UIHostingController(rootView: view
-            .environment(\.managedObjectContext, viewContext)
-            .environment(\.trackingContext, ScreenTrackingContext(source: source))
+        let hostVC = UIHostingController(
+            rootView:
+                view
+                .environment(\.managedObjectContext, viewContext)
+                .environment(\.trackingContext, ScreenTrackingContext(source: source))
         )
         hostVC.title = SharedStrings.Reader.subscriptions
         if sidebarViewModel.isCompact {
@@ -191,7 +218,8 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         let view = ReaderListsView() { [weak self] selection in
             let streamVC = ReaderStreamViewController.controllerWithTopic(selection)
             self?.push(streamVC)
-        }.environment(\.managedObjectContext, viewContext)
+        }
+        .environment(\.managedObjectContext, viewContext)
         let hostVC = UIHostingController(rootView: view)
         hostVC.title = SharedStrings.Reader.lists
         if sidebarViewModel.isCompact {
@@ -201,7 +229,9 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     }
 
     private func makeErrorViewController() -> UIViewController {
-        UIHostingController(rootView: EmptyStateView(SharedStrings.Error.generic, systemImage: "exclamationmark.circle"))
+        UIHostingController(
+            rootView: EmptyStateView(SharedStrings.Error.generic, systemImage: "exclamationmark.circle")
+        )
     }
 
     /// Shows the given view controller by either displaying it in the `.secondary`
@@ -209,7 +239,7 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
     private func show(_ viewController: UIViewController) {
         if let splitViewController {
             guard !self.contentIsAlreadyDisplayed(viewController, in: splitViewController, for: .secondary) else {
-                DDLogInfo("View controller for \(viewController.contentIdentifier) already presented – skipping show")
+                Loggers.app.info("View controller for \(viewController.contentIdentifier) already presented – skipping show")
                 return
             }
             (viewController as? ReaderStreamViewController)?.isNotificationsBarButtonEnabled = true
@@ -219,11 +249,11 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         } else {
             // Don't push a view controller on top of another with the same content
             guard !self.contentIsAlreadyDisplayed(viewController, in: mainNavigationController) else {
-                DDLogInfo("View controller for \(viewController.contentIdentifier) already presented – skipping show")
+                Loggers.app.info("View controller for \(viewController.contentIdentifier) already presented – skipping show")
                 return
             }
 
-            mainNavigationController.safePushViewController(viewController, animated: true)
+            mainNavigationController.safePushViewController(viewController, animated: isNavigationAnimated)
         }
     }
 
@@ -233,20 +263,20 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         if let splitViewController {
             // Don't push a view controller on top of another with the same content
             guard !contentIsAlreadyDisplayed(viewController, in: splitViewController, for: .secondary) else {
-                DDLogInfo("View controller for \(viewController.contentIdentifier) already presented – skipping push")
+                Loggers.app.info("View controller for \(viewController.contentIdentifier) already presented – skipping push")
                 return
             }
             let navigationVC = splitViewController.viewController(for: .secondary) as? UINavigationController
             wpAssert(navigationVC != nil)
-            navigationVC?.safePushViewController(viewController, animated: true)
+            navigationVC?.safePushViewController(viewController, animated: isNavigationAnimated)
         } else {
             // Don't push a view controller on top of another with the same content
             guard !self.contentIsAlreadyDisplayed(viewController, in: mainNavigationController) else {
-                DDLogInfo("View controller for \(viewController.contentIdentifier) already presented – skipping push")
+                Loggers.app.info("View controller for \(viewController.contentIdentifier) already presented – skipping push")
                 return
             }
 
-            mainNavigationController.safePushViewController(viewController, animated: true)
+            mainNavigationController.safePushViewController(viewController, animated: isNavigationAnimated)
         }
     }
 
@@ -283,7 +313,10 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
 
     // MARK: - Deep Links (ReaderNavigationPath)
 
-    func navigate(to path: ReaderNavigationPath) {
+    func navigate(to path: ReaderNavigationPath, animated: Bool = true) {
+        isNavigationAnimated = animated
+        defer { isNavigationAnimated = true }
+
         let viewModel = sidebarViewModel
 
         switch path {
@@ -298,7 +331,13 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
         case .subscriptions:
             viewModel.selection = .allSubscriptions
         case let .post(postID, siteID, isFeed):
-            push(ReaderDetailViewController.controllerWithPostID(NSNumber(value: postID), siteID: NSNumber(value: siteID), isFeed: isFeed))
+            push(
+                ReaderDetailViewController.controllerWithPostID(
+                    NSNumber(value: postID),
+                    siteID: NSNumber(value: siteID),
+                    isFeed: isFeed
+                )
+            )
         case let .postURL(url):
             push(ReaderDetailViewController.controllerWithPostURL(url))
         case let .topic(topic):
@@ -317,7 +356,7 @@ public final class ReaderPresenter: NSObject, SplitViewDisplayable {
 
     func displayed(in splitVC: UISplitViewController) {
         if secondary.viewControllers.isEmpty {
-            showInitialSelection()
+            observeSelection()
         }
     }
 }
@@ -327,7 +366,10 @@ private extension UINavigationController {
     // A workaround for https://a8c.sentry.io/issues/3140539221.
     func safePushViewController(_ viewController: UIViewController, animated: Bool) {
         guard !children.contains(viewController) else {
-            return wpAssertionFailure("pushing the same view controller more than once", userInfo: ["viewController": "\(viewController)"])
+            return wpAssertionFailure(
+                "pushing the same view controller more than once",
+                userInfo: ["viewController": "\(viewController)"]
+            )
         }
         pushViewController(viewController, animated: animated)
     }

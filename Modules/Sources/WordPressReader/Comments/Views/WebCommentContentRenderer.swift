@@ -11,16 +11,25 @@ public final class WebCommentContentRenderer: NSObject, CommentContentRenderer {
 
     public var view: UIView { webView }
 
-    private let webView = WKWebView(frame: .zero, configuration: {
-        let configuration = WKWebViewConfiguration()
-        configuration.allowsInlineMediaPlayback = true
-        configuration.defaultWebpagePreferences.allowsContentJavaScript = true
-        return configuration
-    }())
+    private let webView = WKWebView(
+        frame: .zero,
+        configuration: {
+            let configuration = WKWebViewConfiguration()
+            configuration.allowsInlineMediaPlayback = true
+            configuration.defaultWebpagePreferences.allowsContentJavaScript = true
+            return configuration
+        }()
+    )
 
-    /// It can't be changed at the moment, but this capability was included from the
-    /// start, and this implementation continues supporting it.
-    public var displaySettings = ReaderDisplaySettings.standard
+    /// The reading theme and text size. A change takes effect on the next
+    /// `render(comment:)`.
+    public var displaySettings = ReaderDisplaySettings.standard {
+        didSet {
+            if displaySettings != oldValue {
+                cachedHead = nil
+            }
+        }
+    }
 
     /// - warning: This has to be configured _before_ you render.
     public var tintColor: UIColor {
@@ -31,6 +40,25 @@ public final class WebCommentContentRenderer: NSObject, CommentContentRenderer {
         }
     }
 
+    /// Padding applied to the document body, in CSS pixels (equal to points
+    /// at the standard display size). Use this when the web view fills its
+    /// region and scrolls on its own: the text is inset while the scroll
+    /// indicator stays at the view's edge, and the padding scrolls with the
+    /// content. Hosts that inset the web view themselves should leave it at
+    /// zero. The height reported through the delegate includes the padding.
+    ///
+    /// - warning: This has to be configured _before_ you render.
+    public var contentPadding: UIEdgeInsets = .zero {
+        didSet { cachedHead = nil }
+    }
+
+    /// Google requires an HTTP referrer for YouTube embeds, otherwise the player shows an error
+    /// instead of the video. Matches the referrer `ReaderWebView` uses for post content so that
+    /// embeds behave the same way in comments.
+    ///
+    /// Documentation: https://developers.google.com/youtube/terms/required-minimum-functionality#set-the-referer
+    private static let baseURL = URL(string: "https://wordpress.com/reader")!
+
     private var cachedHead: String?
     private var comment: String?
     private var currentNavigation: WKNavigation?
@@ -38,7 +66,7 @@ public final class WebCommentContentRenderer: NSObject, CommentContentRenderer {
     private var isReloadNeeded = false
 
     // MARK: Methods
-    public override init() {
+    public init(isScrollEnabled: Bool = false) {
         super.init()
 
         webView.isInspectable = true
@@ -46,12 +74,24 @@ public final class WebCommentContentRenderer: NSObject, CommentContentRenderer {
         webView.isOpaque = false // gets rid of the white flash upon content load in dark mode.
         webView.translatesAutoresizingMaskIntoConstraints = false
         webView.navigationDelegate = self
-        webView.scrollView.bounces = false
-        webView.scrollView.showsVerticalScrollIndicator = false
         webView.scrollView.backgroundColor = .clear
-        webView.scrollView.isScrollEnabled = false
+        webView.scrollView.isScrollEnabled = isScrollEnabled
+        webView.scrollView.bounces = isScrollEnabled
+        // WebKit turns this on for its scroll view; off so a comment that
+        // fits its region stays still.
+        webView.scrollView.alwaysBounceVertical = false
+        webView.scrollView.showsVerticalScrollIndicator = isScrollEnabled
 
-        NotificationCenter.default.addObserver(self, selector: #selector(applicationWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(applicationWillEnterForeground),
+            name: UIApplication.willEnterForegroundNotification,
+            object: nil
+        )
+    }
+
+    public override convenience init() {
+        self.init(isScrollEnabled: false)
     }
 
     public func render(comment: String) {
@@ -60,7 +100,7 @@ public final class WebCommentContentRenderer: NSObject, CommentContentRenderer {
     }
 
     private func actuallyRender(comment: String) {
-        currentNavigation = webView.loadHTMLString(formattedHTMLString(for: comment), baseURL: nil)
+        currentNavigation = webView.loadHTMLString(formattedHTMLString(for: comment), baseURL: Self.baseURL)
     }
 
     public func prepareForReuse() {
@@ -92,17 +132,17 @@ extension WebCommentContentRenderer: WKNavigationDelegate {
         }
         // Wait until the HTML document finished loading.
         // This also waits for all of resources within the HTML (images, video thumbnail images) to be fully loaded.
-        webView.evaluateJavaScript("document.readyState") { complete, _ in
-            guard complete != nil, navigation === self.currentNavigation else {
+        webView.evaluateJavaScript("document.readyState") { [weak self] complete, _ in
+            guard let self, complete != nil, navigation === self.currentNavigation else {
                 return
             }
 
             // To capture the content height, the methods to use is either `document.body.scrollHeight` or `document.documentElement.scrollHeight`.
             // `document.body` does not capture margins on <body> tag, so we'll use `document.documentElement` instead.
-            webView.evaluateJavaScript("document.documentElement.scrollHeight") { [weak self] height, _ in
-                guard let self,
-                      let height = height as? CGFloat,
-                      navigation === self.currentNavigation else {
+            webView.evaluateJavaScript("document.documentElement.scrollHeight") { height, _ in
+                guard let height = height as? CGFloat,
+                    navigation === self.currentNavigation
+                else {
                     return
                 }
 
@@ -115,7 +155,10 @@ extension WebCommentContentRenderer: WKNavigationDelegate {
         }
     }
 
-    public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+    public func webView(
+        _ webView: WKWebView,
+        decidePolicyFor navigationAction: WKNavigationAction
+    ) async -> WKNavigationActionPolicy {
         switch navigationAction.navigationType {
         case .other:
             // allow local file requests.
@@ -149,23 +192,28 @@ private extension WebCommentContentRenderer {
     func formattedHTMLString(for comment: String) -> String {
         // remove empty HTML elements from the `content`, as the content often contains empty paragraph elements which adds unnecessary padding/margin.
         // `rawContent` does not have this problem, but it's not used because `rawContent` gets rid of links (<a> tags) for mentions.
-        let comment = comment
+        let comment =
+            comment
             .replacingOccurrences(of: Self.emptyElementRegexPattern, with: "", options: [.regularExpression])
             .trimmingCharacters(in: .whitespacesAndNewlines)
         return """
-        <html dir="auto">
-        \(makeHead())
-        <body>
-            \(comment)
-        </body>
-        </html>
-        """
+            <html dir="auto">
+            \(makeHead())
+            <body>
+                \(comment)
+            </body>
+            </html>
+            """
     }
 
     static let emptyElementRegexPattern = "<[a-z]+>(<!-- [a-zA-Z0-9\\/: \"{}\\-\\.,\\?=\\[\\]]+ -->)+<\\/[a-z]+>"
+}
 
+// MARK: - Head
+
+extension WebCommentContentRenderer {
     /// Returns HTML page <head> with the preconfigured styles and scripts.
-    private func makeHead() -> String {
+    func makeHead() -> String {
         if let cachedHead {
             return cachedHead
         }
@@ -175,14 +223,20 @@ private extension WebCommentContentRenderer {
     }
 
     private func actuallyMakeHead() -> String {
-        let meta = "width=device-width,initial-scale=\(displaySettings.size.scale),maximum-scale=\(displaySettings.size.scale),user-scalable=no,shrink-to-fit=no"
-        let styles = displaySettings.makeStyles(tintColor: webView.tintColor)
+        let meta =
+            "width=device-width,initial-scale=\(displaySettings.size.scale),maximum-scale=\(displaySettings.size.scale),user-scalable=no,shrink-to-fit=no"
+        var styles = displaySettings.makeStyles(tintColor: webView.tintColor)
+        if contentPadding != .zero {
+            let p = contentPadding
+            styles += "\nbody { padding: \(p.top)px \(p.right)px \(p.bottom)px \(p.left)px; }"
+        }
         return String(format: Self.headTemplate, meta, styles)
     }
 
     private static let headTemplate: String = {
         guard let fileURL = Bundle.module.url(forResource: "gutenbergCommentHeadTemplate", withExtension: "html"),
-              let string = try? String(contentsOf: fileURL) else {
+            let string = try? String(contentsOf: fileURL, encoding: .utf8)
+        else {
             assertionFailure("template missing")
             return ""
         }
