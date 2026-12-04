@@ -100,8 +100,8 @@ actor ApplicationPasswordRepository {
     /// root, so those are checked up front. Self-hosted password creation additionally sends
     /// credentials to the REST root, `login_url`, and `admin_url`, each independently http-capable.
     /// The `WordPressOrgRestApi` reports those destinations and they are checked before creating.
-    /// A Jetpack-connected site creates its password through the WordPress.com proxy over https, so
-    /// it is not gated on the site's own scheme. Getting an application password for an insecure
+    /// Jetpack-connected sites use the https WordPress.com proxy for creation, but validation still
+    /// rejects an insecure site URL or REST root. Getting an application password for an insecure
     /// site instead goes through the interactive sign-in flow, which shows an insecure-connection
     /// warning. The REST root discovered at runtime is validated in `updateRestAPIURLIfNeeded`.
     ///
