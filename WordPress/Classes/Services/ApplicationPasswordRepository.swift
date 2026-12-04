@@ -59,6 +59,11 @@ actor ApplicationPasswordRepository {
     /// The application password was stored via `Blog.setApplicationToken`, not in the `ApplicationPasswordStorage`.
     /// We want to copy the `Blog.getApplicationToken` to `ApplicationPasswordStorage` if needed.
     func saveApplicationPassword(of blogId: TaggedManagedObjectID<Blog>) async throws {
+        // Interactive sign-in has already obtained consent for an insecure connection.
+        try await saveApplicationPassword(of: blogId, apiRootURL: nil)
+    }
+
+    private func saveApplicationPassword(of blogId: TaggedManagedObjectID<Blog>, apiRootURL: ParsedUrl?) async throws {
         let keychain = await storage.keychain
         let (owners, site) = try await coreDataStack.performQuery { context in
             let blog = try context.existingObject(with: blogId)
@@ -82,7 +87,7 @@ actor ApplicationPasswordRepository {
         let api = WordPressAPI(
             urlSession: URLSession(configuration: .ephemeral),
             notifyingDelegate: PulseNetworkLogger.shared,
-            siteInfo: .selfHosted(siteUrl: try .from(url: site.siteURL), apiRoot: credentials.apiRootURL),
+            siteInfo: .selfHosted(siteUrl: try .from(url: site.siteURL), apiRoot: apiRootURL ?? credentials.apiRootURL),
             authentication: .init(username: credentials.username, password: credentials.token)
         )
         guard let uuid = try? await api.applicationPasswords.retrieveCurrentWithViewContext().data.uuid.uuid else {
@@ -93,6 +98,17 @@ actor ApplicationPasswordRepository {
     }
 
     /// When returning true, a valid application password is guaranteed to be returned by the `Blog.getApplicationToken` function.
+    ///
+    /// This function must never transmit credentials over an unencrypted connection on its own, so
+    /// each path checks the destinations it contacts and throws `insecureConnection` for a
+    /// non-loopback http one. Validation checks the site URL before discovery, then resolves and
+    /// checks the REST root before copying or validating credentials. Self-hosted creation also sends
+    /// credentials to the REST root, `login_url`, and `admin_url`, each independently http-capable.
+    /// The `WordPressOrgRestApi` reports those destinations and they are checked before creating.
+    /// Jetpack-connected sites use the https WordPress.com proxy for creation, but validation still
+    /// rejects an insecure site URL or resolved REST root. Getting an application password for an insecure
+    /// site instead goes through the interactive sign-in flow, which shows an insecure-connection
+    /// warning. The REST root discovered at runtime is validated in `updateRestAPIURLIfNeeded`.
     ///
     /// This function is safe to call multiple times, but every call performs real work, including
     /// HTTP requests (password validation, and REST API root rediscovery when the stored root is
@@ -176,9 +192,15 @@ actor ApplicationPasswordRepository {
 }
 
 private extension ApplicationPasswordRepository {
-    func validatePasswords(in blogId: TaggedManagedObjectID<Blog>) async throws -> PasswordValidation {
-        try await saveApplicationPassword(of: blogId)
+    /// Throws `insecureConnection` when any URL would send credentials over a non-loopback http
+    /// connection. Callers pass only the destinations the request they are about to make contacts.
+    static func checkInsecureURL(_ urls: [URL]) throws {
+        if urls.contains(where: \.isInsecureConnection) {
+            throw ApplicationPasswordRepositoryError.insecureConnection
+        }
+    }
 
+    func validatePasswords(in blogId: TaggedManagedObjectID<Blog>) async throws -> PasswordValidation {
         let (owners, siteUrl) = try await coreDataStack.performQuery { context in
             let blog = try context.existingObject(with: blogId)
             return try (
@@ -186,9 +208,15 @@ private extension ApplicationPasswordRepository {
                 blog.getUrl(),
             )
         }
-        let passwords = await storage.passwords(belongTo: owners)
+        try Self.checkInsecureURL([siteUrl])
 
+        // Discovery can repair a stale HTTP root without credentials. Check its result, including
+        // the stored-root fallback on failure, before any credential-bearing request.
         let apiRootURL = try await updateRestAPIURLIfNeeded(blogId)
+        try Self.checkInsecureURL([apiRootURL.asURL()])
+        try await saveApplicationPassword(of: blogId, apiRootURL: apiRootURL)
+
+        let passwords = await storage.passwords(belongTo: owners)
         let siteUsername = try await updateSiteUsernameIfNeeded(blogId)
 
         let session = URLSession(configuration: .ephemeral)
@@ -284,6 +312,12 @@ private extension ApplicationPasswordRepository {
                 parameters: parameters
             )
         } else if let dotOrgApi {
+            // Creating a password here uses cookie and nonce authentication, so credentials go to the
+            // REST root, login_url, and admin_url, each of which can use http independently. Ask the
+            // client which URLs it will contact instead of re-deriving them from `Blog`: a separate
+            // derivation once included an `xmlrpc`-based wp-json URL the client never uses, which
+            // wrongly refused https sites whose stored `xmlrpc` was http.
+            try Self.checkInsecureURL(dotOrgApi.credentialDestinations)
             password = try await createPasswordOnSelfHostedSites(api: dotOrgApi, parameters: parameters)
         } else {
             // This error should never happen since a blog is accessible via either dot-com or a dot-org API.
@@ -503,6 +537,13 @@ private extension ApplicationPasswordRepository {
             throw error
         }
 
+        // Discovery can resolve an http REST root even for an https site (e.g. an advertised http
+        // API root). Reject it before persisting, so an insecure value is never stored where other
+        // consumers (WordPressSite, EditorConfiguration, ...) could later send credentials to it.
+        if let url = URL(string: apiRootURL.url()), url.isInsecureConnection {
+            throw ApplicationPasswordRepositoryError.insecureConnection
+        }
+
         if apiRootURL.url() != restApiRootUrl {
             try await coreDataStack.performAndSave { context in
                 let blog = try context.existingObject(with: blogId)
@@ -624,6 +665,7 @@ extension ApplicationPasswordStorage {
 enum ApplicationPasswordRepositoryError: LocalizedError {
     case usernameNotFound
     case restApiInaccessible
+    case insecureConnection
     case authorizationHeaderBlocked
     case unknown
 
@@ -634,6 +676,13 @@ enum ApplicationPasswordRepositoryError: LocalizedError {
                 "applicationPasswordRepository.error.usernameNotFound",
                 value: "Unable to find username for the site",
                 comment: "Error message when the username cannot be found for application password creation"
+            )
+        case .insecureConnection:
+            return NSLocalizedString(
+                "applicationPasswordRepository.error.insecureConnection",
+                value: "The site uses an unencrypted connection (HTTP).",
+                comment:
+                    "Error message when application password creation is skipped because the site uses an insecure HTTP connection"
             )
         case .restApiInaccessible:
             return NSLocalizedString(

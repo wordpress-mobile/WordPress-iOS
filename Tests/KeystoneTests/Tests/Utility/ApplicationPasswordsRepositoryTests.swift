@@ -545,6 +545,390 @@ class ApplicationPasswordsRepositoryTests {
         let password = await password(of: blog)
         #expect(password == uuid)
     }
+
+    @Test
+    func insecureSiteDoesNotTransmitCredentials() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        let host = "insecure.example.com"
+        stub(condition: isHost(host)) { _ in
+            Issue.record("No request should be sent to an insecure site")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let blog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "http://\(host)"
+            blog.xmlrpc = "http://\(host)/xmlrpc.php"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+    }
+
+    @Test("A stale HTTP root is repaired before credentials are sent", arguments: [true, false])
+    @MainActor
+    func staleInsecureRestApiRootIsRediscovered(hasStoredPassword: Bool) async throws {
+        defer { removeStubs() }
+
+        let newHost = "new-domain.example"
+        let oldHost = "old-domain.example"
+        let oldRequests = Monitor()
+        let discovery = Monitor()
+        stub(condition: isHost(oldHost)) { _ in
+            oldRequests.requestReceived()
+            return HTTPStubsResponse(error: URLError(.cannotFindHost))
+        }
+        stubApiDiscovery(siteHost: newHost, monitor: discovery)
+        stubCurrentApplicationPassword(host: newHost)
+        stub(condition: isHost(newHost) && isScheme("http")) { _ in
+            Issue.record("No request should use HTTP")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let blog = try await coreDataStack.performAndSave { [keychain] context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(newHost)"
+            blog.xmlrpc = "https://\(newHost)/xmlrpc.php"
+            blog.restApiRootURL = "https://\(newHost)/wp-json/"
+            blog.username = "demo"
+            try blog.setApplicationToken("valid token", using: keychain)
+            return TaggedManagedObjectID(blog)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        if hasStoredPassword {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(discovery.numberOfRequests == 0)
+        try await setRestApiRootURL("http://\(oldHost)/wp-json/", of: blog)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(discovery.numberOfRequests > 0)
+        #expect(oldRequests.numberOfRequests == 0)
+        #expect(await restApiRootURL(of: blog) == "https://\(newHost)/wp-json/")
+        #expect(await password(of: blog) == "valid token")
+    }
+
+    @Test("A connected site's domain move retains its stored password")
+    @MainActor
+    func connectedSiteDomainMoveRediscoversInsecureRoot() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let oldHost = "old-connected.example"
+        let newHost = "new-connected.example"
+        let blog = try await coreDataStack.performAndSave { [keychain] context in
+            let account = try #require(try WPAccount.lookupDefaultWordPressComAccount(in: context))
+            let blog = try BlogBuilder(context, dotComID: 456)
+                .with(url: "http://\(oldHost)")
+                .withAccount(id: account.objectID)
+                .build()
+            blog.username = "demo"
+            blog.restApiRootURL = "http://\(oldHost)/wp-json/"
+            try blog.setApplicationToken("valid token", using: keychain)
+            return TaggedManagedObjectID(blog)
+        }
+
+        // Seed the persisted entry as an older app could, before the domain move.
+        stubCurrentApplicationPassword(host: oldHost)
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.saveApplicationPassword(of: blog)
+
+        let oldRequests = Monitor()
+        let discovery = Monitor()
+        stub(condition: isHost(oldHost)) { _ in
+            oldRequests.requestReceived()
+            return HTTPStubsResponse(error: URLError(.cannotFindHost))
+        }
+        stubApiDiscovery(siteHost: newHost, monitor: discovery)
+        stubCurrentApplicationPassword(host: newHost)
+        // BlogService updates the site URL without clearing the stored REST root.
+        try await coreDataStack.performAndSave { context in
+            let blog = try context.existingObject(with: blog)
+            blog.url = "https://\(newHost)"
+        }
+        #expect(await password(of: blog) == nil)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(discovery.numberOfRequests > 0)
+        #expect(oldRequests.numberOfRequests == 0)
+        #expect(await restApiRootURL(of: blog) == "https://\(newHost)/wp-json/")
+        #expect(await password(of: blog) == "valid token")
+    }
+
+    @Test("Failed rediscovery cannot send credentials to an HTTP fallback", arguments: [true, false])
+    @MainActor
+    func failedRediscoveryRejectsInsecureFallback(hasStoredPassword: Bool) async throws {
+        defer { removeStubs() }
+
+        let host = "failed-rediscovery.example"
+        let oldHost = "insecure-fallback.example"
+        let staleRoot = "http://\(oldHost)/wp-json/"
+        let blog = try await coreDataStack.performAndSave { [keychain] context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(host)"
+            blog.xmlrpc = "https://\(host)/xmlrpc.php"
+            blog.restApiRootURL = "https://\(host)/wp-json/"
+            blog.username = "demo"
+            try blog.setApplicationToken("valid token", using: keychain)
+            return TaggedManagedObjectID(blog)
+        }
+        stubCurrentApplicationPassword(host: host)
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        if hasStoredPassword {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        try await setRestApiRootURL(staleRoot, of: blog)
+
+        let discovery = Monitor()
+        stub(condition: isHost(host)) { request in
+            discovery.requestReceived()
+            #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+        stub(condition: isHost(oldHost)) { _ in
+            Issue.record("No request should reach the insecure fallback")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(discovery.numberOfRequests > 0)
+        #expect(await restApiRootURL(of: blog) == staleRoot)
+        #expect(await password(of: blog) == "valid token")
+    }
+
+    @Test
+    @MainActor
+    func insecureRestApiRootOnSameHostDoesNotTransmitCredentials() async throws {
+        defer { removeStubs() }
+
+        let host = "insecure-same-host.example"
+        stub(condition: isHost(host)) { _ in
+            Issue.record("A matching insecure root must be rejected before any request")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+        let blog = try await coreDataStack.performAndSave { [keychain] context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(host)"
+            blog.xmlrpc = "https://\(host)/xmlrpc.php"
+            blog.restApiRootURL = "http://\(host)/wp-json/"
+            blog.username = "demo"
+            try blog.setApplicationToken("valid token", using: keychain)
+            return TaggedManagedObjectID(blog)
+        }
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+    }
+
+    @Test("Consented HTTP sign-in can verify and save its password")
+    @MainActor
+    func consentedHTTPPasswordIsSaved() async throws {
+        defer { removeStubs() }
+
+        let host = "consented-http.example"
+        let requests = Monitor()
+        stubCurrentApplicationPassword(host: host, monitor: requests)
+        let credentials = WpApiApplicationPasswordDetails(
+            siteUrl: "http://\(host)",
+            userLogin: "demo",
+            password: "valid token"
+        )
+        let apiRoot = try ParsedUrl.parse(input: "http://\(host)/wp-json/")
+
+        // These are the sign-in steps after the user has consented and authorized the app.
+        try await SelfHostedSiteAuthenticator().verifyIssuedApplicationPassword(credentials, apiRootUrl: apiRoot)
+        let blog = try await Blog.createRestApiBlog(
+            with: credentials,
+            restApiRootURL: apiRoot.asURL(),
+            xmlrpcEndpointURL: URL(string: "http://\(host)/xmlrpc.php")!,
+            blogID: nil,
+            in: coreDataStack,
+            using: keychain
+        )
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.saveApplicationPassword(of: blog)
+        #expect(requests.numberOfRequests == 2)
+        #expect(await password(of: blog) == credentials.password)
+
+        // A new repository reads the saved entry without another credential-bearing request.
+        let restored = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await restored.saveApplicationPassword(of: blog)
+        #expect(requests.numberOfRequests == 2)
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await restored.createPasswordIfNeeded(for: blog)
+        }
+        #expect(requests.numberOfRequests == 2)
+    }
+
+    @Test
+    func insecureXMLRPCDerivedDestinationDoesNotTransmitCredentials() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        // The site URL is https, so validation proceeds through an unauthenticated discovery over
+        // https. But login_url and admin_url fall back to the http xmlrpc endpoint, so self-hosted
+        // password creation is rejected before any credential-bearing request reaches the insecure
+        // host.
+        let secureHost = "secure-site.example.com"
+        let insecureHost = "insecure-xmlrpc.example.com"
+        stubApiDiscovery(siteHost: secureHost)
+        stub(condition: isHost(insecureHost)) { _ in
+            Issue.record("No request should be sent to an xmlrpc-derived insecure destination")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let blog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(secureHost)"
+            blog.xmlrpc = "http://\(insecureHost)/xmlrpc.php"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+    }
+
+    @Test
+    func httpsSiteWithInsecureXMLRPCCreatesPassword() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        // Only the persisted `xmlrpc` string is http, as an older app version could save it for an
+        // https site (GHSA-qxpr-7v78-mh5g). The discovered REST root, login_url, and admin_url are
+        // https, so no credential leaves over http and creation must not be refused.
+        let host = "https-site-http-xmlrpc.example.com"
+        let blog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(host)"
+            blog.xmlrpc = "http://\(host)/xmlrpc.php"
+            blog.setValue("https://\(host)/wp-login.php", forOption: "login_url")
+            blog.setValue("https://\(host)/wp-admin/", forOption: "admin_url")
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        stubApiDiscovery(siteHost: host)
+        stubSelfHostedSiteWpV2GetUser()
+        stubSelfHostedSiteCreateApplicationPassword(host: host, password: "abcd efgh")
+        // Added last so it is checked first.
+        stub(condition: isHost(host) && isScheme("http")) { _ in
+            Issue.record("No request should be sent over http")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        let password = await password(of: blog)
+        #expect(password == "abcd efgh")
+    }
+
+    @Test
+    func validTokenValidatesOverHttpsDespiteInsecureXMLRPC() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        // A valid stored token validates over the https site URL and REST root. The http
+        // xmlrpc-derived login/admin/wp-json urls are only needed to create a password, so an
+        // existing token must not be blocked by them, and creation must not be attempted.
+        let secureHost = "valid-token.example.com"
+        let insecureHost = "insecure-xmlrpc.example.com"
+        stubCurrentApplicationPassword(host: secureHost)
+        stub(condition: isHost(insecureHost)) { _ in
+            Issue.record("No request should reach the insecure xmlrpc-derived host")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let blog = try await coreDataStack.performAndSave { [keychain] context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(secureHost)"
+            blog.xmlrpc = "http://\(insecureHost)/xmlrpc.php"
+            blog.restApiRootURL = "https://\(secureHost)/wp-json"
+            blog.username = "demo"
+            blog.password = "pass"
+            try blog.setApplicationToken("valid token", using: keychain)
+            return TaggedManagedObjectID(blog)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        let password = await password(of: blog)
+        #expect(password == "valid token")
+    }
+
+    @Test
+    func discoveredInsecureRestApiRootDoesNotTransmitCredentials() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        let host = "discovered-insecure.example.com"
+        let blog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://\(host)"
+            blog.xmlrpc = "https://\(host)/xmlrpc.php"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        // The blog has no stored REST root, so discovery resolves one. Discovery advertises an http
+        // root, and no credential-bearing request may follow.
+        stubApiDiscoveryWithInsecureRoot(siteHost: host)
+        stub(
+            condition: isPath("/wp-json/wp/v2/users/me")
+                || isPath("/wp-json/wp/v2/users/me/application-passwords")
+        ) { _ in
+            Issue.record("No credentials should be sent to a discovered insecure REST root")
+            return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+
+        // The rejected http root must not be persisted, or other consumers could later use it.
+        let storedRoot = await coreDataStack.performQuery { context in
+            (try? context.existingObject(with: blog))?.restApiRootURL
+        }
+        #expect(storedRoot == nil)
+    }
+
+    @Test
+    func loopbackHttpSiteCreatesPassword() async throws {
+        defer { HTTPStubs.removeAllStubs() }
+
+        let blog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "http://localhost:8881"
+            blog.xmlrpc = "http://localhost:8881/xmlrpc.php"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        stubApiDiscovery(siteHost: "localhost")
+        stubSelfHostedSiteWpV2GetUser()
+        stubSelfHostedSiteCreateApplicationPassword(host: "localhost", password: "abcd efgh")
+
+        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        let password = await password(of: blog)
+        #expect(password == "abcd efgh")
+    }
 }
 
 // MARK: - Helpers
@@ -939,6 +1323,39 @@ private extension ApplicationPasswordsRepositoryTests {
                       }
                     ]
                   }
+                }
+                """
+            return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+    }
+
+    func stubApiDiscoveryWithInsecureRoot(siteHost: String) {
+        stub(condition: isHost(siteHost) && isPath("/")) { _ in
+            HTTPStubsResponse(
+                data: "<html>homepage</html>".data(using: .utf8)!,
+                statusCode: 200,
+                headers: ["Link": "<http://\(siteHost)/wp-json/>; rel=\"https://api.w.org/\""]
+            )
+        }
+        stub(condition: isHost(siteHost) && isPath("/wp-json")) { _ in
+            let json = """
+                {
+                  "name": "Site",
+                  "description": "",
+                  "url": "http://\(siteHost)",
+                  "home": "http://\(siteHost)",
+                  "gmt_offset": "0",
+                  "timezone_string": "",
+                  "namespaces": ["wp/v2"],
+                  "authentication": {
+                    "application-passwords": {
+                      "endpoints": {
+                        "authorization": "http://\(siteHost)/wp-admin/authorize-application.php"
+                      }
+                    }
+                  },
+                  "routes": {},
+                  "_links": {}
                 }
                 """
             return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
