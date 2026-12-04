@@ -34,6 +34,9 @@ struct UserProfileSheetView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             // For the grabber, and for the extra inset in the popover on iPad.
             .padding(.top, Constants.topInset)
+            // Keeps the last row off the edge of the popover on iPad, which is sized to
+            // exactly this content.
+            .padding(.bottom, Constants.bottomInset)
             .onGeometryChange(for: CGFloat.self) { proxy in
                 proxy.size.height
             } action: { height in
@@ -72,6 +75,7 @@ struct UserProfileSheetView: View {
     enum Constants {
         static let horizontalMargin: CGFloat = 20
         static let topInset: CGFloat = 24
+        static let bottomInset: CGFloat = 16
     }
 
     enum Strings {
