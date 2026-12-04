@@ -568,7 +568,6 @@ private enum Strings {
 
 // MARK: - Preview
 
-@available(iOS 17, *)
 #Preview("Full Header") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(
@@ -588,7 +587,6 @@ private enum Strings {
     )
 }
 
-@available(iOS 17, *)
 #Preview("No Featured Image") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(
@@ -605,7 +603,6 @@ private enum Strings {
     )
 }
 
-@available(iOS 17, *)
 #Preview("No Excerpt") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(
@@ -623,7 +620,6 @@ private enum Strings {
     )
 }
 
-@available(iOS 17, *)
 #Preview("Long Excerpt") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(
@@ -644,7 +640,6 @@ private enum Strings {
     )
 }
 
-@available(iOS 17, *)
 #Preview("Portrait Image") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(
@@ -662,7 +657,6 @@ private enum Strings {
     )
 }
 
-@available(iOS 17, *)
 #Preview("Minimal") {
     UINavigationController(
         rootViewController: ReaderPostHeaderPreviewController(

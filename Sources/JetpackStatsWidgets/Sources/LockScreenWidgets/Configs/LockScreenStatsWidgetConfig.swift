@@ -15,10 +15,6 @@ protocol LockScreenStatsWidgetConfig {
 
 extension LockScreenStatsWidgetConfig {
     var supportFamilies: [WidgetFamily] {
-        if #available(iOSApplicationExtension 16.0, *) {
-            return [.accessoryRectangular]
-        } else {
-            return []
-        }
+        [.accessoryRectangular]
     }
 }

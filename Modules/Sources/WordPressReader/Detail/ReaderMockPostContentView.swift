@@ -2,7 +2,6 @@ import UIKit
 
 /// A mock post content view used in previews to simulate real article content
 /// below the `ReaderPostHeaderView`.
-@available(iOS 17, *)
 final class ReaderMockPostContentView: UIView {
 
     private let textView = UITextView()
@@ -54,18 +53,40 @@ final class ReaderMockPostContentView: UIView {
         ]
 
         let result = NSMutableAttributedString()
-        result.append(NSAttributedString(string: "We love working with talented artists from around the world, and this year, we invited Cinta to capture Automattic's holiday spirit in an illustration for our holiday card. We're excited to introduce Cinta and share her wonderful work with you!\n", attributes: body))
-        result.append(NSAttributedString(string: "How would you describe your artistic style in three words, and why those three?\n", attributes: heading))
-        result.append(NSAttributedString(string: "Colorful, conceptual, and playful. I like combining strong visual impact with ideas that invite interpretation and a sense of joy.\n", attributes: body))
+        result.append(
+            NSAttributedString(
+                string:
+                    "We love working with talented artists from around the world, and this year, we invited Cinta to capture Automattic's holiday spirit in an illustration for our holiday card. We're excited to introduce Cinta and share her wonderful work with you!\n",
+                attributes: body
+            )
+        )
+        result.append(
+            NSAttributedString(
+                string: "How would you describe your artistic style in three words, and why those three?\n",
+                attributes: heading
+            )
+        )
+        result.append(
+            NSAttributedString(
+                string:
+                    "Colorful, conceptual, and playful. I like combining strong visual impact with ideas that invite interpretation and a sense of joy.\n",
+                attributes: body
+            )
+        )
         result.append(NSAttributedString(string: "What draws you to your medium?\n", attributes: heading))
-        result.append(NSAttributedString(string: "I'm drawn to traditional techniques such as ink on paper because drawing with brushes and a fluid medium like ink allows me to give the line a strong sense of expressiveness and texture. I enjoy working with the imperfections and unexpected accidents of analog processes, as they add a sense of soul and authenticity to the final illustration. I then apply color digitally, combining the warmth of traditional media with the flexibility of digital tools.", attributes: body))
+        result.append(
+            NSAttributedString(
+                string:
+                    "I'm drawn to traditional techniques such as ink on paper because drawing with brushes and a fluid medium like ink allows me to give the line a strong sense of expressiveness and texture. I enjoy working with the imperfections and unexpected accidents of analog processes, as they add a sense of soul and authenticity to the final illustration. I then apply color digitally, combining the warmth of traditional media with the flexibility of digital tools.",
+                attributes: body
+            )
+        )
         return result
     }
 }
 
 // MARK: - ReaderPostHeaderPreviewController
 
-@available(iOS 17, *)
 final class ReaderPostHeaderPreviewController: UIViewController {
     private let scrollView = UIScrollView()
     private let headerView = ReaderPostHeaderView()
@@ -98,15 +119,20 @@ final class ReaderPostHeaderPreviewController: UIViewController {
         headerView.configure(with: viewModel)
         applyDisplaySetting(.standard)
 
-        navigationItem.leftBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "chevron.backward"), style: .plain, target: nil, action: nil)
+        navigationItem.leftBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "chevron.backward"),
+            style: .plain,
+            target: nil,
+            action: nil
+        )
         navigationItem.rightBarButtonItems = [
             UIBarButtonItem(image: UIImage(systemName: "ellipsis"), style: .plain, target: nil, action: nil),
-            UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), style: .plain, target: nil, action: nil),
+            UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), style: .plain, target: nil, action: nil)
         ]
 
         toolbarItems = [
             UIBarButtonItem(systemItem: .flexibleSpace),
-            UIBarButtonItem(title: currentSetting.color.label, menu: makeThemeMenu()),
+            UIBarButtonItem(title: currentSetting.color.label, menu: makeThemeMenu())
         ]
     }
 
@@ -127,7 +153,11 @@ final class ReaderPostHeaderPreviewController: UIViewController {
         let colorActions = ReaderDisplaySettings.Color.allCases.map { color in
             UIAction(title: color.label, state: currentSetting.color == color ? .on : .off) { [weak self] _ in
                 guard let self else { return }
-                let setting = ReaderDisplaySettings(color: color, font: self.currentSetting.font, size: self.currentSetting.size)
+                let setting = ReaderDisplaySettings(
+                    color: color,
+                    font: self.currentSetting.font,
+                    size: self.currentSetting.size
+                )
                 self.applyDisplaySetting(setting)
                 self.toolbarItems?[1] = UIBarButtonItem(title: "Theme", menu: self.makeThemeMenu())
             }
