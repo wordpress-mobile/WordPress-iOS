@@ -235,13 +235,13 @@ import WordPressUI
                 compositeIdentifier
             )
         else {
-            DDLogError("Search manager unable to parse identifier: \(compositeIdentifier)")
+            Loggers.app.error("Search manager unable to parse identifier: \(compositeIdentifier)")
             return false
         }
         switch itemType {
         case .abstractPost:
             guard let postIdentifier = AbstractPost.SearchIdentifier(identifier: compositeIdentifier) else {
-                DDLogError("Search manager unable to parse post identifier: \(compositeIdentifier)")
+                Loggers.app.error("Search manager unable to parse post identifier: \(compositeIdentifier)")
                 return false
             }
             return await handleAbstractPost(postIdentifier)
