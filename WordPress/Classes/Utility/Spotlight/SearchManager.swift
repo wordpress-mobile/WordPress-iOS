@@ -435,9 +435,11 @@ fileprivate extension SearchManager {
         if isPublishedOrScheduled {
             // If opening the reader fails, just open preview.
             openPreview(for: apost)
-        } else if let post = apost as? Post {
+        } else if let post = apost.latest() as? Post {
+            // The editor requires the latest revision: local edits that have not
+            // synced yet live in a revision, not in the original.
             openEditor(for: post)
-        } else if let page = apost as? Page {
+        } else if let page = apost.latest() as? Page {
             openEditor(for: page)
         }
     }
