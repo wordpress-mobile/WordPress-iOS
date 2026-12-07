@@ -36,10 +36,19 @@ final class StarterDesignApplier {
         guard let siteID = blog.dotComID?.intValue else {
             throw ApplyError.missingSiteID
         }
-        guard let themeID = design.themeSlug else {
+        guard let themeSlug = design.themeSlug else {
             throw ApplyError.missingTheme
         }
 
+        // A site that runs its own themes (Atomic) gets WordPress.com themes under a `-wpcom` ID and must install
+        // them before activating, as `ThemeService` does.
+        let themeID: String
+        if blog.supports(.customThemes) {
+            themeID = ThemeIdHelper.themeIdWithWPComSuffix(themeSlug)
+            await installTheme(themeID, siteID: siteID)
+        } else {
+            themeID = themeSlug
+        }
         try await activateTheme(themeID, siteID: siteID)
 
         record.remove(siteID: siteID)
@@ -51,6 +60,20 @@ final class StarterDesignApplier {
         }
         return Task {
             await runThemeSetup(siteID: siteID)
+        }
+    }
+
+    /// Installing a theme that is already installed fails, and the response does not tell the two failures apart,
+    /// so a failure is ignored and activation decides the result.
+    private func installTheme(_ themeID: String, siteID: Int) async {
+        let remote = ThemeServiceRemote(wordPressComRestApi: api)
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            _ = remote.installThemeId(
+                themeID,
+                forBlogId: NSNumber(value: siteID),
+                success: { _ in continuation.resume() },
+                failure: { _ in continuation.resume() }
+            )
         }
     }
 

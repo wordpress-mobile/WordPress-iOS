@@ -16,6 +16,7 @@ final class StarterDesignApplierTests: CoreDataTestCase {
 
     private var activationPath: String { "/rest/v1.1/sites/\(siteID)/themes/mine" }
     private var themeSetupPath: String { "/wpcom/v2/sites/\(siteID)/theme-setup" }
+    private var atomicInstallPath: String { "/rest/v1.1/sites/\(siteID)/themes/ury-wpcom/install" }
 
     override func setUp() {
         super.setUp()
@@ -71,19 +72,34 @@ final class StarterDesignApplierTests: CoreDataTestCase {
         XCTAssertTrue(trackedAppliedEvent)
     }
 
-    func testAtomicSiteSkipsThemeSetup() async throws {
+    func testAtomicSiteInstallsThemeAndSkipsThemeSetup() async throws {
+        stubRequest(path: atomicInstallPath, body: Self.activatedThemeBody)
         stubRequest(path: activationPath, body: Self.activatedThemeBody)
         stubRequest(path: themeSetupPath, body: #"{"result": "success"}"#)
-        let blog = BlogBuilder(mainContext, dotComID: NSNumber(value: siteID))
-            .with(isHostedAtWPCom: false)
-            .with(atomic: true)
-            .build()
 
-        let themeSetup = try await makeApplier(blog: blog).apply(makeDesign())
+        let themeSetup = try await makeApplier(blog: makeAtomicSite()).apply(makeDesign())
 
         XCTAssertNil(themeSetup)
-        XCTAssertEqual(requestedPaths, [activationPath])
+        XCTAssertEqual(activatedTheme, "ury-wpcom")
+        XCTAssertEqual(requestedPaths, [atomicInstallPath, activationPath])
         XCTAssertFalse(record.contains(siteID: siteID))
+    }
+
+    /// Installing an already installed theme fails, so activation still runs.
+    func testAtomicSiteActivatesAfterInstallFailure() async throws {
+        stubRequest(
+            path: atomicInstallPath,
+            status: 400,
+            body: #"{"error": "theme_already_installed", "message": "Nope"}"#
+        )
+        stubRequest(path: activationPath, body: Self.activatedThemeBody)
+
+        try await makeApplier(blog: makeAtomicSite()).apply(makeDesign())
+
+        XCTAssertEqual(activatedTheme, "ury-wpcom")
+        XCTAssertEqual(requestedPaths, [atomicInstallPath, activationPath])
+        XCTAssertFalse(record.contains(siteID: siteID))
+        XCTAssertTrue(trackedAppliedEvent)
     }
 
     // MARK: - Helpers
@@ -108,6 +124,15 @@ final class StarterDesignApplierTests: CoreDataTestCase {
         BlogBuilder(mainContext, dotComID: NSNumber(value: siteID))
             .isHostedAtWPcom()
             .with(atomic: false)
+            .build()
+    }
+
+    private func makeAtomicSite() -> Blog {
+        BlogBuilder(mainContext, dotComID: NSNumber(value: siteID))
+            .withAnAccount()
+            .with(isAdmin: true)
+            .with(isHostedAtWPCom: false)
+            .with(atomic: true)
             .build()
     }
 
