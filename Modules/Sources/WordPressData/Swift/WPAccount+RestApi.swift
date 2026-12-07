@@ -78,7 +78,7 @@ extension WPAccount {
     /// This does not post `wpAccountDefaultWordPressComAccountChanged`: the account and its sites still exist, and
     /// observers treat that notification without an object as a logout. It posts
     /// `wpAccountDefaultWordPressComAccountTokenRejected` for the default account instead.
-    static func handleInvalidToken(
+    public static func handleInvalidToken(
         accountID: TaggedManagedObjectID<WPAccount>,
         rejectedToken: String,
         context: NSManagedObjectContext?

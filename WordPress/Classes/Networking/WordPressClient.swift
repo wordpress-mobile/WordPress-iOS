@@ -210,12 +210,33 @@ class AppNotifier: @unchecked Sendable, WpAppNotifier {
                 name: WordPressClient.requestedWithInvalidAuthenticationNotification,
                 object: site.blogId
             )
-        case .dotComProxy:
-            // The site rejected the WordPress.com account's token, not an application password, so the account
-            // needs the WordPress.com sign-in. The transport is fixed when the client is created, so this holds
-            // even after the token is cleared, when the request is sent without credentials and the blog's
-            // `WordPressSite` can no longer be built.
-            NotificationCenter.default.post(name: .wpAccountRequiresShowingSigninForWPComFixingAuthToken, object: nil)
+        case let .dotComProxy(_, token):
+            // WordPress.com rejected the account's token, not an application password, so the account needs the
+            // WordPress.com sign-in. The transport is fixed when the client is created, so this holds even after
+            // the token is cleared, when the request is sent without credentials and the blog's `WordPressSite`
+            // can no longer be built.
+            //
+            // The client was created for `token`. Clearing only that token keeps a newer one, stored by a sign-in
+            // while the request was in flight. The sign-in gate shows once the token is cleared.
+            let context = coreDataStack.mainContext
+            let blogID = site.blogId
+            let handled = await context.perform {
+                guard let account = (try? context.existingObject(with: blogID))?.account else {
+                    return false
+                }
+                WPAccount.handleInvalidToken(
+                    accountID: TaggedManagedObjectID(account),
+                    rejectedToken: token,
+                    context: context
+                )
+                return true
+            }
+            if !handled {
+                NotificationCenter.default.post(
+                    name: .wpAccountRequiresShowingSigninForWPComFixingAuthToken,
+                    object: nil
+                )
+            }
         }
     }
 }
