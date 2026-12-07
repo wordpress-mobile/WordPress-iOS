@@ -204,6 +204,10 @@ extension WordPressAuthenticationManager {
             return
         }
 
+        // An account with no sites is the one most likely to create a site next, so fetch
+        // the A/B assignments before the early return below.
+        ABTest.start()
+
         let sites = account.blogs ?? []
 
         guard var selectedBlog = sites.first else {
@@ -220,9 +224,6 @@ extension WordPressAuthenticationManager {
         {
             selectedBlog = site
         }
-
-        // If the user just signed in, refresh the A/B assignments
-        ABTest.start()
 
         recentSiteService.touch(blog: selectedBlog)
         presentEnableNotificationsPrompt(in: navigationController, blog: selectedBlog)
