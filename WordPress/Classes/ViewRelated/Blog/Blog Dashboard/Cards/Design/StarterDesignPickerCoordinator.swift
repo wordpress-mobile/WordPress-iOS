@@ -27,7 +27,16 @@ final class StarterDesignPickerCoordinator {
             applier: StarterDesignApplier(blog: blog, api: api),
             onApplied: onApplied
         )
-        let loader = StarterDesignSectionLoader(api: api, siteTitle: blog.settings?.name, language: language(of: blog))
+        // The catalog is public. It reads the app language from `_locale`, which the site's v1 API does not send.
+        let catalogAPI = WordPressComRestApi.anonymousApi(
+            userAgent: WPUserAgent.wordPress(),
+            localeKey: WordPressComRestApi.LocaleKeyV2
+        )
+        let loader = StarterDesignSectionLoader(
+            api: catalogAPI,
+            siteTitle: blog.settings?.name,
+            language: language(of: blog)
+        )
         // The picker's selection closure keeps the coordinator alive for as long as the picker exists.
         let picker = SiteDesignContentCollectionViewController(
             context: .dashboard,
