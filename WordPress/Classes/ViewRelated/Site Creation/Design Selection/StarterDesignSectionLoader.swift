@@ -11,7 +11,8 @@ import WordPressKit
 /// activating the theme on an existing site reproduces it, which is how the web applies these designs too.
 struct StarterDesignSectionLoader {
     let api: WordPressComRestApi
-    /// The site's title, shown in the previews.
+    /// The site's title, sent with the preview requests as the web does. WordPress.com ignores it for block themes
+    /// today, so the previews show the theme's demo title.
     let siteTitle: String?
     /// The site's language slug, for example `en`, used to localize the previews.
     let language: String
@@ -78,7 +79,8 @@ struct StarterDesignSectionLoader {
         )
     }
 
-    /// The web's design preview renderer, which shows the design with the site's title and language.
+    /// The web's design preview renderer, which shows the design in the site's language. It also gets the site's
+    /// title, which WordPress.com ignores for block themes today.
     static func previewURL(for design: StarterDesign, siteTitle: String?, language: String) -> String {
         var components = URLComponents(string: "https://public-api.wordpress.com/wpcom/v2/block-previews/site")!
         let title = siteTitle.flatMap { $0.isEmpty ? nil : $0 } ?? design.title

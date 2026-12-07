@@ -347,7 +347,7 @@ class SiteDesignContentCollectionViewController: CollapsableHeaderViewController
     }
 
     private func handleError(_ error: Error) {
-        SiteCreationAnalyticsHelper.trackError(error)
+        SiteCreationAnalyticsHelper.trackError(error, source: context.analyticsSource)
         let titleText = TextContent.errorTitle
         let subtitleText = TextContent.errorSubtitle
         displayNoResultsController(title: titleText, subtitle: subtitleText, resultsDelegate: self)

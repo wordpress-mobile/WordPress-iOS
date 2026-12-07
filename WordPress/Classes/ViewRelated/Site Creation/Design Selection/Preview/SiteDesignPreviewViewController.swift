@@ -69,7 +69,7 @@ extension SiteDesignPreviewViewController: TemplatePreviewViewDelegate {
     }
 
     func previewError(_ error: Error) {
-        SiteCreationAnalyticsHelper.trackError(error)
+        SiteCreationAnalyticsHelper.trackError(error, source: context.analyticsSource)
     }
 
     func previewViewed() {

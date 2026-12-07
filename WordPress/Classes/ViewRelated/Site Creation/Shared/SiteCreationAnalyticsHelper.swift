@@ -154,10 +154,14 @@ class SiteCreationAnalyticsHelper {
     }
 
     // MARK: - Error
-    static func trackError(_ error: Error) {
-        let errorProperties: [String: AnyObject] = [
+    /// - Parameter source: The `source` property of the design events, for errors shown by the design picker.
+    static func trackError(_ error: Error, source: String? = nil) {
+        var errorProperties: [String: AnyObject] = [
             "error_info": error.localizedDescription as AnyObject
         ]
+        if let source {
+            errorProperties[sourceKey] = source as AnyObject
+        }
 
         WPAnalytics.track(.enhancedSiteCreationErrorShown, withProperties: errorProperties)
     }
