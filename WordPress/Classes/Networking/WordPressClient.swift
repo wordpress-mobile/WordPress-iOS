@@ -66,6 +66,8 @@ public final class WordPressClientFactory: Sendable {
 }
 
 extension WordPressClient {
+    /// Posted when a site rejects the application password of a client that requests the site directly. The object
+    /// is the blog's `TaggedManagedObjectID<Blog>`.
     static var requestedWithInvalidAuthenticationNotification: Foundation.Notification.Name {
         .init("WordPressClient.requestedWithInvalidAuthenticationNotification")
     }
@@ -202,10 +204,40 @@ class AppNotifier: @unchecked Sendable, WpAppNotifier {
     }
 
     func requestedWithInvalidAuthentication(requestUrl: String) async {
-        NotificationCenter.default.post(
-            name: WordPressClient.requestedWithInvalidAuthenticationNotification,
-            object: site.blogId
-        )
+        switch site.transport {
+        case .direct:
+            NotificationCenter.default.post(
+                name: WordPressClient.requestedWithInvalidAuthenticationNotification,
+                object: site.blogId
+            )
+        case let .dotComProxy(_, token):
+            // WordPress.com rejected the account's token, not an application password, so the account needs the
+            // WordPress.com sign-in. The transport is fixed when the client is created, so this holds even after
+            // the token is cleared, when the request is sent without credentials and the blog's `WordPressSite`
+            // can no longer be built.
+            //
+            // The client was created for `token`. Clearing only that token keeps a newer one, stored by a sign-in
+            // while the request was in flight. The sign-in gate shows once the token is cleared.
+            let context = coreDataStack.mainContext
+            let blogID = site.blogId
+            let handled = await context.perform {
+                guard let account = (try? context.existingObject(with: blogID))?.account else {
+                    return false
+                }
+                WPAccount.handleInvalidToken(
+                    accountID: TaggedManagedObjectID(account),
+                    rejectedToken: token,
+                    context: context
+                )
+                return true
+            }
+            if !handled {
+                NotificationCenter.default.post(
+                    name: .wpAccountRequiresShowingSigninForWPComFixingAuthToken,
+                    object: nil
+                )
+            }
+        }
     }
 }
 
