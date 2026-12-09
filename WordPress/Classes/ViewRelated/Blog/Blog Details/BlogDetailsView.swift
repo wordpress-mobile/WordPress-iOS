@@ -4,6 +4,7 @@ import WordPressUI
 
 struct BlogDetailsView: View {
     @State private var isShowingComments = false
+    @State private var commentsView: AnyView?
     @State private var isShowingMediaLibrary = false
     @State private var mediaLibraryView: MediaLibraryScreen?
     @ObservedObject var viewModel: BlogDetailsTableViewModel
@@ -26,6 +27,7 @@ struct BlogDetailsView: View {
         .accessibilityIdentifier("Blog Details Table")
         .onChange(of: viewModel.blog.objectID) { _, _ in
             isShowingComments = false
+            commentsView = nil
             isShowingMediaLibrary = false
         }
     }
@@ -50,17 +52,14 @@ struct BlogDetailsView: View {
     }
 
     // Menu cards can shift section indices while Comments is open.
-    @ViewBuilder
     private var commentsLink: some View {
-        if let destination = viewModel.commentsView {
-            NavigationLink(isActive: $isShowingComments) {
-                destination
-                    .id(viewModel.blog.objectID)
-            } label: {
-                EmptyView()
-            }
-            .hidden()
+        NavigationLink(isActive: $isShowingComments) {
+            commentsView
+                .id(viewModel.blog.objectID)
+        } label: {
+            EmptyView()
         }
+        .hidden()
     }
 
     // Always present, so setting the destination and activating the link in
@@ -112,7 +111,10 @@ struct BlogDetailsView: View {
     }
 
     private func open(_ row: BlogDetailsTableViewModel.Row) {
-        if row.kind == .media, let destination = viewModel.makeMediaLibraryView() {
+        if row.kind == .comments, let destination = viewModel.makeCommentsView() {
+            commentsView = destination
+            isShowingComments = true
+        } else if row.kind == .media, let destination = viewModel.makeMediaLibraryView() {
             mediaLibraryView = destination
             isShowingMediaLibrary = true
         } else {
@@ -132,14 +134,7 @@ struct BlogDetailsView: View {
 
     @ViewBuilder
     private func menuButton(_ row: BlogDetailsTableViewModel.Row) -> some View {
-        if viewModel.commentsDestination(for: row) != nil {
-            Button {
-                viewModel.trackCommentsOpened()
-                isShowingComments = true
-            } label: {
-                BlogDetailsMenuRow(row: row, showsDisclosureIndicator: row.showsDisclosureIndicator)
-            }
-        } else if viewModel.isSplitViewDisplayed, row.showsSelectionState {
+        if viewModel.isSplitViewDisplayed, row.showsSelectionState {
             BlogDetailsMenuRow(row: row)
         } else {
             Button(role: row.kind == .removeSite ? .destructive : nil) {
