@@ -88,7 +88,7 @@ func makeVM(
         commentID: commentID,
         seed: seed,
         service: service,
-        capabilities: resolver ?? CommentsCapabilityResolver(capabilities: capabilities),
+        siteModerator: resolver ?? CommentsCapabilityResolver(capabilities: capabilities),
         coordinator: coordinator ?? CommentsModerationCoordinator(service: FakeCommentsService()),
         draftStore: draftStore,
         titleResolver: makeResolver(),
@@ -97,12 +97,13 @@ func makeVM(
     )
 }
 
-/// A resolver whose lookup has already landed with `canModerate`, standing in
-/// for the context's prefetch finishing before a detail screen opens.
+/// A resolver whose lookup has already landed with `isSiteModerator`,
+/// standing in for the context's prefetch finishing before a detail screen
+/// opens.
 @MainActor
-func makeResolvedCapabilities(canModerate: Bool) async -> CommentsCapabilityResolver {
+func makeResolvedSiteModerator(isSiteModerator: Bool) async -> CommentsCapabilityResolver {
     let capabilities = FakeCommentsCapabilities()
-    capabilities.canModerate = canModerate
+    capabilities.isSiteModerator = isSiteModerator
     let resolver = CommentsCapabilityResolver(capabilities: capabilities)
     _ = await resolver.resolve()
     return resolver

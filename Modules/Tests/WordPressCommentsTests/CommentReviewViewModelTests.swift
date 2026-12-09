@@ -89,9 +89,9 @@ struct CommentReviewViewModelTests {
         #expect(service.setStatusInvocations.isEmpty)
     }
 
-    @Test func cannotModerateWithoutEditContext() async {
+    @Test func cannotModerateWhenFetchDeniesPermission() async {
         let service = loadedService()
-        service.fetchCommentResultsByID[1] = .success(makeDetail(status: .hold))
+        service.fetchCommentResultsByID[1] = .success(makeDetail(status: .hold, allowHeader: ["GET"]))
         let session = makeSession(service: service)
         session.perform(.approve, id: 1)
         await session.loadCurrent(id: 1)
