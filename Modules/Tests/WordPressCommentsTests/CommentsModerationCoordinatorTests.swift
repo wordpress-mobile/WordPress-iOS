@@ -196,7 +196,7 @@ struct CommentsModerationCoordinatorTests {
 
     @Test func notFoundOnDeleteIsSuccessWithDeletedEvent() async {
         let service = FakeCommentsService()
-        service.deleteError = WpApiError.stub(statusCode: 404)
+        service.deleteError = WpApiError.stub(code: .CommentInvalidId, statusCode: 404)
         let coordinator = CommentsModerationCoordinator(service: service)
         let recorder = EventRecorder(coordinator)
 
@@ -208,7 +208,7 @@ struct CommentsModerationCoordinatorTests {
 
     @Test func notFoundOnNonDeleteThrowsWithDeletedEvent() async {
         let service = FakeCommentsService()
-        service.setStatusResult = .failure(WpApiError.stub(statusCode: 404))
+        service.setStatusResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
         let coordinator = CommentsModerationCoordinator(service: service)
         let recorder = EventRecorder(coordinator)
 
@@ -216,6 +216,40 @@ struct CommentsModerationCoordinatorTests {
             try await coordinator.perform(.approve, on: makeDetail(id: 1, status: .hold))
         }
         #expect(recorder.events == [.deleted(id: 1)])
+    }
+
+    @Test func trashMissingCommentSkipsStatusRead() async {
+        let service = FakeCommentsService()
+        service.trashError = WpApiError.stub(code: .CommentInvalidId)
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+
+        await #expect(throws: WpApiError.self) {
+            try await coordinator.perform(.trash, on: makeDetail(id: 1))
+        }
+        #expect(service.fetchStatusInvocations.isEmpty)
+        #expect(recorder.events == [.deleted(id: 1)])
+    }
+
+    @Test(arguments: ["rest_no_route", "unknown", nil])
+    func otherNotFoundErrorsKeepComment(code: String?) async {
+        let service = FakeCommentsService()
+        let error =
+            code.map { WpApiError.stub(code: .CustomError($0), statusCode: 404) }
+            ?? WpApiError.stub(statusCode: 404)
+        service.setStatusResult = .failure(error)
+        service.updateContentResult = .failure(error)
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+        let comment = makeDetail(id: 1, status: .hold)
+
+        await #expect(throws: WpApiError.self) {
+            try await coordinator.perform(.approve, on: comment)
+        }
+        await #expect(throws: WpApiError.self) {
+            try await coordinator.editContent(on: comment, newContent: "edited")
+        }
+        #expect(recorder.events.isEmpty)
     }
 
     @Test func secondPerformWhileInFlightIsIgnored() async {
@@ -455,7 +489,7 @@ struct CommentsModerationCoordinatorTests {
 
     @Test func editContentNotFoundThrowsWithDeletedEvent() async {
         let service = FakeCommentsService()
-        service.updateContentResult = .failure(WpApiError.stub(statusCode: 404))
+        service.updateContentResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
         let coordinator = CommentsModerationCoordinator(service: service)
         let recorder = EventRecorder(coordinator)
         let comment = makeDetail(id: 1, status: .approved)

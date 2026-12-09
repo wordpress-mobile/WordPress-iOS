@@ -60,7 +60,7 @@ struct ReplyOutcome: Equatable, Sendable {
 /// A genuine failure leaves the UI on the true pre-action state. The only
 /// exceptions are three bounded failure mappings, where the failure itself
 /// proves a state change and that change is emitted: the same-status probe and
-/// already-trashed (the desired outcome holds), and a 404 from a moderation
+/// already-trashed (the desired outcome holds), and `rest_comment_invalid_id` from a moderation
 /// action or an edit (the comment is gone).
 ///
 /// Deliberately UI-free so it stays testable off the main-thread UI stack.
@@ -151,10 +151,8 @@ final class CommentsModerationCoordinator {
     /// authoritative server status; a status correction is emitted alongside
     /// the content change when it disagrees with `comment.status`.
     ///
-    /// A 404 means the comment was deleted elsewhere while the editor was
-    /// open. It still throws, but `.deleted` is emitted first, as
-    /// `mapFailure` does for moderation, so the detail screen closes and list
-    /// rows drop the comment instead of offering a retry that can never land.
+    /// On `rest_comment_invalid_id`, emit `.deleted` before rethrowing so
+    /// the detail closes and lists remove the missing comment.
     func editContent(on comment: CommentDetail, newContent: String) async throws -> CommentDetail {
         try await holdingSlot(for: comment.id, waitingForSlot: true) { [weak self] in
             guard let self else { throw CancellationError() }
@@ -162,7 +160,7 @@ final class CommentsModerationCoordinator {
             do {
                 updated = try await self.service.updateContent(id: comment.id, content: newContent)
             } catch {
-                if (error as? WpApiError)?.httpStatusCode == 404 {
+                if (error as? WpApiError)?.isMissingComment == true {
                     self.events.send(.deleted(id: comment.id))
                 }
                 throw error
@@ -357,7 +355,7 @@ final class CommentsModerationCoordinator {
         // The comment is gone regardless of which action ran; remove it
         // everywhere. For delete that IS the goal; for anything else the action
         // still failed.
-        if apiError?.httpStatusCode == 404 {
+        if apiError?.isMissingComment == true {
             events.send(.deleted(id: comment.id))
             if action == .delete { return .deleted(id: comment.id) }
         }

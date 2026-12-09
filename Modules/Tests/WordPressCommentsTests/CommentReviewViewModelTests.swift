@@ -364,6 +364,6 @@ struct CommentReviewViewModelTests {
     }
 
     private func missingError() -> WpApiError {
-        .stub(statusCode: 404)
+        .stub(code: .CommentInvalidId, statusCode: 404)
     }
 }

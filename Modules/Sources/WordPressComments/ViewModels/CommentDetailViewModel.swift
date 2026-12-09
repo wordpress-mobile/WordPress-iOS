@@ -295,7 +295,7 @@ final class CommentDetailViewModel: ObservableObject {
             isMissing = false
         } catch {
             _ = await replies
-            isMissing = (error as? WpApiError)?.httpStatusCode == 404
+            isMissing = (error as? WpApiError)?.isMissingComment == true
             content = .failed
             return
         }
