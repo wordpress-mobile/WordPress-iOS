@@ -77,9 +77,11 @@ final class CommentDetailViewModel: ObservableObject {
     /// source with an answer wins: the fetch's `Allow` header, the fetch's
     /// target hints, the row that opened the screen, then the site moderator
     /// value. Before the fetch lands only the row counts, so a screen opened
-    /// without a row shows no moderation actions until then. The result stays
-    /// here: it never corrects the list row.
+    /// without a row shows no moderation actions until then. A refused action
+    /// revokes it for the rest of this screen's life. The result stays here:
+    /// it never corrects the list row.
     var permission: CommentModerationPermission {
+        if isPermissionRevoked { return .notHeld }
         let rowPermission = seed?.moderationPermission(isSiteModerator: isSiteModerator)
         guard let detail = loadedDetail else { return rowPermission ?? .unknown }
         return detail.permission.or(rowPermission ?? CommentModerationPermission(isSiteModerator: isSiteModerator))
@@ -218,6 +220,8 @@ final class CommentDetailViewModel: ObservableObject {
     /// A load (site moderator lookup + fetch) is currently running; guards
     /// re-entry.
     @Published private var isLoading = false
+    /// Set when the server refused a moderation action with a 401 or 403.
+    @Published private var isPermissionRevoked = false
 
     private var eventSubscription: AnyCancellable?
 
@@ -273,8 +277,21 @@ final class CommentDetailViewModel: ObservableObject {
                 try await coordinator.perform(action, on: detail)
             } catch {
                 noticePresenter?.presentModerationFailure(error)
+                self?.noteModerationFailure(error)
             }
             self?.pendingAction = nil
+        }
+    }
+
+    /// Revokes the permission when the server refused a moderation action
+    /// with a 401 or 403 (for example, the user's role changed since the list
+    /// loaded), which removes the toolbar and Edit. Nothing else is
+    /// invalidated: not the list, not the site moderator value. Errors the
+    /// coordinator recognizes reach here as their own error or as a success,
+    /// so a refusal here has no more specific meaning.
+    func noteModerationFailure(_ error: Error) {
+        if (error as? WpApiError)?.isPermissionRefusal == true {
+            isPermissionRevoked = true
         }
     }
 

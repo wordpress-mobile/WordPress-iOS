@@ -267,4 +267,54 @@ struct CommentDetailPermissionTests {
         #expect(!vm.showsToolbar)
         #expect(events.isEmpty)
     }
+
+    @Test(arguments: [UInt32(401), 403])
+    func refusedActionShowsPermissionNoticeAndRemovesToolbar(statusCode: UInt32) async {
+        let coordinatorService = FakeCommentsService()
+        coordinatorService.setStatusResult = .failure(WpApiError.stub(code: .CannotEdit, statusCode: statusCode))
+        let coordinator = CommentsModerationCoordinator(service: coordinatorService)
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(status: .approved, coordinator: coordinator, noticePresenter: notices)
+        #expect(vm.showsToolbar)
+        #expect(vm.showsEdit)
+
+        vm.perform(.spam)
+        await waitUntil { vm.pendingAction == nil }
+
+        #expect(notices.presented == ["You don't have permission to do that."])
+        #expect(!vm.showsToolbar)
+        #expect(vm.toolbarModel.menuAction == nil)
+        #expect(!vm.showsEdit)
+        // The share link needs no permission.
+        #expect(vm.shareLink != nil)
+    }
+
+    @Test func refusedTrashShowsPermissionNoticeAfterStatusProbe() async {
+        let coordinatorService = FakeCommentsService()
+        coordinatorService.trashError = WpApiError.stub(code: .CannotDelete, statusCode: 403)
+        coordinatorService.fetchStatusResults = [.success(.approved)]
+        let coordinator = CommentsModerationCoordinator(service: coordinatorService)
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(status: .approved, coordinator: coordinator, noticePresenter: notices)
+
+        vm.perform(.trash)
+        await waitUntil { vm.pendingAction == nil }
+
+        #expect(notices.presented == ["You don't have permission to do that."])
+        #expect(!vm.showsToolbar)
+    }
+
+    @Test func otherFailuresKeepGenericNoticeAndToolbar() async {
+        let coordinatorService = FakeCommentsService()
+        coordinatorService.setStatusResult = .failure(WpApiError.stub(statusCode: 500))
+        let coordinator = CommentsModerationCoordinator(service: coordinatorService)
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(status: .approved, coordinator: coordinator, noticePresenter: notices)
+
+        vm.perform(.spam)
+        await waitUntil { vm.pendingAction == nil }
+
+        #expect(notices.presented == ["That action couldn't be completed. Please try again."])
+        #expect(vm.showsToolbar)
+    }
 }
