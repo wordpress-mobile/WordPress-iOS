@@ -1,3 +1,5 @@
+import Combine
+
 /// Resolves the site moderator value once per comments session and caches
 /// the answer, so every detail screen can read it synchronously at init (its
 /// toolbar and nav bar items then render on the first frame and take part in
@@ -6,13 +8,13 @@
 ///
 /// The value selects the detail's fetch context and is the last fallback for
 /// the per-comment `CommentModerationPermission`; it never gates an action on
-/// its own.
+/// its own. Published so lists can re-resolve rows without hints when it lands.
 @MainActor
-final class CommentsCapabilityResolver {
+final class CommentsCapabilityResolver: ObservableObject {
     /// Whether the user is a site moderator (holds the site-wide
     /// `moderate_comments` capability) once a lookup succeeded; nil while
     /// unknown.
-    private(set) var isSiteModerator: Bool?
+    @Published private(set) var isSiteModerator: Bool?
 
     private let capabilities: any CommentsCapabilitiesProtocol
     private var lookup: Task<Bool?, Never>?

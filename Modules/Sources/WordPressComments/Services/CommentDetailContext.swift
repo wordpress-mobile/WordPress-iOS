@@ -4,10 +4,10 @@ import UIKit
 @MainActor
 final class CommentDetailContext {
     private let service: any CommentsServiceProtocol
-    /// Shared by every detail view model, so the site moderator value
-    /// resolves once while the list loads and later screens read it
+    /// Shared by every detail view model and list, so the site moderator
+    /// value resolves once while the list loads and later screens read it
     /// synchronously.
-    private let siteModerator: CommentsCapabilityResolver
+    let siteModerator: CommentsCapabilityResolver
     private let coordinator: CommentsModerationCoordinator
     private let draftStore: any CommentDraftStoring
     let titleResolver: PostTitleResolver
