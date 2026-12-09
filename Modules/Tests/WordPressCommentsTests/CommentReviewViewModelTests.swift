@@ -57,6 +57,21 @@ struct CommentReviewViewModelTests {
         #expect(notices.presented == [Strings.moderationFailed])
     }
 
+    @Test func trashRefusedKeepsPendingCommentAndShowsSpecificNotice() async {
+        let service = loadedService()
+        service.trashError = WpApiError.stub(code: .TrashNotSupported)
+        let notices = FakeNoticePresenter()
+        let session = makeSession(service: service, notices: notices)
+        await session.loadCurrent(id: 1)
+
+        session.perform(.trash, id: 1)
+        await waitUntil { session.pendingAction == nil }
+
+        #expect(notices.presented == ["This site has Trash turned off."])
+        #expect(session.detail?.commentID == 1)
+        #expect(session.canModerate)
+    }
+
     @Test func loadFailureRetainsHeaderAndCanRetryOrSkip() async {
         let service = loadedService()
         service.fetchCommentResultsByID[1] = .failure(FakeServiceError())

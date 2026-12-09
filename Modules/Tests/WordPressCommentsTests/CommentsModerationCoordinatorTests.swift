@@ -192,6 +192,83 @@ struct CommentsModerationCoordinatorTests {
             try await coordinator.perform(.trash, on: makeDetail(id: 1, status: .approved))
         }
         #expect(recorder.events == [.statusChanged(id: 1, to: .trash)])
+        #expect(service.fetchStatusInvocations.isEmpty)
+    }
+
+    @Test(arguments: [UInt32(500), 410, nil])
+    func failedTrashConfirmedByStatusSucceeds(statusCode: UInt32?) async throws {
+        let service = FakeCommentsService()
+        service.trashError =
+            if statusCode == 500 {
+                WpApiError.stub(code: .CustomError("no_response_body"), statusCode: 500)
+            } else {
+                WpApiError.stub(statusCode: statusCode)
+            }
+        service.fetchStatusResults = [.success(.trash)]
+        let tracker = SpyCommentsTracker()
+        let coordinator = CommentsModerationCoordinator(service: service, tracker: tracker)
+        let recorder = EventRecorder(coordinator)
+
+        try await coordinator.perform(.trash, on: makeDetail(id: 1, status: .approved))
+
+        #expect(service.trashInvocations == [1])
+        #expect(service.deleteInvocations.isEmpty)
+        #expect(service.setStatusInvocations.isEmpty)
+        #expect(service.fetchStatusInvocations == [1])
+        #expect(recorder.events == [.statusChanged(id: 1, to: .trash)])
+        #expect(tracker.trackedEvents == [.trashed(commentID: 1, postID: 10)])
+    }
+
+    @Test func failedTrashBroadcastsDifferentStatusAndThrowsOriginalError() async {
+        let service = FakeCommentsService()
+        service.trashError = FakeServiceError()
+        service.fetchStatusResults = [.success(.approved)]
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+
+        await #expect(throws: FakeServiceError.self) {
+            try await coordinator.perform(.trash, on: makeDetail(id: 1, status: .hold))
+        }
+        #expect(service.fetchStatusInvocations == [1])
+        #expect(recorder.events == [.statusChanged(id: 1, to: .approved)])
+    }
+
+    @Test(arguments: [true, false])
+    func failedTrashStatusReadThrowsOriginalError(missing: Bool) async {
+        let service = FakeCommentsService()
+        service.trashError = FakeServiceError()
+        service.fetchStatusResults = [
+            .failure(
+                WpApiError.stub(
+                    code: missing ? .CommentInvalidId : .CustomError("rest_no_route"),
+                    statusCode: 404
+                )
+            )
+        ]
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+
+        await #expect(throws: FakeServiceError.self) {
+            try await coordinator.perform(.trash, on: makeDetail(id: 1))
+        }
+        #expect(service.fetchStatusInvocations == [1])
+        #expect(recorder.events == (missing ? [.deleted(id: 1)] : []))
+    }
+
+    @Test func trashRefusalNeverRetriesOrDeletes() async {
+        let service = FakeCommentsService()
+        service.trashError = WpApiError.stub(code: .TrashNotSupported, statusCode: 501)
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+
+        await #expect(throws: CommentModerationError.trashNotSupported) {
+            try await coordinator.perform(.trash, on: makeDetail(id: 1))
+        }
+        #expect(service.trashInvocations == [1])
+        #expect(service.fetchStatusInvocations.isEmpty)
+        #expect(service.setStatusInvocations.isEmpty)
+        #expect(service.deleteInvocations.isEmpty)
+        #expect(recorder.events.isEmpty)
     }
 
     @Test func notFoundOnDeleteIsSuccessWithDeletedEvent() async {

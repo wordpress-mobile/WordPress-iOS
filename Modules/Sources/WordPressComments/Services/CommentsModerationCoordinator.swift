@@ -40,6 +40,10 @@ enum CommentModerationAction: Hashable, Sendable {
     }
 }
 
+enum CommentModerationError: Error {
+    case trashNotSupported
+}
+
 /// The outcome of a successful `reply(to:content:)` call.
 struct ReplyOutcome: Equatable, Sendable {
     let replyStatus: CommentListItem.Status
@@ -57,11 +61,9 @@ struct ReplyOutcome: Equatable, Sendable {
 /// race an unconfirmed change and no settlement, generation, or reconcile
 /// machinery is needed.
 ///
-/// A genuine failure leaves the UI on the true pre-action state. The only
-/// exceptions are three bounded failure mappings, where the failure itself
-/// proves a state change and that change is emitted: the same-status probe and
-/// already-trashed (the desired outcome holds), and `rest_comment_invalid_id` from a moderation
-/// action or an edit (the comment is gone).
+/// A failed Trash or a same-status edit can still have reached the requested
+/// status. A status read confirms the outcome unless the Trash error already
+/// identifies it. Only `rest_comment_invalid_id` confirms deletion.
 ///
 /// Deliberately UI-free so it stays testable off the main-thread UI stack.
 @MainActor
@@ -188,9 +190,10 @@ final class CommentsModerationCoordinator {
 
     /// Runs `action` pessimistically, emitting changes only after server
     /// confirmation. Returns this submission's confirmed event, or nil if the
-    /// comment's slot was busy and no request ran. Throws the original error
-    /// if the action failed, after broadcasting any status confirmed by a
-    /// reconciliation probe.
+    /// comment's slot was busy and no request ran. If the action failed, throws
+    /// the original error, or `CommentModerationError.trashNotSupported` when
+    /// the site refuses Trash, after broadcasting any status confirmed by a
+    /// status read.
     @discardableResult
     func perform(
         _ action: CommentModerationAction,
@@ -315,53 +318,46 @@ final class CommentsModerationCoordinator {
         }
     }
 
-    /// Maps failures whose desired outcome nevertheless holds. Other failures
-    /// broadcast any status learned by the existing probe before throwing.
-    ///
-    /// It's possible that a request fails after the server already committed the
-    /// change (client timeout, a proxy 502/504 while PHP finishes, a corrupted
-    /// response body). The screen then shows the pre-action status alongside an
-    /// error until the next fetch; a retry is confirmed by the same-status probe
-    /// below. We consider that an edge case and accept the risk rather than
-    /// refetching after every failure.
     private func mapFailure(
-        _ error: Error,
+        _ originalError: Error,
         action: CommentModerationAction,
         on comment: CommentDetail
     ) async throws -> CommentChangeEvent {
-        let apiError = error as? WpApiError
-        // Core returns 500 rest_comment_failed_edit when the requested status
-        // equals the current one, i.e. the comment is already where the user
-        // wants it (an earlier timed-out attempt landed, or another moderator
-        // made the same change). One sparse status probe confirms; on match
-        // this is a success, not a failure.
-        let probedStatus: CommentListItem.Status? =
-            if apiError?.wpErrorCode == .CommentFailedEdit {
-                try? await service.fetchStatus(id: comment.id)
-            } else {
-                nil
-            }
-        if let actual = probedStatus, action.isConfirmed(by: actual) {
-            let event = CommentChangeEvent.statusChanged(id: comment.id, to: actual)
-            succeed(action, on: comment, event: event)
-            return event
-        }
-        // Trash of an already-trashed comment: the goal state holds.
-        if action == .trash, apiError?.wpErrorCode == .AlreadyTrashed {
-            let event = CommentChangeEvent.statusChanged(id: comment.id, to: .trash)
-            succeed(action, on: comment, event: event)
-            return event
-        }
-        // The comment is gone regardless of which action ran; remove it
-        // everywhere. For delete that IS the goal; for anything else the action
-        // still failed.
+        let apiError = originalError as? WpApiError
         if apiError?.isMissingComment == true {
-            events.send(.deleted(id: comment.id))
-            if action == .delete { return .deleted(id: comment.id) }
+            let event = CommentChangeEvent.deleted(id: comment.id)
+            events.send(event)
+            if action == .delete { return event }
+            throw originalError
         }
-        if let probedStatus {
-            noteExternalStatus(id: comment.id, to: probedStatus)
+
+        if action == .trash, apiError?.wpErrorCode == .TrashNotSupported {
+            throw CommentModerationError.trashNotSupported
         }
-        throw error
+
+        let status: CommentListItem.Status
+        if action == .trash, apiError?.wpErrorCode == .AlreadyTrashed {
+            status = .trash
+        } else {
+            // A proxy or a lost response can hide an already-applied Trash.
+            // Core also refuses a status update when the requested status holds.
+            guard action == .trash || apiError?.wpErrorCode == .CommentFailedEdit else { throw originalError }
+            do {
+                status = try await service.fetchStatus(id: comment.id)
+            } catch {
+                if action == .trash, (error as? WpApiError)?.isMissingComment == true {
+                    events.send(.deleted(id: comment.id))
+                }
+                throw originalError
+            }
+        }
+
+        guard action.isConfirmed(by: status) else {
+            noteExternalStatus(id: comment.id, to: status)
+            throw originalError
+        }
+        let event = CommentChangeEvent.statusChanged(id: comment.id, to: status)
+        succeed(action, on: comment, event: event)
+        return event
     }
 }

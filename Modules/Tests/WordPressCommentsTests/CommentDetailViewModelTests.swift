@@ -143,6 +143,23 @@ struct CommentDetailViewModelTests {
         #expect(vm.isToolbarEnabled)
     }
 
+    @Test func refusedTrashShowsSpecificNoticeAndKeepsActions() async {
+        let service = FakeCommentsService()
+        service.trashError = WpApiError.stub(code: .TrashNotSupported)
+        let notices = FakeNoticePresenter()
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let vm = await makeLoadedVM(status: .hold, coordinator: coordinator, noticePresenter: notices)
+        let actions = vm.toolbarModel
+
+        vm.perform(.trash)
+        await waitUntil { vm.pendingAction == nil }
+
+        #expect(notices.presented == ["This site has Trash turned off."])
+        #expect(vm.header?.status == .pending)
+        #expect(vm.toolbarModel == actions)
+        #expect(vm.isToolbarEnabled)
+    }
+
     @Test(arguments: [true, false])
     func failedLoadIdentifiesMissingComment(missing: Bool) async {
         let service = FakeCommentsService()

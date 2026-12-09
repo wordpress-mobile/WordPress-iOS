@@ -258,7 +258,7 @@ final class CommentDetailViewModel: ObservableObject {
             do {
                 try await coordinator.perform(action, on: detail)
             } catch {
-                noticePresenter?.present(title: Strings.moderationFailed)
+                noticePresenter?.presentModerationFailure(error)
             }
             self?.pendingAction = nil
         }
