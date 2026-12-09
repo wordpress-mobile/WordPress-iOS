@@ -24,20 +24,43 @@ func makeDetailContext(
     )
 }
 
+/// `allowedMethods` becomes the `self` link's target hints, and
+/// `allowHeader` the single-comment response's `Allow` header; nil omits each.
 func makeDetail(
     id: Int64 = 1,
     parent: Int64 = 0,
     post: Int64 = 10,
     status: CommentStatus = .approved,
     editContext: Bool = false,
-    content: String = "raw"
+    content: String = "raw",
+    allowedMethods: [String]? = nil,
+    allowHeader: [String]? = nil
 ) -> CommentDetail {
-    if editContext {
-        return CommentDetail(
-            comment: .editDetailBuilder(id: id, content: content, post: post, parent: parent, status: status)
-        )
-    }
-    return CommentDetail(comment: .detailBuilder(id: id, post: post, parent: parent, status: status))
+    var detail =
+        if editContext {
+            CommentDetail(
+                comment: .editDetailBuilder(
+                    id: id,
+                    content: content,
+                    post: post,
+                    parent: parent,
+                    status: status,
+                    allowedMethods: allowedMethods
+                )
+            )
+        } else {
+            CommentDetail(
+                comment: .detailBuilder(
+                    id: id,
+                    post: post,
+                    parent: parent,
+                    status: status,
+                    allowedMethods: allowedMethods
+                )
+            )
+        }
+    detail.allowHeaderPermission = CommentModerationPermission(allowedMethods: allowHeader)
+    return detail
 }
 
 /// A detail whose content differs from `makeDetail`'s defaults, standing in for
