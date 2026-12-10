@@ -104,6 +104,13 @@ enum CommentsRouting {
         return UserDefaultsCommentDraftStore(siteURL: siteURL, username: username)
     }
 
+    private static func likeService(for blog: Blog) -> WordPressComCommentLikeService? {
+        guard let siteID = blog.dotComID?.int64Value, siteID > 0, AccountHelper.isDotcomAvailable() else {
+            return nil
+        }
+        return WordPressComCommentLikeService(siteID: UInt64(siteID), client: WordPressDotComClient().api)
+    }
+
     private static func comments(
         for blog: Blog,
         client: WordPressClient,
@@ -111,6 +118,7 @@ enum CommentsRouting {
     ) -> CommentsView {
         CommentsView(
             client: client,
+            likeService: likeService(for: blog),
             makeContentRenderer: { CommentsWebContentRendererAdapter() },
             tracker: CommentsTrackerAdapter(blogProperties: blog.analyticsProperties),
             noticePresenter: NoticePresenterAdapter(),
