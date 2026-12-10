@@ -1,10 +1,11 @@
 import UIKit
+import WordPressCore
 
 /// Shares dependencies across comment detail and parent destinations.
 @MainActor
 final class CommentDetailContext {
     private let likeService: (any CommentLikeService)?
-    private let service: any CommentsServiceProtocol
+    let service: any CommentsServiceProtocol
     /// Shared by every detail view model and list, so the site moderator
     /// value resolves once while the list loads and later screens read it
     /// synchronously.
@@ -42,19 +43,52 @@ final class CommentDetailContext {
         self.siteModerator.prefetch()
     }
 
-    func makeViewModel(id: Int64, seed: CommentListItem?, showsLikeButton: Bool = true) -> CommentDetailViewModel {
+    convenience init(
+        client: WordPressClient,
+        likeService: (any CommentLikeService)?,
+        makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
+        tracker: any CommentsTracker,
+        noticePresenter: any NoticePresenting,
+        draftStore: any CommentDraftStoring,
+        openURL: @escaping @MainActor (URL) -> Void
+    ) {
+        let service = CommentsService(client: client)
+        self.init(
+            service: service,
+            likeService: likeService,
+            capabilities: CommentsCapabilities(client: client),
+            coordinator: CommentsModerationCoordinator(service: service, tracker: tracker),
+            draftStore: draftStore,
+            titleResolver: PostTitleResolver(fetcher: PostTitleResolver.liveFetcher(client: client)),
+            tracker: tracker,
+            noticePresenter: noticePresenter,
+            makeContentRenderer: makeContentRenderer,
+            openURL: openURL
+        )
+    }
+
+    func makeViewModel(
+        id: Int64,
+        seed: CommentListItem?,
+        showsLikeButton: Bool = true,
+        likeService: (any CommentLikeService)? = nil,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil,
+        viewOnWeb: (@MainActor () -> Void)? = nil
+    ) -> CommentDetailViewModel {
         siteModerator.prefetch()
         return CommentDetailViewModel(
             commentID: id,
             seed: seed,
             service: service,
-            likeService: showsLikeButton ? likeService : nil,
+            likeService: showsLikeButton ? (likeService ?? self.likeService) : nil,
             siteModerator: siteModerator,
             coordinator: coordinator,
             draftStore: draftStore,
             titleResolver: titleResolver,
             tracker: tracker,
-            noticePresenter: noticePresenter
+            noticePresenter: noticePresenter,
+            onChange: onChange,
+            viewOnWeb: viewOnWeb
         )
     }
 

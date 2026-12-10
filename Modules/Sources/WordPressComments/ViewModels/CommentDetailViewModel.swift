@@ -59,6 +59,9 @@ final class CommentDetailViewModel: ObservableObject {
     @Published private(set) var isDeleted = false
     @Published private(set) var isMissing = false
 
+    private let onChange: (@MainActor (CommentDetailChange) -> Void)?
+    let viewOnWeb: (@MainActor () -> Void)?
+
     let commentID: Int64
 
     /// The fetched detail once it lands, else the list seed, else nil
@@ -174,7 +177,8 @@ final class CommentDetailViewModel: ObservableObject {
             mode: mode,
             coordinator: coordinator,
             draftStore: draftStore,
-            tracker: tracker
+            tracker: tracker,
+            onChange: onChange
         )
     }
 
@@ -238,8 +242,12 @@ final class CommentDetailViewModel: ObservableObject {
         draftStore: any CommentDraftStoring,
         titleResolver: PostTitleResolver,
         tracker: (any CommentsTracker)? = nil,
-        noticePresenter: (any NoticePresenting)? = nil
+        noticePresenter: (any NoticePresenting)? = nil,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil,
+        viewOnWeb: (@MainActor () -> Void)? = nil
     ) {
+        self.onChange = onChange
+        self.viewOnWeb = viewOnWeb
         self.commentID = commentID
         self.seed = seed
         self.likeService = likeService
@@ -278,9 +286,9 @@ final class CommentDetailViewModel: ObservableObject {
     func perform(_ action: CommentModerationAction) {
         guard isToolbarEnabled, let detail = loadedDetail else { return }
         pendingAction = action
-        Task { [coordinator, noticePresenter, weak self] in
+        Task { [coordinator, noticePresenter, onChange, weak self] in
             do {
-                try await coordinator.perform(action, on: detail)
+                try await coordinator.perform(action, on: detail, onChange: onChange)
             } catch {
                 noticePresenter?.presentModerationFailure(error)
                 self?.noteModerationFailure(error)

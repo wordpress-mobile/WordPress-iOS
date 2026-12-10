@@ -405,6 +405,12 @@ enum Strings {
         comment: "Notice shown when attempting to post a reply that was already submitted"
     )
 
+    static let detailViewOnWeb = NSLocalizedString(
+        "commentDetail.action.viewOnWeb",
+        value: "View on web",
+        comment: "Opens the notification in the web browser when its comment cannot load"
+    )
+
     static let detailLike = NSLocalizedString(
         "commentDetail.action.like",
         value: "Like",

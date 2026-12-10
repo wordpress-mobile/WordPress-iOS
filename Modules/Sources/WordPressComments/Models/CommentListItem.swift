@@ -2,17 +2,19 @@ import Foundation
 import WordPressAPI
 import WordPressShared
 
+public enum CommentModerationStatus: Equatable, Sendable {
+    case pending
+    case approved
+    case spam
+    case trash
+    case other(String)
+}
+
 /// Value type consumed by the list UI, mapped once from the wordpress-rs
 /// response type so views and tests never depend on uniffi types. Mapping is
 /// also where wordpress-rs's empty-string-instead-of-nil quirk is normalized.
 struct CommentListItem: Identifiable, Equatable, Sendable {
-    enum Status: Equatable, Sendable {
-        case pending
-        case approved
-        case spam
-        case trash
-        case other(String)
-    }
+    typealias Status = CommentModerationStatus
 
     let id: Int64
     let authorName: String
@@ -104,7 +106,7 @@ extension Dictionary where Key == UserAvatarSize, Value == String? {
     }
 }
 
-extension CommentListItem.Status {
+extension CommentModerationStatus {
     init(_ status: CommentStatus) {
         switch status {
         case .hold: self = .pending
