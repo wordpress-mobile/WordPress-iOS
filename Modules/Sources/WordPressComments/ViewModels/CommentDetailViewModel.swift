@@ -196,6 +196,20 @@ final class CommentDetailViewModel: ObservableObject {
         }
     }
 
+    private enum LikeState {
+        case ineligible
+        case loading
+        case unavailable
+        case loaded(Bool)
+    }
+
+    private let likeService: (any CommentLikeService)?
+    @Published private var likeState: LikeState
+    @Published private(set) var confirmedLikes = 0
+    private var likeRead: Task<Void, Never>?
+    private var isWritingLike = false
+    private var likeGeneration = 0
+
     private let seed: CommentListItem?
     private let service: any CommentsServiceProtocol
     private let siteModerator: CommentsCapabilityResolver
@@ -218,6 +232,7 @@ final class CommentDetailViewModel: ObservableObject {
         commentID: Int64,
         seed: CommentListItem?,
         service: any CommentsServiceProtocol,
+        likeService: (any CommentLikeService)? = nil,
         siteModerator: CommentsCapabilityResolver,
         coordinator: CommentsModerationCoordinator,
         draftStore: any CommentDraftStoring,
@@ -227,6 +242,8 @@ final class CommentDetailViewModel: ObservableObject {
     ) {
         self.commentID = commentID
         self.seed = seed
+        self.likeService = likeService
+        likeState = likeService != nil && seed?.status == .approved ? .loading : .ineligible
         self.service = service
         self.siteModerator = siteModerator
         isSiteModerator = siteModerator.isSiteModerator
@@ -288,6 +305,7 @@ final class CommentDetailViewModel: ObservableObject {
 
     private func load() async {
         isLoading = true
+        updateLikeEligibility(approved: seed?.status == .approved, reload: true)
         defer { isLoading = false }
         if isSiteModerator == nil {
             // A failed lookup degrades this screen to a view-context fetch (no
@@ -321,6 +339,7 @@ final class CommentDetailViewModel: ObservableObject {
         } catch {
             _ = await earlyReplies
             isMissing = (error as? WpApiError)?.isMissingComment == true
+            updateLikeEligibility(approved: false)
             content = .failed
             return
         }
@@ -339,6 +358,7 @@ final class CommentDetailViewModel: ObservableObject {
         // fails into `.failed`.
         isDeleted = false
         content = .loaded(detail)
+        updateLikeEligibility(approved: detail.status == .approved)
         titleResolver.resolve([detail.post])
         // Fire once per screen, on the first successful fetch only.
         if isFirstFetch {
@@ -387,6 +407,7 @@ final class CommentDetailViewModel: ObservableObject {
             // detail is the screen's status source of truth (header, pill,
             // toolbar model, and Reply/Edit gating all read it).
             isDeleted = false
+            updateLikeEligibility(approved: to == .approved)
             if var detail = loadedDetail {
                 detail.status = to
                 content = .loaded(detail)
@@ -395,6 +416,7 @@ final class CommentDetailViewModel: ObservableObject {
             // The comment is gone: a terminal state that turns the toolbar off
             // and dismisses the screen.
             isDeleted = true
+            updateLikeEligibility(approved: false)
         case .contentChanged(_, let contentHTML, let contentRaw):
             if var detail = loadedDetail {
                 detail.contentHTML = contentHTML
@@ -410,6 +432,89 @@ final class CommentDetailViewModel: ObservableObject {
             // confirmation.
             if let count = numberOfReplies {
                 numberOfReplies = count + 1
+            }
+        }
+    }
+}
+
+extension CommentDetailViewModel {
+    var showsLike: Bool {
+        switch likeState {
+        case .ineligible, .unavailable: false
+        case .loading, .loaded: true
+        }
+    }
+
+    var canLike: Bool {
+        guard case .loaded = likeState else { return false }
+        return loadedDetail?.status == .approved
+    }
+
+    var isLiked: Bool {
+        guard canLike, case .loaded(let liked) = likeState else { return false }
+        return liked
+    }
+
+    private func updateLikeEligibility(approved: Bool, reload: Bool = false) {
+        guard let likeService else { return }
+        if approved && !reload {
+            // A read that failed on this approval is retried only on the next full load or approval.
+            guard case .ineligible = likeState else { return }
+        }
+        likeGeneration += 1
+        likeRead?.cancel()
+        likeState = approved ? .loading : .ineligible
+        if approved { readLike(using: likeService, quietly: false) }
+    }
+
+    private func readLike(using service: any CommentLikeService, quietly: Bool) {
+        likeRead = Task { [weak self, commentID] in
+            do {
+                let liked = try await service.isLiked(commentID: commentID)
+                guard !Task.isCancelled else { return }
+                self?.likeState = .loaded(liked)
+            } catch {
+                guard !Task.isCancelled, !quietly else { return }
+                self?.likeState = .unavailable
+            }
+        }
+    }
+
+    func toggleLike() {
+        guard canLike, !isWritingLike, let likeService, let detail = loadedDetail else { return }
+        let requested = !isLiked
+        let generation = likeGeneration
+        likeRead?.cancel()
+        likeState = .loaded(requested)
+        isWritingLike = true
+
+        // A write, its analytics and any failure notice outlive the screen.
+        Task {
+            defer { isWritingLike = false }
+            do {
+                let liked =
+                    if requested {
+                        try await likeService.like(commentID: commentID)
+                    } else {
+                        try await likeService.unlike(commentID: commentID)
+                    }
+                if generation == likeGeneration { likeState = .loaded(liked) }
+                guard liked == requested else {
+                    noticePresenter?.present(title: Strings.moderationFailed)
+                    return
+                }
+                tracker?
+                    .track(
+                        liked
+                            ? .liked(commentID: commentID, postID: detail.postID)
+                            : .unliked(commentID: commentID, postID: detail.postID)
+                    )
+                if liked && generation == likeGeneration { confirmedLikes += 1 }
+            } catch {
+                noticePresenter?.present(title: Strings.moderationFailed)
+                guard generation == likeGeneration else { return }
+                likeState = .loaded(!requested)
+                readLike(using: likeService, quietly: true)
             }
         }
     }

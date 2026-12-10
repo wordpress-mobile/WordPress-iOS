@@ -1,3 +1,4 @@
+import DesignSystem
 import SwiftUI
 import UIKit
 
@@ -91,6 +92,26 @@ struct CommentDetailView: View {
 
     @ToolbarContentBuilder
     private var trailingToolbarItems: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            let likeSymbol = viewModel.isLiked ? "star.fill" : "star"
+            if viewModel.showsLike {
+                Button {
+                    viewModel.toggleLike()
+                } label: {
+                    Image(systemName: likeSymbol)
+                        .symbolEffect(.bounce, value: viewModel.confirmedLikes)
+                }
+                .tint(viewModel.isLiked ? AppColor.primary : nil)
+                .disabled(!viewModel.canLike)
+                .accessibilityLabel(Strings.detailLike)
+                .accessibilityAddTraits(viewModel.isLiked ? .isSelected : [])
+                .accessibilityShowsLargeContentViewer {
+                    Label(Strings.detailLike, systemImage: likeSymbol)
+                }
+                .accessibilityIdentifier("comment-detail-like-button")
+                .sensoryFeedback(.impact(weight: .light), trigger: viewModel.confirmedLikes)
+            }
+        }
         ToolbarItem(placement: .topBarTrailing) {
             if viewModel.showsReply {
                 Button(Strings.detailReply, systemImage: "arrowshape.turn.up.left") {

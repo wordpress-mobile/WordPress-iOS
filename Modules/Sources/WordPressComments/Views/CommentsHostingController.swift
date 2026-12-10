@@ -48,6 +48,7 @@ public struct CommentsView: View {
 
     public init(
         client: WordPressClient,
+        likeService: (any CommentLikeService)? = nil,
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
         tracker: any CommentsTracker,
         noticePresenter: any NoticePresenting,
@@ -57,6 +58,7 @@ public struct CommentsView: View {
         _context = StateObject(
             wrappedValue: CommentsContext(
                 client: client,
+                likeService: likeService,
                 makeContentRenderer: makeContentRenderer,
                 tracker: tracker,
                 noticePresenter: noticePresenter,
@@ -85,6 +87,7 @@ private final class CommentsContext: ObservableObject {
 
     init(
         client: WordPressClient,
+        likeService: (any CommentLikeService)?,
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
         tracker: any CommentsTracker,
         noticePresenter: any NoticePresenting,
@@ -97,6 +100,7 @@ private final class CommentsContext: ObservableObject {
 
         detailContext = CommentDetailContext(
             service: service,
+            likeService: likeService,
             capabilities: CommentsCapabilities(client: client),
             coordinator: coordinator,
             draftStore: draftStore,

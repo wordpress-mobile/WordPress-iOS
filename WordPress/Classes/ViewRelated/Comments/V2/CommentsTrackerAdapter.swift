@@ -17,6 +17,8 @@ struct CommentsTrackerAdapter: CommentsTracker {
         let (analyticsEvent, commentID, postID): (WPAnalyticsEvent, Int64, Int64) =
             switch event {
             case .detailViewed(let c, let p): (.commentViewed, c, p)
+            case .liked(let c, let p): (.commentLiked, c, p)
+            case .unliked(let c, let p): (.commentUnliked, c, p)
             case .approved(let c, let p): (.commentApproved, c, p)
             case .unapproved(let c, let p): (.commentUnApproved, c, p)
             case .spammed(let c, let p): (.commentSpammed, c, p)

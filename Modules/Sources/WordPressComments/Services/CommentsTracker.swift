@@ -1,5 +1,7 @@
 public enum CommentsTrackedEvent: Equatable, Sendable {
     case detailViewed(commentID: Int64, postID: Int64)
+    case liked(commentID: Int64, postID: Int64)
+    case unliked(commentID: Int64, postID: Int64)
     case approved(commentID: Int64, postID: Int64)
     case unapproved(commentID: Int64, postID: Int64)
     case spammed(commentID: Int64, postID: Int64)
