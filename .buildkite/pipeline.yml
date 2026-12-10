@@ -188,6 +188,14 @@ steps:
         agents:
           queue: "linter"
 
+      - label: ":closed_lock_with_key: Gitleaks"
+        command: gitleaks
+        notify:
+          - github_commit_status:
+              context: "Gitleaks"
+        agents:
+          queue: "linter"
+
       - label: "🧹 Lint Translations"
         command: "gplint /workdir/WordPress/Resources/AppStoreStrings.po"
         plugins:
