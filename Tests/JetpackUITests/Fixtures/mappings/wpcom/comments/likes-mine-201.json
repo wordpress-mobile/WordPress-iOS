@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/rest/v1.1/sites/106707880/comments/201/likes/mine"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "i_like": false,
+      "like_count": 0
+    }
+  }
+}

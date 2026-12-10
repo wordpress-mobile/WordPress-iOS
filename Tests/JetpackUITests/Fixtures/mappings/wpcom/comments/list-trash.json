@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/comments",
+    "queryParameters": {
+      "status": {
+        "equalTo": "trash"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-WP-Total": "0",
+      "X-WP-TotalPages": "0"
+    },
+    "jsonBody": []
+  }
+}

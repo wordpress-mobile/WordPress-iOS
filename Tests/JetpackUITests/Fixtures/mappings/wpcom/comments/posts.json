@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/posts"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": [
+      {
+        "id": 401,
+        "title": {
+          "rendered": "Open House"
+        }
+      }
+    ]
+  }
+}
