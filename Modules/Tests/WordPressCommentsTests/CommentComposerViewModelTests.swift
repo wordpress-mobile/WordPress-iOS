@@ -215,9 +215,10 @@ struct CommentComposerViewModelTests {
         #expect(outcome == .edited)
     }
 
-    @Test func sendEditFailureShowsEditError() async {
+    @Test(arguments: [nil, UInt32(404)])
+    func sendEditFailureShowsEditError(statusCode: UInt32?) async {
         let service = FakeCommentsService()
-        service.updateContentResult = .failure(FakeServiceError())
+        service.updateContentResult = .failure(WpApiError.stub(statusCode: statusCode))
         let comment = makeDetail(id: 1, editContext: true, content: "raw")
         let vm = makeComposerVM(mode: .edit(comment: comment), service: service)
         vm.text = "new"
@@ -226,11 +227,13 @@ struct CommentComposerViewModelTests {
 
         #expect(outcome == nil)
         #expect(vm.errorMessage == Strings.composerErrorEditFailed)
+        #expect(vm.text == "new")
+        #expect(vm.canSend)
     }
 
     @Test func sendEditNotFoundReturnsCommentDeletedWithoutError() async {
         let service = FakeCommentsService()
-        service.updateContentResult = .failure(WpApiError.stub(statusCode: 404))
+        service.updateContentResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
         let comment = makeDetail(id: 1, editContext: true, content: "raw")
         let vm = makeComposerVM(mode: .edit(comment: comment), service: service)
         vm.text = "new"
