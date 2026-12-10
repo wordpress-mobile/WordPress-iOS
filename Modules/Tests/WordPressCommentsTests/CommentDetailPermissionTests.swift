@@ -227,7 +227,7 @@ struct CommentDetailPermissionTests {
         #expect(!vm.showsEdit)
     }
 
-    @Test func notHeldShowsOnlyShare() async {
+    @Test func notHeldShowsReplyAndShareOnApprovedComment() async {
         let service = FakeCommentsService()
         service.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, allowHeader: ["GET"]))
         let vm = makeVM(
@@ -242,9 +242,24 @@ struct CommentDetailPermissionTests {
         #expect(vm.toolbarModel.menuAction == nil)
         #expect(!vm.showsEdit)
         #expect(vm.shareLink == URL(string: "https://example.com/?p=10#comment-1"))
+        #expect(vm.canReply)
+        vm.replyTapped()
+        #expect(vm.composer?.showsApproveNote == false)
         // No reply count without the permission.
         #expect(service.numberOfRepliesInvocations.isEmpty)
         #expect(vm.trashConfirmation == .generic)
+    }
+
+    @Test(arguments: [CommentStatus.hold, .spam, .trash, .custom("private")])
+    func nonApprovedCommentNeedsPermissionForReply(status: CommentStatus) async {
+        let service = FakeCommentsService()
+        service.fetchCommentResult = .success(makeDetail(status: status, allowHeader: ["GET"]))
+        let vm = makeVM(service: service)
+        await vm.onAppear()
+
+        #expect(!vm.showsReply)
+        vm.replyTapped()
+        #expect(vm.composer == nil)
     }
 
     @Test(arguments: [UInt32(401), 403, 500])
@@ -332,7 +347,7 @@ struct CommentDetailPermissionTests {
         #expect(!vm.showsToolbar)
         #expect(vm.toolbarModel.menuAction == nil)
         #expect(!vm.showsEdit)
-        // The share link needs no permission.
+        #expect(vm.canReply)
         #expect(vm.shareLink != nil)
     }
 
