@@ -384,6 +384,8 @@ platform :ios do
       No specified characters limit here, but try to keep as short as the source one.
     COMMENT
 
+    standard_whats_new_comment = "translators: This is a standard chunk of text used to tell a user what's new with a release when nothing major has changed."
+
     files = {
       whats_new: JETPACK_RELEASE_NOTES_PATH,
       app_store_name: {
@@ -404,6 +406,10 @@ platform :ios do
           translators: Keywords used in the App Store search engine to find the app.
           Delimit with a comma between each keyword. Limit to 100 characters including spaces and commas.
         COMMENT
+      },
+      'standard-whats-new-1' => {
+        path: File.join(custom_metadata_folder, 'standard_whats_new_1.txt'),
+        comment: standard_whats_new_comment
       },
       **(1..6).to_h do |i|
         [
@@ -509,6 +515,48 @@ platform :ios do
       metadata_directory: metadata_directory,
       commit_message: 'Update Jetpack metadata translations'
     )
+  end
+
+  # Downloads translations of the fixed "What's New" text used by every release into `fastlane/static_release_notes/`.
+  # Unlike the metadata lanes above, this doesn't commit: a developer reviews and commits the result.
+  #
+  desc 'Downloads translations of the static release notes from GlotPress, without committing'
+  lane :download_static_release_notes do
+    download_static_release_notes_for_app(
+      app: 'wordpress',
+      source_path: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'metadata', 'source', 'standard_whats_new_1.txt'),
+      glotpress_project_url: GLOTPRESS_WORDPRESS_APP_STORE_METADATA_PROJECT_URL,
+      locales: WORDPRESS_METADATA_GLOTPRESS_LOCALE_CODES,
+      metadata_directory: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'metadata')
+    )
+    download_static_release_notes_for_app(
+      app: 'jetpack',
+      source_path: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'jetpack_metadata', 'source', 'standard_whats_new_1.txt'),
+      glotpress_project_url: GLOTPRESS_JETPACK_APP_STORE_METADATA_PROJECT_URL,
+      locales: JETPACK_METADATA_GLOTPRESS_LOCALE_CODES,
+      metadata_directory: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_metadata')
+    )
+
+    UI.important("Review and commit the changes in #{StaticReleaseNotes::DEFAULT_ROOT}.")
+  end
+
+  def download_static_release_notes_for_app(app:, source_path:, glotpress_project_url:, locales:, metadata_directory:)
+    directory = StaticReleaseNotes.directory(app)
+    default_folder = File.join(directory, StaticReleaseNotes::DEFAULT_LOCALE)
+    FileUtils.mkdir_p(default_folder)
+    FileUtils.cp(source_path, File.join(default_folder, StaticReleaseNotes::FILE_NAME))
+
+    gp_downloadmetadata(
+      project_url: glotpress_project_url,
+      target_files: { 'standard-whats-new-1': { desc: StaticReleaseNotes::FILE_NAME, max_size: StaticReleaseNotes::MAX_LENGTH } },
+      locales: GLOTPRESS_TO_ASC_METADATA_LOCALE_CODES.slice(*locales),
+      download_path: directory,
+      # Without this, a failed download keeps the locale's previous file and the lane still succeeds.
+      fail_on_error: true
+    )
+
+    # `deliver` needs a folder for every locale the App Store listing uses, so it can fill the untranslated ones from `default/`.
+    StaticReleaseNotes.normalize_locale_folders(app, locales: StaticReleaseNotes.locale_folders(metadata_directory))
   end
 
   # rubocop:disable Metrics/AbcSize
