@@ -1,0 +1,11 @@
+Nå kan du tilbakekalle applikasjonspassord som andre apper bruker. Åpne et under Applikasjonspassord, og trykk på «Tilbakekall». Passordet som WordPress selv bruker, blir værende.
+
+Hvis du bruker det eksperimentelle blokkredigeringsprogrammet, tar Skriveverktøy nå i bruk omskrivinger og korrekturlesing direkte i innlegget ditt. Redigeringsprogrammet tror heller ikke lenger at du har endret et innlegg du bare har åpnet. VideoPress-videoer forblir også som de er. Du ser en forhåndsvisning og kan endre innstillingene for videoen på nettet.
+
+Nysgjerrig på noen som likte et innlegg? Trykk på navnet for å åpne profilen, og trykk deretter på «Abonner» for å følge nettstedet uten å forlate listen over dem som likte innlegget.
+
+Noen flere endringer du kanskje legger merke til:
+
+- Innlogging på WordPress.com går raskere, spesielt når enheten din er opptatt med andre oppgaver.
+- Hvis serveren til det egendriftede nettstedet ditt blokkerer innlogging med applikasjonspassord, oppretter ikke appen lenger et nytt hver gang du besøker det.
+- Støttesamtaler har nå en tittel, og emnet står over statusen. Returtasten på chattastaturet ser ikke lenger ut som en sendeknapp.

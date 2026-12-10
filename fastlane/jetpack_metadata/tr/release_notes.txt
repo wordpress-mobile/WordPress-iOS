@@ -1,20 +1,13 @@
-iPhone'unuzda Okuyucu'da bir gönderiyi kaydedin, ardından iPad'inizde açın. WordPress.com hesabınız artık cihazlarda halihazırda kaydettiğiniz gönderiler de dahil olmak üzere 1.000'e kadar kayıtlı gönderiyi senkronize ediyor.
+Biri gönderinizi mi beğendi? Karşılık verin. Beğeniler listesinde kişinin adına dokunun, ardından sitesini takip etmek için profilinde "Abone ol"a dokunun. Listeden ayrılmanıza bile gerek yok.
 
-Okuyucu'da birkaç değişiklik daha yaptık.
+Artık diğer uygulamaların kullandığı uygulama şifrelerini iptal edebilirsiniz. Uygulama Şifreleri bölümünde birini açın ve "İptal Et"e dokunun. Jetpack'in kullandığı şifre yerinde kalır.
 
-- Gönderinin kime ait olduğunu merak ediyor musunuz? Profillerini görmek için adlarına dokunun.
-- Bir yorum bıraktığınızda, liste yeni yorumunuzu görünümde tutar. Okuma temaları, yorum metni ve "Daha Fazla Göster" seçeneğinin arkasındaki gölgeleme artık eşleşiyor.
-- Özel bir sitedeki gönderide "Tüm gönderiyi görüntüle" veya "Tarayıcıda Görüntüle" seçeneğine tıkladığınızda, Jetpack WordPress.com hesabınızı kullanarak uygulamanın içinde açar.
+Deneysel blok düzenleyiciyi kullanıyorsanız Yazma Araçları artık yeniden yazma ve düzeltmelerini doğrudan gönderinize uygular. Düzenleyici ayrıca yalnızca açtığınız bir gönderiyi değiştirdiğinizi artık düşünmez. VideoPress videoları da olduğu gibi kalır. Bir önizleme görürsünüz ve videonun ayarlarını web'de değiştirebilirsiniz.
 
-iPhone Plus ve Pro Max modellerinde artık gönderi önizlemeleri tam ekranı yatay olarak kullanıyor. iPad'de bir gönderiyi düzenlerken veya bir site kurarken pencereyi daraltabilir ve kaldığınız yerden devam edebilirsiniz. Site tasarımları listesi bile size yer sağlıyor.
+Ayrıca oturum açmayı hızlandırdık ve bu arada birkaç sorunu düzelttik.
 
-Deneysel blok düzenleyiciyi kullanıyorsanız, fotoğraf yüklemeleri artık boyut, kalite ve konum verileri için Ortam ayarlarınızı takip eder. Düzenleyici aynı zamanda Kilitlenme Modunda çalışır ve ortam hala yüklenirken bir yazıyı kaydetmeden önce sizi sorar.
-
-Ayrıca Okuyucu ve düzenleyici dışında da birkaç düzeltme bulacaksınız.
-
-- İstatistikler'de "Kart Ekle" seçeneğine aşağı kaydırdığınızda Trafik sekmesi beklemede kalır. Geri düğmesi iPhone Duo ve Plus ve Pro Max iPhone'larda tekrar göründü.
-- Kullanıcı tarafından barındırılan sitelerde yeni gönderiler sitenizin tartışma ayarlarını takip eder. Sunucunuz bir uygulama parolasıyla oturum açmayı engelliyorsa, uygulama artık neyin yanlış gittiğini size söylüyor.
-- Eklenti açıklamaları karanlık modda okunabilir ve videolarını uygulamada izleyebilir veya "YouTube'da İzle"ye dokunabilirsiniz.
-- Jetpack'te fotoğraf paylaşırken meydana gelebilecek bir kilitlenme sorunu düzeltildi.
-
-Bu güncelleme için iOS 18 veya daha yeni bir sürüme ihtiyacınız olacak. iOS 17 çalıştıran cihazlarda artık uygulama güncellemeleri alınmayacak.
+- WordPress.com'da oturum açmak, özellikle cihazınız başka görevlerle meşgulken daha az zaman alır.
+- Erişiminiz olmayan gizli sitelerden gelen yorum ve beğeni bildirimleri artık hata yerine yorumu veya beğenen kişileri gösteriyor.
+- İstatistik ayrıntılarında oluşabilecek çeşitli çökmeleri düzelttik; örneğin bir gönderinin Aylar ve yıllar bölümünü genişletirken veya Etiketler ve kategoriler, Tıklamalar, Yazarlar, Yönlendirenler ya da tam Aboneler listesini açarken.
+- Kendi barındırdığınız sitenin sunucusu uygulama şifresiyle oturum açmayı engelliyorsa uygulama artık her ziyaretinizde yeni bir şifre oluşturmaz.
+- Destek görüşmelerinin artık bir başlığı var ve konu, durumun üzerinde yer alıyor. Sohbet klavyesinin return tuşu artık gönder düğmesine benzemiyor.

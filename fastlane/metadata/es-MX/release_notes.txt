@@ -1,0 +1,11 @@
+Ahora puedes revocar las contraseñas de aplicación que usan otras apps. Abre una en Contraseñas de aplicación y toca “Revocar”. La contraseña que usa WordPress se mantiene.
+
+Si usas el editor de bloques experimental, las Herramientas de escritura ahora aplican sus reescrituras y correcciones directamente en tu entrada. Además, el editor ya no cree que cambiaste una entrada que solo abriste. Los videos de VideoPress también se quedan como están. Verás una vista previa y podrás cambiar la configuración del video en la web.
+
+¿Te da curiosidad alguien a quien le gustó una entrada? Toca su nombre para abrir su perfil y luego toca “Suscribir” para seguir su sitio sin salir de la lista de Me gustas.
+
+Algunos cambios más que quizá notes:
+
+- Iniciar sesión en WordPress.com toma menos tiempo, sobre todo cuando tu dispositivo está ocupado con otras tareas.
+- Si el servidor de tu sitio autoalojado bloquea el inicio de sesión con una contraseña de aplicación, la app ya no crea una nueva cada vez que lo visitas.
+- Las conversaciones de soporte ahora tienen un título y el asunto aparece arriba del estado. La tecla de retorno del teclado del chat ya no parece un botón de enviar.

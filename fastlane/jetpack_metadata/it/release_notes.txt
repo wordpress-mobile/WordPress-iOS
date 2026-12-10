@@ -1,20 +1,13 @@
-Salva un articolo nel Reader sul tuo iPhone, poi aprilo sul tuo iPad. Ora il tuo account WordPress.com sincronizza fino a 1.000 articoli salvati su tutti i tuoi dispositivi, inclusi quelli già salvati in precedenza.
+A qualcuno è piaciuto il tuo articolo? Ricambia il favore. Tocca il suo nome nell’elenco dei Mi piace, poi tocca “Segui” sul suo profilo per seguire il suo sito. Non devi nemmeno uscire dall’elenco.
 
-Abbiamo apportato altre modifiche al Reader.
+Ora puoi revocare le password per applicazioni usate da altre app. Aprine una in Password per applicazioni e tocca “Revoca”. La password usata da Jetpack resta al suo posto.
 
-- Vuoi scoprire chi è stato menzionato in un articolo? Tocca il nome per visualizzarne il profilo.
-- Quando lasci un commento, l'elenco mantiene visibile il tuo nuovo commento. Se cambi tema di lettura, il testo dei commenti e la sfumatura dietro a "Mostra altro" ora risultano coordinati.
-- Quando tocchi "Visualizza l'articolo completo" o "Visualizza nel browser" su un articolo di un sito privato, Jetpack lo apre all'interno dell'app tramite il tuo account WordPress.com.
+Se usi l’editor a blocchi sperimentale, gli Strumenti di scrittura ora applicano le riscritture e le correzioni direttamente nel tuo articolo. Inoltre, l’editor non pensa più che tu abbia modificato un articolo che hai solo aperto. Anche i video VideoPress restano come sono. Vedrai un’anteprima e potrai modificare le impostazioni del video sul web.
 
-Sui modelli di iPhone Plus e Pro Max, le anteprime degli articoli ora sfruttano l'intero schermo in modalità orizzontale. Su iPad, puoi ridurre la larghezza della finestra mentre modifichi un articolo o configuri un sito e riprendere esattamente da dove avevi interrotto. Anche l'elenco dei design del sito mantiene la posizione.
+Abbiamo anche velocizzato l’accesso e corretto alcune cose.
 
-Se usi l'editor a blocchi sperimentale, il caricamento delle foto ora rispetta le impostazioni relative ai file multimediali per dimensioni, qualità e dati sulla posizione. L'editor funziona anche in Modalità di blocco e ti chiede conferma prima di salvare un articolo se il caricamento dei file multimediali è ancora in corso.
-
-Troverai anche alcune correzioni al di fuori del Reader e dell'editor.
-
-- In Stats, la scheda Traffico rimane al suo posto quando scorri verso il basso fino ad "Aggiungi scheda". Il pulsante Indietro è di nuovo disponibile su iPhone Duo e sui modelli di iPhone Plus e Pro Max in modalità orizzontale.
-- Sui siti ospitati personalmente, i nuovi articoli rispettano le impostazioni di discussione del sito. Se il tuo server blocca l'accesso con una password per applicazioni, ora l'app ti spiega cosa è andato storto.
-- Le descrizioni dei plugin sono leggibili in modalità scura e puoi guardare i relativi video direttamente nell'app oppure toccare "Guarda su YouTube".
-- Abbiamo risolto un arresto anomalo che poteva verificarsi durante la condivisione di una foto su Jetpack.
-
-Per questo aggiornamento è richiesto iOS 18 o versioni successive. I dispositivi con iOS 17 non riceveranno più aggiornamenti dell'app.
+- L’accesso a WordPress.com richiede meno tempo, soprattutto quando il dispositivo è impegnato in altre attività.
+- Le notifiche di commenti e Mi piace da siti privati a cui non hai accesso ora mostrano il commento o le persone a cui è piaciuto, invece di un errore.
+- Abbiamo corretto diversi arresti anomali che potevano verificarsi nei dettagli delle Statistiche, ad esempio espandendo Mesi e anni di un articolo o aprendo Tag e categorie, Clic, Autori, Referrer o l’elenco completo degli Abbonati.
+- Se il server del tuo sito self-hosted blocca l’accesso con una password per applicazioni, l’app non ne crea più una nuova a ogni visita.
+- Le conversazioni con il supporto ora hanno un titolo e l’oggetto appare sopra lo stato. Il tasto Invio della tastiera della chat non sembra più un pulsante di invio.

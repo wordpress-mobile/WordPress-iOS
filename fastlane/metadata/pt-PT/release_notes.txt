@@ -1,0 +1,11 @@
+Agora pode revogar palavras-passe de aplicação usadas por outras aplicações. Abra uma em Palavras-passe de aplicação e toque em “Revogar”. A palavra-passe que o WordPress usa mantém-se.
+
+Se usa o editor de blocos experimental, as Ferramentas de escrita aplicam agora as reformulações e revisões diretamente no seu artigo. O editor também já não pensa que alterou um artigo que apenas abriu. Os vídeos do VideoPress também ficam como estão. Verá uma pré-visualização e poderá alterar as definições do vídeo na web.
+
+Tem curiosidade sobre alguém que gostou de um artigo? Toque no nome da pessoa para abrir o perfil e, depois, toque em “Subscrever” para seguir o site sem sair da lista de gostos.
+
+Mais algumas alterações que poderá notar:
+
+- Iniciar sessão no WordPress.com demora menos tempo, sobretudo quando o dispositivo está ocupado com outras tarefas.
+- Se o servidor do seu site alojado de forma independente bloquear o início de sessão com uma palavra-passe de aplicação, a aplicação já não cria uma nova sempre que o visita.
+- As conversas com o suporte têm agora um título, e o assunto aparece acima do estado. A tecla de retorno do teclado do chat já não parece um botão de envio.

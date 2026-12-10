@@ -1,0 +1,11 @@
+Vous pouvez désormais révoquer les mots de passe d’application utilisés par d’autres applications. Ouvrez-en un dans Mots de passe d’applications et touchez « Révoquer ». Le mot de passe utilisé par WordPress reste en place.
+
+Si vous utilisez l’éditeur de blocs expérimental, les Outils d’écriture appliquent désormais leurs reformulations et corrections directement dans votre article. L’éditeur ne pense plus que vous avez modifié un article que vous avez seulement ouvert. Les vidéos VideoPress restent également telles quelles. Vous en voyez un aperçu et pouvez modifier les réglages de la vidéo sur le Web.
+
+Curieux de découvrir une personne qui a aimé un article ? Touchez son nom pour ouvrir son profil, puis touchez « S’abonner » pour suivre son site sans quitter la liste des Mentions J’aime.
+
+Quelques autres changements que vous remarquerez peut-être :
+
+- La connexion à WordPress.com prend moins de temps, surtout lorsque votre appareil est occupé par d’autres tâches.
+- Si le serveur de votre site auto-hébergé bloque la connexion par mot de passe d’application, l’application n’en crée plus un nouveau à chaque visite.
+- Les conversations avec le support ont désormais un titre, et l’objet s’affiche au-dessus de l’état. La touche Retour du clavier du chat ne ressemble plus à un bouton d’envoi.

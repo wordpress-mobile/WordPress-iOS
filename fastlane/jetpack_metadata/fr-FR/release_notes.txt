@@ -1,20 +1,13 @@
-Enregistrez un article dans le Lecteur de votre iPhone, puis ouvrez-le sur votre iPad. Votre compte WordPress.com synchronise désormais jusqu’à 1 000 articles enregistrés sur vos appareils, y compris des articles que vous avez déjà enregistrés.
+Quelqu’un a aimé votre article ? Rendez-lui la pareille. Touchez son nom dans la liste des Mentions J’aime, puis touchez « S’abonner » sur son profil pour suivre son site. Vous n’avez même pas besoin de quitter la liste.
 
-Nous avons effectué quelques modifications supplémentaires dans le Lecteur.
+Vous pouvez désormais révoquer les mots de passe d’application utilisés par d’autres applications. Ouvrez-en un dans Mots de passe d’applications et touchez « Révoquer ». Le mot de passe utilisé par Jetpack reste en place.
 
-- Curieux de savoir qui a été mentionné dans un article ? Appuyez sur leur nom pour voir leur profil.
-- Lorsque vous laissez un commentaire, la liste garde votre nouveau commentaire en vue. Les thèmes de lecture, le texte du commentaire et l’ombrage derrière « Afficher plus » correspondent désormais.
-- Lorsque vous appuyez sur « Afficher l’article complet » ou « Afficher dans le navigateur » sur un article d’un site privé, Jetpack l’ouvre dans l’application à l’aide de votre compte WordPress.com.
+Si vous utilisez l’éditeur de blocs expérimental, les Outils d’écriture appliquent désormais leurs reformulations et corrections directement dans votre article. L’éditeur ne pense plus que vous avez modifié un article que vous avez seulement ouvert. Les vidéos VideoPress restent également telles quelles. Vous en voyez un aperçu et pouvez modifier les réglages de la vidéo sur le Web.
 
-Sur les modèles iPhone Plus et Pro Max, les aperçus des articles utilisent désormais le plein écran en paysage. Sur iPad, vous pouvez rétrécir la fenêtre lors de la modification d’un article ou de la configuration d’un site et reprendre là où vous en étiez. Même la liste des designs de sites vous permet de garder votre place.
+Nous avons aussi accéléré la connexion et corrigé quelques problèmes au passage.
 
-Si vous utilisez l’éditeur de blocs expérimental, les téléversements de photos respectent désormais vos réglages Médias pour les données de taille, de qualité et d’emplacement. L’éditeur fonctionne également en mode de verrouillage et vous demande avant d’enregistrer un article lorsque le média est encore en cours de chargement.
-
-Vous trouverez également quelques correctifs en dehors du Lecteur et de l’éditeur.
-
-- Dans Stats, l’onglet Trafic reste en place lorsque vous faites défiler la page vers le bas jusqu’à « Ajouter une carte ». Le bouton de retour est de retour sur iPhone Duo et sur les iPhones Plus et Pro Max en paysage.
-- Sur les sites auto-hébergés, les nouveaux articles suivent les réglages de discussion de votre site. Si votre serveur bloque la connexion avec un mot de passe d’application, l’application vous indique désormais ce qui a mal tourné.
-- Les descriptions des extensions sont lisibles en mode sombre, et vous pouvez regarder leurs vidéos dans l’application ou appuyer sur « Regarder sur YouTube ».
-- Nous avons résolu un incident qui pouvait se produire lors du partage d’une photo avec Jetpack.
-
-Vous aurez besoin d’iOS 18 ou version ultérieure pour cette mise à jour. Les appareils exécutant iOS 17 ne recevront plus les mises à jour d’applications.
+- La connexion à WordPress.com prend moins de temps, surtout lorsque votre appareil est occupé par d’autres tâches.
+- Les notifications de commentaires et de mentions J’aime provenant de sites privés auxquels vous n’avez pas accès affichent désormais le commentaire ou les personnes qui ont aimé, au lieu d’une erreur.
+- Nous avons corrigé plusieurs plantages qui pouvaient survenir dans les détails des Statistiques, par exemple en développant Mois et Années d’un article ou en ouvrant Étiquettes et catégories, Clics, Auteurs, Référents ou la liste complète des Abonnés.
+- Si le serveur de votre site auto-hébergé bloque la connexion par mot de passe d’application, l’application n’en crée plus un nouveau à chaque visite.
+- Les conversations avec le support ont désormais un titre, et l’objet s’affiche au-dessus de l’état. La touche Retour du clavier du chat ne ressemble plus à un bouton d’envoi.

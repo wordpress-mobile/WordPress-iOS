@@ -1,0 +1,11 @@
+Agora você pode revogar senhas de aplicativo usadas por outros apps. Abra uma em Senhas de aplicativo e toque em “Revogar”. A senha que o WordPress usa continua no lugar.
+
+Se você usa o editor de blocos experimental, as Ferramentas de Escrita agora aplicam as reescritas e revisões diretamente no seu post. O editor também não acha mais que você alterou um post que apenas abriu. Os vídeos do VideoPress também ficam como estão. Você verá uma prévia e poderá alterar as configurações do vídeo na web.
+
+Quer conhecer alguém que curtiu um post? Toque no nome da pessoa para abrir o perfil dela e, depois, toque em “Assinar” para seguir o site sem sair da lista de curtidas.
+
+Mais algumas mudanças que você pode notar:
+
+- Fazer login no WordPress.com leva menos tempo, principalmente quando o dispositivo está ocupado com outras tarefas.
+- Se o servidor do seu site auto-hospedado bloquear o login com senha de aplicativo, o app não cria mais uma nova a cada visita.
+- As conversas com o suporte agora têm um título, e o assunto fica acima do status. A tecla de retorno do teclado do chat não parece mais um botão de enviar.

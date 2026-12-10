@@ -1,0 +1,11 @@
+Ora puoi revocare le password per applicazioni usate da altre app. Aprine una in Password per applicazioni e tocca “Revoca”. La password usata da WordPress resta al suo posto.
+
+Se usi l’editor a blocchi sperimentale, gli Strumenti di scrittura ora applicano le riscritture e le correzioni direttamente nel tuo articolo. Inoltre, l’editor non pensa più che tu abbia modificato un articolo che hai solo aperto. Anche i video VideoPress restano come sono. Vedrai un’anteprima e potrai modificare le impostazioni del video sul web.
+
+Sei curioso di conoscere chi ha messo Mi piace a un articolo? Tocca il suo nome per aprirne il profilo, poi tocca “Segui” per seguire il suo sito senza uscire dall’elenco dei Mi piace.
+
+Qualche altra modifica che potresti notare:
+
+- L’accesso a WordPress.com richiede meno tempo, soprattutto quando il dispositivo è impegnato in altre attività.
+- Se il server del tuo sito self-hosted blocca l’accesso con una password per applicazioni, l’app non ne crea più una nuova a ogni visita.
+- Le conversazioni con il supporto ora hanno un titolo e l’oggetto appare sopra lo stato. Il tasto Invio della tastiera della chat non sembra più un pulsante di invio.

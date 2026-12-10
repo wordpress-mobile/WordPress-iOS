@@ -1,15 +1,11 @@
-¿Has elegido el tamaño y la calidad de tus fotos en los ajustes de medios? El editor de bloques experimental ahora utiliza esas opciones cuando subes una foto. También respeta tus ajustes para eliminar los datos de ubicación. Puedes usar el editor en modo de bloqueo, y te preguntará antes de guardar una entrada mientras los archivos aún se están subiendo a medios.
+Ahora puedes revocar las contraseñas de aplicación que usan otras aplicaciones. Abre una en Contraseñas de aplicación y toca «Revocar». La contraseña que usa WordPress se mantiene.
 
-Guarda una entrada en el Lector de tu iPhone y luego ábrela en tu iPad. Tu cuenta de WordPress.com ahora sincroniza hasta 1.000 entradas guardadas entre dispositivos, incluidas las que ya tenías guardadas. También puedes tocar una mención en una entrada para ver el perfil de esa persona. Y cuando dejas un comentario, este permanece visible.
+Si usas el editor de bloques experimental, las Herramientas de escritura ahora aplican sus reescrituras y correcciones directamente en tu entrada. Además, el editor ya no cree que has cambiado una entrada que solo has abierto. Los vídeos de VideoPress también se quedan como están. Verás una vista previa y podrás cambiar los ajustes del vídeo en la web.
 
-En los modelos iPhone Plus y Pro Max, las vistas previas de las entradas ahora ocupan toda la pantalla en modo horizontal. En el iPad, puedes reducir el tamaño de la ventana mientras editas una entrada o cambias ajustes en un sitio y retomar justo donde lo dejaste. Incluso la lista de diseños del sitio guarda tu posición.
+¿Tienes curiosidad por alguien a quien le ha gustado una entrada? Toca su nombre para abrir su perfil y, después, toca «Suscribir» para seguir su sitio sin salir de la lista de Me gustas.
 
-Algunos cambios más que quizá notes por el camino.
+Algunos cambios más que quizá notes:
 
-- En los sitios autohospedados, las nuevas entradas siguen los ajustes de comentarios de tu sitio. Si permites los comentarios por defecto, la conversación está abierta.
-- Si tu servidor bloquea el inicio de sesión con una contraseña de aplicación, la app ahora te indica qué ha fallado.
-- Cuando abres una entrada de un sitio autohospedado desde Spotlight, la vista previa permanece abierta.
-- Las descripciones de los plugins se pueden leer en modo oscuro, y puedes ver sus vídeos en la app o pulsar «Ver en YouTube».
-- Hemos solucionado un fallo que podía producirse al compartir una foto en la app.
-
-Necesitarás iOS 18 o posterior para esta actualización. Los dispositivos con iOS 17 ya no recibirán actualizaciones de la app.
+- Iniciar sesión en WordPress.com lleva menos tiempo, sobre todo cuando tu dispositivo está ocupado con otras tareas.
+- Si el servidor de tu sitio autoalojado bloquea el inicio de sesión con una contraseña de aplicación, la aplicación ya no crea una nueva cada vez que lo visitas.
+- Las conversaciones de soporte ahora tienen un título y el asunto aparece encima del estado. La tecla de retorno del teclado del chat ya no parece un botón de enviar.

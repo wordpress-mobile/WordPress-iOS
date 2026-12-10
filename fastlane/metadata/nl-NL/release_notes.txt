@@ -1,15 +1,11 @@
-Heb je in de media instellingen een grootte en kwaliteit voor je foto’s gekozen? De experimentele blok-editor gebruikt die keuzes nu als je een foto uploadt. Hij houdt ook rekening met je instelling voor het verwijderen van locatiegegevens. Je kunt de editor in de lockdown modus gebruiken, en hij vraagt je om bevestiging voordat je een bericht opslaat terwijl de media nog aan het uploaden is.
+Je kunt nu applicatiewachtwoorden intrekken die andere apps gebruiken. Open er een in Applicatie wachtwoorden en tik op ‘Intrekken’. Het wachtwoord dat WordPress zelf gebruikt, blijft behouden.
 
-Sla een bericht op in de Reader op je iPhone en open het vervolgens op je iPad. Je WordPress.com account synchroniseert nu tot 1.000 opgeslagen berichten tussen apparaten, inclusief berichten die je’al had opgeslagen. Je kunt ook iemand vermelden in een bericht om het profiel van die persoon’te bekijken. En als je een reactie achterlaat, blijft die zichtbaar.
+Als je de experimentele blok-editor gebruikt, past Schrijfhulp herschrijvingen en correcties nu direct toe in je bericht. De editor denkt ook niet meer dat je een bericht hebt gewijzigd dat je alleen hebt geopend. VideoPress-video’s blijven ook zoals ze zijn. Je ziet een voorbeeld en kunt de instellingen van de video op het web wijzigen.
 
-Op iPhone Plus en Pro Max modellen gebruiken berichtvoorbeelden nu het volledige scherm in liggende stand. Op de iPad kun je het venster verkleinen terwijl je een bericht bewerkt of een site instelt, en precies verdergaan waar je was gebleven. Zelfs de lijst met siteontwerpen onthoudt waar je was gebleven.
+Benieuwd naar iemand die een bericht leuk vond? Tik op diens naam om het profiel te openen en tik vervolgens op ‘Abonneren’ om de site te volgen zonder de lijst met vind-ik-leuks te verlaten.
 
-Nog een paar veranderingen die je gaandeweg misschien opmerkt.
+Nog een paar wijzigingen die je misschien opvallen:
 
-- Op zelfgehoste sites volgen nieuwe berichten de discussie instellingen van je site. Als je reacties standaard toestaat, is de discussie open.
-- Als je server het aanmelden met een applicatie wachtwoord blokkeert, laat de app je nu weten wat er mis is gegaan.
-- Als je een zelfgehost bericht opent vanuit Spotlight, blijft het voorbeeld openstaan.
-- Beschrijvingen van plugins zijn leesbaar in de donkere modus, en je kunt de bijbehorende video’s in de app bekijken of op “tikken om ze op YouTube te bekijken.”
-- We hebben een crash verholpen die kon optreden bij het delen van een foto naar de app.
-
-Je hebt iOS 18 of hoger nodig voor deze update. Apparaten uitgevoerd met iOS 17 krijgen geen app updates meer.
+- Inloggen bij WordPress.com gaat sneller, vooral als je apparaat met andere taken bezig is.
+- Als de server van je zelfgehoste site inloggen met een applicatiewachtwoord blokkeert, maakt de app niet meer bij elk bezoek een nieuw wachtwoord aan.
+- Ondersteuningsgesprekken hebben nu een titel en het onderwerp staat boven de status. De returntoets van het chattoetsenbord lijkt niet meer op een verzendknop.

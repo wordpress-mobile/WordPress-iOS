@@ -1,0 +1,11 @@
+Nu kan du återkalla applikationslösenord som andra appar använder. Öppna ett under Applikationslösenord och tryck på ”Återkalla”. Lösenordet som WordPress själv använder ligger kvar.
+
+Om du använder den experimentella blockredigeraren tillämpar Skrivverktyg nu sina omskrivningar och korrekturläsningar direkt i ditt inlägg. Redigeraren tror inte heller längre att du har ändrat ett inlägg som du bara har öppnat. VideoPress-videor förblir också som de är. Du ser en förhandsvisning och kan ändra videons inställningar på webben.
+
+Nyfiken på någon som gillade ett inlägg? Tryck på personens namn för att öppna profilen och tryck sedan på ”Prenumerera” för att följa webbplatsen utan att lämna listan med gillamarkeringar.
+
+Några fler ändringar som du kanske märker:
+
+- Det går snabbare att logga in på WordPress.com, särskilt när din enhet är upptagen med andra uppgifter.
+- Om servern för din egen webbplats blockerar inloggning med ett applikationslösenord skapar appen inte längre ett nytt varje gång du besöker den.
+- Supportkonversationer har nu en rubrik och ämnet visas ovanför statusen. Returtangenten på chattangentbordet ser inte längre ut som en skicka-knapp.

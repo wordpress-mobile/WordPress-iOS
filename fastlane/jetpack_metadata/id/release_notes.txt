@@ -1,20 +1,13 @@
-Simpan pos di Pembaca di iPhone Anda, lalu buka di iPad. Akun WordPress.com Anda kini menyinkronkan hingga 1.000 pos yang disimpan di semua perangkat, termasuk pos yang telah Anda simpan.
+Seseorang menyukai pos Anda? Balas kebaikannya. Ketuk namanya di daftar suka, lalu ketuk "Berlangganan" di profilnya untuk mengikuti situsnya. Anda bahkan tidak perlu meninggalkan daftar tersebut.
 
-Kami membuat beberapa perubahan pada Pembaca.
+Kini Anda dapat mencabut kata sandi aplikasi yang digunakan oleh aplikasi lain. Buka salah satunya di Kata Sandi Aplikasi, lalu ketuk "Cabut". Kata sandi yang digunakan Jetpack sendiri tetap ada.
 
-- Penasaran siapa yang disebutkan di sebuah pos? Ketuk namanya untuk melihat profilnya.
-- Saat Anda meninggalkan komentar, daftar akan tetap menampilkan komentar baru Anda di layar. Jika tema membaca diganti, warna teks komentar dan bayangan di belakang "Tampilkan Lebih Banyak" akan mengikuti dengan selaras.
-- Saat Anda mengetuk "Lihat pos lengkap" atau "Lihat di Browser" pada pos dari situs privat, Jetpack akan membukanya di dalam aplikasi menggunakan akun WordPress.com Anda.
+Jika Anda menggunakan editor blok eksperimental, Alat Menulis kini menerapkan hasil penulisan ulang dan koreksi langsung di pos Anda. Editor juga tidak lagi menganggap Anda mengubah pos yang hanya Anda buka. Video VideoPress juga tetap seperti apa adanya. Anda akan melihat pratinjau, dan Anda dapat mengubah pengaturan video di web.
 
-Pada iPhone Plus dan Pro Max, pratinjau pos sekarang ditampilkan di layar penuh dengan orientasi lanskap. Di iPad, Anda bisa menyempitkan jendela sambil mengedit pos atau mengatur situs, lalu langsung melanjutkan pekerjaan sebelumnya tanpa kehilangan progres. Bahkan daftar desain situs pun tetap mengingat posisi gulir terakhir Anda.
+Kami juga mempercepat proses login dan memperbaiki beberapa hal.
 
-Jika Anda menggunakan editor blok eksperimental, kini unggahan foto akan mengikuti ukuran, kualitas, dan lokasi dari pengaturan Media Anda. Editor juga berfungsi di Mode Lockdown dan akan meminta konfirmasi sebelum Anda menyimpan pos saat proses pengunggahan media masih berlangsung.
-
-Anda juga akan menemukan beberapa perbaikan selain di Pembaca dan editor.
-
-- Di Statistik, tab Lalu Lintas akan tetap terlihat saat Anda menggulir turun ke bagian “Tambahkan Kartu”. Tombol kembali hadir lagi di iPhone Duo, juga di seri Plus dan Pro Max, dalam posisi lanskap.
-- Di situs yang dihosting sendiri, pos baru akan mengikuti pengaturan diskusi situs Anda. Jika server Anda memblokir login dengan kata sandi aplikasi, kini aplikasi akan memberi tahu Anda penyebabnya.
-- Deskripsi plugin dapat dibaca dalam mode gelap, dan Anda dapat menonton videonya di aplikasi atau ketuk “Tonton di YouTube.”
-- Kami memperbaiki crash yang mungkin terjadi saat membagikan foto ke Jetpack.
-
-Anda memerlukan iOS 18 atau yang lebih baru untuk pembaruan ini. Perangkat dengan iOS 17 tidak akan menerima pembaruan aplikasi lagi.
+- Login ke WordPress.com kini lebih cepat, terutama saat perangkat Anda sedang sibuk dengan tugas lain.
+- Notifikasi komentar dan suka dari situs pribadi yang tidak dapat Anda akses kini menampilkan komentar atau orang yang menyukainya, bukan pesan error.
+- Kami memperbaiki beberapa crash yang dapat terjadi di detail Statistik, seperti saat membentangkan Bulan dan Tahun pada pos atau membuka Tag dan Kategori, Klik, Penulis, Pengarah, atau daftar lengkap Pelanggan.
+- Jika server situs hosting mandiri Anda memblokir login dengan kata sandi aplikasi, aplikasi tidak lagi membuat kata sandi baru setiap kali Anda berkunjung.
+- Percakapan dukungan kini memiliki judul, dan subjek berada di atas status. Tombol return pada keyboard obrolan tidak lagi terlihat seperti tombol kirim.

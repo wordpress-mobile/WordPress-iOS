@@ -1,15 +1,11 @@
-Ortam ayarlarında fotoğraflarınız için bir boyut ve kalite seçtiniz mi? Deneysel blok düzenleyici artık bir fotoğraf yüklediğinizde bu seçimleri kullanır. Ayrıca konum verilerini kaldırma ayarınızı da dikkate alır. Düzenleyiciyi Kilit Modunda kullanabilirsiniz ve ortam hâlâ yüklenirken bir gönderiyi kaydetmeden önce sorar.
+Artık diğer uygulamaların kullandığı uygulama şifrelerini iptal edebilirsiniz. Uygulama Şifreleri bölümünde birini açın ve "İptal Et"e dokunun. WordPress'in kullandığı şifre yerinde kalır.
 
-iPhone'unuzdaki Okuyucu'da bir gönderiyi kaydedin, ardından iPad'inizde açın. WordPress.com hesabınız artık daha önce kaydettiğiniz gönderiler de dâhil olmak üzere 1.000 adede kadar kaydedilmiş yazıyı cihazlar arasında senkronize eder. Ayrıca o kişinin profilini görmek için bir gönderideki bahsetmeye dokunabilirsiniz. Bir yorum yaptığınızda ise görünümde kalır.
+Deneysel blok düzenleyiciyi kullanıyorsanız Yazma Araçları artık yeniden yazma ve düzeltmelerini doğrudan gönderinize uygular. Düzenleyici ayrıca yalnızca açtığınız bir gönderiyi değiştirdiğinizi artık düşünmez. VideoPress videoları da olduğu gibi kalır. Bir önizleme görürsünüz ve videonun ayarlarını web'de değiştirebilirsiniz.
 
-iPhone Plus ve Pro Max modellerinde, gönderi ön izlemeleri artık yatay modda tam ekranı kullanır. iPad'de, bir gönderiyi düzenlerken veya bir site kurarken pencereyi daraltabilir ve tam kaldığınız yerden devam edebilirsiniz. Site tasarımları listesi bile yerinizi korur.
+Bir gönderiyi beğenen kişiyi merak mı ediyorsunuz? Profilini açmak için adına dokunun, ardından beğeniler listesinden ayrılmadan sitesini takip etmek için "Abone ol"a dokunun.
 
-Yol boyunca fark edebileceğiniz birkaç değişiklik daha:
+Fark edebileceğiniz birkaç değişiklik daha:
 
-- Kendi sunucunuzda barındırılan sitelerde, yeni yazılar sitenizin tartışma ayarlarını takip eder. Varsayılan olarak yorumlara izin verirseniz sohbet açıktır.
-- Sunucunuz bir uygulama parolasıyla girişi engellerse, uygulama artık neyin ters gittiğini bildirir.
-- Spotlight'tan kendi barındırdığınız bir gönderiyi açtığınızda ön izleme açık kalır.
-- Eklenti açıklamaları koyu modda okunabilir ve videolarını uygulamada izleyebilir veya "YouTube'da İzle" seçeneğine dokunabilirsiniz.
-- Uygulamayla fotoğraf paylaşırken meydana gelebilecek bir çökme düzeltildi.
-
-Bu güncelleme için iOS 18 veya sonraki bir sürüme ihtiyacınız olacak. iOS 17 çalıştıran cihazlar artık uygulama güncellemeleri almayacak.
+- WordPress.com'da oturum açmak, özellikle cihazınız başka görevlerle meşgulken daha az zaman alır.
+- Kendi barındırdığınız sitenin sunucusu uygulama şifresiyle oturum açmayı engelliyorsa uygulama artık her ziyaretinizde yeni bir şifre oluşturmaz.
+- Destek görüşmelerinin artık bir başlığı var ve konu, durumun üzerinde yer alıyor. Sohbet klavyesinin return tuşu artık gönder düğmesine benzemiyor.

@@ -1,20 +1,13 @@
-Guarda una entrada en el Lector de tu iPhone y ábrela en tu iPad. Tu cuenta de WordPress.com sincroniza ahora hasta 1.000 entradas guardadas en todos los dispositivos, incluidas las que ya has guardado.
+¿A alguien le ha gustado tu entrada? Devuélvele el favor. Toca su nombre en la lista de Me gustas y, después, toca «Suscribir» en su perfil para seguir su sitio. Ni siquiera tienes que salir de la lista.
 
-Hemos hecho algunos cambios más en el Lector.
+Ahora puedes revocar las contraseñas de aplicación que usan otras aplicaciones. Abre una en Contraseñas de aplicación y toca «Revocar». La contraseña que usa Jetpack se mantiene.
 
-- ¿Tienes curiosidad por saber quién ha recibido una mención en una entrada? Toca su nombre para ver su perfil.
-- Cuando dejas un comentario, la lista mantiene tu nuevo comentario a la vista. Si cambias de tema de lectura, el texto de los comentarios y el sombreado detrás de “Mostrar más” ahora coinciden.
-- Cuando tocas “Ver entrada completa” o “Ver en el navegador” en una entrada de un sitio privado, Jetpack la abre dentro de la aplicación usando tu cuenta de WordPress.com.
+Si usas el editor de bloques experimental, las Herramientas de escritura ahora aplican sus reescrituras y correcciones directamente en tu entrada. Además, el editor ya no cree que has cambiado una entrada que solo has abierto. Los vídeos de VideoPress también se quedan como están. Verás una vista previa y podrás cambiar los ajustes del vídeo en la web.
 
-En los modelos iPhone Plus y Pro Max, las vistas previas de las entradas ahora usan la pantalla completa en horizontal. En el iPad, puedes reducir el ancho de la ventana mientras editas una entrada o configuras un sitio y continuar justo donde lo dejaste. Incluso la lista de diseños de sitios conserva la posición en la que estabas.
+También hemos hecho que el inicio de sesión sea más rápido y hemos corregido algunas cosas por el camino.
 
-Si utilizas el editor de bloques experimental, las subidas de fotos ahora siguen tus ajustes de medios en cuanto a tamaño, calidad y datos de ubicación. El editor también funciona en el modo de aislamiento y te pregunta antes de guardar una entrada mientras los medios aún se están subiendo.
-
-También encontrarás algunas correcciones fuera del Lector y el editor.
-
-- En Estadísticas, la pestaña Tráfico permanece en su sitio cuando te desplazas hacia abajo hasta “Añadir tarjeta”. El botón de atrás vuelve a estar en el iPhone Duo y en los iPhones Plus y Pro Max en horizontal.
-- En los sitios autoalojados, las nuevas entradas siguen los ajustes de discusión de tu sitio. Si tu servidor bloquea el inicio de sesión con una contraseña de aplicación, la aplicación ahora te indica qué ha salido mal.
-- Las descripciones de los plugins son legibles en modo oscuro, y puedes ver sus vídeos en la aplicación o tocar “Ver en YouTube”.
-- Hemos corregido un cierre inesperado que podía producirse al compartir una foto con Jetpack.
-
-Necesitarás iOS 18 o posterior para esta actualización. Los dispositivos con iOS 17 ya no recibirán actualizaciones de la aplicación.
+- Iniciar sesión en WordPress.com lleva menos tiempo, sobre todo cuando tu dispositivo está ocupado con otras tareas.
+- Las notificaciones de comentarios y Me gustas de sitios privados a los que no tienes acceso ahora muestran el comentario o las personas a las que les ha gustado, en lugar de un error.
+- Hemos corregido varios bloqueos que podían producirse en los detalles de Estadísticas, como al desplegar Meses y años de una entrada o al abrir Etiquetas y categorías, Clics, Autores, Referidos o la lista completa de Suscriptores.
+- Si el servidor de tu sitio autoalojado bloquea el inicio de sesión con una contraseña de aplicación, la aplicación ya no crea una nueva cada vez que lo visitas.
+- Las conversaciones de soporte ahora tienen un título y el asunto aparece encima del estado. La tecla de retorno del teclado del chat ya no parece un botón de enviar.
