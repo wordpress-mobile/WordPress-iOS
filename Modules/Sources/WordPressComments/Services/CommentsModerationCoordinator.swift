@@ -44,13 +44,20 @@ enum CommentModerationError: Error {
     case trashNotSupported
 }
 
-/// The outcome of a successful `reply(to:content:)` call.
 struct ReplyOutcome: Equatable, Sendable {
-    let replyStatus: CommentListItem.Status
-    /// True when create returned comment_duplicate: the content already
-    /// existed server-side (an earlier send landed), so the composer words
-    /// its notice differently.
-    let alreadyPosted: Bool
+    enum Reply: Equatable, Sendable {
+        case created(CommentListItem.Status)
+        case duplicate
+    }
+
+    enum ParentApproval: Equatable, Sendable {
+        case approved
+        case skipped
+        case failed(permissionRefused: Bool)
+    }
+
+    let reply: Reply
+    let parentApproval: ParentApproval
 }
 
 /// Owns every comment mutation for the feature. All state changes flow through
@@ -93,11 +100,8 @@ final class CommentsModerationCoordinator {
         await inFlightMutations[id]?.value
     }
 
-    /// Creates a reply to `parent` and, for a pending parent, approves it
-    /// afterwards, all inside one owning task holding the parent's in-flight
-    /// slot. Pessimistic: nothing is emitted until the create outcome is
-    /// known; a failure throws back to the composer.
-    func reply(to parent: CommentDetail, content: String) async throws -> ReplyOutcome {
+    /// Holds the parent's mutation slot through reply creation and optional approval.
+    func reply(to parent: CommentDetail, content: String, approveParent: Bool) async throws -> ReplyOutcome {
         try await holdingSlot(for: parent.id, waitingForSlot: true) { [weak self] in
             guard let self else { throw CancellationError() }
             let created: CommentDetail?
@@ -117,31 +121,35 @@ final class CommentsModerationCoordinator {
                 created = nil
             }
             self.tracker?.track(.repliedTo(commentID: parent.id, postID: parent.postID))
-            // The composer is only reachable by moderators, so a pending
-            // parent always means "approve on send" (no separate consent
-            // step). The approve runs pessimistically: its statusChanged
-            // event is emitted only after the request succeeds, so there is no
-            // optimistic emit to undo. It's possible the reply lands but the
-            // parent approval fails; the parent then remains Pending in list
-            // and detail, which is the true server state. We consider that an
-            // edge case and accept the risk; the user can approve manually.
-            if parent.status == .pending {
-                _ = try? await self.runModeration(.approve, on: parent)
-            }
-            // Reply is moderator-gated, so core auto-approves our replies; a
-            // duplicate (unknown landed status) assumes approved on the same
-            // basis. A duplicate also carries no comment to insert, so no
-            // event is sent: the loaded tabs pick the reply up on their next
-            // refresh.
-            //
-            // Emitted after the approve so its statusChanged lands first and
-            // loaded list tabs correct the parent row before inserting the
-            // reply row.
+            // Loaded tabs reconcile the parent before inserting the reply.
+            let approval = approveParent ? await self.approveIfStillPending(parent) : .skipped
             if let created {
                 self.events.send(.replyCreated(parentID: parent.id, reply: CommentListItem(detail: created)))
             }
-            let replyStatus = created?.status ?? .approved
-            return ReplyOutcome(replyStatus: replyStatus, alreadyPosted: created == nil)
+            return ReplyOutcome(reply: created.map { .created($0.status) } ?? .duplicate, parentApproval: approval)
+        }
+    }
+
+    private func approveIfStillPending(_ parent: CommentDetail) async -> ReplyOutcome.ParentApproval {
+        // Another moderator may have moved the parent to Spam or Trash while the composer was open.
+        let status: CommentListItem.Status
+        do {
+            status = try await service.fetchStatus(id: parent.id)
+        } catch {
+            if (error as? WpApiError)?.isMissingComment == true {
+                events.send(.deleted(id: parent.id))
+            }
+            return .skipped
+        }
+        guard status == .pending else {
+            noteExternalStatus(id: parent.id, to: status)
+            return .skipped
+        }
+        do {
+            let event = try await runModeration(.approve, on: parent)
+            return event == .statusChanged(id: parent.id, to: .approved) ? .approved : .failed(permissionRefused: false)
+        } catch {
+            return .failed(permissionRefused: (error as? WpApiError)?.isPermissionRefusal == true)
         }
     }
 

@@ -102,26 +102,21 @@ final class CommentDetailViewModel: ObservableObject {
     /// coordinator's `isMutating` also covers a mutation started before this
     /// screen opened.
     var isToolbarEnabled: Bool {
-        actionableDetail != nil && pendingAction == nil
+        showsToolbar && canActOnLoadedDetail
     }
 
-    /// Whether the Reply button renders. Reads the same seed-or-fetched status
-    /// the toolbar does, so the button appears as soon as the capability
-    /// resolves instead of after the whole load; `canReply` enables it.
     var showsReply: Bool {
-        switch toolbarModel {
-        case .approved, .pending: true
-        case .inBin, .hidden: false
-        }
+        guard !isDeleted else { return false }
+        return header?.status == .approved || replyApprovesParent
     }
 
-    /// Reply is reachable only for an active (approved/pending) comment, and
-    /// only behind the moderation toolbar gate: the reply chain approves a
-    /// pending parent alongside the reply, which needs the permission. Reply
-    /// without the permission is a follow-up that needs a chain that doesn't
-    /// assume it.
+    /// Replying to a pending comment also approves it, which needs the permission.
+    private var replyApprovesParent: Bool {
+        header?.status == .pending && permission == .held
+    }
+
     var canReply: Bool {
-        showsReply && isToolbarEnabled
+        showsReply && canActOnLoadedDetail
     }
 
     /// Whether the Edit menu item renders: the toolbar's seed-or-fetched gate
@@ -157,21 +152,14 @@ final class CommentDetailViewModel: ObservableObject {
         }
     }
 
-    /// The fetched detail when the user may act on it: the toolbar shows, the
-    /// load has finished, and no mutation is in flight for this comment. The
-    /// load gate matters because the reply count lands after the comment: a
-    /// reply sent before it could be missed by the landed count and let the
-    /// parent be trashed without a warning.
-    private var actionableDetail: CommentDetail? {
-        guard showsToolbar, !isLoading, !coordinator.isMutating(id: commentID) else { return nil }
-        return loadedDetail
+    /// Wait for the reply count too, so a late count cannot overwrite a new reply.
+    private var canActOnLoadedDetail: Bool {
+        loadedDetail != nil && !isLoading && pendingAction == nil && !coordinator.isMutating(id: commentID)
     }
 
-    /// Presents the composer in reply mode. A no-op unless `canReply` (which
-    /// already covers "no mutation in flight" via `isToolbarEnabled`).
     func replyTapped() {
         guard canReply, let detail = loadedDetail else { return }
-        presentComposer(.reply(parent: detail))
+        presentComposer(.reply(parent: detail, approveParent: replyApprovesParent))
     }
 
     /// Presents the composer in edit mode. Mirrors `replyTapped()`.
@@ -198,7 +186,8 @@ final class CommentDetailViewModel: ObservableObject {
     func composerClosed(_ outcome: CommentComposerViewModel.Outcome?) {
         composer = nil
         switch outcome {
-        case .replied(let replyNotice):
+        case .replied(let replyNotice, let permissionRevoked):
+            if permissionRevoked { isPermissionRevoked = true }
             noticePresenter?.present(title: replyNotice)
         case .commentDeleted:
             noticePresenter?.present(title: Strings.composerErrorEditFailed)

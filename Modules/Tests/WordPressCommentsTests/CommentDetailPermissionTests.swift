@@ -227,7 +227,7 @@ struct CommentDetailPermissionTests {
         #expect(!vm.showsEdit)
     }
 
-    @Test func notHeldShowsOnlyShare() async {
+    @Test func notHeldShowsReplyAndShareOnApprovedComment() async {
         let service = FakeCommentsService()
         service.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, allowHeader: ["GET"]))
         let vm = makeVM(
@@ -242,9 +242,71 @@ struct CommentDetailPermissionTests {
         #expect(vm.toolbarModel.menuAction == nil)
         #expect(!vm.showsEdit)
         #expect(vm.shareLink == URL(string: "https://example.com/?p=10#comment-1"))
+        #expect(vm.canReply)
+        vm.replyTapped()
+        #expect(vm.composer?.showsApproveNote == false)
         // No reply count without the permission.
         #expect(service.numberOfRepliesInvocations.isEmpty)
         #expect(vm.trashConfirmation == .generic)
+    }
+
+    @Test(arguments: [CommentStatus.hold, .spam, .trash, .custom("private")])
+    func nonApprovedCommentNeedsPermissionForReply(status: CommentStatus) async {
+        let service = FakeCommentsService()
+        service.fetchCommentResult = .success(makeDetail(status: status, allowHeader: ["GET"]))
+        let vm = makeVM(service: service)
+        await vm.onAppear()
+
+        #expect(!vm.showsReply)
+        vm.replyTapped()
+        #expect(vm.composer == nil)
+    }
+
+    @Test(arguments: [UInt32(401), 403, 500])
+    func failedParentApprovalShowsOneNotice(statusCode: UInt32) async throws {
+        let service = FakeCommentsService()
+        service.fetchStatusResults = [.success(.pending)]
+        service.createReplyResult = .success(makeDetail(id: 99))
+        service.setStatusResult = .failure(WpApiError.stub(statusCode: statusCode))
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(
+            coordinator: CommentsModerationCoordinator(service: service),
+            noticePresenter: notices
+        )
+        vm.replyTapped()
+        let composer = try #require(vm.composer)
+        #expect(composer.showsApproveNote)
+        composer.text = "hi"
+        vm.composerClosed(await composer.send())
+
+        #expect(service.createReplyInvocations.count == 1)
+        #expect(notices.presented == ["Reply sent, but the comment couldn't be approved."])
+        #expect(vm.showsToolbar == (statusCode == 500))
+        #expect(vm.showsReply == (statusCode == 500))
+    }
+
+    @Test(arguments: [CommentListItem.Status.spam, .trash, .approved, nil])
+    func skipApprovalUnlessParentIsStillPending(currentStatus: CommentListItem.Status?) async throws {
+        let service = FakeCommentsService()
+        service.createReplyResult = .success(makeDetail(id: 99))
+        service.fetchStatusResults = [currentStatus.map { .success($0) } ?? .failure(FakeServiceError())]
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(
+            coordinator: coordinator,
+            noticePresenter: notices
+        )
+        vm.replyTapped()
+        let composer = try #require(vm.composer)
+        composer.text = "hi"
+        vm.composerClosed(await composer.send())
+
+        #expect(service.fetchStatusInvocations == [1])
+        #expect(service.setStatusInvocations.isEmpty)
+        #expect(!recorder.events.contains(.deleted(id: 1)))
+        #expect(vm.header?.status == (currentStatus ?? .pending))
+        #expect(notices.presented == ["Reply sent."])
     }
 
     @Test func fetchOverridesRowWithoutCorrectingTheList() async {
@@ -285,7 +347,7 @@ struct CommentDetailPermissionTests {
         #expect(!vm.showsToolbar)
         #expect(vm.toolbarModel.menuAction == nil)
         #expect(!vm.showsEdit)
-        // The share link needs no permission.
+        #expect(vm.canReply)
         #expect(vm.shareLink != nil)
     }
 
