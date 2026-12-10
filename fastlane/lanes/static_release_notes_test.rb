@@ -5,9 +5,14 @@ require 'minitest/autorun'
 require 'tmpdir'
 require_relative 'static_release_notes'
 
-# Exercises the reader and folder normalization against a temp directory.
+# Exercises the reader and folder normalization against a temp directory, then checks the committed files.
 class StaticReleaseNotesTest < Minitest::Test
   S = StaticReleaseNotes
+  FASTLANE_DIR = File.expand_path('..', __dir__)
+  METADATA_DIRECTORIES = {
+    'wordpress' => File.join(FASTLANE_DIR, 'metadata'),
+    'jetpack' => File.join(FASTLANE_DIR, 'jetpack_metadata')
+  }.freeze
 
   def setup
     @root = Dir.mktmpdir
@@ -90,5 +95,29 @@ class StaticReleaseNotesTest < Minitest::Test
     write('wordpress', 'fr-FR', 'Français')
     File.write(File.join(@root, 'wordpress', 'primary_category.txt'), 'SOCIAL')
     assert_equal %w[fr-FR], S.locale_folders(File.join(@root, 'wordpress'))
+  end
+
+  # The checks below read the committed files, so a bad download or hand edit fails CI instead of an App Store submission.
+  S::APPS.each do |app|
+    define_method("test_#{app}_has_default_text_within_limit") do
+      assert_operator S.default_text(app).length, :<=, S::MAX_LENGTH
+    end
+
+    define_method("test_#{app}_has_every_metadata_locale_folder") do
+      metadata_locales = S.locale_folders(METADATA_DIRECTORIES.fetch(app))
+      refute_empty metadata_locales
+      assert_empty metadata_locales - S.locale_folders(S.directory(app)), 'Locale folders missing from the static release notes'
+    end
+
+    define_method("test_#{app}_has_no_en_us_release_notes") do
+      # `default/` is the English source; an `en-US` copy would override it in `deliver`.
+      refute_path_exists File.join(S.directory(app), 'en-US', S::FILE_NAME)
+    end
+
+    define_method("test_#{app}_release_notes_are_within_limit") do
+      Dir.glob(File.join(S.directory(app), '*', S::FILE_NAME)).each do |path|
+        assert_operator File.read(path).strip.length, :<=, S::MAX_LENGTH, path
+      end
+    end
   end
 end
