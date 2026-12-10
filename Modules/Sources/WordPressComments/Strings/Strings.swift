@@ -91,6 +91,12 @@ enum Strings {
         comment: "Comment row headline. %1$@ is the comment author, %2$@ is the post title."
     )
 
+    static let updating = NSLocalizedString(
+        "commentsList.row.updating",
+        value: "Updating",
+        comment: "Accessibility value while a comment row has a request in progress"
+    )
+
     static let changedElsewhere = NSLocalizedString(
         "commentsList.moderation.changedElsewhere",
         value: "This comment was changed elsewhere.",
