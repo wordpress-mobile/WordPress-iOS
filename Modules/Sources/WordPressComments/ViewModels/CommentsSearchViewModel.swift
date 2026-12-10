@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import SwiftUI
 
 /// Results for the submitted query, alive for the screen's lifetime and reset
 /// when search is dismissed. Events correct loaded rows and later pages;
@@ -30,6 +31,13 @@ final class CommentsSearchViewModel: ObservableObject {
     @Published private(set) var nextPage: CommentsPageToken?
     private(set) var submittedQuery: String?
 
+    let rowModeration = CommentRowModeration()
+
+    func permission(for item: CommentListItem) -> CommentModerationPermission {
+        rowModeration.permission(for: item, isSiteModerator: isSiteModerator)
+    }
+
+    @Published private var isSiteModerator: Bool?
     private let service: any CommentsServiceProtocol
     private let onItemsAppended: @MainActor ([CommentListItem]) -> Void
     private var eventSubscription: AnyCancellable?
@@ -51,10 +59,12 @@ final class CommentsSearchViewModel: ObservableObject {
     init(
         service: any CommentsServiceProtocol,
         onItemsAppended: @escaping @MainActor ([CommentListItem]) -> Void = { _ in },
-        changeEvents: AnyPublisher<CommentChangeEvent, Never>? = nil
+        changeEvents: AnyPublisher<CommentChangeEvent, Never>? = nil,
+        siteModerator: CommentsCapabilityResolver? = nil
     ) {
         self.service = service
         self.onItemsAppended = onItemsAppended
+        siteModerator?.$isSiteModerator.assign(to: &$isSiteModerator)
         eventSubscription = changeEvents?.sink { [weak self] in self?.apply($0) }
     }
 
@@ -109,6 +119,7 @@ final class CommentsSearchViewModel: ObservableObject {
             return
         case .loaded(let page):
             let appended = reconciled(page.items, excluding: Set(items.map(\.id)))
+            rowModeration.didLoad(appended)
             items.append(contentsOf: appended)
             self.nextPage = page.nextPage
             onItemsAppended(appended)
@@ -136,6 +147,7 @@ final class CommentsSearchViewModel: ObservableObject {
             return
         case .loaded(let page):
             items = reconciled(page.items, excluding: [])
+            rowModeration.didLoad(items)
             nextPage = page.nextPage
             state = .loaded
             onItemsAppended(items)
@@ -245,6 +257,7 @@ final class CommentsSearchViewModel: ObservableObject {
                 continue
             case .loaded(let page):
                 items = reconciled(page.items, excluding: [])
+                rowModeration.didLoad(items)
                 nextPage = page.nextPage
                 state = .loaded
                 onItemsAppended(items)
@@ -259,7 +272,7 @@ final class CommentsSearchViewModel: ObservableObject {
     private func exclude(_ id: Int64) {
         excludedIDs.insert(id)
         if let index = items.firstIndex(where: { $0.id == id }) {
-            items.remove(at: index)
+            withAnimation { _ = items.remove(at: index) }
         }
     }
 }

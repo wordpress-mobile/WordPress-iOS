@@ -91,6 +91,12 @@ enum Strings {
         comment: "Comment row headline. %1$@ is the comment author, %2$@ is the post title."
     )
 
+    static let changedElsewhere = NSLocalizedString(
+        "commentsList.moderation.changedElsewhere",
+        value: "This comment was changed elsewhere.",
+        comment: "Notice when a comment's status changed before the user swiped its row"
+    )
+
     static let moderationFailed = NSLocalizedString(
         "commentDetail.moderation.failed",
         value: "That action couldn't be completed. Please try again.",
