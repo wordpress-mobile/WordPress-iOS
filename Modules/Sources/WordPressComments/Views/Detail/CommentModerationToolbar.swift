@@ -75,6 +75,7 @@ struct CommentModerationToolbar: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let model: CommentModerationToolbarModel
+    var reservesTabBarSpace = true
     let isEnabled: Bool
     /// The action whose request is in flight; its button shows a spinner in
     /// place of its label while the pessimistic request round-trips.
@@ -92,7 +93,7 @@ struct CommentModerationToolbar: View {
             .padding(.horizontal)
             .padding(.vertical, 10)
             // Leave room for the floating app tab bar.
-            .padding(.bottom, usesHorizontalLayout ? 16 : 0)
+            .padding(.bottom, reservesTabBarSpace && usesHorizontalLayout ? 16 : 0)
             .frame(maxWidth: .infinity)
     }
 

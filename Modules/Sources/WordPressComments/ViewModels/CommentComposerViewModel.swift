@@ -107,6 +107,7 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
         text.trim()
     }
 
+    private let onChange: (@MainActor (CommentDetailChange) -> Void)?
     private let coordinator: CommentsModerationCoordinator
     private let draftStore: any CommentDraftStoring
     private let tracker: (any CommentsTracker)?
@@ -115,8 +116,10 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
         mode: Mode,
         coordinator: CommentsModerationCoordinator,
         draftStore: any CommentDraftStoring,
-        tracker: (any CommentsTracker)? = nil
+        tracker: (any CommentsTracker)? = nil,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil
     ) {
+        self.onChange = onChange
         self.mode = mode
         self.coordinator = coordinator
         self.draftStore = draftStore
@@ -147,12 +150,13 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
                 let outcome = try await coordinator.reply(
                     to: parent,
                     content: trimmedText,
-                    approveParent: approveParent
+                    approveParent: approveParent,
+                    onChange: onChange
                 )
                 draftStore.deleteDraft(commentID: parent.id)
                 return composerOutcome(for: outcome)
             case .edit(let comment):
-                _ = try await coordinator.editContent(on: comment, newContent: trimmedText)
+                _ = try await coordinator.editContent(on: comment, newContent: trimmedText, onChange: onChange)
                 return .edited
             }
         } catch {

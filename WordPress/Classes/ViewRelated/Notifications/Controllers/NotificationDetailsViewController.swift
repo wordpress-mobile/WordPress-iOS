@@ -108,6 +108,8 @@ class NotificationDetailsViewController: UIViewController, NoResultsViewHost {
     ///
     var onDeletionRequestCallback: ((NotificationDeletionRequest) -> Void)?
 
+    var openPagedComment: ((WordPressData.Notification) -> Void)?
+
     /// Closure to be executed whenever the notification that's being currently displayed, changes.
     /// This happens due to Navigation Events (Next / Previous)
     ///
@@ -835,6 +837,10 @@ extension NotificationDetailsViewController {
     }
 
     private func refreshView(with note: WordPressData.Notification) {
+        if note.kind == .comment, NotificationCommentContexts.isEnabled, let openPagedComment {
+            openPagedComment(note)
+            return
+        }
         onSelectedNoteChange?(note)
         trackDetailsOpened(for: note)
 

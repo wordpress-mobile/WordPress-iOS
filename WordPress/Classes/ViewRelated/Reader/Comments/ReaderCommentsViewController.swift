@@ -29,6 +29,7 @@ final class ReaderCommentsViewController: UIViewController, WPContentSyncHelperD
     var source: ReaderCommentsSource?
     var navigateToCommentID: NSNumber?
     var allowsPushingPostDetails = false
+    var notificationURL: URL?
 
     private var post: ReaderPost?
     private var postID: NSNumber?
@@ -52,6 +53,7 @@ final class ReaderCommentsViewController: UIViewController, WPContentSyncHelperD
     private var tableVC: ReaderCommentsTableViewController?
 
     private var fetchCommentsError: NSError?
+    private var fetchPostError: NSError?
     private var commentModified = false
     private var highlightedIndexPath: IndexPath?
 
@@ -179,14 +181,20 @@ final class ReaderCommentsViewController: UIViewController, WPContentSyncHelperD
                     self?.buttonAddComment.isHidden = false
                     self?.configure(with: post)
                     self?.refreshAndSync()
+                } else {
+                    self?.handlePostFetchFailure(URLError(.unknown))
                 }
             },
             failure: { [weak self] error in
-                self?.fetchCommentsError = error as? NSError
-                self?.tableVC?.setLoadingFooterHidden(true)
-                self?.refreshTableViewAndNoResultsView()
+                self?.handlePostFetchFailure(error ?? URLError(.unknown))
             }
         )
+    }
+
+    private func handlePostFetchFailure(_ error: Error) {
+        fetchPostError = error as NSError
+        hideNavigationOverlay(completion: nil)
+        refreshEmptyStateView()
     }
 
     private func configure(with post: ReaderPost) {
@@ -241,24 +249,43 @@ final class ReaderCommentsViewController: UIViewController, WPContentSyncHelperD
             return
         }
 
-        if (post == nil) || (syncHelper?.isSyncing ?? false) {
+        if (post == nil && fetchPostError == nil) || (syncHelper?.isSyncing ?? false) {
             activityIndicator.startAnimating()
         } else {
-            let title = fetchCommentsError == nil ? Strings.emptyStateViewTitle : Strings.errorStateViewTitle
+            let error = fetchPostError ?? fetchCommentsError
+            let title = error == nil ? Strings.emptyStateViewTitle : Strings.errorStateViewTitle
             var subtitle: String?
-            if let error = fetchCommentsError,
+            if let error,
                 error.domain == WordPressComRestApiErrorDomain
                     && error.code == WordPressComRestApiErrorCode.authorizationRequired.rawValue
             {
                 subtitle = Strings.noPermission
             }
             let emptyStateView = UIHostingView(
-                view: EmptyStateView(title, scaledImage: "wpl-comment", description: subtitle)
+                view: EmptyStateView {
+                    EmptyStateScaledImageLabel(title, imageName: "wpl-comment")
+                } description: {
+                    subtitle.map { Text($0) }
+                } actions: { [weak self] in
+                    if self?.fetchPostError != nil, let url = self?.notificationURL {
+                        Button(Strings.viewOnWeb) { [weak self] in
+                            self?.openNotificationOnWeb(url)
+                        }
+                    }
+                }
             )
             view.insertSubview(emptyStateView, belowSubview: buttonAddComment)
             emptyStateView.pinEdges()
             self.emptyStateView = emptyStateView
         }
+    }
+
+    private func openNotificationOnWeb(_ url: URL) {
+        let controller = WebViewControllerFactory.controllerAuthenticatedWithDefaultAccount(
+            url: url,
+            source: "reader_comments"
+        )
+        present(UINavigationController(rootViewController: controller), animated: true)
     }
 
     private func refreshSubscriptionStatusIfNeeded() {
@@ -835,6 +862,11 @@ enum ReaderCommentMenu {
 // MARK: - Localization
 
 private enum Strings {
+    static let viewOnWeb = NSLocalizedString(
+        "reader.comments.viewOnWeb",
+        value: "View on web",
+        comment: "Button that opens a comment notification in the web browser when its post cannot load."
+    )
     static let title = NSLocalizedString("reader.comments.title", value: "Comments", comment: "Navigation title")
     static let errorStateViewTitle = NSLocalizedString(
         "reader.comments.errorLoadingComments",

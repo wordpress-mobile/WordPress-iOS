@@ -107,8 +107,13 @@ final class CommentsModerationCoordinator {
     }
 
     /// Holds the parent's mutation slot through reply creation and optional approval.
-    func reply(to parent: CommentDetail, content: String, approveParent: Bool) async throws -> ReplyOutcome {
-        try await holdingSlot(for: parent.id, waitingForSlot: true) { [weak self] in
+    func reply(
+        to parent: CommentDetail,
+        content: String,
+        approveParent: Bool,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil
+    ) async throws -> ReplyOutcome {
+        try await holdingSlot(for: parent.id, waitingForSlot: true, onChange: onChange) { [weak self] in
             guard let self else { throw CancellationError() }
             let created: CommentDetail?
             do {
@@ -169,8 +174,12 @@ final class CommentsModerationCoordinator {
     ///
     /// On `rest_comment_invalid_id`, emit `.deleted` before rethrowing so
     /// the detail closes and lists remove the missing comment.
-    func editContent(on comment: CommentDetail, newContent: String) async throws -> CommentDetail {
-        try await holdingSlot(for: comment.id, waitingForSlot: true) { [weak self] in
+    func editContent(
+        on comment: CommentDetail,
+        newContent: String,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil
+    ) async throws -> CommentDetail {
+        try await holdingSlot(for: comment.id, waitingForSlot: true, onChange: onChange) { [weak self] in
             guard let self else { throw CancellationError() }
             let updated: CommentDetail
             do {
@@ -211,9 +220,10 @@ final class CommentsModerationCoordinator {
     @discardableResult
     func perform(
         _ action: CommentModerationAction,
-        on comment: CommentDetail
+        on comment: CommentDetail,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil
     ) async throws -> CommentChangeEvent? {
-        try await perform(action, id: comment.id, postID: comment.postID, expectedStatus: nil)
+        try await perform(action, id: comment.id, postID: comment.postID, expectedStatus: nil, onChange: onChange)
     }
 
     /// A row can be stale, so approve and unapprove first read the server
@@ -229,10 +239,11 @@ final class CommentsModerationCoordinator {
         _ action: CommentModerationAction,
         id: Int64,
         postID: Int64,
-        expectedStatus: CommentListItem.Status?
+        expectedStatus: CommentListItem.Status?,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil
     ) async throws -> CommentChangeEvent? {
         guard !isMutating(id: id) else { return nil }
-        return try await holdingSlot(for: id) {
+        return try await holdingSlot(for: id, onChange: onChange) {
             if let expectedStatus {
                 try await self.confirmStatus(id: id, is: expectedStatus)
             }
@@ -269,12 +280,21 @@ final class CommentsModerationCoordinator {
     private func holdingSlot<T: Sendable>(
         for id: Int64,
         waitingForSlot: Bool = false,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil,
         _ body: @escaping @MainActor () async throws -> T
     ) async throws -> T {
         while waitingForSlot, isMutating(id: id) {
             await waitForPendingMutation(id: id)
         }
-        let chain = Task { try await body() }
+        let chain = Task {
+            let observer = onChange.map { handler in
+                events.sink { event in
+                    if event.commentID == id { handler(CommentDetailChange(event)) }
+                }
+            }
+            defer { observer?.cancel() }
+            return try await body()
+        }
         let slot = Task { [weak self] in
             _ = try? await chain.value
             self?.inFlightMutations[id] = nil

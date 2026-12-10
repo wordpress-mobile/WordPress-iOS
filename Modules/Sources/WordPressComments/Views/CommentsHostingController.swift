@@ -94,22 +94,18 @@ private final class CommentsContext: ObservableObject {
         draftStore: any CommentDraftStoring,
         openURL: @escaping @MainActor (URL) -> Void
     ) {
-        let service = CommentsService(client: client)
-        let titleResolver = PostTitleResolver(fetcher: PostTitleResolver.liveFetcher(client: client))
-        let coordinator = CommentsModerationCoordinator(service: service, tracker: tracker)
-
         detailContext = CommentDetailContext(
-            service: service,
+            client: client,
             likeService: likeService,
-            capabilities: CommentsCapabilities(client: client),
-            coordinator: coordinator,
-            draftStore: draftStore,
-            titleResolver: titleResolver,
+            makeContentRenderer: makeContentRenderer,
             tracker: tracker,
             noticePresenter: noticePresenter,
-            makeContentRenderer: makeContentRenderer,
+            draftStore: draftStore,
             openURL: openURL
         )
+        let service = detailContext.service
+        let titleResolver = detailContext.titleResolver
+        let coordinator = detailContext.coordinator
 
         listViewModels = CommentsTabView.makeViewModels(
             service: service,

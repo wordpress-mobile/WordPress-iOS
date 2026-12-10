@@ -75,8 +75,16 @@ final class BlockingCommentsService: CommentsServiceProtocol {
         return try await withCheckedThrowingContinuation { setStatusContinuations.append($0) }
     }
 
+    private var restoreContinuations: [CheckedContinuation<CommentDetail, Error>] = []
+    private(set) var restoreInvocations: [Int64] = []
+
     func restore(id: Int64, from bin: CommentListItem.Status) async throws -> CommentDetail {
-        throw FakeServiceError()
+        restoreInvocations.append(id)
+        return try await withCheckedThrowingContinuation { restoreContinuations.append($0) }
+    }
+
+    func resolveRestore(callIndex: Int, with detail: CommentDetail) {
+        restoreContinuations[callIndex].resume(returning: detail)
     }
 
     func resolveSetStatus(callIndex: Int, with detail: CommentDetail) {

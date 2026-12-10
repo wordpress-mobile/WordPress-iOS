@@ -13,6 +13,9 @@ struct CommentDetailView: View {
     @StateObject private var viewModel: CommentDetailViewModel
     @ObservedObject private var titleResolver: PostTitleResolver
 
+    private let reservesTabBarSpace: Bool
+    private let isHostManaged: Bool
+    private let hostBarContent: AnyView?
     private let context: CommentDetailContext
     @StateObject private var contentRenderer: ContentRenderer
 
@@ -20,9 +23,30 @@ struct CommentDetailView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(commentID: Int64, seed: CommentListItem?, context: CommentDetailContext) {
+    init(
+        commentID: Int64,
+        seed: CommentListItem?,
+        context: CommentDetailContext,
+        likeService: (any CommentLikeService)? = nil,
+        isHostManaged: Bool = false,
+        reservesTabBarSpace: Bool = true,
+        onChange: (@MainActor (CommentDetailChange) -> Void)? = nil,
+        viewOnWeb: (@MainActor () -> Void)? = nil,
+        hostBarContent: AnyView? = nil
+    ) {
+        self.reservesTabBarSpace = reservesTabBarSpace
+        self.isHostManaged = isHostManaged
+        self.hostBarContent = hostBarContent
         self.context = context
-        _viewModel = StateObject(wrappedValue: context.makeViewModel(id: commentID, seed: seed))
+        _viewModel = StateObject(
+            wrappedValue: context.makeViewModel(
+                id: commentID,
+                seed: seed,
+                likeService: likeService,
+                onChange: onChange,
+                viewOnWeb: viewOnWeb
+            )
+        )
         titleResolver = context.titleResolver
         _contentRenderer = StateObject(wrappedValue: ContentRenderer(context: context))
     }
@@ -41,7 +65,14 @@ struct CommentDetailView: View {
             viewModel: viewModel,
             titleResolver: titleResolver,
             renderer: contentRenderer.renderer,
-            parentDestination: { CommentDetailView(commentID: $0.id, seed: $0, context: context) },
+            parentDestination: {
+                CommentDetailView(
+                    commentID: $0.id,
+                    seed: $0,
+                    context: context,
+                    reservesTabBarSpace: reservesTabBarSpace
+                )
+            },
             retry: { Task { await viewModel.retry() } }
         )
         .openCommentLinks(using: context.openURL)
@@ -50,12 +81,17 @@ struct CommentDetailView: View {
         .accessibilityIdentifier("comment-detail")
         // Search can retain a keyboard inset after rotation. Detail has no text input.
         .ignoresSafeArea(.keyboard, edges: .bottom)
-        .toolbar { trailingToolbarItems }
+        .toolbar {
+            trailingToolbarItems
+            if let hostBarContent {
+                ToolbarItem(placement: .topBarTrailing) { hostBarContent }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.onAppear() }
         // The comment no longer exists, so there is nothing left to show.
         .onChange(of: viewModel.isDeleted) { _, isDeleted in
-            if isDeleted { dismiss() }
+            if isDeleted && !isHostManaged { dismiss() }
         }
         .sheet(item: $viewModel.composer) { composer in
             CommentComposerView(viewModel: composer) { viewModel.composerClosed($0) }
@@ -69,6 +105,7 @@ struct CommentDetailView: View {
         if model != .hidden && !usesModerationMenu {
             CommentModerationToolbar(
                 model: model,
+                reservesTabBarSpace: reservesTabBarSpace,
                 isEnabled: viewModel.isToolbarEnabled,
                 pendingAction: viewModel.pendingAction,
                 trashConfirmation: viewModel.trashConfirmation
@@ -90,11 +127,19 @@ struct CommentDetailView: View {
             || (verticalSizeClass == .compact && dynamicTypeSize.isAccessibilitySize)
     }
 
+    /// Host bar content takes the Like button's place in the bar.
+    private var showsLikeInMenu: Bool {
+        hostBarContent != nil && viewModel.showsLike
+    }
+
+    private var likeSymbol: String {
+        viewModel.isLiked ? "star.fill" : "star"
+    }
+
     @ToolbarContentBuilder
     private var trailingToolbarItems: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
-            let likeSymbol = viewModel.isLiked ? "star.fill" : "star"
-            if viewModel.showsLike {
+            if viewModel.showsLike && !showsLikeInMenu {
                 Button {
                     viewModel.toggleLike()
                 } label: {
@@ -125,7 +170,9 @@ struct CommentDetailView: View {
             let shareLink = viewModel.shareLink
             let menuAction = viewModel.toolbarModel.menuAction
             let moderationModel = usesModerationMenu ? viewModel.toolbarModel : .hidden
-            if viewModel.showsEdit || shareLink != nil || menuAction != nil || moderationModel != .hidden {
+            if viewModel.showsEdit || shareLink != nil || menuAction != nil || moderationModel != .hidden
+                || showsLikeInMenu
+            {
                 CommentModerationMenu(
                     model: moderationModel,
                     isEnabled: viewModel.isToolbarEnabled,
@@ -133,6 +180,14 @@ struct CommentDetailView: View {
                     trashConfirmation: viewModel.trashConfirmation,
                     perform: { viewModel.perform($0) }
                 ) {
+                    if showsLikeInMenu {
+                        Button(Strings.detailLike, systemImage: likeSymbol) {
+                            viewModel.toggleLike()
+                        }
+                        .disabled(!viewModel.canLike)
+                        .accessibilityAddTraits(viewModel.isLiked ? .isSelected : [])
+                        .accessibilityIdentifier("comment-detail-like-button")
+                    }
                     if viewModel.showsEdit {
                         Button(Strings.detailEdit, systemImage: "pencil") { viewModel.editTapped() }
                             .disabled(!viewModel.canEdit)
@@ -219,6 +274,9 @@ struct CommentDetailBody: View {
             ContentUnavailableView {
                 Label(Strings.detailErrorTitle, systemImage: "exclamationmark.triangle")
             } actions: {
+                if let viewOnWeb = viewModel.viewOnWeb {
+                    Button(Strings.detailViewOnWeb, action: viewOnWeb)
+                }
                 Button(Strings.errorRetry, action: retry)
                     .buttonStyle(.borderedProminent)
             }

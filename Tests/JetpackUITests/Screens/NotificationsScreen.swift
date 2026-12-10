@@ -34,12 +34,14 @@ final class NotificationsScreen: ScreenObject {
         table.cells.containing(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
     }
 
-    /// Opens a notification. Its details are titled with what it's about, such as "6 Likes".
-    func goToNotification(beginningWith prefix: String, titled title: String) throws -> NotificationDetailsScreen {
+    func goToNotification(
+        beginningWith prefix: String,
+        expecting destination: NotificationDetailsScreen.Destination
+    ) throws -> NotificationDetailsScreen {
         let row = notification(beginningWith: prefix)
         try scroll(to: row, in: table)
         row.tap()
-        return try NotificationDetailsScreen(title: title, app: app)
+        return try NotificationDetailsScreen(destination, app: app)
     }
 
     func openMenu() throws -> MenuComponent {
