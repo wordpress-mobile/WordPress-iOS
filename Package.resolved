@@ -113,7 +113,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/wordpress-mobile/GutenbergKit",
       "state" : {
-        "revision" : "d27d98e4a46ac1a292ee6f68d378828d8cb7eb8f"
+        "revision" : "3fa51624f033ead893c036c3680f607e0db76e19"
       }
     },
     {

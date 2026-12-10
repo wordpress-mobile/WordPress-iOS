@@ -65,7 +65,7 @@ let package = Package(
         .package(url: "https://github.com/zendesk/support_sdk_ios", from: "8.0.3"),
         .package(
             url: "https://github.com/wordpress-mobile/GutenbergKit",
-            revision: "d27d98e4a46ac1a292ee6f68d378828d8cb7eb8f"
+            revision: "3fa51624f033ead893c036c3680f607e0db76e19"
         ),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
