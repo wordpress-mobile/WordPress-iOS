@@ -98,9 +98,7 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
         contextManager.saveContextAndWait(mainContext)
 
         let list = NotificationsViewController.loadFromStoryboard()
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        defer { window.isHidden = true }
-        let (navigation, buttons) = try pushCommentAndBeginBackSwipe(comment, in: list, window: window)
+        let (navigation, buttons) = try pushCommentAndBeginBackSwipe(comment, in: list)
         switch action {
         case .next:
             buttons.next()
@@ -108,7 +106,6 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
             buttons.previous()
         case .delete:
             list.commentDidChange(.deleted, notificationID: comment.notificationId)
-            await waitForNavigation(navigation)
             XCTAssertTrue(navigation.topViewController === list)
             return
         }
@@ -161,20 +158,13 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
         contextManager.saveContextAndWait(mainContext)
 
         let list = NotificationsViewController.loadFromStoryboard()
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        defer { window.isHidden = true }
-        let navigation = UINavigationController(rootViewController: list)
+        let navigation = NonAnimatingNavigationController(rootViewController: list)
         navigation.loadViewIfNeeded()
         list.loadViewIfNeeded()
-        window.rootViewController = navigation
-        window.makeKeyAndVisible()
         let first = try makeDetail(for: older, in: list)
-        navigation.pushViewController(first.controller, animated: false)
-        navigation.pushViewController(UIViewController(), animated: false)
-        // Opening the push pops the parent screen and pushes a second detail above the first.
-        navigation.popViewController(animated: false)
         let second = try makeDetail(for: newer, in: list)
-        navigation.pushViewController(second.controller, animated: false)
+        // After the push replaces the parent screen, both notification details are on the stack.
+        navigation.setViewControllers([list, first.controller, second.controller], animated: false)
         XCTAssertTrue(first.buttons.model.hasNext)
         XCTAssertFalse(second.buttons.model.hasNext)
 
@@ -189,16 +179,13 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
             XCTAssertTrue(second.buttons.model.hasPrevious)
         case .deleteOlderInBackground:
             list.commentDidChange(.deleted, notificationID: older.notificationId)
-            await waitForNavigation(navigation)
             XCTAssertEqual(navigation.viewControllers, [list, second.controller])
         case .deleteNewer:
             list.commentDidChange(.deleted, notificationID: newer.notificationId)
-            await waitForNavigation(navigation)
             XCTAssertEqual(navigation.viewControllers, [list, first.controller])
         case .deleteOlder:
             navigation.popViewController(animated: false)
             list.commentDidChange(.deleted, notificationID: older.notificationId)
-            await waitForNavigation(navigation)
             XCTAssertEqual(navigation.viewControllers, [list])
         case .previous, .next:
             navigation.popViewController(animated: false)
@@ -228,29 +215,15 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
         return (controller, try XCTUnwrap(controls))
     }
 
-    private func waitForNavigation(_ navigation: UINavigationController) async {
-        if let transition = navigation.transitionCoordinator {
-            await withCheckedContinuation { continuation in
-                if !transition.animate(alongsideTransition: nil, completion: { _ in continuation.resume() }) {
-                    continuation.resume()
-                }
-            }
-        }
-        await waitForPresentation()
-    }
-
     private func pushCommentAndBeginBackSwipe(
         _ note: WordPressData.Notification,
-        in list: NotificationsViewController,
-        window: UIWindow
+        in list: NotificationsViewController
     ) throws -> (UINavigationController, NotificationPagingButtons) {
-        let navigation = UINavigationController(rootViewController: list)
+        let navigation = NonAnimatingNavigationController(rootViewController: list)
         navigation.loadViewIfNeeded()
         list.loadViewIfNeeded()
         let detail = try makeDetail(for: note, in: list)
         navigation.setViewControllers([list, detail.controller], animated: false)
-        window.rootViewController = navigation
-        window.makeKeyAndVisible()
         // UIKit starts the list appearance but keeps the detail on top when the swipe is canceled.
         list.beginAppearanceTransition(true, animated: true)
         list.beginAppearanceTransition(false, animated: true)
@@ -264,5 +237,13 @@ final class NotificationCommentDeletionTests: CoreDataTestCase {
         await withCheckedContinuation { continuation in
             DispatchQueue.main.async { continuation.resume() }
         }
+    }
+}
+
+// These tests inspect the stack without presenting a window for UIKit to animate.
+@MainActor
+private final class NonAnimatingNavigationController: UINavigationController {
+    override func setViewControllers(_ viewControllers: [UIViewController], animated: Bool) {
+        super.setViewControllers(viewControllers, animated: false)
     }
 }
