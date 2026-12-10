@@ -27,6 +27,10 @@ PROMOTION_PROCESSING_TIMEOUT_SECONDS = 15 * 60
 WORDPRESS_PUBLIC_BETA_GROUPS = ['Public Beta Testers'].freeze
 JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
 
+# Slack handles cc'd on messages that need someone to act: the build to pick, and any failure.
+# A list so the roster can grow.
+RELEASE_MANAGERS = ['@tonyli'].freeze
+
 # Where the gather lane writes the generated block + promote steps (gitignored `build/`).
 PROMOTION_STEPS_FILE = File.join(PROJECT_ROOT_FOLDER, 'build', 'promote-steps.yml')
 
@@ -46,7 +50,11 @@ platform :ios do
     candidates = fetch_promotion_candidates
 
     if candidates.empty?
-      notify_slack(':testflight: *Weekly public beta promotion*: App Store Connect has no processed builds to choose from. Nothing to promote this week.')
+      # Every trunk commit uploads a build, so an empty list means something upstream needs a look.
+      notify_slack(
+        ':testflight: *Weekly public beta promotion*: App Store Connect has no processed builds to choose from. Nothing to promote this week.',
+        cc_release_managers: true
+      )
       UI.important('No promotion candidates found; skipping block step generation.')
       next
     end
@@ -59,7 +67,7 @@ platform :ios do
   rescue StandardError => e
     # A real failure here should be as visible as the benign "nothing to promote" case;
     # otherwise the weekly run just shows a red job and the channel hears nothing.
-    notify_slack(":x: *Weekly public beta promotion* failed before the picker could open — #{e.message}")
+    notify_slack(":x: *Weekly public beta promotion* failed before the picker could open: #{e.message}", cc_release_managers: true)
     raise
   end
 
@@ -97,7 +105,7 @@ platform :ios do
     # A failure before the result post (bad build code, App Store Connect outage, off-trunk)
     # would otherwise be a silent red job — surface it to Slack the way gather does. Skip
     # when the result post already reported per-app status, to avoid a duplicate message.
-    notify_slack(":x: *Public beta promotion* failed — #{e.message}") unless result_posted
+    notify_slack(":x: *Public beta promotion* failed: #{e.message}", cc_release_managers: true) unless result_posted
     raise
   end
 end
@@ -328,10 +336,16 @@ end
 # Posts to Slack without letting a webhook hiccup abort the caller. Promotion outcomes
 # (and the live block step) shouldn't hinge on the notification succeeding — and a failed
 # result post must not swallow the explicit UI.user_error! the caller raises afterward.
-def notify_slack(message)
+# Pass `cc_release_managers: true` for a message someone has to act on.
+def notify_slack(message, cc_release_managers: false)
+  message = "#{message.rstrip}\n\n#{release_managers_footer}" if cc_release_managers
   send_slack_message(message: message)
 rescue StandardError => e
   UI.important("Slack notification failed (#{e.message}); continuing without it.")
+end
+
+def release_managers_footer
+  "cc Release Managers: #{RELEASE_MANAGERS.join(', ')}"
 end
 
 def write_promotion_steps_file(candidates:)
@@ -416,12 +430,13 @@ def post_candidates_to_slack(candidates:, pick_url: nil)
     end
 
   notify_slack(
-    <<~MSG
-      :testflight: *Weekly public beta promotion* — choose a build to release to public beta testers (WordPress + Jetpack).#{choose_line}
+    <<~MSG,
+      :testflight: *Weekly public beta promotion*: choose a build to release to public beta testers (WordPress + Jetpack).#{choose_line}
 
       *Candidates, newest first:*
       #{candidate_lines.join("\n")}
     MSG
+    cc_release_managers: true
   )
 end
 
@@ -463,11 +478,13 @@ def post_promotion_result_to_slack(build_code:, app_version:, results:, tier: 'p
   status_lines = results.map { |app, result| promotion_status_line(app: app, result: result, tier: tier) }
 
   notify_slack(
-    <<~MSG
+    <<~MSG,
       #{promotion_result_header(results: results, tier: tier)} — `#{build_code}` (#{app_version})
 
       #{status_lines.join("\n")}
     MSG
+    # A skipped app is not retried automatically, so it needs someone as much as a failure does.
+    cc_release_managers: results.values.any? { |result| promotion_state(result) != :promoted }
   )
 end
 
