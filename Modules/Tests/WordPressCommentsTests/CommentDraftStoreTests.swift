@@ -45,6 +45,30 @@ struct CommentDraftStoreTests {
         #expect(namespace == "https://example.com/Blog|Admin")
     }
 
+    @Test func wordPressComDraftIsIsolatedFromOtherUsersOnTheSite() {
+        let defaults = UserDefaults(suiteName: "CommentDraftStoreTests-\(UUID().uuidString)")!
+        let url = URL(string: "https://example.com")!
+        let first = UserDefaultsCommentDraftStore(siteURL: url, wpComUser: "42", defaults: defaults)
+        let second = UserDefaultsCommentDraftStore(siteURL: url, wpComUser: "17", defaults: defaults)
+        let selfHosted = UserDefaultsCommentDraftStore(siteURL: url, username: "42", defaults: defaults)
+
+        first.saveDraft("reply", commentID: 1)
+        #expect(first.loadDraft(commentID: 1) == "reply")
+        #expect(second.loadDraft(commentID: 1) == nil)
+        #expect(selfHosted.loadDraft(commentID: 1) == nil)
+    }
+
+    @Test func loadsExistingSelfHostedDraft() {
+        let defaults = UserDefaults(suiteName: "CommentDraftStoreTests-\(UUID().uuidString)")!
+        defaults.set("existing reply", forKey: "CommentsV2Draft.https://example.com/Blog|Admin.7")
+        let store = UserDefaultsCommentDraftStore(
+            siteURL: URL(string: "https://example.com/Blog")!,
+            username: "Admin",
+            defaults: defaults
+        )
+        #expect(store.loadDraft(commentID: 7) == "existing reply")
+    }
+
     @Test func draftsAreScopedByNamespace() {
         let defaults = UserDefaults(suiteName: "CommentDraftStoreTests-\(UUID().uuidString)")!
         let store1 = UserDefaultsCommentDraftStore(namespace: "site1|user1", defaults: defaults)

@@ -1,58 +1,89 @@
+import SwiftUI
 import UIKit
 import WordPressComments
 import WordPressCore
 import WordPressData
 
-/// Single source of truth for routing into Comments v2. Both legacy entry
-/// points (BlogDetailsViewController.showComments and the dashboard quick
-/// action) call this helper. Returns nil unless the feature flag is on AND
-/// the site is self-hosted with an application password (the only site type
-/// M1 supports; WP.com and Jetpack sites are a follow-up project), so the
-/// caller's legacy fall-through is a one-liner.
-///
-/// Deferred M1 limitation: users without the edit_posts capability get a 401
-/// from the list's Pending/Spam/Trash status queries and see the screen's error
-/// state. The legacy screen is equally broken for them (XML-RPC requires
-/// moderate_comments), so this is not a regression. M2 adds capability handling
-/// only for the DETAIL screen (a /users/me fetch degrades it to a view-context,
-/// read-only screen); the list's low-capability query handling stays a deferred
-/// M1 limitation to revisit at rollout.
+/// With Comments v2 enabled, blogs with a WordPress.com account open v2 directly
+/// if their credentials resolve. Other blogs open v2 through the application
+/// password view. An unresolved account or a disabled flag opens legacy Comments.
 @MainActor
 enum CommentsRouting {
-    static func makeViewController(for blog: Blog) -> UIViewController? {
-        guard let dependencies = makeDependencies(for: blog) else { return nil }
-        return CommentsHostingController.make(
-            client: dependencies.client,
-            makeContentRenderer: { CommentsWebContentRendererAdapter() },
-            tracker: CommentsTrackerAdapter(blogProperties: blog.analyticsProperties),
-            noticePresenter: NoticePresenterAdapter(),
-            draftStore: dependencies.draftStore
-        )
+    enum Route {
+        case legacy
+        case v2
+        case applicationPasswordRequired
     }
 
-    static func makeView(for blog: Blog) -> CommentsView? {
-        guard let dependencies = makeDependencies(for: blog) else { return nil }
-        return CommentsView(
-            client: dependencies.client,
-            makeContentRenderer: { CommentsWebContentRendererAdapter() },
-            tracker: CommentsTrackerAdapter(blogProperties: blog.analyticsProperties),
-            noticePresenter: NoticePresenterAdapter(),
-            draftStore: dependencies.draftStore
-        )
+    nonisolated static func route(isEnabled: Bool, hasAccount: Bool, credentialsResolve: Bool) -> Route {
+        guard isEnabled else { return .legacy }
+        guard hasAccount else { return .applicationPasswordRequired }
+        return credentialsResolve ? .v2 : .legacy
     }
 
-    private static func makeDependencies(
+    static func makeViewController(for blog: Blog, presenter: UIViewController) -> UIViewController? {
+        makeView(for: blog, presenter: presenter).map { CommentsHostingController.make(rootView: $0) }
+    }
+
+    static func makeView(for blog: Blog, presenter: UIViewController) -> AnyView? {
+        let isEnabled = FeatureFlag.commentsV2.enabled
+        let hasAccount = blog.account != nil
+        let dependencies = isEnabled && hasAccount ? makeDependencies(for: blog) : nil
+        switch route(isEnabled: isEnabled, hasAccount: hasAccount, credentialsResolve: dependencies != nil) {
+        case .legacy:
+            return nil
+        case .v2:
+            return dependencies.map { AnyView(comments(for: blog, client: $0.client, draftStore: $0.draftStore)) }
+        case .applicationPasswordRequired:
+            let view = ApplicationPasswordRequiredView(
+                blog: blog,
+                localizedFeatureName: NSLocalizedString(
+                    "applicationPasswordRequired.feature.comments",
+                    value: "Comments",
+                    comment: "Feature name in the application password prompt for moderating comments."
+                ),
+                source: "comments",
+                presentingViewController: presenter
+            ) { client in
+                if let draftStore = makeDraftStore(for: blog, siteURL: client.siteURL) {
+                    comments(for: blog, client: client, draftStore: draftStore)
+                }
+            }
+            return AnyView(view)
+        }
+    }
+
+    static func makeDependencies(
         for blog: Blog
     ) -> (client: WordPressClient, draftStore: UserDefaultsCommentDraftStore)? {
-        guard FeatureFlag.commentsV2.enabled,
-            let site = try? WordPressSite(blog: blog),
-            case .selfHosted(let credentials) = site.flavor
-        else {
-            return nil
+        guard let site = try? WordPressSite(blog: blog),
+            let draftStore = makeDraftStore(for: blog, siteURL: site.siteURL)
+        else { return nil }
+        return (WordPressClientFactory.shared.instance(for: site), draftStore)
+    }
+
+    private static func makeDraftStore(for blog: Blog, siteURL: URL) -> UserDefaultsCommentDraftStore? {
+        if let account = blog.account {
+            return UserDefaultsCommentDraftStore(
+                siteURL: siteURL,
+                wpComUser: account.userID?.stringValue ?? account.username
+            )
         }
-        return (
-            WordPressClientFactory.shared.instance(for: site),
-            UserDefaultsCommentDraftStore(siteURL: site.siteURL, username: credentials.username)
+        guard let username = blog.username else { return nil }
+        return UserDefaultsCommentDraftStore(siteURL: siteURL, username: username)
+    }
+
+    private static func comments(
+        for blog: Blog,
+        client: WordPressClient,
+        draftStore: UserDefaultsCommentDraftStore
+    ) -> CommentsView {
+        CommentsView(
+            client: client,
+            makeContentRenderer: { CommentsWebContentRendererAdapter() },
+            tracker: CommentsTrackerAdapter(blogProperties: blog.analyticsProperties),
+            noticePresenter: NoticePresenterAdapter(),
+            draftStore: draftStore
         )
     }
 }
