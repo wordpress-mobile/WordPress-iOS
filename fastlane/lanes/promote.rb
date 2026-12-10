@@ -3,8 +3,6 @@
 require 'json'
 require 'net/http'
 require 'spaceship'
-require 'time'
-require 'yaml'
 
 # Promotes an already-uploaded TestFlight build through the beta tiers without
 # rebuilding — each promotion is a metadata-only App Store Connect call:
@@ -18,7 +16,6 @@ require 'yaml'
 # build.rb) — so one build promotes both and they never drift apart.
 
 PROMOTION_CANDIDATE_LIMIT = 12
-PROMOTION_MAX_AGE_DAYS = 7
 NIGHTLY_LOOKBACK_HOURS = 24
 
 # Caps pilot's wait for App Store Connect build processing. We promote builds that
@@ -35,24 +32,13 @@ JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
 NIGHTLY_BETA_GROUP_NAME = 'Nightly Beta Testers'
 NIGHTLY_BETA_GROUPS = [NIGHTLY_BETA_GROUP_NAME].freeze
 
-# The block step writes the chosen build code here; the promote step reads it back.
-# NOTE: `.buildkite/commands/promote-build-to-public.sh` reads this same key as a bare
-# string literal (`meta-data get "build_to_promote"`) — keep the two in sync.
-PROMOTION_META_DATA_KEY = 'build_to_promote'
-# Matched via the Buildkite API to find the block step's job and build its unblock URL.
-PROMOTION_BLOCK_LABEL = ':testflight: Promote to public beta'
-PROMOTION_BLOCK_STEP_KEY = 'promote_to_public_beta_block'
-
-# Written verbatim into the generated steps so `buildkite-agent pipeline upload` interpolates it.
-CI_TOOLKIT_PLUGIN_REF = '$CI_TOOLKIT_PLUGIN'
-
 # Where the gather lane writes the generated block + promote steps (gitignored `build/`).
 PROMOTION_STEPS_FILE = File.join(PROJECT_ROOT_FOLDER, 'build', 'promote-steps.yml')
 
 platform :ios do
-  # Lists the nightly builds in Slack and opens a block step for a developer to
-  # pick one. Uploads the steps here (not from the CI script) so it can read back
-  # the block step's job id for the Slack unblock-dialog link.
+  # Lists the newest trunk builds in Slack, with their CI results, and opens a block
+  # step for a person to pick one. Uploads the steps here (not from the CI script) so
+  # it can read back the block step's job id for the Slack unblock-dialog link.
   #
   # @called_by CI (`.buildkite/commands/gather-testflight-candidates.sh`)
   desc 'Gather candidate internal TestFlight builds and open the promotion block step'
@@ -65,7 +51,7 @@ platform :ios do
     candidates = fetch_promotion_candidates
 
     if candidates.empty?
-      notify_slack(":testflight: *Weekly public beta promotion* — no eligible builds in the `#{NIGHTLY_BETA_GROUP_NAME}` group. Nothing to promote this week.")
+      notify_slack(':testflight: *Weekly public beta promotion*: App Store Connect has no processed builds to choose from. Nothing to promote this week.')
       UI.important('No promotion candidates found; skipping block step generation.')
       next
     end
@@ -310,56 +296,11 @@ def nightly_changelog(build_code:)
 end
 
 def fetch_promotion_candidates
-  builds = scoped_nightly_builds
+  builds = PromotionCandidates.candidate_builds(app_store_connect_valid_builds, limit: PROMOTION_CANDIDATE_LIMIT)
   return [] if builds.empty?
 
   buildkite_index = buildkite_builds_by_number
-  builds.first(PROMOTION_CANDIDATE_LIMIT).map { |build| candidate_for(build, buildkite_index) }
-end
-
-# Nightly-group builds on the latest marketing line and within the recency window, newest first.
-def scoped_nightly_builds
-  builds = app_store_connect_nightly_builds
-  return [] if builds.empty?
-
-  latest_version = latest_marketing_version(builds)
-  cutoff = Time.now - (PROMOTION_MAX_AGE_DAYS * 86_400)
-  builds.select { |build| eligible_candidate?(build, latest_version, cutoff) }
-end
-
-def latest_marketing_version(builds)
-  builds.filter_map { |build| build.pre_release_version&.version }.max_by { |version| Gem::Version.new(version) }
-rescue ArgumentError => e
-  UI.user_error!("App Store Connect returned a non-numeric marketing version (#{e.message}); cannot determine the latest line.")
-end
-
-def eligible_candidate?(build, latest_version, cutoff)
-  version = build.pre_release_version&.version
-  return false if version.nil? || latest_version.nil?
-
-  # Compare semantically, not as raw strings: `27.0` and `27.0.0` are the same line. A
-  # string `==` would drop every build whose version string differs from the representative
-  # `latest_marketing_version` happened to pick. Both values were already validated as
-  # numeric by `latest_marketing_version` (it builds `Gem::Version`s over the same set).
-  return false unless Gem::Version.new(version) == Gem::Version.new(latest_version)
-
-  uploaded = parse_time(build.uploaded_date)
-  uploaded ? uploaded > cutoff : false
-end
-
-# Maps an App Store Connect build to a candidate hash, enriched with the matching Buildkite build's commit/PR.
-def candidate_for(build, buildkite_index)
-  build_code = build.version
-  buildkite_build = buildkite_index[build_code.split('.').last]
-
-  {
-    build_code: build_code,
-    # Cleaned but NOT truncated — the Buildkite select label truncates (see candidate_label);
-    # the Slack list wants the full subject. Compute the age once here, not at each render site.
-    subject: sanitize_subject(buildkite_build&.dig('message').to_s.lines.first&.strip),
-    pr: buildkite_build && pull_request_number_from_message(buildkite_build['message']),
-    age: relative_age(build.uploaded_date)
-  }
+  builds.map { |build| PromotionCandidates.candidate(build, buildkite_builds_by_number: buildkite_index) }
 end
 
 # Resolves a Spaceship app by bundle id (defaults to WordPress). WordPress and
@@ -378,7 +319,7 @@ def app_store_connect_app(bundle_identifier = WORDPRESS_BUNDLE_IDENTIFIER)
   end
 end
 
-# Newest processed builds — used to find the last build of the day (nightly). Fetches a
+# Newest processed builds, the pool for the public beta candidates and the nightly build. Fetches a
 # single newest-first page: Build.all / app.get_builds internally `.all_pages` through the
 # *entire* matching history (the `limit:` only sizes each page), but we only need the most
 # recent few, so we call the client directly and take one page.
@@ -414,19 +355,19 @@ end
 # The newest processed build within the lookback window, or nil on a quiet day.
 def latest_build_of_the_day
   cutoff = Time.now - (NIGHTLY_LOOKBACK_HOURS * 3600)
-  app_store_connect_valid_builds.find { |build| (uploaded = parse_time(build.uploaded_date)) && uploaded > cutoff }
+  app_store_connect_valid_builds.find { |build| (uploaded = PromotionCandidates.parse_time(build.uploaded_date)) && uploaded > cutoff }
 end
 
-# Recent trunk builds keyed by build number, for enriching candidates with commit/PR. Best-effort.
+# Recent trunk builds keyed by build number, for adding the commit, PR and CI result to candidates. Best-effort.
 def buildkite_builds_by_number
   buildkite_recent_trunk_builds.each_with_object({}) do |build, index|
     number = build['number']
     index[number.to_s] = build unless number.nil?
   end
 rescue StandardError => e
-  message = "Could not fetch Buildkite builds for candidate enrichment (#{e.message}); the candidate list will omit commit/PR details and link to the build page instead of the picker."
+  message = "Could not fetch Buildkite builds (#{e.message}). The candidates are listed without their commit, PR or CI result."
   UI.important(message)
-  notify_slack(":warning: *Weekly public beta promotion* — #{message}")
+  notify_slack(":warning: *Weekly public beta promotion*: #{message}")
   {}
 end
 
@@ -435,7 +376,8 @@ def buildkite_recent_trunk_builds
   pipeline = ENV.fetch('BUILDKITE_PIPELINE_SLUG', BUILDKITE_PIPELINE)
 
   uri = URI("https://api.buildkite.com/v2/organizations/#{org}/pipelines/#{pipeline}/builds")
-  uri.query = URI.encode_www_form(branch: DEFAULT_BRANCH, state: 'passed', per_page: 50)
+  # Builds in every state, so each candidate can show its CI result. 100 is the API's maximum page size.
+  uri.query = URI.encode_www_form(branch: DEFAULT_BRANCH, per_page: 100)
 
   response = buildkite_api_get(uri)
   UI.user_error!("Buildkite API request failed (#{response.code}): #{response.body}") unless response.is_a?(Net::HTTPSuccess)
@@ -461,36 +403,6 @@ def buildkite_api_token
   token
 end
 
-# Extracts the squash-merge PR number, e.g. `25704` from `Fix thing (#25704)`. Uses the
-# LAST `(#nnn)` on the subject line: GitHub appends the merge PR there, so an earlier match
-# would be a quoted/reverted PR (`Revert "Fix (#100)" (#200)` → 200, not 100).
-def pull_request_number_from_message(message)
-  message.to_s.lines.first.to_s.scan(/\(#(\d+)\)/).last&.first
-end
-
-# Neutralizes only the characters that actually misbehave downstream — `$` (Buildkite
-# interpolates it at pipeline upload) and the backtick (a Slack code-span delimiter) —
-# then collapses whitespace. Apostrophes and quotes are left intact (YAML and Slack handle
-# them) so a subject like `Don't ship` isn't mangled into `Don t ship`. Does NOT truncate:
-# truncation is the Buildkite label's concern (see truncate_label), and the Slack list wants
-# the full subject.
-def sanitize_subject(text)
-  text.to_s.gsub(/[`$]/, ' ').gsub(/\s+/, ' ').strip
-end
-
-# Truncates to a one-line length with an ellipsis — for the Buildkite select label, which
-# should stay short. Not applied to the Slack list, which has no width constraint.
-def truncate_label(text, limit: 60)
-  text = text.to_s
-  text.length > limit ? "#{text[0...limit].strip}…" : text
-end
-
-# Escapes the three characters Slack treats specially in message text, so a commit
-# subject containing `<`, `>`, or `&` renders literally instead of mangling mrkdwn.
-def slack_escape(text)
-  text.to_s.gsub('&', '&amp;').gsub('<', '&lt;').gsub('>', '&gt;')
-end
-
 # Posts to Slack without letting a webhook hiccup abort the caller. Promotion outcomes
 # (and the live block step) shouldn't hinge on the notification succeeding — and a failed
 # result post must not swallow the explicit UI.user_error! the caller raises afterward.
@@ -501,39 +413,8 @@ rescue StandardError => e
 end
 
 def write_promotion_steps_file(candidates:)
-  options = candidates.map { |candidate| { 'label' => candidate_label(candidate), 'value' => candidate[:build_code] } }
-
-  steps = {
-    'steps' => [
-      {
-        'block' => PROMOTION_BLOCK_LABEL,
-        'key' => PROMOTION_BLOCK_STEP_KEY,
-        'prompt' => 'Choose the internal TestFlight build to release to public beta testers. This promotes the matching WordPress and Jetpack builds.',
-        # Keep the build "running" (not green) while it waits for a human.
-        'blocked_state' => 'running',
-        'fields' => [
-          {
-            'select' => 'Build to promote',
-            'key' => PROMOTION_META_DATA_KEY,
-            # No default, and required: an un-actioned unblock must not silently
-            # promote whatever sorted newest — force an explicit human choice.
-            'required' => true,
-            'options' => options
-          }
-        ]
-      },
-      {
-        'label' => ':rocket: Promote selected build to public beta',
-        'command' => '.buildkite/commands/promote-build-to-public.sh',
-        'plugins' => [CI_TOOLKIT_PLUGIN_REF],
-        'agents' => { 'queue' => 'mac' }
-      }
-    ]
-  }
-
   FileUtils.mkdir_p(File.dirname(PROMOTION_STEPS_FILE))
-  # `line_width: -1` keeps each label on one line (no YAML folding).
-  File.write(PROMOTION_STEPS_FILE, steps.to_yaml(line_width: -1))
+  File.write(PROMOTION_STEPS_FILE, PromotionCandidates.promotion_steps_yaml(candidates))
   UI.message("Wrote promotion steps for #{candidates.count} build(s) to #{PROMOTION_STEPS_FILE}")
 end
 
@@ -588,19 +469,11 @@ def find_promotion_block_job(uri)
 
   manual_jobs = JSON.parse(response.body).fetch('jobs', []).select { |job| job['type'] == 'manual' }
 
-  # Match on the stable step key the block was generated with (PROMOTION_BLOCK_STEP_KEY);
+  # Match on the stable step key the block was generated with (PromotionCandidates::BLOCK_STEP_KEY);
   # fall back to the emoji-prefixed label only if the API didn't surface a step key, so a
   # second manual step whose label merely contains ours can't shadow the match.
-  manual_jobs.find { |job| job['step_key'] == PROMOTION_BLOCK_STEP_KEY } ||
-    manual_jobs.find { |job| job['label'].to_s.include?(PROMOTION_BLOCK_LABEL) }
-end
-
-def candidate_label(candidate)
-  parts = [candidate[:build_code]]
-  parts << "— #{truncate_label(candidate[:subject])}" unless candidate[:subject].to_s.empty?
-  parts << "(##{candidate[:pr]})" unless candidate[:pr].nil?
-  parts << "· #{candidate[:age]}" unless candidate[:age].nil?
-  parts.join(' ')
+  manual_jobs.find { |job| job['step_key'] == PromotionCandidates::BLOCK_STEP_KEY } ||
+    manual_jobs.find { |job| job['label'].to_s.include?(PromotionCandidates::BLOCK_LABEL) }
 end
 
 # Posts the candidate list. Links straight to the unblock dialog when we resolved the block
@@ -609,7 +482,7 @@ end
 def post_candidates_to_slack(candidates:, pick_url: nil)
   build_url = ENV.fetch('BUILDKITE_BUILD_URL', nil)
 
-  candidate_lines = candidates.map { |candidate| slack_candidate_line(candidate) }
+  candidate_lines = candidates.map { |candidate| PromotionCandidates.slack_candidate_line(candidate, github_repo: GITHUB_REPO) }
 
   choose_line =
     if pick_url
@@ -624,17 +497,10 @@ def post_candidates_to_slack(candidates:, pick_url: nil)
     <<~MSG
       :testflight: *Weekly public beta promotion* — choose a build to release to public beta testers (WordPress + Jetpack).#{choose_line}
 
-      *Candidates:*
+      *Candidates, newest first:*
       #{candidate_lines.join("\n")}
     MSG
   )
-end
-
-# One Slack bullet per candidate: build code, escaped subject, optional PR link and age.
-def slack_candidate_line(candidate)
-  pr_part = candidate[:pr] ? " (<https://github.com/#{GITHUB_REPO}/pull/#{candidate[:pr]}|##{candidate[:pr]}>)" : ''
-  age_part = candidate[:age] ? " · _#{candidate[:age]}_" : ''
-  "• `#{candidate[:build_code]}` — #{slack_escape(candidate[:subject])}#{pr_part}#{age_part}"
 end
 
 # Classifies one app's promotion result: :failed on a real error, :skipped when there was
@@ -705,30 +571,4 @@ def promotion_result_header(results:, tier:)
   else
     ":fast_forward: *#{tier.capitalize} promotion — nothing new to submit*"
   end
-end
-
-# Parses an ISO-8601 timestamp, returning nil instead of raising.
-def parse_time(value)
-  Time.parse(value.to_s)
-rescue StandardError
-  nil
-end
-
-# A coarse relative age like `3h ago` / `2d ago`, or nil if unparseable.
-def relative_age(iso_timestamp)
-  parsed = parse_time(iso_timestamp)
-  return nil if parsed.nil?
-
-  seconds = Time.now - parsed
-  return 'just now' if seconds < 60
-
-  minutes = (seconds / 60).floor
-  return "#{minutes}m ago" if minutes < 60
-
-  hours = (minutes / 60).floor
-  return "#{hours}h ago" if hours < 48
-
-  "#{(hours / 24).floor}d ago"
-rescue StandardError
-  nil
 end
