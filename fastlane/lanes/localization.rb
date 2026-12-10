@@ -188,6 +188,10 @@ platform :ios do
   # @called_by complete_code_freeze
   #
   lane :generate_strings_file_for_glotpress do |skip_commit: false, derived_data_path: DERIVED_DATA_PATH, gutenberg_absolute_path: nil|
+    # Lanes run from `fastlane/` but actions from the project root, so a relative path would point
+    # `resolve_packages` and genstrings at different folders.
+    derived_data_path = File.expand_path(derived_data_path, PROJECT_ROOT_FOLDER)
+
     # Fetch fresh packages to read the latest localizations from them.
     #
     # Notice we currently need to do this in CI as well as locally.
