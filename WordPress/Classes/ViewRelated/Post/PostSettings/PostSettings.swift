@@ -328,7 +328,7 @@ struct PostSettings: Hashable {
     /// Uses the existing RemotePostUpdateParameters.changes infrastructure by creating
     /// a temporary post copy, applying the new settings, and computing the diff.
     func makeUpdateParameters(from original: AbstractPost) -> RemotePostUpdateParameters {
-        guard let context = original.managedObjectContext else {
+        guard original.managedObjectContext != nil else {
             wpAssertionFailure("post must have a managed object context")
             return RemotePostUpdateParameters()
         }
@@ -336,7 +336,7 @@ struct PostSettings: Hashable {
         let temporaryPost = original.createRevision()
         self.apply(to: temporaryPost)
         let parameters = RemotePostUpdateParameters.changes(from: original, to: temporaryPost)
-        context.delete(temporaryPost)
+        original.deleteRevision()
         return parameters
     }
 
