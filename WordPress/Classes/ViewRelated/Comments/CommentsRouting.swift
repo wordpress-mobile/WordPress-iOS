@@ -3,6 +3,8 @@ import UIKit
 import WordPressComments
 import WordPressCore
 import WordPressData
+import WordPressSharedUI
+import WordPressUI
 
 /// With Comments v2 enabled, blogs with a WordPress.com account open v2 directly
 /// if their credentials resolve. Other blogs open v2 through the application
@@ -21,8 +23,37 @@ enum CommentsRouting {
         return credentialsResolve ? .v2 : .legacy
     }
 
+    enum LinkDestination {
+        case webView
+        case system
+    }
+
+    nonisolated static func destination(for url: URL) -> LinkDestination {
+        switch url.scheme?.lowercased() {
+        case "http", "https": .webView
+        default: .system
+        }
+    }
+
+    static func openURL(_ url: URL) {
+        switch destination(for: url) {
+        case .webView:
+            guard let presenter = UIApplication.shared.mainWindow?.topmostPresentedViewController else { return }
+            let controller = WebViewControllerFactory.controllerAuthenticatedWithDefaultAccount(
+                url: url,
+                source: "comment_detail"
+            )
+            presenter.present(UINavigationController(rootViewController: controller), animated: true)
+        case .system:
+            UIApplication.shared.open(url)
+        }
+    }
+
     static func makeViewController(for blog: Blog, presenter: UIViewController) -> UIViewController? {
-        makeView(for: blog, presenter: presenter).map { CommentsHostingController.make(rootView: $0) }
+        makeView(for: blog, presenter: presenter)
+            .map {
+                CommentsHostingController.make(rootView: $0, openURL: openURL)
+            }
     }
 
     static func makeView(for blog: Blog, presenter: UIViewController) -> AnyView? {
@@ -83,7 +114,8 @@ enum CommentsRouting {
             makeContentRenderer: { CommentsWebContentRendererAdapter() },
             tracker: CommentsTrackerAdapter(blogProperties: blog.analyticsProperties),
             noticePresenter: NoticePresenterAdapter(),
-            draftStore: draftStore
+            draftStore: draftStore,
+            openURL: openURL
         )
     }
 }
