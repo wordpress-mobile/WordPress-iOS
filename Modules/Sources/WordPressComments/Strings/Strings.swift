@@ -405,6 +405,12 @@ enum Strings {
         comment: "Notice shown when attempting to post a reply that was already submitted"
     )
 
+    static let detailLike = NSLocalizedString(
+        "commentDetail.action.like",
+        value: "Like",
+        comment: "Button to add or remove your like on a comment"
+    )
+
     static let detailReply = NSLocalizedString(
         "commentDetail.action.reply",
         value: "Reply",

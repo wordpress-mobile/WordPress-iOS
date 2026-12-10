@@ -3,6 +3,7 @@ import UIKit
 /// Shares dependencies across comment detail and parent destinations.
 @MainActor
 final class CommentDetailContext {
+    private let likeService: (any CommentLikeService)?
     private let service: any CommentsServiceProtocol
     /// Shared by every detail view model and list, so the site moderator
     /// value resolves once while the list loads and later screens read it
@@ -18,6 +19,7 @@ final class CommentDetailContext {
 
     init(
         service: any CommentsServiceProtocol,
+        likeService: (any CommentLikeService)? = nil,
         capabilities: any CommentsCapabilitiesProtocol,
         coordinator: CommentsModerationCoordinator,
         draftStore: any CommentDraftStoring,
@@ -27,6 +29,7 @@ final class CommentDetailContext {
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
         openURL: @escaping @MainActor (URL) -> Void
     ) {
+        self.likeService = likeService
         self.service = service
         self.siteModerator = CommentsCapabilityResolver(capabilities: capabilities)
         self.coordinator = coordinator
@@ -39,12 +42,13 @@ final class CommentDetailContext {
         self.siteModerator.prefetch()
     }
 
-    func makeViewModel(id: Int64, seed: CommentListItem?) -> CommentDetailViewModel {
+    func makeViewModel(id: Int64, seed: CommentListItem?, showsLikeButton: Bool = true) -> CommentDetailViewModel {
         siteModerator.prefetch()
         return CommentDetailViewModel(
             commentID: id,
             seed: seed,
             service: service,
+            likeService: showsLikeButton ? likeService : nil,
             siteModerator: siteModerator,
             coordinator: coordinator,
             draftStore: draftStore,
@@ -61,7 +65,7 @@ final class CommentDetailContext {
             batch: batch,
             coordinator: coordinator,
             noticePresenter: noticePresenter,
-            makeDetail: { self.makeViewModel(id: $0.id, seed: $0) }
+            makeDetail: { self.makeViewModel(id: $0.id, seed: $0, showsLikeButton: false) }
         )
     }
 
