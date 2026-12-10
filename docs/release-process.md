@@ -42,7 +42,7 @@ flowchart LR
 | Stage | When | What happens | Who acts |
 | --- | --- | --- | --- |
 | Internal build | Every `trunk` commit | Buildkite builds both apps and uploads them to TestFlight for internal testers. | Nobody |
-| Translations | Daily | Buildkite opens or updates a pull request with new translations from GlotPress. | A developer approves the pull request |
+| Translations | Daily | Buildkite opens or updates a pull request with new translations from GlotPress. See [localization-pipeline.md](./localization-pipeline.md). | A developer approves the pull request |
 | Public beta | Wednesday | Buildkite lists recent `trunk` builds in Slack. The picked build goes to public beta testers after Apple's beta review. | The release manager picks a build |
 | Submission | Monday | Buildkite offers the build that is in public beta. On Yes, it submits both apps for App Store review and creates a draft GitHub release. | The release manager answers Yes or No |
 | Release | After Apple approves | The version goes to users through a 7-day phased release. | The release manager releases the version and publishes the GitHub release |
@@ -84,7 +84,7 @@ sequenceDiagram
 
 ## What the release manager does
 
-The release manager is `@tonyli` on Slack. Buildkite mentions the release manager in `#build-and-ship` when a step needs a person.
+Buildkite mentions the release manager in Slack when a step needs a person.
 
 1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit, pull request, and CI result, and recommends the latest build. Pick one. Apple's beta review can take up to a day before testers get the build.
 2. **Monday: confirm the submission.** The Slack message shows the build in public beta and how long it has been there. Answer Yes to submit both apps for App Store review. Answer No to keep the build in beta and decide again next week.
@@ -105,7 +105,7 @@ Every release uses the same fixed text. There are no notes written for each rele
 
 - TestFlight shows the text to public beta testers as "What to Test".
 - The App Store shows the text as "What's New".
-- Translations of the text come from GlotPress and live in `fastlane/metadata` (WordPress) and `fastlane/jetpack_metadata` (Jetpack).
+- Translations of the text come from GlotPress.
 
 ## Skipping a release
 
@@ -120,14 +120,3 @@ If a build is already in public beta, answer No on Monday. Buildkite offers the 
 - **Hotfixes.** There is no path to patch a version that is already released. A fix goes to `trunk` and ships in the next release.
 - **Rejected builds.** There is no path to patch a build that Apple rejected.
 - **Quality checks.** The process does not block a build for failing CI, crash rates, or time in beta. The release manager decides.
-
-## Where the code lives
-
-| What | Where |
-| --- | --- |
-| Build and upload on every `trunk` commit | `.buildkite/pipeline.yml`, `fastlane/lanes/build.rb` |
-| Public beta pick | `.buildkite/promote-testflight.yml`, `fastlane/lanes/promote.rb` |
-| Submission and GitHub release | `.buildkite/promote-production.yml`, `fastlane/lanes/promote.rb` |
-| Translations | `.buildkite/translation-sync.yml`, see [localization-pipeline.md](./localization-pipeline.md) |
-
-The Wednesday, Monday, and daily schedules are Buildkite schedules on the `wordpress-ios` pipeline. Every promotion lane runs only on `trunk`.
