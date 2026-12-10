@@ -41,7 +41,28 @@ struct DefaultContentCoordinator: ContentCoordinator {
         controller?.navigationController?.pushViewController(readerViewController, animated: true)
     }
 
-    func displayCommentsWithPostId(_ postID: NSNumber?, siteID: NSNumber?, commentID: NSNumber?, source: ReaderCommentsSource) throws {
+    func displayCommentsWithPostId(
+        _ postID: NSNumber?,
+        siteID: NSNumber?,
+        commentID: NSNumber?,
+        source: ReaderCommentsSource
+    ) throws {
+        let commentVC = try makeCommentsViewController(
+            postID: postID,
+            siteID: siteID,
+            commentID: commentID,
+            source: source
+        )
+        controller?.navigationController?.pushViewController(commentVC, animated: true)
+    }
+
+    func makeCommentsViewController(
+        postID: NSNumber?,
+        siteID: NSNumber?,
+        commentID: NSNumber?,
+        source: ReaderCommentsSource,
+        notificationURL: URL? = nil
+    ) throws -> ReaderCommentsViewController {
         guard let postID, let siteID else {
             throw DisplayError.missingParameter
         }
@@ -49,7 +70,8 @@ struct DefaultContentCoordinator: ContentCoordinator {
         commentVC.source = source
         commentVC.navigateToCommentID = commentID
         commentVC.allowsPushingPostDetails = true
-        controller?.navigationController?.pushViewController(commentVC, animated: true)
+        commentVC.notificationURL = notificationURL
+        return commentVC
     }
 
     func displayStatsWithSiteID(_ siteID: NSNumber?, url: URL? = nil) throws {
