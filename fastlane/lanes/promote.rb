@@ -4,19 +4,17 @@ require 'json'
 require 'net/http'
 require 'spaceship'
 
-# Promotes an already-uploaded TestFlight build through the beta tiers without
-# rebuilding — each promotion is a metadata-only App Store Connect call:
+# Promotes an already-uploaded TestFlight build to public beta without rebuilding. Each
+# promotion is a metadata-only App Store Connect call:
 #
-#   per-commit  → internal TestFlight (see build.rb)
-#   daily 00:00 → `promote_nightly_build`: last build of the day → nightly group
-#   weekly      → `promote_build`: a developer picks from the nightly group → public group
+#   per-commit → internal TestFlight (see build.rb)
+#   weekly     → `promote_build`: a person picks a trunk build → public beta groups
 #
 # WordPress and Jetpack share a build code — same CI run (build number) and a marketing
 # version resolved jointly across both apps (see `shared_testflight_marketing_version` in
 # build.rb) — so one build promotes both and they never drift apart.
 
 PROMOTION_CANDIDATE_LIMIT = 12
-NIGHTLY_LOOKBACK_HOURS = 24
 
 # Caps pilot's wait for App Store Connect build processing. We promote builds that
 # are already uploaded and processed, so this resolves in seconds (CI #32892 saw
@@ -25,12 +23,9 @@ NIGHTLY_LOOKBACK_HOURS = 24
 # hanging BuildWatcher, which polls forever when no timeout is set.
 PROMOTION_PROCESSING_TIMEOUT_SECONDS = 15 * 60
 
-# External beta groups, by tier. The public groups differ per app; both apps share a
-# single nightly group, so one list covers both.
+# External public beta groups. The names differ per app.
 WORDPRESS_PUBLIC_BETA_GROUPS = ['Public Beta Testers'].freeze
 JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
-NIGHTLY_BETA_GROUP_NAME = 'Nightly Beta Testers'
-NIGHTLY_BETA_GROUPS = [NIGHTLY_BETA_GROUP_NAME].freeze
 
 # Where the gather lane writes the generated block + promote steps (gitignored `build/`).
 PROMOTION_STEPS_FILE = File.join(PROJECT_ROOT_FOLDER, 'build', 'promote-steps.yml')
@@ -106,51 +101,6 @@ platform :ios do
     notify_slack(":x: *Public beta promotion* failed — #{e.message}") unless result_posted
     raise
   end
-
-  # Promotes the last processed build of the day to the nightly group for both
-  # apps. Automatic on a daily schedule; the weekly promotion picks from this group.
-  #
-  # @called_by CI (`.buildkite/commands/promote-nightly.sh`)
-  desc 'Promote the last build of the day to the nightly beta group (WordPress + Jetpack)'
-  lane :promote_nightly_build do
-    # Set once the per-app result has been posted, so the rescue doesn't double-report a
-    # failure the result post already covered.
-    result_posted = false
-    ensure_promotion_on_trunk!
-
-    build = latest_build_of_the_day
-    if build.nil?
-      UI.important("No build uploaded in the last #{NIGHTLY_LOOKBACK_HOURS}h; nothing to promote to nightly.")
-      next
-    end
-
-    build_code = build.version
-    # We already hold the build object, so read its authoritative marketing version
-    # directly. (promote_build starts from a bare build code, so it looks this up.)
-    app_version = build.pre_release_version&.version
-    UI.important("Promoting last build of the day #{build_code} (version #{app_version}) to nightly beta for WordPress and Jetpack")
-
-    results = distribute_build_to_apps(
-      build_code: build_code,
-      app_version: app_version,
-      app_groups: nightly_beta_app_groups,
-      changelog: nightly_changelog(build_code: build_code)
-    )
-
-    post_promotion_result_to_slack(build_code: build_code, app_version: app_version, results: results, tier: 'nightly')
-    result_posted = true
-
-    failed = results.reject { |_, result| result[:ok] }.keys
-    UI.user_error!("Nightly promotion failed for: #{failed.join(', ')}") unless failed.empty?
-
-    UI.success(promotion_outcome_summary(results, tier: 'nightly', build_code: build_code))
-  rescue StandardError => e
-    # The nightly job runs unattended, so a failure before the result post (App Store
-    # Connect outage, off-trunk) must not be a silent red job — surface it to Slack. Skip
-    # when the result post already reported per-app status, to avoid a duplicate message.
-    notify_slack(":x: *Nightly promotion* failed — #{e.message}") unless result_posted
-    raise
-  end
 end
 
 #################################################
@@ -172,11 +122,10 @@ def distribute_build_to_apps(build_code:, app_version:, app_groups:, changelog:)
           # Apple allows only one build per train (marketing version) in beta review at a
           # time, and we deliberately don't expire the in-flight submission to jump the
           # queue (see `reject_build_waiting_for_review` in `promote_existing_build_to_groups`).
-          # So a build blocked by one already in review isn't a failure — record a non-fatal
-          # skip rather than turning the job red. Reconciliation differs by lane: the nightly
-          # job re-promotes the newest build automatically on a later run; the human-picked
-          # weekly promotion is not auto-reconciled and must be re-triggered by hand (the
-          # result header names any skipped app so a green run isn't mistaken for a full one).
+          # So a build blocked by one already in review isn't a failure: record a non-fatal
+          # skip rather than turning the job red. Nothing retries it, so someone re-triggers
+          # the promotion by hand once the review clears. The result header names any skipped
+          # app so a green run isn't mistaken for a full one.
           UI.important("Skipping #{app[:name]} (#{build_code}): #{e.message}")
           { ok: true, skipped: true, reason: e.message }
         else
@@ -204,13 +153,6 @@ def public_beta_app_groups
   [
     { name: 'WordPress', identifier: WORDPRESS_BUNDLE_IDENTIFIER, groups: WORDPRESS_PUBLIC_BETA_GROUPS },
     { name: 'Jetpack', identifier: JETPACK_BUNDLE_IDENTIFIER, groups: JETPACK_PUBLIC_BETA_GROUPS }
-  ]
-end
-
-def nightly_beta_app_groups
-  [
-    { name: 'WordPress', identifier: WORDPRESS_BUNDLE_IDENTIFIER, groups: NIGHTLY_BETA_GROUPS },
-    { name: 'Jetpack', identifier: JETPACK_BUNDLE_IDENTIFIER, groups: NIGHTLY_BETA_GROUPS }
   ]
 end
 
@@ -291,10 +233,6 @@ def public_beta_changelog(build_code:)
   "Public beta build #{build_code}."
 end
 
-def nightly_changelog(build_code:)
-  "Nightly build #{build_code}."
-end
-
 def fetch_promotion_candidates
   builds = PromotionCandidates.candidate_builds(app_store_connect_valid_builds, limit: PROMOTION_CANDIDATE_LIMIT)
   return [] if builds.empty?
@@ -319,7 +257,7 @@ def app_store_connect_app(bundle_identifier = WORDPRESS_BUNDLE_IDENTIFIER)
   end
 end
 
-# Newest processed builds, the pool for the public beta candidates and the nightly build. Fetches a
+# Newest processed builds, the pool for the public beta candidates. Fetches a
 # single newest-first page: Build.all / app.get_builds internally `.all_pages` through the
 # *entire* matching history (the `limit:` only sizes each page), but we only need the most
 # recent few, so we call the client directly and take one page.
@@ -332,30 +270,6 @@ def app_store_connect_valid_builds
   ).to_models
 rescue StandardError => e
   UI.user_error!("Unable to list builds from App Store Connect: #{e.message}")
-end
-
-# Processed builds in the nightly group — the candidate pool for the public promotion.
-# Single newest-first page only (see app_store_connect_valid_builds for why we avoid the
-# `.all_pages` helpers); 50 newest covers the recency window many times over.
-def app_store_connect_nightly_builds
-  app = app_store_connect_app
-  group = app.get_beta_groups.find { |beta_group| beta_group.name == NIGHTLY_BETA_GROUP_NAME }
-  UI.user_error!("Could not find the '#{NIGHTLY_BETA_GROUP_NAME}' beta group in App Store Connect") if group.nil?
-
-  Spaceship::ConnectAPI.get_builds(
-    filter: { app: app.id, betaGroups: group.id, processingState: 'VALID' },
-    includes: 'preReleaseVersion',
-    sort: '-uploadedDate',
-    limit: 50
-  ).to_models
-rescue StandardError => e
-  UI.user_error!("Unable to list nightly builds from App Store Connect: #{e.message}")
-end
-
-# The newest processed build within the lookback window, or nil on a quiet day.
-def latest_build_of_the_day
-  cutoff = Time.now - (NIGHTLY_LOOKBACK_HOURS * 3600)
-  app_store_connect_valid_builds.find { |build| (uploaded = PromotionCandidates.parse_time(build.uploaded_date)) && uploaded > cutoff }
 end
 
 # Recent trunk builds keyed by build number, for adding the commit, PR and CI result to candidates. Best-effort.
@@ -521,6 +435,8 @@ end
 # A concise end-of-lane success log reflecting what actually happened per app: which apps
 # were promoted, and which were skipped because a build in the train is already in review.
 # Only reached once real failures have been ruled out, so every result is one or the other.
+#
+# @param tier [String] The audience the build went to, as it reads in a sentence, e.g. `public beta`.
 def promotion_outcome_summary(results, tier:, build_code:)
   promoted = promotion_apps_in_state(results, :promoted)
   skipped = promotion_apps_in_state(results, :skipped)
@@ -532,6 +448,9 @@ def promotion_outcome_summary(results, tier:, build_code:)
 end
 
 # Posts the per-app outcome of a promotion — submitted, skipped (nothing new to submit), or failed.
+#
+# @param tier [String] See promotion_outcome_summary. Only `public beta` today; kept as a parameter so other
+#   kinds of promotion can reuse these messages.
 def post_promotion_result_to_slack(build_code:, app_version:, results:, tier: 'public beta')
   status_lines = results.map { |app, result| promotion_status_line(app: app, result: result, tier: tier) }
 
