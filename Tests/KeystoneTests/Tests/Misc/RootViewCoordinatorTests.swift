@@ -190,120 +190,9 @@ final class RootViewCoordinatorTests: XCTestCase {
         XCTAssertEqual(JetpackFeaturesRemovalCoordinator.currentAppUIType, .simplified)
     }
 
-    func testSplitViewShowNotificationsInStaticScreensWithReaderPresentsThePoster() throws {
-        // Given
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreensWithReader
-        let presenter = SplitViewRootPresenter()
-        try showExpanded(presenter)
-        var didRunCompletion = false
-
-        // When
-        presenter.showNotificationsTab { _ in didRunCompletion = true }
-
-        // Then
-        XCTAssertFalse(didRunCompletion)
-        XCTAssertNotEqual(presenter.currentlySelectedScreen(), WPTabBarCurrentlySelectedScreenNotifications)
-        let sheet = try XCTUnwrap(presenter.rootViewController.presentedViewController as? UINavigationController)
-        XCTAssertTrue(sheet.viewControllers.first is MovedToJetpackViewController)
-    }
-
-    func testSplitViewShowNotificationsAgainInStaticScreensWithReaderKeepsOnePoster() throws {
-        // Given
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreensWithReader
-        let presenter = SplitViewRootPresenter()
-        try showExpanded(presenter)
-        presenter.showNotificationsTab(completion: nil)
-        let poster = try XCTUnwrap(presenter.rootViewController.presentedViewController)
-        // UIKit refuses to present while another presentation is in progress, which would hide
-        // a second poster. Wait until the first one is on screen.
-        let appeared = NSPredicate { _, _ in poster.viewIfLoaded?.window != nil && !poster.isBeingPresented }
-        wait(for: [expectation(for: appeared, evaluatedWith: nil)], timeout: 5)
-
-        // When
-        presenter.showNotificationsTab(completion: nil)
-
-        // Then
-        XCTAssertNil(poster.presentedViewController)
-    }
-
-    func testSplitViewShowNotificationsInNormalUISelectsNotifications() throws {
-        // Given
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .normal
-        let presenter = SplitViewRootPresenter()
-        try showExpanded(presenter)
-        var receivedList: NotificationsViewController?
-
-        // When
-        presenter.showNotificationsTab { receivedList = $0 }
-
-        // Then
-        XCTAssertNotNil(receivedList)
-        XCTAssertEqual(presenter.currentlySelectedScreen(), WPTabBarCurrentlySelectedScreenNotifications)
-    }
-
-    func testSplitViewCompactTabBarFollowsStaticScreensWithReader() throws {
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreensWithReader
-        let withReaderPresenter = SplitViewRootPresenter()
-        let withReaderTabBar = try XCTUnwrap(compactTabBar(of: withReaderPresenter))
-        XCTAssertFalse(withReaderTabBar.showsPoster(in: .reader))
-        XCTAssertTrue(withReaderTabBar.showsPoster(in: .notifications))
-
-        // Outside `staticScreensWithReader` the compact tab bar keeps its live tabs.
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreens
-        let staticScreensPresenter = SplitViewRootPresenter()
-        let staticScreensTabBar = try XCTUnwrap(compactTabBar(of: staticScreensPresenter))
-        XCTAssertFalse(staticScreensTabBar.showsPoster(in: .reader))
-        XCTAssertFalse(staticScreensTabBar.showsPoster(in: .notifications))
-    }
-
-    func testSplitViewCompactTabBarShowsThePosterWhenAnAccountChangeTurnsOnStaticScreensWithReader() throws {
-        // Given a split view built before a WordPress.com account exists, on the Notifications tab
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .simplified
-        let presenter = SplitViewRootPresenter()
-        let tabBar = try XCTUnwrap(compactTabBar(of: presenter))
-        tabBar.selectTab(.notifications)
-        XCTAssertNotNil(tabBar.notificationsViewController)
-
-        // When signing in from the sidebar sets the account, even if the site sync then fails and
-        // the sign-in never completes
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreensWithReader
-        presenter.appUITypeDidChange()
-
-        // Then
-        XCTAssertTrue(tabBar.showsPoster(in: .notifications))
-        XCTAssertNil(tabBar.notificationsViewController)
-        XCTAssertFalse(tabBar.showsPoster(in: .reader))
-        XCTAssertEqual(tabBar.selectedAppTab, .notifications)
-
-        // And a completed sign-in, which replaces the tabs' first screens, keeps the poster
-        NotificationCenter.default.post(
-            name: NSNotification.Name(rawValue: WordPressAuthenticationManager.WPSigninDidFinishNotification),
-            object: nil
-        )
-        XCTAssertTrue(tabBar.showsPoster(in: .notifications))
-        XCTAssertNil(tabBar.notificationsViewController)
-    }
-
-    func testSplitViewCompactTabBarRestoresTheLiveListWhenSignOutLeavesStaticScreensWithReader() throws {
-        // Given
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .staticScreensWithReader
-        let presenter = SplitViewRootPresenter()
-        let tabBar = try XCTUnwrap(compactTabBar(of: presenter))
-        XCTAssertTrue(tabBar.showsPoster(in: .notifications))
-
-        // When
-        JetpackFeaturesRemovalCoordinator.currentAppUIType = .simplified
-        presenter.appUITypeDidChange()
-
-        // Then the compact layout's live tabs return, as before `staticScreensWithReader`
-        XCTAssertFalse(tabBar.showsPoster(in: .notifications))
-        XCTAssertNotNil(tabBar.notificationsViewController)
-    }
-
     // MARK: - Sign-In
 
     func testSignInWithTheFlagOnShowsLiveReaderWithoutRelaunch() throws {
-        try XCTSkipIf(UIDevice.isPad(), "The iPad presenter ignores the app UI type")
 
         // Given a launch while signed out, with Reader off
         sut = makeCoordinator(isReaderInWordPressAppEnabled: false)
@@ -365,25 +254,6 @@ final class RootViewCoordinatorTests: XCTestCase {
         // Then
         XCTAssertEqual(JetpackFeaturesRemovalCoordinator.currentAppUIType, .simplified)
         XCTAssertTrue(sut.reloadUIIfNeeded(blog: nil))
-    }
-
-    func testFlagOnSignInBuildsTheSplitViewWithLiveReaderOnIPad() throws {
-        try XCTSkipUnless(UIDevice.isPad(), "Only the iPad uses the split view presenter")
-
-        // Given
-        sut = makeCoordinator(isReaderInWordPressAppEnabled: false)
-        signInToWordPressDotCom()
-
-        // When
-        sut.refreshReaderInWordPressAppAfterSignIn(isEnabled: true)
-        sut.showAppUI()
-
-        // Then the compact layout's tab bar has live Reader and the Notifications poster
-        XCTAssertTrue(JetpackFeaturesRemovalCoordinator.isStaticScreensWithReader())
-        let splitVC = try XCTUnwrap(windowManager.presentedViewController as? UISplitViewController)
-        let tabBar = try XCTUnwrap(splitVC.viewController(for: .compact) as? WPTabBarController)
-        XCTAssertFalse(tabBar.showsPoster(in: .reader))
-        XCTAssertTrue(tabBar.showsPoster(in: .notifications))
     }
 
     func testTabsKeepTheirNavigationControllersWhenTheAccountOrAppUIChanges() {
@@ -451,6 +321,87 @@ final class RootViewCoordinatorTests: XCTestCase {
         XCTAssertTrue(notificationsNavigationController.viewControllers.first is MovedToJetpackViewController)
     }
 
+    func testAccountRepostReusesReaderColumnsAndBindsTheNewPresenter() throws {
+        let account = signInToWordPressDotCom()
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.readerRootViewController
+        let content = root.content
+        let list = content.listNavigationController
+        let detail = content.detailNavigationController
+        let oldPresenter = tabs.readerPresenter
+        let oldDetail = UIViewController()
+        content.showDetail(oldDetail)
+        tabs.selectTab(.reader)
+
+        NotificationCenter.default.post(name: .wpAccountDefaultWordPressComAccountChanged, object: account)
+
+        let presenter = try XCTUnwrap(tabs.readerPresenter)
+        XCTAssertFalse(presenter === oldPresenter)
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertIdentical(presenter.adaptiveContent, content)
+        XCTAssertIdentical(content.listNavigationController, list)
+        XCTAssertIdentical(content.detailNavigationController, detail)
+        XCTAssertIdentical(list.viewControllers.first, presenter.sidebar)
+        XCTAssertFalse(detail.viewControllers.contains { $0 === oldDetail })
+        presenter.navigate(to: .search, animated: false)
+        XCTAssertTrue(detail.topViewController is ReaderSearchViewController)
+    }
+
+    func testReaderSignOutAndSignInReuseTheRootAndRestoreSplitContent() throws {
+        signInToWordPressDotCom()
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.readerRootViewController
+        let content = root.content
+        tabs.selectTab(.reader)
+        XCTAssertTrue(root.showsSplitView)
+
+        UserSettings.defaultDotComUUID = nil
+        postAccountChangeNotification()
+
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertFalse(root.showsSplitView)
+        XCTAssertIdentical(content.listNavigationController.parent, root)
+        XCTAssertTrue(content.listNavigationController.topViewController is ReaderLoggedOutViewController)
+
+        let account = signInToWordPressDotCom()
+        NotificationCenter.default.post(name: .wpAccountDefaultWordPressComAccountChanged, object: account)
+
+        XCTAssertIdentical(tabs.readerRootViewController, root)
+        XCTAssertTrue(root.showsSplitView)
+        XCTAssertIdentical(tabs.readerPresenter?.adaptiveContent, content)
+        XCTAssertIdentical(content.viewController(for: .primary), content.listNavigationController)
+    }
+
+    func testNotificationsReplacementRebindsDetailCallbacksWithoutReplacingColumns() throws {
+        let tabs = WPTabBarController(staticScreens: false)
+        let root = tabs.notificationsRootViewController
+        let content = root.content
+        let previousList = tabs.notificationsViewController
+        tabs.selectTab(.notifications)
+        content.showDetail(UIViewController())
+
+        tabs.shouldUseStaticNotifications = true
+        XCTAssertFalse(root.showsSplitView)
+        XCTAssertIdentical(tabs.selectedTab?.viewController, root)
+        XCTAssertIdentical(content.listNavigationController.parent, root)
+
+        tabs.shouldUseStaticNotifications = false
+        let list = try XCTUnwrap(tabs.notificationsViewController)
+        XCTAssertFalse(previousList === list)
+        XCTAssertTrue(root.showsSplitView)
+        XCTAssertIdentical(tabs.notificationsRootViewController.content, content)
+        let detail = UIViewController()
+        list.showAdaptiveDetail?(detail)
+        XCTAssertIdentical(content.detailNavigationController.topViewController, detail)
+
+        postSignInFinishedNotification()
+        let replacement = try XCTUnwrap(tabs.notificationsViewController)
+        XCTAssertFalse(replacement === list)
+        let nextDetail = UIViewController()
+        replacement.showAdaptiveDetail?(nextDetail)
+        XCTAssertIdentical(content.detailNavigationController.topViewController, nextDetail)
+    }
+
     // MARK: - Helpers
 
     private func makeCoordinator(
@@ -467,32 +418,15 @@ final class RootViewCoordinatorTests: XCTestCase {
         )
     }
 
-    /// Signs in and shows the app UI on the phone presenter.
+    /// Signs in and shows the shared app navigation.
     private func showTabBar(
         isReaderInWordPressAppEnabled: Bool,
         app: AppBrand = .wordpress
     ) throws -> WPTabBarController {
-        try XCTSkipIf(UIDevice.isPad(), "The iPad presenter ignores the app UI type")
         signInToWordPressDotCom()
         sut = makeCoordinator(isReaderInWordPressAppEnabled: isReaderInWordPressAppEnabled, app: app)
         sut.showAppUI()
         return try XCTUnwrap(windowManager.presentedViewController as? WPTabBarController)
-    }
-
-    /// Shows the presenter in a regular-width window, so that its split view isn't collapsed.
-    private func showExpanded(_ presenter: SplitViewRootPresenter) throws {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 1366, height: 1024))
-        window.traitOverrides.horizontalSizeClass = .regular
-        window.rootViewController = presenter.rootViewController
-        window.isHidden = false
-        addTeardownBlock { window.isHidden = true }
-        window.layoutIfNeeded()
-        let splitVC = try XCTUnwrap(presenter.rootViewController as? UISplitViewController)
-        try XCTSkipIf(splitVC.isCollapsed, "The split view can't expand in this test environment")
-    }
-
-    private func compactTabBar(of presenter: SplitViewRootPresenter) -> WPTabBarController? {
-        (presenter.rootViewController as? UISplitViewController)?.viewController(for: .compact) as? WPTabBarController
     }
 
     private func postAccountChangeNotification() {
