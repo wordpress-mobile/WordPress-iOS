@@ -22,4 +22,18 @@ struct CommentsTrackerAdapterTests {
             #expect(event.properties["site_type"] as? String == WPAppAnalyticsValueSiteTypeP2)
         }
     }
+
+    @Test func notificationsSourceAppliesOnlyToDetailViews() {
+        TestAnalyticsTracker.setup()
+        defer { TestAnalyticsTracker.tearDown() }
+        let adapter = CommentsTrackerAdapter(
+            blogProperties: BlogAnalyticsProperties(dotComID: 73, isWPForTeams: true),
+            detailSource: "notifications"
+        )
+        adapter.track(.detailViewed(commentID: 5, postID: 9))
+        adapter.track(.liked(commentID: 5, postID: 9))
+
+        #expect(TestAnalyticsTracker.tracked[0].properties["context"] as? String == "notifications")
+        #expect(TestAnalyticsTracker.tracked[1].properties["context"] as? String == "sites")
+    }
 }

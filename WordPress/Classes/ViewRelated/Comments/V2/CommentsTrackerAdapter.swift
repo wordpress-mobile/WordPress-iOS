@@ -8,9 +8,11 @@ struct CommentsTrackerAdapter: CommentsTracker {
     /// Captured once at construction as a `Sendable` snapshot: `track(_:)`
     /// is a non-isolated protocol requirement.
     private let blogProperties: BlogAnalyticsProperties
+    private let detailSource: String
 
-    init(blogProperties: BlogAnalyticsProperties) {
+    init(blogProperties: BlogAnalyticsProperties, detailSource: String = "sites") {
         self.blogProperties = blogProperties
+        self.detailSource = detailSource
     }
 
     func track(_ event: CommentsTrackedEvent) {
@@ -27,10 +29,11 @@ struct CommentsTrackerAdapter: CommentsTracker {
             case .editorOpened(let c, let p): (.commentEditorOpened, c, p)
             case .edited(let c, let p): (.commentEdited, c, p)
             }
+        let context = if case .detailViewed = event { detailSource } else { "sites" }
         WPAnalytics.track(
             analyticsEvent,
             properties: [
-                "context": "sites",
+                "context": context,
                 WPAppAnalyticsKeyPostID: postID,
                 WPAppAnalyticsKeyCommentID: commentID
             ],

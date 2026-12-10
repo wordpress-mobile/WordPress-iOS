@@ -38,15 +38,19 @@ enum CommentsRouting {
     static func openURL(_ url: URL) {
         switch destination(for: url) {
         case .webView:
-            guard let presenter = UIApplication.shared.mainWindow?.topmostPresentedViewController else { return }
-            let controller = WebViewControllerFactory.controllerAuthenticatedWithDefaultAccount(
-                url: url,
-                source: "comment_detail"
-            )
-            presenter.present(UINavigationController(rootViewController: controller), animated: true)
+            openWebView(url)
         case .system:
             UIApplication.shared.open(url)
         }
+    }
+
+    static func openWebView(_ url: URL) {
+        guard let presenter = UIApplication.shared.mainWindow?.topmostPresentedViewController else { return }
+        let controller = WebViewControllerFactory.controllerAuthenticatedWithDefaultAccount(
+            url: url,
+            source: "comment_detail"
+        )
+        presenter.present(UINavigationController(rootViewController: controller), animated: true)
     }
 
     static func makeViewController(for blog: Blog, presenter: UIViewController) -> UIViewController? {
@@ -87,10 +91,17 @@ enum CommentsRouting {
     static func makeDependencies(
         for blog: Blog
     ) -> (client: WordPressClient, draftStore: UserDefaultsCommentDraftStore)? {
+        guard let dependencies = makeSiteDependencies(for: blog) else { return nil }
+        return (WordPressClientFactory.shared.instance(for: dependencies.site), dependencies.draftStore)
+    }
+
+    static func makeSiteDependencies(
+        for blog: Blog
+    ) -> (site: WordPressSite, draftStore: UserDefaultsCommentDraftStore)? {
         guard let site = try? WordPressSite(blog: blog),
             let draftStore = makeDraftStore(for: blog, siteURL: site.siteURL)
         else { return nil }
-        return (WordPressClientFactory.shared.instance(for: site), draftStore)
+        return (site, draftStore)
     }
 
     private static func makeDraftStore(for blog: Blog, siteURL: URL) -> UserDefaultsCommentDraftStore? {
@@ -104,7 +115,7 @@ enum CommentsRouting {
         return UserDefaultsCommentDraftStore(siteURL: siteURL, username: username)
     }
 
-    private static func likeService(for blog: Blog) -> WordPressComCommentLikeService? {
+    static func likeService(for blog: Blog) -> WordPressComCommentLikeService? {
         guard let siteID = blog.dotComID?.int64Value, siteID > 0, AccountHelper.isDotcomAvailable() else {
             return nil
         }
