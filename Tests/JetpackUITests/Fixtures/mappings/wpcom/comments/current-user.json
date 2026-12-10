@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/users/me"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "id": 152748359,
+      "username": "e2eflowtestingmobile",
+      "name": "e2eflowtestingmobile",
+      "first_name": "",
+      "last_name": "",
+      "email": "admin@example.com",
+      "url": "",
+      "description": "",
+      "link": "https://tricountyrealestate.wordpress.com/author/e2eflowtestingmobile/",
+      "locale": "en_US",
+      "nickname": "e2eflowtestingmobile",
+      "slug": "e2eflowtestingmobile",
+      "registered_date": "2019-01-01T00:00:00Z",
+      "roles": [
+        "administrator"
+      ],
+      "capabilities": {
+        "moderate_comments": true
+      },
+      "extra_capabilities": {
+        "administrator": true
+      },
+      "avatar_urls": {}
+    }
+  }
+}

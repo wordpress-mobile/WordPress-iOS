@@ -1,0 +1,98 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/comments",
+    "queryParameters": {
+      "status": {
+        "equalTo": "hold"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-WP-Total": "2",
+      "X-WP-TotalPages": "1"
+    },
+    "jsonBody": [
+      {
+        "id": 204,
+        "post": 402,
+        "parent": 0,
+        "author": 0,
+        "author_name": "Jo Lane",
+        "author_url": "",
+        "date": "2025-06-04T10:00:00",
+        "date_gmt": "2025-06-04T10:00:00",
+        "content": {
+          "rendered": "<p>Can I book a Saturday appointment?</p>"
+        },
+        "link": "https://tricountyrealestate.wordpress.com/?p=402#comment-204",
+        "status": "hold",
+        "type": "comment",
+        "author_avatar_urls": {},
+        "_links": {
+          "self": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/comments/204",
+              "targetHints": {
+                "allow": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE"
+                ]
+              }
+            }
+          ],
+          "up": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/pages/402",
+              "post_type": "page"
+            }
+          ]
+        }
+      },
+      {
+        "id": 202,
+        "post": 402,
+        "parent": 0,
+        "author": 0,
+        "author_name": "Lee Davis",
+        "author_url": "",
+        "date": "2025-06-02T10:00:00",
+        "date_gmt": "2025-06-02T10:00:00",
+        "content": {
+          "rendered": "<p>Is the office open on Sundays?</p>"
+        },
+        "link": "https://tricountyrealestate.wordpress.com/?p=402#comment-202",
+        "status": "hold",
+        "type": "comment",
+        "author_avatar_urls": {},
+        "_links": {
+          "self": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/comments/202",
+              "targetHints": {
+                "allow": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE"
+                ]
+              }
+            }
+          ],
+          "up": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/pages/402",
+              "post_type": "page"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

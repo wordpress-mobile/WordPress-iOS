@@ -37,6 +37,11 @@ final class SiteMenuScreen: ScreenObject {
         return try CommentsScreen(app: app)
     }
 
+    func goToCommentsV2() throws -> CommentsV2Screen {
+        try open(row: "Comments Row")
+        return try CommentsV2Screen(app: app)
+    }
+
     func goToStats() throws -> StatsScreen {
         try open(row: "Stats Row")
         return try StatsScreen(app: app)

@@ -1,0 +1,55 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/comments/201"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Allow": "GET, POST, PUT, PATCH, DELETE"
+    },
+    "jsonBody": {
+      "id": 201,
+      "post": 401,
+      "parent": 0,
+      "author": 0,
+      "author_name": "Sam Rivera",
+      "author_url": "",
+      "date": "2025-06-03T10:00:00",
+      "date_gmt": "2025-06-03T10:00:00",
+      "content": {
+        "rendered": "<p>Thank you for the tour.</p>",
+        "raw": "Thank you for the tour."
+      },
+      "link": "https://tricountyrealestate.wordpress.com/?p=401#comment-201",
+      "status": "approved",
+      "type": "comment",
+      "author_avatar_urls": {},
+      "_links": {
+        "self": [
+          {
+            "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/comments/201",
+            "targetHints": {
+              "allow": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE"
+              ]
+            }
+          }
+        ],
+        "up": [
+          {
+            "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/posts/401",
+            "post_type": "post"
+          }
+        ]
+      },
+      "author_email": "sam@example.com",
+      "author_ip": "",
+      "author_user_agent": ""
+    }
+  }
+}

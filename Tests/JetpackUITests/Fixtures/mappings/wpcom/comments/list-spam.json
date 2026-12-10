@@ -1,0 +1,59 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/comments",
+    "queryParameters": {
+      "status": {
+        "equalTo": "spam"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-WP-Total": "1",
+      "X-WP-TotalPages": "1"
+    },
+    "jsonBody": [
+      {
+        "id": 203,
+        "post": 401,
+        "parent": 0,
+        "author": 0,
+        "author_name": "Pat Smith",
+        "author_url": "",
+        "date": "2025-06-01T10:00:00",
+        "date_gmt": "2025-06-01T10:00:00",
+        "content": {
+          "rendered": "<p>Visit my shop.</p>"
+        },
+        "link": "https://tricountyrealestate.wordpress.com/?p=401#comment-203",
+        "status": "spam",
+        "type": "comment",
+        "author_avatar_urls": {},
+        "_links": {
+          "self": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/comments/203",
+              "targetHints": {
+                "allow": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE"
+                ]
+              }
+            }
+          ],
+          "up": [
+            {
+              "href": "https://public-api.wordpress.com/wp/v2/sites/106707880/posts/401",
+              "post_type": "post"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
