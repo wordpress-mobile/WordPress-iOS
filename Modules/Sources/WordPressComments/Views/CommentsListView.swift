@@ -17,6 +17,9 @@ struct CommentsListView: View {
             ForEach(viewModel.items) { item in
                 CommentRowButton(
                     item: item,
+                    context: context,
+                    moderation: viewModel.rowModeration,
+                    permission: viewModel.permission(for: item),
                     titleState: titleResolver.titleState(for: item.postID),
                     showsPendingStatus: viewModel.filter == .all
                 ) {

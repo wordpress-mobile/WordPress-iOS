@@ -27,8 +27,7 @@ struct CommentsTabView: View {
     /// status=all excludes them.
     /// Every tab subscribes to the coordinator's events so a change made on
     /// the detail screen reconciles each loaded list in place without a
-    /// refetch. Only Pending reads the site moderator value, for Review
-    /// Pending.
+    /// refetch. Tabs share the site moderator fallback for row permissions.
     @MainActor
     static func makeViewModels(
         service: any CommentsServiceProtocol,
@@ -45,7 +44,8 @@ struct CommentsTabView: View {
             filter: .all,
             service: service,
             onItemsAppended: resolve,
-            changeEvents: changeEvents
+            changeEvents: changeEvents,
+            siteModerator: siteModerator
         )
         models[.all] = allViewModel
         for filter in [CommentsListFilter.pending, .approved] {
@@ -58,7 +58,7 @@ struct CommentsTabView: View {
                 },
                 onItemsAppended: resolve,
                 changeEvents: changeEvents,
-                siteModerator: filter == .pending ? siteModerator : nil
+                siteModerator: siteModerator
             )
         }
         for filter in [CommentsListFilter.spam, .trash] {
@@ -66,7 +66,8 @@ struct CommentsTabView: View {
                 filter: filter,
                 service: service,
                 onItemsAppended: resolve,
-                changeEvents: changeEvents
+                changeEvents: changeEvents,
+                siteModerator: siteModerator
             )
         }
         return models

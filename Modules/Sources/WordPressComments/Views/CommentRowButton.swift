@@ -9,11 +9,16 @@ import SwiftUI
 /// its rows.
 struct CommentRowButton: View {
     let item: CommentListItem
+    let context: CommentDetailContext
+    let moderation: CommentRowModeration
+    let permission: CommentModerationPermission
     let titleState: PostTitleResolver.TitleState
     let showsPendingStatus: Bool
     let action: () -> Void
 
     var body: some View {
+        let inFlight = context.coordinator.isMutating(id: item.id)
+        let swipes = CommentSwipeActions(status: item.status, permission: permission, inFlight: inFlight)
         Button(action: action) {
             HStack {
                 CommentRowView(
@@ -22,14 +27,56 @@ struct CommentRowButton: View {
                     showsPendingStatus: showsPendingStatus
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
+                if inFlight {
+                    ProgressView().accessibilityHidden(true)
+                } else {
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
             }
+            .opacity(inFlight ? 0.5 : 1)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityValue(inFlight ? Strings.updating : "")
+        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+            if let leading = swipes.leading {
+                swipeButton(leading)
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+            if let trailing = swipes.trailing {
+                swipeButton(trailing)
+            }
+        }
         .accessibilityIdentifier("comment-row-\(item.id)")
+    }
+
+    private func swipeButton(_ action: CommentModerationAction) -> some View {
+        Button {
+            Task {
+                await moderation.perform(
+                    action,
+                    on: item,
+                    using: context.coordinator,
+                    noticePresenter: context.noticePresenter
+                )
+            }
+        } label: {
+            Label(action.title, systemImage: action.systemImage)
+        }
+        .labelStyle(.iconOnly)
+        .tint(swipeTint(for: action))
+    }
+
+    private func swipeTint(for action: CommentModerationAction) -> Color {
+        switch action {
+        case .approve: .green
+        case .unapprove: .gray
+        case .restore: .accentColor
+        case .trash, .spam, .delete: .red
+        }
     }
 }

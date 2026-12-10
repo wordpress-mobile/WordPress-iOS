@@ -21,6 +21,8 @@ final class FakeCommentsService: CommentsServiceProtocol {
     private(set) var setStatusInvocations: [(id: Int64, status: CommentListItem.Status)] = []
     private(set) var restoreInvocations: [(id: Int64, from: CommentListItem.Status)] = []
 
+    /// Allows tests to inspect visible rows before a bin write returns.
+    var beforeBinResponse: (() -> Void)?
     var trashError: Error?
     private(set) var trashInvocations: [Int64] = []
 
@@ -74,12 +76,14 @@ final class FakeCommentsService: CommentsServiceProtocol {
     /// Shares `setStatusResult`: restore is the same update call on the wire.
     func restore(id: Int64, from bin: CommentListItem.Status) async throws -> CommentDetail {
         restoreInvocations.append((id, bin))
+        beforeBinResponse?()
         guard let setStatusResult else { throw FakeServiceError() }
         return try setStatusResult.get()
     }
 
     func trash(id: Int64) async throws {
         trashInvocations.append(id)
+        beforeBinResponse?()
         if let trashError { throw trashError }
     }
 
