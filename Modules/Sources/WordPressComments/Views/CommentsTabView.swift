@@ -38,7 +38,7 @@ struct CommentsTabView: View {
         let changeEvents = coordinator.events.eraseToAnyPublisher()
         var models: [CommentsListFilter: CommentsListViewModel] = [:]
         let resolve: @MainActor ([CommentListItem]) -> Void = { [titleResolver] items in
-            titleResolver.resolve(ids: items.map(\.postID))
+            titleResolver.resolve(items.map(\.post))
         }
         let allViewModel = CommentsListViewModel(
             filter: .all,

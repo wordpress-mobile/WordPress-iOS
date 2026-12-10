@@ -17,7 +17,8 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
     let id: Int64
     let authorName: String
     let avatarURL: URL?
-    let postID: Int64
+    let post: CommentPost
+    var postID: Int64 { post.id }
     var snippet: String
     let date: Date?
     var status: Status
@@ -33,6 +34,7 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         authorName: String,
         avatarURL: URL?,
         postID: Int64,
+        postRoute: PostEndpointType? = nil,
         snippet: String,
         date: Date?,
         status: Status,
@@ -42,7 +44,7 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         self.id = id
         self.authorName = authorName
         self.avatarURL = avatarURL
-        self.postID = postID
+        self.post = CommentPost(id: postID, route: postRoute)
         self.snippet = snippet
         self.date = date
         self.status = status
@@ -54,12 +56,13 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         id = comment.id
         authorName = comment.authorName.nonEmptyString() ?? Strings.anonymousAuthor
         avatarURL = comment.authorAvatarUrls?.avatarURL
-        postID = comment.post
+        let links = CommentLinks(additionalFields: comment.additionalFields)
+        post = CommentPost(id: comment.post, route: links.postRoute(for: comment.post))
         snippet = Self.snippet(fromHTML: comment.content.rendered)
         date = comment.dateGmt
         status = Status(comment.status)
         link = comment.link.nonEmptyString().flatMap { URL(string: $0) }
-        permission = CommentLinks(additionalFields: comment.additionalFields).moderationPermission
+        permission = links.moderationPermission
     }
 
     /// Row-shaped projection of a fetched detail (parent preview strip,
@@ -70,6 +73,7 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
             authorName: detail.authorName,
             avatarURL: detail.avatarURL,
             postID: detail.postID,
+            postRoute: detail.post.route,
             snippet: Self.snippet(fromHTML: detail.contentHTML),
             date: detail.date,
             status: detail.status,
