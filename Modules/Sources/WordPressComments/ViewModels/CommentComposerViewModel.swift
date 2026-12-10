@@ -193,12 +193,17 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
         return Strings.noticeReplySent
     }
 
-    /// Only comment_closed gets its own wording; every other failure (a
-    /// duplicate never reaches here, the reply chain absorbs it) shows the
-    /// mode's generic message.
     private func errorText(for error: Error) -> String {
-        if (error as? WpApiError)?.wpErrorCode == .CommentClosed {
+        let apiError = error as? WpApiError
+        if apiError?.wpErrorCode == .CommentClosed {
             return Strings.composerErrorClosed
+        }
+        guard case .reply = mode else { return mode.failureMessage }
+        if apiError?.wpErrorCode == .CommentFlood {
+            return Strings.composerErrorFlood
+        }
+        if apiError?.isPermissionRefusal == true {
+            return Strings.composerErrorReplyPermission
         }
         return mode.failureMessage
     }

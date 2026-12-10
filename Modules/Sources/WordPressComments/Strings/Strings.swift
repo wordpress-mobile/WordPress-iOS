@@ -333,6 +333,18 @@ enum Strings {
         comment: "Error message shown when comments are disabled for the post"
     )
 
+    static let composerErrorFlood = NSLocalizedString(
+        "commentComposer.error.flood",
+        value: "You're replying too quickly. Wait a moment and try again.",
+        comment: "Shown when the site asks the user to wait before replying again"
+    )
+
+    static let composerErrorReplyPermission = NSLocalizedString(
+        "commentComposer.error.replyPermission",
+        value: "You don't have permission to reply to this comment.",
+        comment: "Shown when the site refuses permission to reply"
+    )
+
     static let composerErrorReplyFailed = NSLocalizedString(
         "commentComposer.error.replyFailed",
         value: "Failed to send reply.",

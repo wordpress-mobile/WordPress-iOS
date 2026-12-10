@@ -189,16 +189,25 @@ struct CommentComposerViewModelTests {
         #expect(store.deleted.isEmpty)
     }
 
-    @Test func sendReplyClosedErrorShowsClosedMessage() async {
-        let service = FakeCommentsService()
-        service.createReplyResult = .failure(WpApiError.stub(code: .CommentClosed))
-        let vm = makeComposerVM(mode: .reply(parent: makeDetail(id: 1, status: .approved)), service: service)
-        vm.text = "hi"
+    @Test func replyErrorsKeepDraft() async {
+        let cases: [(WpApiError, String)] = [
+            (WpApiError.stub(code: .CommentClosed, statusCode: 403), "Comments are closed for this post."),
+            (.stub(code: .CommentFlood, statusCode: 400), "You're replying too quickly. Wait a moment and try again."),
+            (.stub(code: .CannotEdit, statusCode: 403), "You don't have permission to reply to this comment."),
+            (.stub(statusCode: 401), "You don't have permission to reply to this comment."),
+            (.stub(statusCode: 500), "Failed to send reply.")
+        ]
+        for (error, message) in cases {
+            let service = FakeCommentsService()
+            service.createReplyResult = .failure(error)
+            let vm = makeComposerVM(mode: .reply(parent: makeDetail()), service: service)
+            vm.text = "hi"
 
-        let outcome = await vm.send()
-
-        #expect(outcome == nil)
-        #expect(vm.errorMessage == Strings.composerErrorClosed)
+            #expect(await vm.send() == nil)
+            #expect(vm.errorMessage == message)
+            #expect(vm.text == "hi")
+            #expect(vm.canSend)
+        }
     }
 
     // MARK: - Send: edit
