@@ -294,16 +294,26 @@ final class NotificationSyncMediator: NotificationSyncMediatorProtocol {
 
     /// Deletes the note with the given ID from Core Data.
     ///
-    func deleteNote(noteID: String) {
-        Self.operationQueue.addOperation(AsyncBlockOperation { [contextManager] operationCompletion in
-            contextManager.performAndSave({ context in
-                let predicate = NSPredicate(format: "(notificationId == %@)", noteID)
+    func deleteNote(noteID: String, completion: (() -> Void)? = nil) {
+        Self.operationQueue.addOperation(
+            AsyncBlockOperation { [contextManager, accountUUID] operationCompletion in
+                contextManager.performAndSave(
+                    { context in
+                        guard Self.isDefaultAccount(accountUUID) else { return }
+                        let predicate = NSPredicate(format: "(notificationId == %@)", noteID)
 
-                for orphan in context.allObjects(ofType: Notification.self, matching: predicate) {
-                    context.deleteObject(orphan)
-                }
-            }, completion: operationCompletion, on: .main)
-        })
+                        for orphan in context.allObjects(ofType: Notification.self, matching: predicate) {
+                            context.deleteObject(orphan)
+                        }
+                    },
+                    completion: {
+                        completion?()
+                        operationCompletion()
+                    },
+                    on: .main
+                )
+            }
+        )
     }
 
     /// Invalidates the local cache for the notification with the specified ID.

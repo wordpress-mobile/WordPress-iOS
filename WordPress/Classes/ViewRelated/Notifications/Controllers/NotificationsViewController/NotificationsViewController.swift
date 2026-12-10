@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import CoreData
+import WordPressComments
 import WordPressData
 import WordPressShared
 import FormattableContentKit
@@ -18,6 +19,7 @@ import SwiftUI
 class NotificationsViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
 
     typealias TableViewCell = NotificationTableViewCell
+    private typealias CommentDestination = CommentNotificationRouting.Destination<Blog>
 
     // MARK: - Properties
 
@@ -92,6 +94,10 @@ class NotificationsViewController: UIViewController, UITableViewDataSource, UITa
     private var timestampBeforeUpdatesForSecondAlert: String?
 
     private var shouldCancelNextUpdateAnimation = false
+
+    private var commentContexts = NotificationCommentContexts()
+    private var readerNotificationToRefresh: String?
+    private let commentDetails = NSMapTable<UIViewController, NotificationPagingButtons.Model>.weakToStrongObjects()
 
     private lazy var notificationCommentDetailCoordinator: NotificationCommentDetailCoordinator = {
         NotificationCommentDetailCoordinator(notificationsNavigationDataSource: self)
@@ -200,6 +206,7 @@ class NotificationsViewController: UIViewController, UITableViewDataSource, UITa
         // screen; this covers it staying on screen while the layout changes around it.
         registerForTraitChanges([UITraitHorizontalSizeClass.self]) { (self: Self, _) in
             self.tableView.reloadData()
+            self.updateCommentPagingButtons()
 
             if !self.isShowingAlongsideDetailColumn {
                 self.tableView.deselectSelectedRowWithAnimation(true)
@@ -274,6 +281,9 @@ class NotificationsViewController: UIViewController, UITableViewDataSource, UITa
             }
         }
 
+        if !isShowingAlongsideDetailColumn {
+            refreshReaderNotificationIfNeeded()
+        }
         syncNewNotifications()
         markSelectedNotificationAsRead()
 
@@ -506,6 +516,9 @@ class NotificationsViewController: UIViewController, UITableViewDataSource, UITa
         detailsViewController.hidesBottomBarWhenPushed = true
         detailsViewController.dataSource = self
         detailsViewController.notificationCommentDetailCoordinator = notificationCommentDetailCoordinator
+        detailsViewController.openPagedComment = { [weak self] note in
+            self?.showDetails(for: note, paging: true)
+        }
         detailsViewController.note = note
         detailsViewController.onDeletionRequestCallback = { [weak self] request in
             guard let self else { return }
@@ -790,6 +803,9 @@ private extension NotificationsViewController {
         // NotificationActivityService, which observes the same notification. It
         // keeps a visible list's visibility, so rebinding here is enough for the
         // new account's content to be marked seen, whichever observer runs first.
+        readerNotificationToRefresh = nil
+        commentDetails.removeAllObjects()
+        commentContexts = NotificationCommentContexts()
         resetNotifications()
         bindToCurrentAccount()
         guard isViewLoaded == true && view.window != nil else {
@@ -843,7 +859,7 @@ extension NotificationsViewController {
 
     /// Pushes the details for a given Notification Instance.
     ///
-    private func showDetails(for note: WordPressData.Notification) {
+    private func showDetails(for note: WordPressData.Notification, paging: Bool = false) {
         Loggers.app.info("Pushing Notification Details for: [\(note.notificationId)]")
 
         // Before trying to show the details of a notification, we need to make sure the view is loaded.
@@ -852,6 +868,14 @@ extension NotificationsViewController {
         // Ref: https://sentry.io/organizations/a8c/issues/1329631657/
         //
         loadViewIfNeeded()
+        let destination = commentContexts.destination(for: note, in: mainContext)
+        guard destination != .none else { return }
+        if case .detail = destination {
+            navigationItem.backButtonDisplayMode = .minimal
+        } else {
+            navigationItem.backButtonDisplayMode = .default
+        }
+        refreshReaderNotificationIfNeeded()
 
         // The `selectedNotification` property will be set to `note` later in the `selectRow` functioin call. The reason
         // we duplicate the assignment here (explicityly before the `markAsRead` function call) is to workaround a crash
@@ -884,13 +908,15 @@ extension NotificationsViewController {
         markAsRead(note: note)
         trackWillPushDetails(for: note)
 
-        ensureNotificationsListIsOnscreen()
-        ensureNoteIsNotBeingFiltered(note)
+        if !paging {
+            ensureNotificationsListIsOnscreen()
+            ensureNoteIsNotBeingFiltered(note)
+        }
         selectRow(for: note, animated: false, scrollPosition: .top)
 
         // Display Details
         //
-        if let postID = note.metaPostID,
+        if !paging, let postID = note.metaPostID,
             let siteID = note.metaSiteID,
             note.kind == .matcher || note.kind == .newPost
         {
@@ -910,10 +936,14 @@ extension NotificationsViewController {
             return
         }
 
-        presentDetails(for: note)
+        presentDetails(for: note, destination: destination, paging: paging)
     }
 
-    private func presentDetails(for note: WordPressData.Notification) {
+    private func presentDetails(
+        for note: WordPressData.Notification,
+        destination: CommentDestination,
+        paging: Bool
+    ) {
         // This dispatch avoids a bug that was occurring occasionally where navigation (nav bar and tab bar)
         // would be missing entirely when launching the app from the background and presenting a notification.
         // The issue seems tied to performing a `pop` in `prepareToShowDetails` and presenting
@@ -928,14 +958,167 @@ extension NotificationsViewController {
                 return
             }
             self.view.isUserInteractionEnabled = true
-            let viewController: UIViewController?
-            if note.kind == .comment {
-                viewController = getNotificationCommentDetailViewController(for: note)
+            guard !note.isDeleted else { return }
+            guard let controller = makeNotificationDetail(for: note, destination: destination) else { return }
+            if paging, !isShowingAlongsideDetailColumn, let navigationController,
+                navigationController.topViewController !== self
+            {
+                let previous = navigationController.viewControllers.dropLast()
+                navigationController.setViewControllers(Array(previous) + [controller], animated: false)
             } else {
-                viewController = getNotificationDetailsViewController(for: note)
+                displayViewController(controller)
             }
-            if let viewController {
-                displayViewController(viewController)
+        }
+    }
+
+    private func makeNotificationDetail(
+        for note: WordPressData.Notification,
+        destination: CommentDestination
+    ) -> UIViewController? {
+        let controller: UIViewController?
+        switch destination {
+        case .legacy:
+            return getNotificationCommentDetailViewController(for: note)
+        case .unchanged:
+            return getNotificationDetailsViewController(for: note)
+        case .detail(let blog, let commentID):
+            let id = note.notificationId
+            let accountID = boundAccountUUID
+            let viewOnWeb: (@MainActor () -> Void)? = note.resourceURL.map { url in
+                { CommentsRouting.openWebView(url) }
+            }
+            controller = makePagedCommentDetail(for: note) { buttons in
+                commentContexts.makeViewController(
+                    for: blog,
+                    commentID: commentID,
+                    onChange: { [weak self] change in
+                        guard let self, boundAccountUUID == accountID else { return }
+                        commentDidChange(change, notificationID: id)
+                    },
+                    onLikeChanged: { [weak self] in
+                        guard let self, boundAccountUUID == accountID else { return }
+                        refreshCommentNotification(id)
+                    },
+                    viewOnWeb: viewOnWeb,
+                    hostBarContent: buttons.map { AnyView($0) }
+                )
+            }
+        case .reader(let siteID, let postID, let commentID):
+            controller = try? DefaultContentCoordinator(controller: self, context: mainContext)
+                .makeCommentsViewController(
+                    postID: NSNumber(value: postID),
+                    siteID: NSNumber(value: siteID),
+                    commentID: NSNumber(value: commentID),
+                    source: .commentNotification,
+                    notificationURL: note.resourceURL
+                )
+            readerNotificationToRefresh = note.notificationId
+        case .web(let url):
+            controller = WebViewControllerFactory.controllerAuthenticatedWithDefaultAccount(
+                url: url,
+                source: "notifications"
+            )
+        case .none:
+            return nil
+        }
+        controller?.navigationItem.largeTitleDisplayMode = .never
+        controller?.navigationItem.backButtonDisplayMode = .minimal
+        controller?.hidesBottomBarWhenPushed = true
+        return controller
+    }
+
+    func makePagedCommentDetail(
+        for note: WordPressData.Notification,
+        makeController: (NotificationPagingButtons?) -> UIViewController?
+    ) -> UIViewController? {
+        let model = NotificationPagingButtons.Model(notificationID: note.notificationId)
+        updateCommentPagingButtons(model)
+        let buttons =
+            model.isVisible
+            ? NotificationPagingButtons(
+                model: model,
+                previous: { [weak self] in
+                    guard let self else { return }
+                    page(to: notification(preceding: note), tracking: .notificationsPreviousTapped)
+                },
+                next: { [weak self] in
+                    guard let self else { return }
+                    page(to: notification(succeeding: note), tracking: .notificationsNextTapped)
+                }
+            ) : nil
+        guard let controller = makeController(buttons) else { return nil }
+        commentDetails.setObject(model, forKey: controller)
+        return controller
+    }
+
+    private func page(to note: WordPressData.Notification?, tracking event: WPAnalyticsEvent) {
+        guard let note else { return }
+        WPAnalytics.track(event)
+        showDetails(for: note, paging: true)
+    }
+
+    private func updateCommentPagingButtons() {
+        for case let controller as UIViewController in commentDetails.keyEnumerator() {
+            if let model = commentDetails.object(forKey: controller) {
+                updateCommentPagingButtons(model)
+            }
+        }
+    }
+
+    private func updateCommentPagingButtons(_ model: NotificationPagingButtons.Model) {
+        model.isVisible = splitViewController?.isCollapsed ?? true
+        guard model.isVisible else { return }
+        let note = loadNotification(with: model.notificationID)
+        model.hasPrevious = note.flatMap { notification(preceding: $0) } != nil
+        model.hasNext = note.flatMap { notification(succeeding: $0) } != nil
+    }
+
+    private func refreshReaderNotificationIfNeeded() {
+        guard let id = readerNotificationToRefresh else { return }
+        readerNotificationToRefresh = nil
+        refreshCommentNotification(id)
+    }
+
+    private func refreshCommentNotification(
+        _ id: String,
+        completion: ((NotificationSyncMediator) -> Void)? = nil
+    ) {
+        guard let mediator = NotificationSyncMediator() else { return }
+        mediator.invalidateCacheForNotification(id) {
+            mediator.syncNote(with: id) { _, _ in completion?(mediator) }
+        }
+    }
+
+    func commentDidChange(_ change: CommentDetailChange, notificationID id: String) {
+        guard change == .deleted else {
+            refreshCommentNotification(id)
+            return
+        }
+        let note = loadNotification(with: id)
+        let objectID = note?.objectID
+        if let objectID {
+            notificationIdsBeingDeleted.insert(objectID)
+        }
+        if isShowingAlongsideDetailColumn {
+            if let note, selectedNotification == note {
+                selectNextAvailableNotification(ignoring: [note])
+                if selectedNotification == nil {
+                    splitViewController?.setViewController(UINavigationController(), for: .secondary)
+                }
+            }
+        } else if let navigationController {
+            let stack = navigationController.viewControllers
+            let remaining = stack.filter { commentDetails.object(forKey: $0)?.notificationID != id }
+            if remaining.count < stack.count {
+                navigationController.setViewControllers(remaining, animated: remaining.last !== stack.last)
+            }
+        }
+        if objectID != nil {
+            reloadResultsController()
+        }
+        refreshCommentNotification(id) { [weak self] mediator in
+            mediator.deleteNote(noteID: id) {
+                if let objectID { self?.notificationIdsBeingDeleted.remove(objectID) }
             }
         }
     }
@@ -1565,6 +1748,7 @@ extension NotificationsViewController: WPTableViewHandlerDelegate {
             return
         }
         refreshUnreadNotifications()
+        updateCommentPagingButtons()
 
         // Update NoResults View
         showNoResultsViewIfNeeded()
