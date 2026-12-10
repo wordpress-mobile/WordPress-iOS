@@ -1,3 +1,7 @@
+27.7
+-----
+
+
 27.6
 -----
 * [*] Self-hosted sites: Stop creating a new application password on every visit when the site's server blocks sign-in with application passwords [#26484]
