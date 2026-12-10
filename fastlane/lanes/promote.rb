@@ -83,8 +83,7 @@ platform :ios do
     results = distribute_build_to_apps(
       build_code: build_code,
       app_version: app_version,
-      app_groups: public_beta_app_groups,
-      changelog: public_beta_changelog(build_code: build_code)
+      app_groups: public_beta_app_groups
     )
 
     post_promotion_result_to_slack(build_code: build_code, app_version: app_version, results: results, tier: 'public beta')
@@ -111,11 +110,14 @@ end
 # success, `{ ok: true, skipped: true, reason: }` when there's nothing new to submit (another
 # build in the train is already in review), or `{ ok: false, error: }` on a real failure. A
 # failure for one app doesn't stop the other.
-def distribute_build_to_apps(build_code:, app_version:, app_groups:, changelog:)
+#
+# @param app_groups [Array<Hash>] One `{ name:, identifier:, groups:, changelog: }` per app, where `changelog` is the
+#   app's "What to Test" text.
+def distribute_build_to_apps(build_code:, app_version:, app_groups:)
   app_groups.to_h do |app|
     result =
       begin
-        promote_existing_build_to_groups(app: app, app_version: app_version, build_code: build_code, changelog: changelog)
+        promote_existing_build_to_groups(app: app, app_version: app_version, build_code: build_code)
         { ok: true }
       rescue StandardError => e
         if beta_review_in_progress_error?(e)
@@ -149,16 +151,28 @@ def beta_review_in_progress_error?(error)
   message.match?(/already in beta review/i) || message.match?(/another build is in review/i)
 end
 
+# Reads each app's "What to Test" text up front, so a missing release note file fails the lane before either app is
+# promoted.
 def public_beta_app_groups
   [
-    { name: 'WordPress', identifier: WORDPRESS_BUNDLE_IDENTIFIER, groups: WORDPRESS_PUBLIC_BETA_GROUPS },
-    { name: 'Jetpack', identifier: JETPACK_BUNDLE_IDENTIFIER, groups: JETPACK_PUBLIC_BETA_GROUPS }
+    {
+      name: 'WordPress',
+      identifier: WORDPRESS_BUNDLE_IDENTIFIER,
+      groups: WORDPRESS_PUBLIC_BETA_GROUPS,
+      changelog: StaticReleaseNotes.default_text('wordpress')
+    },
+    {
+      name: 'Jetpack',
+      identifier: JETPACK_BUNDLE_IDENTIFIER,
+      groups: JETPACK_PUBLIC_BETA_GROUPS,
+      changelog: StaticReleaseNotes.default_text('jetpack')
+    }
   ]
 end
 
 # `distribute_only: true` locates the existing build (by marketing version + build
 # code) and adds it to the named external groups for beta review — no new binary.
-def promote_existing_build_to_groups(app:, app_version:, build_code:, changelog:)
+def promote_existing_build_to_groups(app:, app_version:, build_code:)
   # Verify groups first: pilot silently skips any group name it can't match (reporting
   # success while distributing to zero testers), so we fail loudly instead.
   verify_beta_groups_exist!(app_identifier: app[:identifier], group_names: app[:groups])
@@ -174,7 +188,7 @@ def promote_existing_build_to_groups(app:, app_version:, build_code:, changelog:
     notify_external_testers: true,
     submit_beta_review: true,
     groups: app[:groups],
-    changelog: changelog,
+    changelog: app.fetch(:changelog),
     # Fail (rather than hang forever) if the build never resolves — see PROMOTION_PROCESSING_TIMEOUT_SECONDS.
     wait_processing_timeout_duration: PROMOTION_PROCESSING_TIMEOUT_SECONDS,
     # If another build for this version is already in review, let this unattended
@@ -225,12 +239,6 @@ def ensure_promotion_on_trunk!
   return if branch == DEFAULT_BRANCH
 
   UI.user_error!("Promotion only runs on `#{DEFAULT_BRANCH}` (current branch: #{branch.empty? ? 'none' : "`#{branch}`"}). Refusing to proceed.")
-end
-
-# TODO: generate from the PRs merged since the previous public build. For now a
-# minimal note, since external distribution requires a changelog.
-def public_beta_changelog(build_code:)
-  "Public beta build #{build_code}."
 end
 
 def fetch_promotion_candidates
