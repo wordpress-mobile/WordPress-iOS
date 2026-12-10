@@ -43,6 +43,7 @@ struct CommentDetailView: View {
             parentDestination: { CommentDetailView(commentID: $0.id, seed: $0, context: context) },
             retry: { Task { await viewModel.retry() } }
         )
+        .openCommentLinks(using: context.openURL)
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomToolbar }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("comment-detail")
@@ -253,7 +254,8 @@ private struct PreviewNoticePresenter: NoticePresenting {
         titleResolver: titleResolver,
         tracker: nil,
         noticePresenter: PreviewNoticePresenter(),
-        makeContentRenderer: { StubContentRenderer() }
+        makeContentRenderer: { StubContentRenderer() },
+        openURL: { _ in }
     )
     return NavigationStack {
         CommentDetailView(commentID: 1, seed: nil, context: context)

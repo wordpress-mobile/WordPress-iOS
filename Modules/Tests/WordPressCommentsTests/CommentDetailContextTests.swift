@@ -35,11 +35,13 @@ struct CommentDetailContextTests {
     }
 
     @Test func makesRendererWithLinkHandler() throws {
-        let context = makeDetailContext(capabilities: FakeCommentsCapabilities())
+        var opened: [URL] = []
+        let context = makeDetailContext(openURL: { opened.append($0) })
+        let url = try #require(URL(string: "https://example.com/comment"))
 
-        let renderer = try #require(context.makeRenderer() as? FakeContentRenderer)
+        context.makeRenderer().onLinkTapped?(url)
 
-        #expect(renderer.onLinkTapped != nil)
+        #expect(opened == [url])
     }
 
     @Test func makeViewModelReusesCapabilityAndRetriesAfterFailure() async {
