@@ -59,33 +59,33 @@ final class NotificationsTests: JetpackUITestCase {
 
     func testLikesNotification() throws {
         try notifications()
-            .goToNotification(beginningWith: Fixture.likes, titled: "6 Likes")
+            .goToNotification(beginningWith: Fixture.likes, expecting: .titled("6 Likes"))
             .waitForScreen()
     }
 
     func testCommentNotification() throws {
         try notifications()
-            .goToNotification(beginningWith: Fixture.comment, titled: "Comment")
+            .goToNotification(beginningWith: Fixture.comment, expecting: .comment)
             .waitForScreen()
     }
 
     func testFollowersNotification() throws {
         try notifications()
-            .goToNotification(beginningWith: Fixture.followers, titled: "5 Followers")
+            .goToNotification(beginningWith: Fixture.followers, expecting: .titled("5 Followers"))
             .waitForScreen()
     }
 
     func testAchievementNotification() throws {
         try notifications()
-            .goToNotification(beginningWith: Fixture.achievement, titled: "5 Likes")
+            .goToNotification(beginningWith: Fixture.achievement, expecting: .titled("5 Likes"))
             .waitForScreen()
     }
 
     func testSteppingBetweenNotifications() throws {
         try notifications()
-            .goToNotification(beginningWith: Fixture.likes, titled: "6 Likes")
-            .goToPreviousNotification(titled: "Comment")
-            .goToNextNotification(titled: "6 Likes")
+            .goToNotification(beginningWith: Fixture.likes, expecting: .titled("6 Likes"))
+            .goToPreviousNotification(expecting: .comment)
+            .goToNextNotification(expecting: .titled("6 Likes"))
             .waitForScreen()
     }
 

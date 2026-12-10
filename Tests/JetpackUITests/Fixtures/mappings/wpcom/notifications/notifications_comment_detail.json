@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/181977606/comments/2",
+    "queryParameters": {
+      "context": {
+        "equalTo": "view"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "id": 2,
+      "post": 56,
+      "parent": 0,
+      "author": 98380071,
+      "author_name": "Reyansh Pawar",
+      "author_url": "http://reyanshpawar.wordpress.com",
+      "date": "2023-08-08T22:38:31",
+      "date_gmt": "2023-08-09T03:38:31",
+      "content": {
+        "rendered": "<p>Can you use almond or rice flour instead of the whole wheat to make the peach scone recipe gluten free?</p>\n"
+      },
+      "link": "https://weekendbakesblog.wordpress.com/2020/10/05/my-top-10-pastry-recipes/comment-page-1/#comment-2",
+      "status": "approved",
+      "type": "comment",
+      "author_avatar_urls": {}
+    }
+  }
+}
