@@ -3,14 +3,15 @@ import Foundation
 import WordPressAPIInternal
 import WordPressShared
 
-/// Drives the comment detail and moderation screen. Reads the moderation
-/// capability from the shared resolver when already known (so the toolbar and
-/// nav bar items render on the first frame), else awaits it once; runs the
-/// authoritative detail/parent/reply-count fetches,
-/// and enforces the ordering rules the design requires: no action lands before
-/// the authoritative fetch, the toolbar is disabled while a mutation is in
-/// flight, and an open screen still hears late status changes by subscribing to
-/// coordinator events for its comment ID.
+/// Drives the comment detail and moderation screen. Gates moderation on the
+/// comment's own `CommentModerationPermission`, taken from the list row until
+/// the authoritative fetch lands (so the toolbar and nav bar items render on
+/// the first frame); reads the site moderator value from the shared resolver
+/// to pick the fetch context; runs the authoritative detail/parent/reply-count
+/// fetches; and enforces the ordering rules the design requires: no action
+/// lands before the authoritative fetch, the toolbar is disabled while a
+/// mutation is in flight, and an open screen still hears late status changes
+/// by subscribing to coordinator events for its comment ID.
 ///
 /// Moderation is pessimistic: the tapped action shows an in-place spinner, the
 /// coordinator emits its change event only after the request succeeds, and a
@@ -43,7 +44,7 @@ final class CommentDetailViewModel: ObservableObject {
     }
 
     @Published private(set) var content: ContentState = .loading
-    @Published private(set) var canModerate: Bool? // nil = resolving
+    @Published private(set) var isSiteModerator: Bool? // nil = resolving
     @Published private(set) var parentPreview: CommentListItem? // "In reply to" strip
     @Published private(set) var numberOfReplies: Int? // nil = unknown
     /// The action whose request is in flight, or nil. Drives the per-button
@@ -72,12 +73,22 @@ final class CommentDetailViewModel: ObservableObject {
         return nil
     }
 
-    /// Toolbar renders when the user can moderate AND edit context stuck. Once
-    /// the detail lands, a view-context fallback (no edit context) means the
-    /// capability was stale; hide the toolbar for this screen.
+    /// The comment moderation permission this screen acts on. The first
+    /// source with an answer wins: the fetch's `Allow` header, the fetch's
+    /// target hints, the row that opened the screen, then the site moderator
+    /// value. Before the fetch lands only the row counts, so a screen opened
+    /// without a row shows no moderation actions until then. A refused action
+    /// revokes it for the rest of this screen's life. The result stays here:
+    /// it never corrects the list row.
+    var permission: CommentModerationPermission {
+        if isPermissionRevoked { return .notHeld }
+        let rowPermission = seed?.moderationPermission(isSiteModerator: isSiteModerator)
+        guard let detail = loadedDetail else { return rowPermission ?? .unknown }
+        return detail.permission.or(rowPermission ?? CommentModerationPermission(isSiteModerator: isSiteModerator))
+    }
+
     var showsToolbar: Bool {
-        guard !isDeleted, canModerate == true else { return false }
-        return loadedDetail?.hasEditContext ?? true
+        !isDeleted && permission == .held
     }
 
     /// The toolbar's shape for the live header status (the screen's status
@@ -105,19 +116,23 @@ final class CommentDetailViewModel: ObservableObject {
     }
 
     /// Reply is reachable only for an active (approved/pending) comment, and
-    /// only behind the moderation toolbar gate: the reply chain assumes a
-    /// moderator (core auto-approves the reply; a pending parent is approved
-    /// alongside it). Non-moderator reply is a follow-up that needs its own
-    /// capability check and a chain that doesn't assume auto-approval.
+    /// only behind the moderation toolbar gate: the reply chain approves a
+    /// pending parent alongside the reply, which needs the permission. Reply
+    /// without the permission is a follow-up that needs a chain that doesn't
+    /// assume it.
     var canReply: Bool {
         showsReply && isToolbarEnabled
     }
 
     /// Whether the Edit menu item renders: the toolbar's seed-or-fetched gate
-    /// (moderator, modeled status), so it appears with the toolbar rather than
-    /// after the whole load; `canEdit` enables it.
+    /// (permission held, modeled status) plus edit context, which carries the
+    /// raw text the editor needs. The server returns edit context to site
+    /// moderators only, so until the fetch lands the site moderator value
+    /// predicts it and Edit appears with the toolbar rather than after the
+    /// whole load; `canEdit` enables it.
     var showsEdit: Bool {
-        toolbarModel != .hidden
+        guard toolbarModel != .hidden else { return false }
+        return loadedDetail?.hasEditContext ?? (isSiteModerator == true)
     }
 
     /// The permalink to share, or nil. Only a publicly visible (approved)
@@ -128,8 +143,8 @@ final class CommentDetailViewModel: ObservableObject {
         return loadedDetail?.link ?? seed?.link
     }
 
-    /// Edit context (and thus `contentRaw`) is already required by
-    /// `showsToolbar`; the modeled-status restriction comes from `showsEdit`.
+    /// Edit context (and thus `contentRaw`) and the modeled-status
+    /// restriction both come from `showsEdit`.
     var canEdit: Bool {
         showsEdit && isToolbarEnabled
     }
@@ -194,7 +209,7 @@ final class CommentDetailViewModel: ObservableObject {
 
     private let seed: CommentListItem?
     private let service: any CommentsServiceProtocol
-    private let capabilities: CommentsCapabilityResolver
+    private let siteModerator: CommentsCapabilityResolver
     private let coordinator: CommentsModerationCoordinator
     private let draftStore: any CommentDraftStoring
     private let titleResolver: PostTitleResolver
@@ -202,8 +217,11 @@ final class CommentDetailViewModel: ObservableObject {
     private let tracker: (any CommentsTracker)?
     private let noticePresenter: (any NoticePresenting)?
 
-    /// A load (capability + fetch) is currently running; guards re-entry.
+    /// A load (site moderator lookup + fetch) is currently running; guards
+    /// re-entry.
     @Published private var isLoading = false
+    /// Set when the server refused a moderation action with a 401 or 403.
+    @Published private var isPermissionRevoked = false
 
     private var eventSubscription: AnyCancellable?
 
@@ -211,7 +229,7 @@ final class CommentDetailViewModel: ObservableObject {
         commentID: Int64,
         seed: CommentListItem?,
         service: any CommentsServiceProtocol,
-        capabilities: CommentsCapabilityResolver,
+        siteModerator: CommentsCapabilityResolver,
         coordinator: CommentsModerationCoordinator,
         draftStore: any CommentDraftStoring,
         titleResolver: PostTitleResolver,
@@ -221,8 +239,8 @@ final class CommentDetailViewModel: ObservableObject {
         self.commentID = commentID
         self.seed = seed
         self.service = service
-        self.capabilities = capabilities
-        canModerate = capabilities.canModerate
+        self.siteModerator = siteModerator
+        isSiteModerator = siteModerator.isSiteModerator
         self.coordinator = coordinator
         self.draftStore = draftStore
         self.titleResolver = titleResolver
@@ -259,8 +277,21 @@ final class CommentDetailViewModel: ObservableObject {
                 try await coordinator.perform(action, on: detail)
             } catch {
                 noticePresenter?.presentModerationFailure(error)
+                self?.noteModerationFailure(error)
             }
             self?.pendingAction = nil
+        }
+    }
+
+    /// Revokes the permission when the server refused a moderation action
+    /// with a 401 or 403 (for example, the user's role changed since the list
+    /// loaded), which removes the toolbar and Edit. Nothing else is
+    /// invalidated: not the list, not the site moderator value. Errors the
+    /// coordinator recognizes reach here as their own error or as a success,
+    /// so a refusal here has no more specific meaning.
+    func noteModerationFailure(_ error: Error) {
+        if (error as? WpApiError)?.isPermissionRefusal == true {
+            isPermissionRevoked = true
         }
     }
 
@@ -269,10 +300,11 @@ final class CommentDetailViewModel: ObservableObject {
     private func load() async {
         isLoading = true
         defer { isLoading = false }
-        if canModerate == nil {
-            // A failed lookup degrades this screen to read-only (view-context
-            // fetch, no author email or IP) without blocking it.
-            canModerate = await capabilities.resolve() ?? false
+        if isSiteModerator == nil {
+            // A failed lookup degrades this screen to a view-context fetch (no
+            // author email, IP, or Edit) without blocking it; the fetch still
+            // resolves the permission.
+            isSiteModerator = await siteModerator.resolve() ?? false
         }
         await runFetch()
     }
@@ -282,26 +314,32 @@ final class CommentDetailViewModel: ObservableObject {
     /// mid-fetch from this screen (the toolbar stays disabled until the fetch
     /// lands), and a success event arriving later corrects the status anyway.
     private func runFetch() async {
-        guard let canModerate else { return }
+        guard let isSiteModerator else { return }
         await coordinator.waitForPendingMutation(id: commentID)
 
-        // The reply count only feeds the trash confirmation, so it runs
-        // alongside the comment fetch (`.generic` covers the gap), is applied
-        // last, and is skipped when the toolbar can never show.
-        async let replies: Int? = canModerate ? (try? await service.numberOfReplies(for: commentID)) : nil
+        // The reply count only feeds the trash confirmation, so it is applied
+        // last (`.generic` covers the gap) and skipped when the toolbar can
+        // never show. It runs alongside the comment fetch when the row already
+        // grants the permission, else after the fetch grants it.
+        let countsRepliesEarly = permission == .held
+        async let earlyReplies: Int? = countsRepliesEarly ? (try? await service.numberOfReplies(for: commentID)) : nil
         let detail: CommentDetail
         do {
-            detail = try await service.fetchComment(id: commentID, allowsEditContext: canModerate)
+            // The server refuses edit context to anyone but a site moderator,
+            // even for a comment they hold the permission for.
+            detail = try await service.fetchComment(id: commentID, allowsEditContext: isSiteModerator)
             isMissing = false
         } catch {
-            _ = await replies
+            _ = await earlyReplies
             isMissing = (error as? WpApiError)?.isMissingComment == true
             content = .failed
             return
         }
         applyLoaded(detail)
         await loadParentPreview(for: detail)
-        numberOfReplies = await replies
+        let replies = await earlyReplies
+        guard permission == .held else { return }
+        numberOfReplies = countsRepliesEarly ? replies : (try? await service.numberOfReplies(for: commentID))
     }
 
     private func applyLoaded(_ detail: CommentDetail) {
