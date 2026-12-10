@@ -942,7 +942,7 @@ import WordPressShared
         case .readerSavedPostsImported:
             return "reader_saved_posts_imported"
         case .readerSavedPostsAccountImport:
-            return "reader_saved_posts_account_import"
+            return "saved_posts_account_import"
 
         // Stats - Empty Stats nudges
         case .statsPublicizeNudgeShown:
