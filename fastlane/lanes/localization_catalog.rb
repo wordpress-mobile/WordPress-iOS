@@ -31,7 +31,8 @@ require_relative 'catalog_strings_helper'
 # as an artifact without auto-joining the target / conflicting with the existing Localizable.strings.
 LOCALIZABLE_CATALOG = File.join(PROJECT_ROOT_FOLDER, 'WordPress', 'Resources', 'Localizable.xcstrings')
 
-# Source roots to extract from — mirrors `generate_strings_file`'s genstrings inputs.
+# Source roots to extract from — mirrors `generate_strings_file`'s genstrings inputs, except for
+# `REMOTE_SWIFT_PACKAGES_TO_LOCALIZE`, whose sources need a package resolve this build-free lane doesn't do.
 CATALOG_SOURCE_ROOTS = [
   File.join(PROJECT_ROOT_FOLDER, 'WordPress'),
   File.join(PROJECT_ROOT_FOLDER, 'Modules', 'Sources'),
