@@ -393,10 +393,9 @@ struct CommentsModerationCoordinatorTests {
         let recorder = EventRecorder(coordinator)
         let parent = makeDetail(id: 1, status: .approved)
 
-        let outcome = try await coordinator.reply(to: parent, content: "hi")
+        let outcome = try await coordinator.reply(to: parent, content: "hi", approveParent: false)
 
-        #expect(outcome.replyStatus == .approved)
-        #expect(!outcome.alreadyPosted)
+        #expect(outcome.reply == .created(.approved))
         #expect(recorder.events == [.replyCreated(parentID: 1, reply: CommentListItem(detail: reply))])
         #expect(spy.trackedEvents == [.repliedTo(commentID: 1, postID: 10)])
         #expect(!coordinator.isMutating(id: 1))
@@ -406,15 +405,17 @@ struct CommentsModerationCoordinatorTests {
         let service = FakeCommentsService()
         let reply = makeDetail(id: 99, status: .approved)
         service.createReplyResult = .success(reply)
+        service.fetchStatusResults = [.success(.pending)]
         service.setStatusResult = .success(makeDetail(id: 1, status: .approved))
         let spy = SpyCommentsTracker()
         let coordinator = CommentsModerationCoordinator(service: service, tracker: spy)
         let recorder = EventRecorder(coordinator)
         let parent = makeDetail(id: 1, status: .hold)
 
-        let outcome = try await coordinator.reply(to: parent, content: "hi")
+        let outcome = try await coordinator.reply(to: parent, content: "hi", approveParent: true)
 
-        #expect(outcome.replyStatus == .approved)
+        #expect(outcome.reply == .created(.approved))
+        #expect(outcome.parentApproval == .approved)
         // The approve's statusChanged lands first so loaded list tabs update
         // the parent row in place before replyCreated inserts the reply row.
         #expect(
@@ -430,6 +431,28 @@ struct CommentsModerationCoordinatorTests {
         #expect(spy.trackedEvents == [.repliedTo(commentID: 1, postID: 10), .approved(commentID: 1, postID: 10)])
     }
 
+    @Test func replySkipsApprovalAndReportsDeletedParentWhenStatusReadConfirmsDeletion() async throws {
+        let service = FakeCommentsService()
+        let reply = makeDetail(id: 99, status: .approved)
+        service.createReplyResult = .success(reply)
+        service.fetchStatusResults = [.failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))]
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+        let parent = makeDetail(id: 1, status: .hold)
+
+        let outcome = try await coordinator.reply(to: parent, content: "hi", approveParent: true)
+
+        #expect(service.createReplyInvocations.count == 1)
+        #expect(service.fetchStatusInvocations == [parent.id])
+        #expect(service.setStatusInvocations.isEmpty)
+        #expect(outcome == ReplyOutcome(reply: .created(.approved), parentApproval: .skipped))
+        #expect(
+            recorder.events == [
+                .deleted(id: parent.id), .replyCreated(parentID: parent.id, reply: CommentListItem(detail: reply))
+            ]
+        )
+    }
+
     @Test func replyCreateFailureThrowsWithoutEventsOrApprove() async {
         let service = FakeCommentsService()
         service.createReplyResult = .failure(FakeServiceError())
@@ -438,7 +461,7 @@ struct CommentsModerationCoordinatorTests {
         let parent = makeDetail(id: 1, status: .hold)
 
         await #expect(throws: (any Error).self) {
-            try await coordinator.reply(to: parent, content: "hi")
+            try await coordinator.reply(to: parent, content: "hi", approveParent: true)
         }
 
         #expect(recorder.events.isEmpty)
@@ -449,36 +472,36 @@ struct CommentsModerationCoordinatorTests {
         let service = FakeCommentsService()
         // comment_duplicate: an earlier send already landed server-side.
         service.createReplyResult = .failure(WpApiError.stub(code: .CommentDuplicate))
+        service.fetchStatusResults = [.success(.pending)]
         service.setStatusResult = .success(makeDetail(id: 1, status: .approved))
         let coordinator = CommentsModerationCoordinator(service: service)
         let recorder = EventRecorder(coordinator)
         let parent = makeDetail(id: 1, status: .hold)
 
-        let outcome = try await coordinator.reply(to: parent, content: "hi")
+        let outcome = try await coordinator.reply(to: parent, content: "hi", approveParent: true)
 
-        #expect(outcome.alreadyPosted)
-        #expect(outcome.replyStatus == .approved)
+        #expect(outcome.reply == .duplicate)
+        #expect(outcome.parentApproval == .approved)
         // No reply row came back, so only the parent approval is broadcast.
         #expect(recorder.events == [.statusChanged(id: 1, to: .approved)])
         #expect(service.setStatusInvocations.map(\.status) == [.approved])
     }
 
-    @Test func replyApproveFailureStillSucceedsWithoutStatusEvent() async throws {
+    @Test func replyReportsApprovalFailureAfterOneCreate() async throws {
         let service = FakeCommentsService()
         let reply = makeDetail(id: 99, status: .approved)
         service.createReplyResult = .success(reply)
+        service.fetchStatusResults = [.success(.pending)]
         service.setStatusResult = .failure(FakeServiceError())
         let coordinator = CommentsModerationCoordinator(service: service)
         let recorder = EventRecorder(coordinator)
         let parent = makeDetail(id: 1, status: .hold)
 
-        // The reply lands but the parent approval fails. The reply still
-        // succeeds, and the parent's status never changes: the approve emits
-        // its statusChanged only on success, so there is no optimistic emit to
-        // undo. The parent stays Pending, the true server state.
-        let outcome = try await coordinator.reply(to: parent, content: "hi")
+        let outcome = try await coordinator.reply(to: parent, content: "hi", approveParent: true)
 
-        #expect(outcome.replyStatus == .approved)
+        #expect(service.createReplyInvocations.count == 1)
+        #expect(outcome.parentApproval == .failed(permissionRefused: false))
+        #expect(outcome.reply == .created(.approved))
         #expect(recorder.events == [.replyCreated(parentID: 1, reply: CommentListItem(detail: reply))])
     }
 
@@ -488,7 +511,7 @@ struct CommentsModerationCoordinatorTests {
         let recorder = EventRecorder(coordinator)
         let parent = makeDetail(id: 1, status: .approved)
 
-        async let replyOutcome = coordinator.reply(to: parent, content: "hi")
+        async let replyOutcome = coordinator.reply(to: parent, content: "hi", approveParent: false)
         await waitUntil { !service.createReplyInvocations.isEmpty }
 
         // The reply chain holds the slot, so a toolbar action is dropped by the
@@ -501,7 +524,7 @@ struct CommentsModerationCoordinatorTests {
         service.resolveCreateReply(callIndex: 0, with: reply)
         let outcome = try await replyOutcome
 
-        #expect(outcome.replyStatus == .approved)
+        #expect(outcome.reply == .created(.approved))
         #expect(recorder.events == [.replyCreated(parentID: 1, reply: CommentListItem(detail: reply))])
     }
 
@@ -514,7 +537,7 @@ struct CommentsModerationCoordinatorTests {
         let approve = Task { try? await coordinator.perform(.approve, on: parent) }
         await waitUntil { !service.setStatusInvocations.isEmpty }
 
-        async let replyOutcome = coordinator.reply(to: parent, content: "hi")
+        async let replyOutcome = coordinator.reply(to: parent, content: "hi", approveParent: false)
         // The reply call is suspended in waitForPendingMutation; the approve
         // is still blocked on its continuation, so createReply must not have
         // fired yet.
@@ -525,7 +548,7 @@ struct CommentsModerationCoordinatorTests {
         let outcome = try await replyOutcome
         _ = await approve.value
 
-        #expect(outcome.replyStatus == .approved)
+        #expect(outcome.reply == .created(.approved))
         #expect(service.createReplyInvocations.count == 1)
     }
 
@@ -692,7 +715,7 @@ struct CommentsModerationCoordinatorTests {
         let coordinator = CommentsModerationCoordinator(service: service)
         let parent = makeDetail(id: 5, status: .approved)
 
-        async let replyOutcome = coordinator.reply(to: parent, content: "hi")
+        async let replyOutcome = coordinator.reply(to: parent, content: "hi", approveParent: false)
         await waitUntil { !service.createReplyInvocations.isEmpty }
 
         async let waiterResumed: Bool = {

@@ -115,6 +115,11 @@ final class CommentDetailViewModel: ObservableObject {
         }
     }
 
+    /// Replying to a pending comment also approves it, which needs the permission.
+    private var replyApprovesParent: Bool {
+        header?.status == .pending && permission == .held
+    }
+
     /// Reply is reachable only for an active (approved/pending) comment, and
     /// only behind the moderation toolbar gate: the reply chain approves a
     /// pending parent alongside the reply, which needs the permission. Reply
@@ -171,7 +176,7 @@ final class CommentDetailViewModel: ObservableObject {
     /// already covers "no mutation in flight" via `isToolbarEnabled`).
     func replyTapped() {
         guard canReply, let detail = loadedDetail else { return }
-        presentComposer(.reply(parent: detail))
+        presentComposer(.reply(parent: detail, approveParent: replyApprovesParent))
     }
 
     /// Presents the composer in edit mode. Mirrors `replyTapped()`.
@@ -198,7 +203,8 @@ final class CommentDetailViewModel: ObservableObject {
     func composerClosed(_ outcome: CommentComposerViewModel.Outcome?) {
         composer = nil
         switch outcome {
-        case .replied(let replyNotice):
+        case .replied(let replyNotice, let permissionRevoked):
+            if permissionRevoked { isPermissionRevoked = true }
             noticePresenter?.present(title: replyNotice)
         case .commentDeleted:
             noticePresenter?.present(title: Strings.composerErrorEditFailed)

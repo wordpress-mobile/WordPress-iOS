@@ -369,6 +369,24 @@ enum Strings {
         comment: "Notice shown when a reply is submitted and awaiting moderation"
     )
 
+    static let noticeReplySpam = NSLocalizedString(
+        "commentComposer.notice.replySpam",
+        value: "Reply was marked as spam.",
+        comment: "Notice after the site marks the submitted reply as spam"
+    )
+
+    static let noticeReplyTrash = NSLocalizedString(
+        "commentComposer.notice.replyTrash",
+        value: "Reply was moved to Trash.",
+        comment: "Notice after the site moves the submitted reply to Trash"
+    )
+
+    static let noticeReplyApprovalFailed = NSLocalizedString(
+        "commentComposer.notice.replyApprovalFailed",
+        value: "Reply sent, but the comment couldn't be approved.",
+        comment: "Notice when the reply was submitted but approval of its parent failed"
+    )
+
     static let noticeReplyAlreadyPosted = NSLocalizedString(
         "commentComposer.notice.replyAlreadyPosted",
         value: "This reply has already been posted.",

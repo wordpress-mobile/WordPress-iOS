@@ -247,6 +247,53 @@ struct CommentDetailPermissionTests {
         #expect(vm.trashConfirmation == .generic)
     }
 
+    @Test(arguments: [UInt32(401), 403, 500])
+    func failedParentApprovalShowsOneNotice(statusCode: UInt32) async throws {
+        let service = FakeCommentsService()
+        service.fetchStatusResults = [.success(.pending)]
+        service.createReplyResult = .success(makeDetail(id: 99))
+        service.setStatusResult = .failure(WpApiError.stub(statusCode: statusCode))
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(
+            coordinator: CommentsModerationCoordinator(service: service),
+            noticePresenter: notices
+        )
+        vm.replyTapped()
+        let composer = try #require(vm.composer)
+        #expect(composer.showsApproveNote)
+        composer.text = "hi"
+        vm.composerClosed(await composer.send())
+
+        #expect(service.createReplyInvocations.count == 1)
+        #expect(notices.presented == ["Reply sent, but the comment couldn't be approved."])
+        #expect(vm.showsToolbar == (statusCode == 500))
+        #expect(vm.showsReply == (statusCode == 500))
+    }
+
+    @Test(arguments: [CommentListItem.Status.spam, .trash, .approved, nil])
+    func skipApprovalUnlessParentIsStillPending(currentStatus: CommentListItem.Status?) async throws {
+        let service = FakeCommentsService()
+        service.createReplyResult = .success(makeDetail(id: 99))
+        service.fetchStatusResults = [currentStatus.map { .success($0) } ?? .failure(FakeServiceError())]
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let recorder = EventRecorder(coordinator)
+        let notices = FakeNoticePresenter()
+        let vm = await makeLoadedVM(
+            coordinator: coordinator,
+            noticePresenter: notices
+        )
+        vm.replyTapped()
+        let composer = try #require(vm.composer)
+        composer.text = "hi"
+        vm.composerClosed(await composer.send())
+
+        #expect(service.fetchStatusInvocations == [1])
+        #expect(service.setStatusInvocations.isEmpty)
+        #expect(!recorder.events.contains(.deleted(id: 1)))
+        #expect(vm.header?.status == (currentStatus ?? .pending))
+        #expect(notices.presented == ["Reply sent."])
+    }
+
     @Test func fetchOverridesRowWithoutCorrectingTheList() async {
         let service = FakeCommentsService()
         service.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, allowHeader: ["GET"]))
