@@ -3,6 +3,11 @@ import WordPressAPI
 import WordPressCore
 import WordPressShared
 
+struct CommentPost: Hashable, Sendable {
+    let id: Int64
+    let route: PostEndpointType?
+}
+
 /// Resolves post titles for comment rows. Core REST comments carry only a
 /// post ID; titles arrive from a separate batched request and fill in
 /// asynchronously. One instance per screen, shared by every tab's view model,
@@ -27,7 +32,7 @@ final class PostTitleResolver: ObservableObject {
         }
     }
 
-    typealias Fetcher = @Sendable (_ ids: [Int64]) async throws -> FetchResult
+    typealias Fetcher = @Sendable (_ posts: [CommentPost]) async throws -> FetchResult
 
     enum TitleState: Equatable {
         case resolved(String)
@@ -39,8 +44,7 @@ final class PostTitleResolver: ObservableObject {
 
     private let fetcher: Fetcher
     private var inFlight: Set<Int64> = []
-    /// Fetched successfully but not returned (deleted post, or a custom post
-    /// type the fetcher's endpoints don't cover). Never refetched.
+    /// Final misses include absent posts, untitled posts and missing REST routes.
     /// Published so a row moving from `.loading` to `.unavailable` triggers a
     /// view update even though `titles` is untouched.
     @Published private var notFound: Set<Int64> = []
@@ -62,12 +66,14 @@ final class PostTitleResolver: ObservableObject {
         return .loading
     }
 
-    func resolve(ids: [Int64]) {
-        Task { await resolveAndWait(ids: ids) }
+    func resolve(_ posts: [CommentPost]) {
+        Task { await resolveAndWait(posts) }
     }
 
-    func resolveAndWait(ids: [Int64]) async {
-        let pending = Set(ids)
+    func resolveAndWait(_ posts: [CommentPost]) async {
+        // Several comments may refer to one post. Prefer a row with a route.
+        let unique = Dictionary(posts.map { ($0.id, $0) }, uniquingKeysWith: { $0.route == nil ? $1 : $0 })
+        let pending = Set(unique.keys)
             .subtracting(titles.keys)
             .subtracting(inFlight)
             .subtracting(notFound)
@@ -76,12 +82,11 @@ final class PostTitleResolver: ObservableObject {
         inFlight.formUnion(pending)
         defer { inFlight.subtract(pending) }
         do {
-            let result = try await fetcher(Array(pending))
+            let result = try await fetcher(pending.compactMap { unique[$0] })
             titles.merge(result.titles) { _, new in new }
             failed.formUnion(result.retryable)
             // Neither resolved nor flagged retryable means the lookup completed
-            // and authoritatively found no match (deleted post or a custom post
-            // type the endpoints don't cover): never refetched.
+            // and authoritatively found no match; never refetched.
             notFound.formUnion(
                 pending.subtracting(result.titles.keys).subtracting(result.retryable)
             )
@@ -90,15 +95,14 @@ final class PostTitleResolver: ObservableObject {
         }
     }
 
-    /// Fetches cached titles first, then resolves the remaining IDs from posts
-    /// and pages. The network fallback does not cover custom post types.
+    /// Reads cached titles before querying the REST routes for the remaining posts.
     /// TODO: Consider making this a plain nonisolated async function
-    /// (`liveFetch(ids:client:)`) wrapped in a `Fetcher` closure at the call
+    /// (`liveFetch(posts:client:)`) wrapped in a `Fetcher` closure at the call
     /// site, instead of a factory that returns a closure. Deferred for now.
     static func liveFetcher(client: WordPressClient) -> Fetcher {
         cacheFirstFetcher(
-            cache: { ids in
-                let cached = try await client.service.posts().readPostsByIdsFromDb(postIds: ids)
+            cache: { posts in
+                let cached = try await client.service.posts().readPostsByIdsFromDb(postIds: posts.map(\.id))
                 return FetchResult(titles: titles(from: cached))
             },
             network: networkFetcher(client: client)
@@ -106,15 +110,15 @@ final class PostTitleResolver: ObservableObject {
     }
 
     static func cacheFirstFetcher(cache: @escaping Fetcher, network: @escaping Fetcher) -> Fetcher {
-        { ids in
+        { posts in
             let cached: FetchResult
             do {
-                cached = try await cache(ids)
+                cached = try await cache(posts)
             } catch {
-                return try await network(ids)
+                return try await network(posts)
             }
 
-            let unresolved = ids.filter { cached.titles[$0] == nil }
+            let unresolved = posts.filter { cached.titles[$0.id] == nil }
             guard !unresolved.isEmpty else {
                 return cached
             }
@@ -126,7 +130,7 @@ final class PostTitleResolver: ObservableObject {
                     retryable: network.retryable
                 )
             } catch {
-                return FetchResult(titles: cached.titles, retryable: Set(unresolved))
+                return FetchResult(titles: cached.titles, retryable: Set(unresolved.map(\.id)))
             }
         }
     }
@@ -159,8 +163,8 @@ final class PostTitleResolver: ObservableObject {
             )
             var titles: [Int64: String] = [:]
             for post in response.data {
-                if let id = post.id, let title = normalizedTitle(post.title?.rendered) {
-                    titles[id] = title
+                if let id = post.id {
+                    titles[id] = normalizedTitle(post.title?.rendered) ?? ""
                 }
             }
             return titles
@@ -171,24 +175,20 @@ final class PostTitleResolver: ObservableObject {
 
     static func networkFetcher(request: @escaping TitleRequest) -> Fetcher {
         let lookup = TitleLookup(request: request)
-        return { ids in
-            var titles = try await lookup.fetch(ids, from: .posts)
-            let remainder = ids.filter { titles[$0] == nil }
-            guard !remainder.isEmpty else {
-                return FetchResult(titles: titles)
+        return { posts in
+            var groups = Dictionary(grouping: posts) { $0.route ?? .posts }
+            var result = FetchResult(titles: [:])
+            // Resolve posts first so unknown IDs that miss can share the known pages request.
+            if let posts = groups.removeValue(forKey: .posts) {
+                let matched = await lookup.resolve(posts, from: .posts, into: &result)
+                groups[.pages, default: []] += posts.filter {
+                    $0.route == nil && !matched.contains($0.id) && !result.retryable.contains($0.id)
+                }
             }
-            // A comment on a page is as common as one on a post, so the
-            // remainder must be looked up rather than assumed absent. If the
-            // pages lookup fails, keep the post titles already resolved and
-            // report only the remainder as retryable, so a transient failure
-            // never discards good titles or permanently hides those IDs.
-            do {
-                let pageTitles = try await lookup.fetch(remainder, from: .pages)
-                titles.merge(pageTitles) { _, new in new }
-                return FetchResult(titles: titles)
-            } catch {
-                return FetchResult(titles: titles, retryable: Set(remainder))
+            for (route, posts) in groups where !posts.isEmpty {
+                await lookup.resolve(posts, from: route, into: &result)
             }
+            return result
         }
     }
 
@@ -201,7 +201,26 @@ final class PostTitleResolver: ObservableObject {
             self.request = request
         }
 
-        func fetch(_ ids: [Int64], from endpoint: PostEndpointType) async throws -> [Int64: String] {
+        @discardableResult
+        func resolve(
+            _ posts: [CommentPost],
+            from endpoint: PostEndpointType,
+            into result: inout FetchResult
+        ) async -> Set<Int64> {
+            let ids = posts.map(\.id)
+            do {
+                let matches = try await fetch(ids, from: endpoint)
+                result.titles.merge(matches.filter { !$0.value.isEmpty }) { _, new in new }
+                return Set(matches.keys)
+            } catch WpApiError.WpError(.CustomError("rest_no_route"), _, 404, _, _, _) {
+                return []
+            } catch {
+                result.retryable.formUnion(ids)
+                return []
+            }
+        }
+
+        private func fetch(_ ids: [Int64], from endpoint: PostEndpointType) async throws -> [Int64: String] {
             let perPage = UInt32(ids.count)
             if !defaultStatusOnly.contains(endpoint) {
                 do {
