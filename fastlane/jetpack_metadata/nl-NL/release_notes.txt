@@ -1,20 +1,13 @@
-Sla een bericht op in de Reader op je iPhone en open het vervolgens op je iPad. Je WordPress.com-account synchroniseert nu tot 1000 opgeslagen berichten op verschillende apparaten, inclusief berichten die je al hebt opgeslagen.
+Vond iemand je bericht leuk? Doe iets terug. Tik op diens naam in de lijst met vind-ik-leuks en tik vervolgens op ‘Abonneren’ in het profiel om de site te volgen. Je hoeft de lijst niet eens te verlaten.
 
-We hebben nog een paar wijzigingen aangebracht in de Reader.
+Je kunt nu applicatiewachtwoorden intrekken die andere apps gebruiken. Open er een in Applicatie wachtwoorden en tik op ‘Intrekken’. Het wachtwoord dat Jetpack zelf gebruikt, blijft behouden.
 
-- Nieuwsgierig wie er in een bericht genoemd wordt? Tik op hun naam om hun profiel te zien.
-- Wanneer je een reactie achterlaat, houdt de lijst je nieuwe reactie in beeld. Wissel leesthema's en de reactietekst en arcering achter 'Meer weergeven' komen nu overeen.
-- Wanneer je op 'Volledig bericht weergeven' of 'Bekijken in browser' tikt op een bericht van een privésite, opent Jetpack het bericht in de app met je WordPress.com-account.
+Als je de experimentele blok-editor gebruikt, past Schrijfhulp herschrijvingen en correcties nu direct toe in je bericht. De editor denkt ook niet meer dat je een bericht hebt gewijzigd dat je alleen hebt geopend. VideoPress-video’s blijven ook zoals ze zijn. Je ziet een voorbeeld en kunt de instellingen van de video op het web wijzigen.
 
-Op iPhone Plus- en Pro Max-modellen gebruiken berichtvoorbeelden nu het volledige scherm in landschapweergave. Op iPad kan je het venster verkleinen tijdens het bewerken van een bericht of het instellen van een site en doorgaan waar je gebleven was. Zelfs de lijst met site-ontwerpen behoudt zijn plaats.
+We hebben inloggen ook sneller gemaakt en onderweg een paar dingen opgelost.
 
-Als je de experimentele blok-editor gebruikt, volgen foto-uploads nu je Media-instellingen voor grootte, kwaliteit en locatiegegevens. De editor werkt ook in de lockdown-modus en vraagt voordat je een bericht opslaat terwijl de media nog aan het uploaden is.
-
-Je vindt ook een paar oplossingen buiten de Reader en editor.
-
-- In Statistieken blijft het tabblad Verkeer staan wanneer je naar beneden scrolt naar 'Kaart toevoegen'. De terugknop is terug op iPhone Duo en op Plus en Pro Max iPhones in landschapweergave.
-- Op zelf-gehoste sites volgen nieuwe berichten de discussie-instellingen van je site. Als je server de aanmelding blokkeert met een applicatiewachtwoord, vertelt de app je nu wat er mis is gegaan.
-- Plugin beschrijvingen zijn leesbaar in de donkere modus, en je kan hun video's bekijken in de app of tik op 'Bekijken op YouTube'.
-- We hebben een crash opgelost die kon gebeuren wanneer je een foto deelde met Jetpack.
-
-Je hebt iOS 18 of nieuwer nodig voor deze update. Apparaten met iOS 17 ontvangen geen app-updates meer.
+- Inloggen bij WordPress.com gaat sneller, vooral als je apparaat met andere taken bezig is.
+- Meldingen over reacties en vind-ik-leuks van privésites waartoe je geen toegang hebt, tonen nu de reactie of de mensen die het leuk vonden, in plaats van een foutmelding.
+- We hebben verschillende crashes opgelost die konden optreden in de details van Statistieken, zoals bij het uitvouwen van Maanden en jaren van een bericht of het openen van Tags en categorieën, Klikken, Auteurs, Verwijzers of de volledige lijst met Abonnees.
+- Als de server van je zelfgehoste site inloggen met een applicatiewachtwoord blokkeert, maakt de app niet meer bij elk bezoek een nieuw wachtwoord aan.
+- Ondersteuningsgesprekken hebben nu een titel en het onderwerp staat boven de status. De returntoets van het chattoetsenbord lijkt niet meer op een verzendknop.

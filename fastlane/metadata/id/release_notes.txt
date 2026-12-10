@@ -1,0 +1,11 @@
+Kini Anda dapat mencabut kata sandi aplikasi yang digunakan oleh aplikasi lain. Buka salah satunya di Kata Sandi Aplikasi, lalu ketuk "Cabut". Kata sandi yang digunakan WordPress sendiri tetap ada.
+
+Jika Anda menggunakan editor blok eksperimental, Alat Menulis kini menerapkan hasil penulisan ulang dan koreksi langsung di pos Anda. Editor juga tidak lagi menganggap Anda mengubah pos yang hanya Anda buka. Video VideoPress juga tetap seperti apa adanya. Anda akan melihat pratinjau, dan Anda dapat mengubah pengaturan video di web.
+
+Penasaran dengan seseorang yang menyukai sebuah pos? Ketuk namanya untuk membuka profilnya, lalu ketuk "Berlangganan" untuk mengikuti situsnya tanpa meninggalkan daftar suka.
+
+Beberapa perubahan lain yang mungkin Anda perhatikan:
+
+- Login ke WordPress.com kini lebih cepat, terutama saat perangkat Anda sedang sibuk dengan tugas lain.
+- Jika server situs hosting mandiri Anda memblokir login dengan kata sandi aplikasi, aplikasi tidak lagi membuat kata sandi baru setiap kali Anda berkunjung.
+- Percakapan dukungan kini memiliki judul, dan subjek berada di atas status. Tombol return pada keyboard obrolan tidak lagi terlihat seperti tombol kirim.

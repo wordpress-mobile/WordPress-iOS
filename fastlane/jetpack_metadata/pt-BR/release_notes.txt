@@ -1,20 +1,13 @@
-Salve um post no Leitor no seu iPhone e abra-o no iPad. Sua conta do WordPress.com agora sincroniza até mil posts salvos entre dispositivos, incluindo os que você já salvou.
+Alguém curtiu seu post? Retribua. Toque no nome da pessoa na lista de curtidas e, depois, toque em “Assinar” no perfil dela para seguir o site. Você nem precisa sair da lista.
 
-Fizemos mais algumas alterações no Leitor.
+Agora você pode revogar senhas de aplicativo usadas por outros apps. Abra uma em Senhas de aplicativo e toque em “Revogar”. A senha que o Jetpack usa continua no lugar.
 
-- Quer saber quem foi mencionado em um post? Toque no nome da pessoa para ver o perfil dela.
-- Quando você faz um comentário, a lista o mantém em destaque. Ajuste nos temas de leitura: o texto do comentário e o sombreamento atrás de "Mostrar mais" agora estão alinhados.
-- Quando você clica em "Ver post completo" ou "Ver no navegador" em um post de um site privado, o Jetpack o abre no aplicativo usando sua conta do WordPress.com.
+Se você usa o editor de blocos experimental, as Ferramentas de Escrita agora aplicam as reescritas e revisões diretamente no seu post. O editor também não acha mais que você alterou um post que apenas abriu. Os vídeos do VideoPress também ficam como estão. Você verá uma prévia e poderá alterar as configurações do vídeo na web.
 
-Nos modelos de iPhone Plus e Pro Max, as visualizações de posts agora usam a tela inteira em paisagem. No iPad, você pode estreitar a janela enquanto edita um post ou configura um site e continuar de onde parou. Você continua no mesmo ponto até na lista de designs de sites.
+Também deixamos o login mais rápido e corrigimos algumas coisas pelo caminho.
 
-Se você usa o editor de blocos experimental, os uploads de fotos agora seguem suas configurações de tamanho, qualidade e dados de localização para mídias. O editor também funciona no modo de bloqueio e pede confirmação antes de salvar um post enquanto a mídia ainda está sendo enviada.
-
-Você também encontrará algumas correções fora do Leitor e do editor.
-
-- Em "Estatísticas", a guia "Tráfego" continua aparecendo quando você rola até "Adicionar cartão". O botão de voltar está de volta no iPhone Duo e na exibição em paisagem no Plus e Pro Max.
-- Em sites auto-hospedados, novos posts seguem as configurações de discussão do seu site. Se o seu servidor bloquear o login com uma senha de aplicativo, o app agora informará o que deu errado.
-- As descrições de plugins são legíveis no modo escuro, e você pode assistir a seus vídeos no app ou tocar em "Assistir no YouTube".
-- Corrigimos uma falha que pode ocorrer ao compartilhar uma foto no Jetpack.
-
-Você precisará do iOS 18 ou posterior para esta atualização. O aplicativo em dispositivos com o iOS 17 não receberá mais atualizações.
+- Fazer login no WordPress.com leva menos tempo, principalmente quando o dispositivo está ocupado com outras tarefas.
+- Notificações de comentários e curtidas de sites privados aos quais você não tem acesso agora mostram o comentário ou as pessoas que curtiram, em vez de um erro.
+- Corrigimos várias falhas que podiam acontecer nos detalhes das Estatísticas, como ao expandir Meses e anos de um post ou ao abrir Tags e categorias, Cliques, Autores, Referenciadores ou a lista completa de Assinantes.
+- Se o servidor do seu site auto-hospedado bloquear o login com senha de aplicativo, o app não cria mais uma nova a cada visita.
+- As conversas com o suporte agora têm um título, e o assunto fica acima do status. A tecla de retorno do teclado do chat não parece mais um botão de enviar.

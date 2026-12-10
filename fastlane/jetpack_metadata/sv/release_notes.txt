@@ -1,20 +1,13 @@
-Spara ett inlägg i Läsaren på din iPhone och öppna det sedan på din iPad. Ditt konto på WordPress.com synkroniserar nu upp till 1 000 sparade inlägg på olika enheter, inklusive inlägg som du redan har sparat.
+Har någon gillat ditt inlägg? Gör samma sak tillbaka. Tryck på personens namn i listan med gillamarkeringar och tryck sedan på ”Prenumerera” i profilen för att följa webbplatsen. Du behöver inte ens lämna listan.
 
-Vi har gjort några ytterligare ändringar i Läsaren.
+Nu kan du återkalla applikationslösenord som andra appar använder. Öppna ett under Applikationslösenord och tryck på ”Återkalla”. Lösenordet som Jetpack själv använder ligger kvar.
 
-- Nyfiken på vem som fick ett omnämnande i ett inlägg? Tryck på deras namn för att se deras profil.
-- När du lämnar en kommentar visar listan din nya kommentar. När du byter läsutseende stämmer nu kommentartexten och bakgrundsfärgen bakom ”Visa mer” överens.
-- När du trycker på ”Visa hela inlägget” eller ”Visa i webbläsare” på ett inlägg från en privat webbplats öppnar Jetpack det inuti appen med ditt konto på WordPress.com.
+Om du använder den experimentella blockredigeraren tillämpar Skrivverktyg nu sina omskrivningar och korrekturläsningar direkt i ditt inlägg. Redigeraren tror inte heller längre att du har ändrat ett inlägg som du bara har öppnat. VideoPress-videor förblir också som de är. Du ser en förhandsvisning och kan ändra videons inställningar på webben.
 
-På iPhone Plus- och Pro Max-modellerna används nu förhandsgranskningar av inlägg i fullskärm i liggande format. På iPad kan du begränsa fönstret medan du redigerar ett inlägg eller konfigurerar en webbplats och fortsätta där du slutade. Till och med listan över webbplatsdesigner behåller din plats.
+Vi har också gjort inloggningen snabbare och åtgärdat några saker på vägen.
 
-Om du använder den experimentella blockredigeraren följer fotouppladdningar nu dina mediainställningar för storlek, kvalitet och platsdata. Redigeraren arbetar också i låst läge och frågar innan du sparar ett inlägg medan media fortfarande laddas upp.
-
-Du hittar också några korrigeringar utanför Läsaren och redigeraren.
-
-I Statistik stannar fliken Trafik kvar när du bläddrar ner till ”Lägg till kort”. Bakåtknappen är tillbaka på iPhone Duo och på Plus och Pro Max iPhones i liggande format.
-- På webbplatser som drivs på egen server följer nya inlägg din webbplats diskussionsinställningar. Om din server blockerar inloggning med ett applikationslösenord berättar appen nu vad som gick fel.
-- Tilläggsbeskrivningar är läsbara i mörkt läge, och du kan titta på videoklippen direkt i appen eller trycka på ”Titta på YouTube”.
-- Vi har åtgärdat en krasch som kunde inträffa när ett foto delades till Jetpack.
-
-Du behöver iOS 18 eller senare för denna uppdatering. Enheter som kör iOS 17 kommer inte längre att få appuppdateringar.
+- Det går snabbare att logga in på WordPress.com, särskilt när din enhet är upptagen med andra uppgifter.
+- Aviseringar om kommentarer och gillamarkeringar från privata webbplatser som du inte har åtkomst till visar nu kommentaren eller personerna som gillade, i stället för ett fel.
+- Vi har åtgärdat flera krascher som kunde inträffa i statistikdetaljer, till exempel när du expanderade Månader och år för ett inlägg eller öppnade Etiketter och kategorier, Klick, Författare, Hänvisningar eller den fullständiga listan med Prenumeranter.
+- Om servern för din egen webbplats blockerar inloggning med ett applikationslösenord skapar appen inte längre ett nytt varje gång du besöker den.
+- Supportkonversationer har nu en rubrik och ämnet visas ovanför statusen. Returtangenten på chattangentbordet ser inte längre ut som en skicka-knapp.

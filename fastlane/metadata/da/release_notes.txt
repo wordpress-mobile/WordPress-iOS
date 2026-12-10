@@ -1,0 +1,11 @@
+Du kan nu tilbagekalde programadgangskoder, som andre apps bruger. Åbn en under Programadgangskoder, og tryk på “Tilbagekald”. Den adgangskode, som WordPress selv bruger, bliver liggende.
+
+Hvis du bruger den eksperimentelle blokeditor, anvender Skriveværktøjer nu deres omskrivninger og korrekturlæsning direkte i dit indlæg. Editoren tror heller ikke længere, at du har ændret et indlæg, som du kun har åbnet. VideoPress-videoer forbliver også, som de er. Du ser en forhåndsvisning og kan ændre videoens indstillinger på nettet.
+
+Nysgerrig efter en, der kunne lide et indlæg? Tryk på personens navn for at åbne profilen, og tryk derefter på “Abonner” for at følge webstedet uden at forlade listen over likes.
+
+Et par andre ændringer, du måske lægger mærke til:
+
+- Det går hurtigere at logge ind på WordPress.com, især når din enhed er optaget af andre opgaver.
+- Hvis serveren til dit selvhostede websted blokerer login med en programadgangskode, opretter appen ikke længere en ny, hver gang du besøger det.
+- Supportsamtaler har nu en titel, og emnet står over status. Returtasten på chattastaturet ligner ikke længere en send-knap.
