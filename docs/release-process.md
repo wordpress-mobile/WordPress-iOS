@@ -86,7 +86,7 @@ sequenceDiagram
 
 Buildkite mentions the release manager in Slack when a step needs a person.
 
-1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit, pull request, age, and CI result. No build is preselected. Pick one. Apple's beta review can take up to a day before testers get the build.
+1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit, pull request, and CI result. No build is preselected. Pick one. Apple's beta review can take up to a day before testers get the build.
 2. **Monday: confirm the submission.** The Slack message shows the build in public beta, its CI result, and the state of each app in App Store Connect. Answer Yes to submit both apps for App Store review. Answer No to keep the build in beta and decide again next week.
 3. **After Apple approves: release.** Release the version for each app in App Store Connect. Then publish the draft GitHub release, which creates the version tag.
 
