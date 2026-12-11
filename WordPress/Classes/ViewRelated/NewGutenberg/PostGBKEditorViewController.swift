@@ -43,8 +43,6 @@ class PostGBKEditorViewController: UIViewController, GutenbergKit.EditorViewCont
         self.blog = blog
         self.isPage = postType.postType == PostTypeDetails.page.postType
 
-        EditorLocalization.localize = { $0.localized }
-
         // Create configuration with post content
         let editorConfiguration = EditorConfiguration(blog: blog, postType: postType)
             .toBuilder()

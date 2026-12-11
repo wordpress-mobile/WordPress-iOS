@@ -101,8 +101,10 @@ MANUALLY_MAINTAINED_STRINGS_FILES = {
 }.freeze
 
 # Remote Swift Packages whose localizable strings we want to extract (they're checked out under Derived Data
-# during resolvePackageDependencies). Currently none. Leaving here for future-proofing.
-REMOTE_SWIFT_PACKAGES_TO_LOCALIZE = [].freeze
+# during resolvePackageDependencies), mapped to the folder holding their sources.
+REMOTE_SWIFT_PACKAGES_TO_LOCALIZE = {
+  'GutenbergKit' => File.join('ios', 'Sources')
+}.freeze
 
 def upload_to_app_store_common_params
   {
@@ -186,6 +188,10 @@ platform :ios do
   # @called_by complete_code_freeze
   #
   lane :generate_strings_file_for_glotpress do |skip_commit: false, derived_data_path: DERIVED_DATA_PATH, gutenberg_absolute_path: nil|
+    # Lanes run from `fastlane/` but actions from the project root, so a relative path would point
+    # `resolve_packages` and genstrings at different folders.
+    derived_data_path = File.expand_path(derived_data_path, PROJECT_ROOT_FOLDER)
+
     # Fetch fresh packages to read the latest localizations from them.
     #
     # Notice we currently need to do this in CI as well as locally.
@@ -259,13 +265,20 @@ platform :ios do
   end
 
   def generate_strings_file(gutenberg_path:, derived_data_path:)
+    remote_package_paths = REMOTE_SWIFT_PACKAGES_TO_LOCALIZE.map do |name, sources|
+      path = File.join(derived_data_path, 'SourcePackages', 'checkouts', name, sources)
+      # Without this check, a moved folder would silently drop the package's strings from GlotPress.
+      UI.user_error!("Could not find the sources of #{name} at #{path}") unless Dir.exist?(path)
+      path
+    end
+
     ios_generate_strings_file_from_code(
       paths: [
         'WordPress/',
         'Modules/Sources/',
         'Sources/',
         gutenberg_path,
-        *REMOTE_SWIFT_PACKAGES_TO_LOCALIZE.map { |name| File.join(derived_data_path, 'SourcePackages', 'checkouts', name, 'Sources') }
+        *remote_package_paths
       ],
       exclude: ['*Vendor*', 'WordPress/WordPressTest/**', '**/AppLocalizedString.swift'],
       routines: ['AppLocalizedString'],
