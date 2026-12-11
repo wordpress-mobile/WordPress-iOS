@@ -86,8 +86,8 @@ sequenceDiagram
 
 Buildkite mentions the release manager in Slack when a step needs a person.
 
-1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit, pull request, and CI result, and recommends the latest build. Pick one. Apple's beta review can take up to a day before testers get the build.
-2. **Monday: confirm the submission.** The Slack message shows the build in public beta and how long it has been there. Answer Yes to submit both apps for App Store review. Answer No to keep the build in beta and decide again next week.
+1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit, pull request, age, and CI result. No build is preselected. Pick one. Apple's beta review can take up to a day before testers get the build.
+2. **Monday: confirm the submission.** The Slack message shows the build in public beta, its CI result, and the state of each app in App Store Connect. Answer Yes to submit both apps for App Store review. Answer No to keep the build in beta and decide again next week.
 3. **After Apple approves: release.** Release the version for each app in App Store Connect. Then publish the draft GitHub release, which creates the version tag.
 
 Phased release is on. Apple gives the update to more users each day for 7 days. To stop a bad release from spreading, pause the phased release in App Store Connect.
@@ -105,11 +105,15 @@ Every release uses the same fixed text. There are no notes written for each rele
 
 - TestFlight shows the text to public beta testers as "What to Test".
 - The App Store shows the text as "What's New".
-- Translations of the text come from GlotPress.
+- The App Store text is translated. The translations come from GlotPress. TestFlight shows the English text.
+
+## When a step fails
+
+Each step handles WordPress and Jetpack separately and reports the result for each app in Slack. If one app fails, fix the cause and run the step again. Running it again does not repeat the work for the app that already succeeded.
 
 ## Skipping a release
 
-To skip a week, do not pick a build on Wednesday. On Monday, Buildkite finds no new build in public beta and reports that there is nothing to release.
+To skip a week, do not pick a build on Wednesday. The pick stays open in Buildkite until someone cancels that build. On Monday, Buildkite finds no new build in public beta and reports that there is nothing to release.
 
 If a build is already in public beta, answer No on Monday. Buildkite offers the same build again the next Monday. It is fine to release a build that has been in beta for a while.
 
