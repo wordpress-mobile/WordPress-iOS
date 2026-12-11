@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'tmpdir'
+
 # The names for WordPress and Jetpack are currently set but unused.
 # They will be once we'll the split build step from the upload step in CI.
 APP_STORE_CONNECT_BUILD_NAME_WORDPRESS = 'WordPress'
@@ -221,6 +223,8 @@ platform :ios do
       export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store' }
     )
 
+    scan_shipped_build('wordpress')
+
     upload_build_to_testflight(
       ipa_path: lane_context[SharedValues::IPA_OUTPUT_PATH],
       whats_new_path: WORDPRESS_RELEASE_NOTES_PATH,
@@ -392,6 +396,7 @@ platform :ios do
     case app
     when 'wordpress'
       scheme = 'WordPress'
+      scan_app = app
       output_name = APP_STORE_CONNECT_BUILD_NAME_WORDPRESS
       sentry_project_slug = SENTRY_PROJECT_SLUG_WORDPRESS
       app_identifier = WORDPRESS_BUNDLE_IDENTIFIER
@@ -446,6 +451,7 @@ platform :ios do
       export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store' }
     )
 
+    scan_shipped_build(scan_app) if scan_app
     upload_app_to_testflight_internal(ipa_path: lane_context[SharedValues::IPA_OUTPUT_PATH])
 
     if ENV['BUILDKITE']
@@ -743,6 +749,20 @@ platform :ios do
   def locked_app_store_version(app)
     [app.get_live_app_store_version, app.get_pending_release_app_store_version]
       .compact.max_by { |version| Gem::Version.new(version.version_string) }
+  end
+
+  # Scan the archive's installable products and the IPA that will be uploaded.
+  def scan_shipped_build(app)
+    archive = lane_context.fetch(SharedValues::XCODEBUILD_ARCHIVE)
+    ipa = lane_context.fetch(SharedValues::IPA_OUTPUT_PATH)
+    baseline = File.join(PROJECT_ROOT_FOLDER, 'Scripts', 'secret-scan', "#{app}.yml")
+    Dir.mktmpdir('shipped-secrets') do |dir|
+      archive_zip = File.join(dir, 'archive.zip')
+      Dir.chdir(File.dirname(archive)) do
+        sh('/usr/bin/zip', '-0qry', archive_zip, File.join(File.basename(archive), 'Products'))
+      end
+      sh('scan_shipped_secrets', '--baseline', baseline, archive_zip, ipa)
+    end
   end
 
   def upload_build_to_testflight(ipa_path:, whats_new_path:, distribution_groups:, beta_app_description_path:)
