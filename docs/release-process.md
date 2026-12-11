@@ -17,7 +17,7 @@ flowchart LR
     subgraph BK["Buildkite"]
         Build["Build WordPress and Jetpack"]
         Pick{{"Wednesday: pick a build"}}
-        Confirm{{"Monday: submit?"}}
+        Confirm{{"Monday: pick a build to submit"}}
     end
 
     subgraph ASC["App Store Connect"]
@@ -31,8 +31,8 @@ flowchart LR
     Internal --> Pick
     Pick -->|"Apple beta review"| Beta
     Beta --> Confirm
-    Confirm -->|"Yes"| Review
-    Confirm -->|"Yes"| Draft
+    Confirm --> Review
+    Confirm --> Draft
     Review -->|"Release manager releases"| Store
     Draft -->|"Release manager publishes"| Published
 ```
@@ -44,10 +44,10 @@ flowchart LR
 | Internal build | Every `trunk` commit | Buildkite builds both apps and uploads them to TestFlight for internal testers. | Nobody |
 | Translations | Daily | Buildkite opens or updates a pull request with new translations from GlotPress. See [localization-pipeline.md](./localization-pipeline.md). | A developer approves the pull request |
 | Public beta | Wednesday | Buildkite lists recent `trunk` builds in Slack. The picked build goes to public beta testers after Apple's beta review. | The release manager picks a build |
-| Submission | Monday | Buildkite offers the build that is in public beta. On Yes, it submits both apps for App Store review and creates a draft GitHub release. | The release manager answers Yes or No |
+| Submission | Monday | Buildkite lists the builds in public beta in Slack. It submits the picked build for App Store review for both apps and creates a draft GitHub release. | The release manager picks a build, or chooses not to submit |
 | Release | After Apple approves | The version goes to users through a 7-day phased release. | The release manager releases the version and publishes the GitHub release |
 
-Every promotion uses a build that is already in App Store Connect. WordPress and Jetpack share a build code, so one pick and one confirmation cover both apps.
+Every promotion uses a build that is already in App Store Connect. WordPress and Jetpack share a build code, so each pick covers both apps.
 
 ## The weekly cycle
 
@@ -68,9 +68,9 @@ sequenceDiagram
     Note over ASC: Public beta testers get the build
 
     Note over RM,GH: Monday
-    BK->>ASC: Find the build in public beta
-    BK->>Slack: Post the candidate
-    RM->>BK: Answer Yes
+    BK->>ASC: List the builds in public beta
+    BK->>Slack: Post the builds with who picked each one
+    RM->>BK: Pick a build
     BK->>ASC: Create the version, attach the build, submit for review
     BK->>GH: Create a draft release at the commit of the build
     ASC->>ASC: App Store review
@@ -87,7 +87,7 @@ sequenceDiagram
 Buildkite mentions the release manager in Slack when a step needs a person.
 
 1. **Wednesday: pick a build.** Open the link in the Slack message. The list shows each build's commit message and CI result. No build is preselected. Pick one. Apple's beta review can take up to a day before testers get the build.
-2. **Monday: confirm the submission.** The Slack message shows the build in public beta, its CI result, and the state of each app in App Store Connect. Answer Yes to submit both apps for App Store review. Answer No to keep the build in beta and decide again next week.
+2. **Monday: pick the build to submit.** The list shows each build in public beta that is newer than the App Store version: its CI result, its beta review state, and who picked it for public beta and when. The Slack message also shows the state of each app in App Store Connect. Pick a build to submit both apps for App Store review. Pick "Don't submit this week" to keep the builds in beta and decide again next week.
 3. **After Apple approves: release.** Release the version for each app in App Store Connect. Then publish the draft GitHub release, which creates the version tag.
 
 Phased release is on. Apple gives the update to more users each day for 7 days. To stop a bad release from spreading, pause the phased release in App Store Connect.
@@ -115,7 +115,7 @@ Each step handles WordPress and Jetpack separately and reports the result for ea
 
 To skip a week, do not pick a build on Wednesday. The pick stays open in Buildkite until someone cancels that build. On Monday, Buildkite finds no new build in public beta and reports that there is nothing to release.
 
-If a build is already in public beta, answer No on Monday. Buildkite offers the same build again the next Monday. It is fine to release a build that has been in beta for a while.
+If a build is already in public beta, pick "Don't submit this week" on Monday. Buildkite lists the same build again the next Monday. It is fine to release a build that has been in beta for a while.
 
 `trunk` builds and translation pull requests continue during a skipped week. The next release contains everything merged since the last one.
 
