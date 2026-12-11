@@ -19,25 +19,38 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     version('27.7', 'READY_FOR_DISTRIBUTION', '27.7.0.32000')
   end
 
+  PICK = {
+    name: 'Jane Doe',
+    picked_at: Time.utc(2026, 12, 9, 1, 41, 12),
+    url: 'https://buildkite.com/org/pipeline/builds/40001',
+    promotion_state: 'passed'
+  }.freeze
+
   def candidate(overrides = {})
     {
       build_code: BUILD_CODE,
       marketing_version: '27.8',
       subject: 'Fix a crash (#26500)',
-      ci_state: 'passed'
+      ci_state: 'passed',
+      beta_states: { 'WordPress' => 'BETA_APPROVED', 'Jetpack' => 'IN_BETA_REVIEW' },
+      pick: PICK
     }.merge(overrides)
   end
 
-  def app(name, versions, beta_state = 'BETA_APPROVED')
-    { name: name, versions: versions, beta_state: beta_state }
+  def app(name, versions)
+    { name: name, versions: versions }
   end
 
-  def nothing(candidate_value, apps)
-    S.nothing_to_release(candidate: candidate_value, apps: apps, beta_groups: ['Public Beta Testers'])
+  def editable_apps
+    [app('WordPress', [live_release]), app('Jetpack', [live_release])]
   end
 
-  def reason(candidate_value, apps)
-    nothing(candidate_value, apps)&.fetch(:reason)
+  def nothing(candidates, apps)
+    S.nothing_to_release(candidates: candidates, apps: apps, beta_groups: ['Public Beta Testers'])
+  end
+
+  def reason(candidates, apps)
+    nothing(candidates, apps)&.fetch(:reason)
   end
 
   # Build codes and Buildkite builds
@@ -103,62 +116,101 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal({ action: :submit }, plan([live_release, version('27.8', 'SOME_NEW_STATE', BUILD_CODE)]))
   end
 
-  # Nothing to release
+  # Candidate builds
 
-  def test_no_candidate
-    assert_equal({ reason: 'No processed build is in the WordPress public beta group (Public Beta Testers).', needs_person: false }, nothing(nil, []))
+  PreReleaseVersion = Struct.new(:version)
+  Build = Struct.new(:version, :uploaded_date, :pre_release_version)
+
+  def build(code, marketing_version, uploaded_date)
+    Build.new(code, uploaded_date, marketing_version && PreReleaseVersion.new(marketing_version))
   end
 
-  def test_version_not_newer_than_live
-    apps = [app('WordPress', [version('27.8', 'READY_FOR_DISTRIBUTION', '27.8.0.1')]), app('Jetpack', [])]
+  def codes(builds, live_version:, limit: 12)
+    S.candidate_builds(builds, live_version: live_version, limit: limit).map(&:version)
+  end
+
+  def test_candidate_builds_are_newer_than_the_live_version_newest_first
+    builds = [
+      build('27.8.0.2', '27.8', '2026-12-09T10:00:00Z'),
+      build('27.7.0.1', '27.7', '2026-12-10T10:00:00Z'),
+      build('27.10.0.4', '27.10', '2026-12-08T10:00:00Z'),
+      build('27.8.0.3', '27.8', '2026-12-11T10:00:00Z')
+    ]
+    assert_equal ['27.8.0.3', '27.8.0.2', '27.10.0.4'], codes(builds, live_version: '27.7')
+    assert_equal ['27.10.0.4'], codes(builds, live_version: '27.9')
+  end
+
+  def test_candidate_builds_keep_every_version_when_the_live_version_is_not_known
+    builds = [build('27.7.0.1', '27.7', '2026-12-10T10:00:00Z'), build('27.6.0.1', '27.6', '2026-12-11T10:00:00Z')]
+    assert_equal ['27.6.0.1', '27.7.0.1'], codes(builds, live_version: S::UNKNOWN)
+    assert_equal ['27.6.0.1', '27.7.0.1'], codes(builds, live_version: nil)
+  end
+
+  def test_candidate_builds_leave_out_builds_without_a_marketing_version_and_apply_the_limit
+    builds = [build('27.8.0.1', nil, '2026-12-10T10:00:00Z')] + (1..3).map { |day| build("27.8.0.#{day + 1}", '27.8', "2026-12-0#{day}T10:00:00Z") }
+    assert_equal ['27.8.0.4', '27.8.0.3'], codes(builds, live_version: '27.7', limit: 2)
+  end
+
+  def test_reference_live_version_is_the_wordpress_one
+    apps = [app('Jetpack', [version('27.9', 'READY_FOR_DISTRIBUTION')]), app('WordPress', [live_release])]
+    assert_equal '27.7', S.reference_live_version(apps)
+    assert_equal S::UNKNOWN, S.reference_live_version([app('WordPress', S::UNKNOWN)])
+    assert_equal S::UNKNOWN, S.reference_live_version([])
+  end
+
+  # Nothing to release
+
+  def test_no_candidates
     assert_equal(
-      {
-        reason: 'The newest public beta build, `27.8.0.33012`, is version 27.8, and WordPress 27.8 is already live on the App Store.',
-        needs_person: false
-      },
-      nothing(candidate, apps)
+      { reason: 'No processed build in the WordPress public beta group (Public Beta Testers) is newer than WordPress 27.7, the version live on the App Store.', needs_person: false },
+      nothing([], editable_apps)
+    )
+    assert_equal(
+      { reason: 'No processed build is in the WordPress public beta group (Public Beta Testers).', needs_person: false },
+      nothing([], [app('WordPress', S::UNKNOWN)])
     )
   end
 
-  def test_only_wordpress_live_version_counts
-    apps = [app('WordPress', [live_release]), app('Jetpack', [version('27.8', 'READY_FOR_DISTRIBUTION')])]
-    assert_nil reason(candidate, apps)
-  end
-
-  def test_both_apps_already_submitted
+  def test_a_build_already_submitted_by_every_app
+    other = candidate(build_code: '27.8.0.33020')
     apps = [
       app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]),
       app('Jetpack', [live_release, version('27.8', 'PENDING_DEVELOPER_RELEASE', BUILD_CODE)])
     ]
     assert_equal(
       {
-        reason: 'The newest public beta build, `27.8.0.33012` (27.8), is already submitted: ' \
+        reason: 'Public beta build `27.8.0.33012` (27.8) is already submitted: ' \
                 'WordPress 27.8 is waiting for review, Jetpack 27.8 is pending developer release.',
         needs_person: false
       },
-      nothing(candidate, apps)
+      nothing([other, candidate], apps)
     )
   end
 
-  def test_no_app_to_submit_with_a_failure_needs_a_person
+  def test_no_build_to_submit_needs_a_person
     apps = [
       app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', '27.8.0.100')]),
       app('Jetpack', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
     ]
+    candidates = [candidate(build_code: '27.8.0.33020'), candidate(build_code: '27.8.0.33015'), candidate]
     assert_equal(
       {
-        reason: 'No app can be submitted with the newest public beta build, `27.8.0.33012` (27.8), and a person needs to act in App Store Connect. ' \
+        reason: "No listed build can be submitted, and a person needs to act in App Store Connect.\n" \
+                '• `27.8.0.33020`, `27.8.0.33015`: ' \
+                'WordPress: App Store version 27.8 is waiting for review with build `27.8.0.100`, so this build cannot be attached to it. ' \
+                "Jetpack: App Store version 27.8 is waiting for review with build `27.8.0.33012`, so this build cannot be attached to it.\n" \
+                '• `27.8.0.33012`: ' \
                 'WordPress: App Store version 27.8 is waiting for review with build `27.8.0.100`, so this build cannot be attached to it. ' \
                 'Jetpack: already submitted: App Store version 27.8 is waiting for review with this build.',
         needs_person: true
       },
-      nothing(candidate, apps)
+      nothing(candidates, apps)
     )
   end
 
   def test_unsent_version_with_this_build_is_not_reported_as_submitted
     unsent = [live_release, version('27.8', 'READY_FOR_REVIEW', BUILD_CODE)]
-    result = nothing(candidate, [app('WordPress', unsent), app('Jetpack', unsent)])
+    result = nothing([candidate], [app('WordPress', unsent), app('Jetpack', unsent)])
     assert result[:needs_person]
     refute_includes result[:reason], 'is already submitted'
     assert_includes result[:reason], 'WordPress: App Store version 27.8 is ready for review'
@@ -169,7 +221,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       app('WordPress', [live_release, version('27.8', 'REJECTED', '27.8.0.1')]),
       app('Jetpack', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION')])
     ]
-    assert_nil nothing(candidate, apps)
+    assert_nil nothing([candidate], apps)
   end
 
   def test_one_app_submitted_is_still_offered
@@ -177,16 +229,17 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]),
       app('Jetpack', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', BUILD_CODE)])
     ]
-    assert_nil reason(candidate, apps)
+    assert_nil reason([candidate], apps)
   end
 
-  def test_unknown_facts_never_withhold_the_offer
-    assert_nil reason(candidate, [app('WordPress', S::UNKNOWN), app('Jetpack', S::UNKNOWN)])
-    assert_nil reason(candidate, [app('WordPress', [version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]), app('Jetpack', S::UNKNOWN)])
+  def test_one_submittable_build_offers_the_list
+    apps = [app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]), app('Jetpack', [live_release])]
+    assert_nil reason([candidate(build_code: '27.8.0.33020'), candidate], apps)
   end
 
-  def test_no_live_version_is_offered
-    assert_nil reason(candidate, [app('WordPress', []), app('Jetpack', [])])
+  def test_unknown_facts_never_withhold_the_list
+    assert_nil reason([candidate], [app('WordPress', S::UNKNOWN), app('Jetpack', S::UNKNOWN)])
+    assert_nil reason([candidate], [app('WordPress', [version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]), app('Jetpack', S::UNKNOWN)])
   end
 
   # Submission plan
@@ -254,8 +307,8 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
 
   # Steps
 
-  def steps_from_yaml
-    YAML.safe_load(S.steps_yaml(build_code: BUILD_CODE, marketing_version: '27.8')).fetch('steps')
+  def steps_from_yaml(candidates = [candidate, candidate(build_code: '27.8.0.33010', ci_state: 'failed', subject: '', pick: nil)])
+    YAML.safe_load(S.steps_yaml(candidates: candidates, apps: editable_apps)).fetch('steps')
   end
 
   def test_steps_block_step
@@ -263,16 +316,31 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal ':apple: Submit to App Store review', block['block']
     assert_equal 'submit_to_app_store_block', block['key']
     assert_equal 'running', block['blocked_state']
-    assert_equal 'Submit build 27.8.0.33012 (version 27.8) to App Store review? This submits the matching WordPress and Jetpack builds.', block['prompt']
+    assert_equal 'Choose the build to submit to App Store review. This submits the matching WordPress and Jetpack builds.', block['prompt']
   end
 
-  def test_steps_confirmation_field
+  def test_steps_select_field
     block, = steps_from_yaml
     field = block.fetch('fields').first
-    assert_equal 'app_store_ready_to_submit', field['key']
+    assert_equal 'build_to_submit', field['key']
     assert field['required']
     refute field.key?('default')
-    assert_equal [{ 'label' => 'Yes', 'value' => 'yes' }, { 'label' => 'No', 'value' => 'no' }], field['options']
+    assert_equal(
+      [
+        {
+          'label' => '27.8.0.33012 · CI passed · WordPress beta approved · Jetpack in beta review · picked by Jane Doe on Dec 9 · Fix a crash (#26500)',
+          'value' => '27.8.0.33012'
+        },
+        { 'label' => '27.8.0.33010 · CI failed · WordPress beta approved · Jetpack in beta review · pick not found', 'value' => '27.8.0.33010' },
+        { 'label' => "Don't submit this week", 'value' => 'dont_submit' }
+      ],
+      field['options']
+    )
+  end
+
+  def test_steps_decline_option_is_never_a_build_code
+    refute S.valid_build_code?(S::DECLINE_VALUE)
+    assert_equal({ 'label' => "Don't submit this week", 'value' => 'dont_submit' }, steps_from_yaml([]).first.dig('fields', 0, 'options').last)
   end
 
   def test_steps_submit_step
@@ -281,9 +349,15 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
 
     submit = steps.last
     assert_equal ':rocket: Submit build to App Store review', submit['label']
-    assert_equal '.buildkite/commands/submit-build-for-app-store-review.sh 27.8.0.33012', submit['command']
+    assert_equal '.buildkite/commands/submit-build-for-app-store-review.sh', submit['command']
     assert_equal ['$CI_TOOLKIT_PLUGIN'], submit['plugins']
     assert_equal({ 'queue' => 'mac' }, submit['agents'])
+  end
+
+  def test_steps_commands_carry_no_build_code
+    steps_from_yaml.select { |step| step.is_a?(Hash) && step.key?('command') }.each do |step|
+      refute_match(/\d+\.\d+\.\d+\.\d+/, step['command'])
+    end
   end
 
   def test_plan_result
@@ -293,7 +367,84 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   end
 
   def test_steps_refuse_an_invalid_build_code
-    assert_raises(ArgumentError) { S.steps(build_code: '27.8.0.1 && echo', marketing_version: '27.8') }
+    assert_raises(ArgumentError) { S.steps(candidates: [candidate(build_code: '27.8.0.1 && echo')], apps: editable_apps) }
+    assert_raises(ArgumentError) { S.steps(candidates: [candidate(build_code: S::DECLINE_VALUE)], apps: editable_apps) }
+  end
+
+  # Build facts
+
+  def label(overrides = {}, apps = editable_apps)
+    S.candidate_label(candidate(overrides), apps)
+  end
+
+  def line(overrides = {}, apps = editable_apps)
+    S.slack_candidate_line(candidate(overrides), apps)
+  end
+
+  def test_picked_build
+    assert_equal '27.8.0.33012 · CI passed · WordPress beta approved · Jetpack in beta review · picked by Jane Doe on Dec 9 · Fix a crash (#26500)', label
+    assert_equal(
+      '• :white_check_mark: `27.8.0.33012` · CI passed · WordPress beta approved · Jetpack in beta review · ' \
+      '<https://buildkite.com/org/pipeline/builds/40001|picked by Jane Doe on Dec 9> · Fix a crash (#26500)',
+      line
+    )
+  end
+
+  def test_build_without_a_pick_and_not_in_jetpack_public_beta
+    overrides = { pick: nil, beta_states: { 'WordPress' => 'BETA_APPROVED', 'Jetpack' => nil } }
+    assert_equal '27.8.0.33012 · CI passed · WordPress beta approved · not in Jetpack public beta · pick not found · Fix a crash (#26500)', label(overrides)
+    assert_equal(
+      '• :white_check_mark: `27.8.0.33012` · CI passed · WordPress beta approved · not in Jetpack public beta · pick not found · Fix a crash (#26500)',
+      line(overrides)
+    )
+  end
+
+  def test_already_submitted_build
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]),
+      app('Jetpack', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
+    ]
+    assert_equal(
+      '27.8.0.33012 · CI passed · already submitted · WordPress beta approved · Jetpack in beta review · picked by Jane Doe on Dec 9 · Fix a crash (#26500)',
+      label({}, apps)
+    )
+    assert_includes line({}, apps), '`27.8.0.33012` · CI passed · already submitted · WordPress beta approved'
+  end
+
+  def test_submission_notes
+    submit = { action: :submit }
+    skip = { action: :skip, reason: 'r' }
+    fail = { action: :fail, reason: 'r' }
+    assert_empty S.submission_notes({ 'WordPress' => submit, 'Jetpack' => submit })
+    assert_equal ['already submitted'], S.submission_notes({ 'WordPress' => skip, 'Jetpack' => skip })
+    assert_equal ['cannot be submitted'], S.submission_notes({ 'WordPress' => fail, 'Jetpack' => fail })
+    assert_equal ['already submitted for WordPress'], S.submission_notes({ 'WordPress' => skip, 'Jetpack' => submit })
+    assert_equal ['already submitted for Jetpack', 'cannot be submitted for WordPress'], S.submission_notes({ 'WordPress' => fail, 'Jetpack' => skip })
+    assert_empty S.submission_notes({})
+  end
+
+  def test_unknown_facts
+    overrides = { pick: S::UNKNOWN, ci_state: nil, subject: '', beta_states: { 'WordPress' => S::UNKNOWN, 'Jetpack' => S::UNKNOWN } }
+    assert_equal(
+      '27.8.0.33012 · CI result unknown · WordPress beta review state unknown · Jetpack beta review state unknown · pick unknown',
+      label(overrides, [app('WordPress', S::UNKNOWN), app('Jetpack', S::UNKNOWN)])
+    )
+  end
+
+  def test_pick_whose_promotion_did_not_pass
+    pick = PICK.merge(name: nil, url: nil, promotion_state: 'timed_out')
+    assert_includes label(pick: pick), ' · picked on Dec 9 · promotion step timed out · '
+    assert_includes line(pick: pick), ' · picked on Dec 9 · promotion step timed out · '
+    assert_includes label(pick: PICK.merge(promotion_state: nil)), ' · picked by Jane Doe on Dec 9 · promotion step result unknown · '
+  end
+
+  def test_pick_date_is_in_utc
+    pick = PICK.merge(picked_at: Time.new(2026, 12, 9, 20, 0, 0, '-08:00'))
+    assert_includes label(pick: pick), 'picked by Jane Doe on Dec 10'
+  end
+
+  def test_slack_line_escapes_the_pick_name
+    assert_includes line(pick: PICK.merge(name: 'A <b>')), '|picked by A &lt;b&gt; on Dec 9>'
   end
 
   # Messages
@@ -302,42 +453,38 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal ':apple: *Weekly App Store submission*: nothing to release. Because.', S.nothing_to_release_message('Because.')
   end
 
-  def test_offer_message
+  def test_candidates_message
     apps = [
       app('WordPress', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', '27.8.0.32999')]),
-      app('Jetpack', S::UNKNOWN, nil)
+      app('Jetpack', S::UNKNOWN)
     ]
-    message = S.offer_message(candidate: candidate, apps: apps, confirm_url: 'https://example.com/unblock', build_url: nil)
+    candidates = [candidate, candidate(build_code: '27.8.0.33010', ci_state: 'failed', subject: '', pick: nil)]
+    message = S.candidates_message(candidates: candidates, apps: apps, pick_url: 'https://example.com/unblock', build_url: nil)
 
     assert_equal <<~MSG, message
-      :apple: *Weekly App Store submission*: confirm submitting build `27.8.0.33012` (version 27.8) to App Store review for WordPress and Jetpack.
+      :apple: *Weekly App Store submission*: choose a build to submit to App Store review for WordPress and Jetpack, or choose not to submit this week.
 
-      :point_right: <https://example.com/unblock|Confirm the App Store submission>
-
-      *Build*
-      • :white_check_mark: `27.8.0.33012` · CI passed · Fix a crash (#26500)
+      *Public beta builds, newest first:*
+      • :white_check_mark: `27.8.0.33012` · CI passed · WordPress beta approved · Jetpack in beta review · <https://buildkite.com/org/pipeline/builds/40001|picked by Jane Doe on Dec 9> · Fix a crash (#26500)
+      • :x: `27.8.0.33010` · CI failed · WordPress beta approved · Jetpack in beta review · pick not found
 
       *WordPress*
       • Live on the App Store: 27.7
-      • Beta review: beta approved
       • Next App Store version: 27.8, prepare for submission, build `27.8.0.32999`
 
       *Jetpack*
       • Live on the App Store: unknown
-      • Beta review: no build with this code
       • Next App Store version: unknown
+
+      :point_right: <https://example.com/unblock|Choose a build to submit>
     MSG
   end
 
-  def test_offer_message_with_unknown_and_missing_facts
-    apps = [app('WordPress', [], S::UNKNOWN)]
-    message = S.offer_message(
-      candidate: candidate(subject: '', ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build'
-    )
+  def test_candidates_message_without_the_picker_link
+    message = S.candidates_message(candidates: [candidate], apps: [app('WordPress', [])], pick_url: nil, build_url: 'https://example.com/build')
 
-    assert_includes message, ":warning: Couldn't link to the confirmation. Open <https://example.com/build|the build> and unblock the submission step."
-    assert_includes message, '• :grey_question: `27.8.0.33012` · CI result unknown'
-    assert_includes message, "• Live on the App Store: none\n• Beta review: unknown\n• Next App Store version: none"
+    assert message.end_with?(":warning: Couldn't link to the picker. Open <https://example.com/build|the build> and unblock the submission step to choose a build.\n")
+    assert_includes message, "• Live on the App Store: none\n• Next App Store version: none"
   end
 
   def test_result_message_all_submitted

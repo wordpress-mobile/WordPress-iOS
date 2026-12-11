@@ -3,13 +3,20 @@
 require 'yaml'
 require_relative 'promotion_candidates'
 
-# Decides whether the weekly App Store submission has a build to offer, and renders its Slack messages and Buildkite
-# steps.
+# Chooses the builds listed for the weekly App Store submission, decides whether there is anything to release, and
+# renders its Slack messages and Buildkite steps.
 #
-# The offer states what is known about the build and each app and leaves the decision to a person. It is withheld only
-# when a fact makes the submission impossible or a no-op: there is no build, its version is not newer than the live
-# one, or no app can be submitted (each one already submitted the build, or has a version that needs a person in App
-# Store Connect).
+# The list states what is known about each build and each app and leaves the choice to a person. Nothing here filters,
+# reorders or preselects a build based on that information. The list is withheld only when no listed build can be
+# submitted: there is no build newer than the live version, or every app already submitted a listed build or has a
+# version that needs a person in App Store Connect.
+#
+# A candidate is a PromotionCandidates candidate plus:
+# - `marketing_version`
+# - `beta_states`: per app name, the build's external TestFlight state, nil when the build is not in that app's public
+#   beta group, or UNKNOWN.
+# - `pick`: who picked the build for public beta (see PromotionCandidates.public_beta_pick), nil when no pick is found,
+#   or UNKNOWN.
 #
 # An App Store version is a hash: `{ version: '27.8', state: 'PREPARE_FOR_SUBMISSION', build_code: '27.8.0.33012' }`.
 # `state` is the App Store Connect `appVersionState`, and `build_code` is nil when no build is attached. A fact that
@@ -21,10 +28,13 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
 
   UNKNOWN = :unknown
 
-  # The block step writes Yes/No here; the submit step reads it back.
-  # NOTE: `.buildkite/commands/submit-build-for-app-store-review.sh` reads this same key as a string literal, so keep
-  # the two in sync.
-  META_DATA_KEY = 'app_store_ready_to_submit'
+  # The block step writes the chosen build code, or DECLINE_VALUE, here; the steps after it read it back.
+  # NOTE: `.buildkite/commands/submit-build-for-app-store-review.sh` reads this key and DECLINE_VALUE as string
+  # literals, so keep them in sync.
+  META_DATA_KEY = 'build_to_submit'
+  # Not a valid build code (see valid_build_code?), so it can't be mistaken for one.
+  DECLINE_VALUE = 'dont_submit'
+  DECLINE_LABEL = "Don't submit this week"
   # Matched via the Buildkite API to find the block step's job and build its unblock URL.
   BLOCK_LABEL = ':apple: Submit to App Store review'
   BLOCK_STEP_KEY = 'submit_to_app_store_block'
@@ -77,6 +87,28 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     %w[testflight_build_code_wordpress testflight_build_code_jetpack].any? { |key| meta_data[key] == build_code }
   end
 
+  # The newest builds whose marketing version is newer than the live version, newest first. When the live version is
+  # unknown or there is none, every build is kept.
+  #
+  # @param builds [Array<#version, #uploaded_date, #pre_release_version>] App Store Connect builds. A build without a
+  #   marketing version is left out, because it cannot be compared or submitted.
+  # @param live_version [String, nil, UNKNOWN] See reference_live_version.
+  def candidate_builds(builds, live_version:, limit:)
+    versioned = builds.select { |build| PromotionCandidates.marketing_version(build) }
+    if live_version.is_a?(String)
+      live = Gem::Version.new(live_version)
+      versioned = versioned.select { |build| PromotionCandidates.marketing_version(build) > live }
+    end
+    PromotionCandidates.newest_first(versioned).first(limit)
+  end
+
+  # @param apps [Array<Hash>] One `{ name:, versions: }` per app.
+  # @return [String, nil, UNKNOWN] The live version of REFERENCE_APP.
+  def reference_live_version(apps)
+    reference = apps.find { |app| app[:name] == REFERENCE_APP }
+    reference ? live_version(reference[:versions]) : UNKNOWN
+  end
+
   # @return [String, nil, UNKNOWN] The live version string.
   def live_version(versions)
     return UNKNOWN if versions == UNKNOWN
@@ -100,43 +132,52 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     SUBMITTED_STATES.include?(version[:state])
   end
 
-  # Why there is nothing to offer, or nil when the build should be offered.
+  # Why there is nothing to release, or nil when the list should be offered.
   #
-  # @param candidate [Hash, nil] The newest public beta build: a PromotionCandidates candidate plus `marketing_version`.
+  # @param candidates [Array<Hash>] The listed builds.
   # @param apps [Array<Hash>] One `{ name:, versions: }` per app. `versions` may be UNKNOWN, which counts as an app that
-  #   can be submitted, so unknown facts never withhold the offer.
+  #   can be submitted, so unknown facts never withhold the list.
   # @param beta_groups [Array<String>] The WordPress public beta group names, for the message.
   # @return [Hash, nil] `{ reason:, needs_person: }`. `needs_person` is true when an app has a version that a person has
   #   to deal with in App Store Connect.
-  def nothing_to_release(candidate:, apps:, beta_groups:)
-    return { reason: "No processed build is in the #{REFERENCE_APP} public beta group (#{beta_groups.join(', ')}).", needs_person: false } if candidate.nil?
+  def nothing_to_release(candidates:, apps:, beta_groups:)
+    return { reason: no_candidates_reason(apps, beta_groups), needs_person: false } if candidates.empty?
 
-    live_reason = not_newer_than_live_reason(candidate, apps)
-    return { reason: live_reason, needs_person: false } if live_reason
+    plans_by_build = candidates.to_h { |candidate| [candidate[:build_code], app_plans(candidate, apps)] }
+    return nil if plans_by_build.values.any? { |plans| apps_with_action(plans, :submit).any? }
 
-    no_app_to_submit(candidate, apps)
+    # Once every app has a listed build submitted, the other builds can't be submitted as a consequence, and nobody
+    # needs to act.
+    submitted = candidates.find { |candidate| every_app?(plans_by_build[candidate[:build_code]], :skip) }
+    return { reason: already_submitted_reason(submitted, apps), needs_person: false } if submitted
+
+    { reason: no_build_to_submit_reason(plans_by_build), needs_person: true }
   end
 
-  def not_newer_than_live_reason(candidate, apps)
-    reference = apps.find { |app| app[:name] == REFERENCE_APP }
-    live = reference ? live_version(reference[:versions]) : UNKNOWN
-    return nil if live == UNKNOWN || live.nil? || newer_version?(candidate[:marketing_version], live)
+  def no_candidates_reason(apps, beta_groups)
+    group = "the #{REFERENCE_APP} public beta group (#{beta_groups.join(', ')})"
+    live = reference_live_version(apps)
+    return "No processed build is in #{group}." unless live.is_a?(String)
 
-    "The newest public beta build, `#{candidate[:build_code]}`, is version #{candidate[:marketing_version]}, " \
-      "and #{REFERENCE_APP} #{live} is already live on the App Store."
+    "No processed build in #{group} is newer than #{REFERENCE_APP} #{live}, the version live on the App Store."
   end
 
-  def no_app_to_submit(candidate, apps)
-    plans = app_plans(candidate, apps)
-    return nil if plans.values.any? { |plan| plan[:action] == :submit }
-    return { reason: already_submitted_reason(candidate, apps), needs_person: false } if plans.values.all? { |plan| plan[:action] == :skip }
+  # Builds with the same reasons share a line.
+  def no_build_to_submit_reason(plans_by_build)
+    by_details = plans_by_build.group_by { |_, plans| plans.map { |name, plan| "#{name}: #{plan[:reason]}." }.join(' ') }
+    lines = by_details.map { |details, builds| "• #{builds.map { |build_code, _| "`#{build_code}`" }.join(', ')}: #{details}" }
 
-    details = plans.map { |name, plan| "#{name}: #{plan[:reason]}." }
-    {
-      reason: "No app can be submitted with the newest public beta build, `#{candidate[:build_code]}` (#{candidate[:marketing_version]}), " \
-              "and a person needs to act in App Store Connect. #{details.join(' ')}",
-      needs_person: true
-    }
+    "No listed build can be submitted, and a person needs to act in App Store Connect.\n#{lines.join("\n")}"
+  end
+
+  # @param plans [Hash{String=>Hash}] Each app's submission plan, by app name.
+  # @return [Array<String>] The names of the apps whose plan is `action`.
+  def apps_with_action(plans, action)
+    plans.select { |_, plan| plan[:action] == action }.keys
+  end
+
+  def every_app?(plans, action)
+    !plans.empty? && apps_with_action(plans, action).size == plans.size
   end
 
   # Each app's submission plan, by app name. An app whose versions are UNKNOWN counts as one that can be submitted.
@@ -154,7 +195,7 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     states = apps.map do |app|
       "#{app[:name]} #{marketing_version} is #{humanize_state(version_named(app[:versions], marketing_version)[:state])}"
     end
-    "The newest public beta build, `#{candidate[:build_code]}` (#{marketing_version}), is already submitted: #{states.join(', ')}."
+    "Public beta build `#{candidate[:build_code]}` (#{marketing_version}) is already submitted: #{states.join(', ')}."
   end
 
   # What the submit lane should do for one app.
@@ -216,99 +257,168 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     end
   end
 
-  # The Buildkite steps the gather lane uploads: a Yes/No block step, then the step that submits the build.
+  # The Buildkite steps the gather lane uploads: a block step to choose a build, then the step that submits it.
   #
-  # @raise [ArgumentError] If `build_code` is not a valid build code.
-  def steps(build_code:, marketing_version:)
-    raise ArgumentError, "Invalid build code: #{build_code.inspect}" unless valid_build_code?(build_code)
+  # @raise [ArgumentError] If a build code is not valid, which also keeps every option apart from DECLINE_VALUE.
+  def steps(candidates:, apps:)
+    invalid = candidates.map { |candidate| candidate[:build_code] }.reject { |build_code| valid_build_code?(build_code) }
+    raise ArgumentError, "Invalid build code(s): #{invalid.inspect}" unless invalid.empty?
 
-    {
-      'steps' => [
-        confirm_block_step(build_code: build_code, marketing_version: marketing_version),
-        submit_step(build_code: build_code)
-      ]
-    }
+    { 'steps' => [pick_block_step(candidates, apps), submit_step] }
   end
 
-  def steps_yaml(build_code:, marketing_version:)
+  def steps_yaml(candidates:, apps:)
     # `line_width: -1` keeps each value on one line (no YAML folding).
-    steps(build_code: build_code, marketing_version: marketing_version).to_yaml(line_width: -1)
+    steps(candidates: candidates, apps: apps).to_yaml(line_width: -1)
   end
 
-  def confirm_block_step(build_code:, marketing_version:)
+  def pick_block_step(candidates, apps)
+    options = candidates.map { |candidate| { 'label' => candidate_label(candidate, apps), 'value' => candidate[:build_code] } }
+    options << { 'label' => DECLINE_LABEL, 'value' => DECLINE_VALUE }
+
     {
       'block' => BLOCK_LABEL,
       'key' => BLOCK_STEP_KEY,
-      'prompt' => "Submit build #{build_code} (version #{marketing_version}) to App Store review? " \
-                  'This submits the matching WordPress and Jetpack builds.',
+      'prompt' => 'Choose the build to submit to App Store review. This submits the matching WordPress and Jetpack builds.',
       # Keep the build "running" (not green) while it waits for a person.
       'blocked_state' => 'running',
       'fields' => [
         {
-          'select' => 'Submit to App Store review?',
+          'select' => 'Build to submit',
           'key' => META_DATA_KEY,
-          # Required, no default: unblocking without a choice must not submit the build.
+          # Required, no default: unblocking without a choice must not submit a build.
           'required' => true,
-          'options' => [
-            { 'label' => 'Yes', 'value' => 'yes' },
-            { 'label' => 'No', 'value' => 'no' }
-          ]
+          'options' => options
         }
       ]
     }
   end
 
-  # The build code rides along as an argument; the Yes/No comes from meta-data.
-  def submit_step(build_code:)
+  # The chosen build code is read from meta-data, so the command is the same for every choice.
+  def submit_step
     {
       'label' => ':rocket: Submit build to App Store review',
-      'command' => ".buildkite/commands/submit-build-for-app-store-review.sh #{build_code}",
+      'command' => '.buildkite/commands/submit-build-for-app-store-review.sh',
       'plugins' => [PromotionCandidates::CI_TOOLKIT_PLUGIN_REF],
       'agents' => { 'queue' => 'mac' }
     }
+  end
+
+  # The option label in the Buildkite select, in the plain style of PromotionCandidates.candidate_label: the build
+  # code and CI result, the facts about the build, then the commit subject.
+  def candidate_label(candidate, apps)
+    parts = [candidate[:build_code], PromotionCandidates.ci_result_text(candidate[:ci_state])]
+    parts += build_notes(candidate, apps) + pick_notes(candidate[:pick])
+    subject = PromotionCandidates.truncate_label(candidate[:subject])
+    parts << subject unless subject.empty?
+    parts.join(' · ')
+  end
+
+  # One Slack bullet per build, with the same parts as candidate_label plus a CI emoji and a link to the pick.
+  def slack_candidate_line(candidate, apps)
+    parts = ["`#{candidate[:build_code]}`", PromotionCandidates.ci_result_text(candidate[:ci_state])]
+    parts += build_notes(candidate, apps) + slack_pick_notes(candidate[:pick])
+    subject = PromotionCandidates.slack_escape(candidate[:subject])
+    parts << subject unless subject.empty?
+    "• #{PromotionCandidates.ci_result_emoji(candidate[:ci_state])} #{parts.join(' · ')}"
+  end
+
+  def build_notes(candidate, apps)
+    submission_notes(app_plans(candidate, apps)) + beta_state_notes(candidate[:beta_states])
+  end
+
+  # @param plans [Hash{String=>Hash}] Each app's submission plan, by app name.
+  def submission_notes(plans)
+    [submission_note('already submitted', plans, :skip), submission_note('cannot be submitted', plans, :fail)].compact
+  end
+
+  # `text` alone when every app's plan is `action`, `text` naming the apps when some are, or nil.
+  def submission_note(text, plans, action)
+    return text if every_app?(plans, action)
+
+    app_names = apps_with_action(plans, action)
+    app_names.empty? ? nil : "#{text} for #{app_names.join(' and ')}"
+  end
+
+  def beta_state_notes(beta_states)
+    beta_states.map do |app, state|
+      if state == UNKNOWN
+        "#{app} beta review state unknown"
+      elsif state.nil?
+        "not in #{app} public beta"
+      else
+        "#{app} #{humanize_state(state)}"
+      end
+    end
+  end
+
+  # @param pick [Hash, nil, UNKNOWN] See PromotionCandidates.public_beta_pick.
+  def pick_notes(pick)
+    return ['pick unknown'] if pick == UNKNOWN
+    return ['pick not found'] if pick.nil?
+
+    [pick_text(pick), promotion_note(pick)].compact
+  end
+
+  def slack_pick_notes(pick)
+    notes = pick_notes(pick).map { |note| PromotionCandidates.slack_escape(note) }
+    notes[0] = "<#{pick[:url]}|#{notes[0]}>" if pick.is_a?(Hash) && pick[:url]
+    notes
+  end
+
+  # `picked by Jane Doe on Dec 9`. An absolute UTC date, because the list stays open for days.
+  def pick_text(pick)
+    name = PromotionCandidates.sanitize_subject(pick[:name])
+    date = pick[:picked_at].utc.strftime('%b %-d')
+    name.empty? ? "picked on #{date}" : "picked by #{name} on #{date}"
+  end
+
+  # Nil when the promotion after the pick passed.
+  def promotion_note(pick)
+    state = pick[:promotion_state]
+    return nil if state == 'passed'
+
+    state.to_s.empty? ? 'promotion step result unknown' : "promotion step #{humanize_state(state)}"
   end
 
   def nothing_to_release_message(reason)
     "#{SLACK_TITLE}: nothing to release. #{reason}"
   end
 
-  # The offer to submit the build, with the facts about the build and each app.
+  # The list of builds to choose from, with the facts about each build and each app.
   #
-  # @param apps [Array<Hash>] One `{ name:, versions:, beta_state: }` per app. `beta_state` is the build's external
-  #   TestFlight state, nil when the app has no build with this code, or UNKNOWN.
-  # @param confirm_url [String, nil] The block step's unblock dialog.
-  # @param build_url [String, nil] The Buildkite build, linked when `confirm_url` is nil.
-  def offer_message(candidate:, apps:, confirm_url:, build_url:)
+  # @param apps [Array<Hash>] One `{ name:, versions: }` per app.
+  # @param pick_url [String, nil] The block step's unblock dialog.
+  # @param build_url [String, nil] The Buildkite build, linked when `pick_url` is nil.
+  def candidates_message(candidates:, apps:, pick_url:, build_url:)
+    lines = candidates.map { |candidate| slack_candidate_line(candidate, apps) }
     app_sections = apps.map { |app| app_section(app) }
 
     <<~MSG
-      #{SLACK_TITLE}: confirm submitting build `#{candidate[:build_code]}` (version #{candidate[:marketing_version]}) to App Store review for WordPress and Jetpack.#{confirm_line(confirm_url, build_url)}
+      #{SLACK_TITLE}: choose a build to submit to App Store review for WordPress and Jetpack, or choose not to submit this week.
 
-      *Build*
-      #{PromotionCandidates.slack_candidate_line(candidate)}
+      *Public beta builds, newest first:*
+      #{lines.join("\n")}
 
-      #{app_sections.join("\n\n")}
+      #{app_sections.join("\n\n")}#{pick_line(pick_url, build_url)}
     MSG
   end
 
   def app_section(app)
     versions = app[:versions]
-    beta_state = app[:beta_state]
-    beta_text = beta_state.nil? ? 'no build with this code' : fact(beta_state) { |state| humanize_state(state) }
 
     [
       "*#{app[:name]}*",
       "• Live on the App Store: #{fact(live_version(versions)) { |version| version }}",
-      "• Beta review: #{beta_text}",
       "• Next App Store version: #{fact(current_version(versions)) { |version| version_text(version) }}"
     ].join("\n")
   end
 
-  def confirm_line(confirm_url, build_url)
-    if confirm_url
-      "\n\n:point_right: <#{confirm_url}|Confirm the App Store submission>"
+  def pick_line(pick_url, build_url)
+    if pick_url
+      "\n\n:point_right: <#{pick_url}|Choose a build to submit>"
     elsif build_url
-      "\n\n:warning: Couldn't link to the confirmation. Open <#{build_url}|the build> and unblock the submission step."
+      "\n\n:warning: Couldn't link to the picker. Open <#{build_url}|the build> and unblock the submission step to choose a build."
     else
       ''
     end
@@ -381,11 +491,7 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     versions.max_by { |version| Gem::Version.new(version[:version]) }
   end
 
-  # Compare as versions, not strings: `27.10` is newer than `27.9`, and `27.0` is the same as `27.0.0`.
-  def newer_version?(version, other)
-    Gem::Version.new(version) > Gem::Version.new(other)
-  end
-
+  # Compare as versions, not strings: `27.0` is the same as `27.0.0`.
   def same_version?(version, other)
     Gem::Version.new(version) == Gem::Version.new(other)
   end
