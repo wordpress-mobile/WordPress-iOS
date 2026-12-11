@@ -278,14 +278,14 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
   #   TestFlight state, nil when the app has no build with this code, or UNKNOWN.
   # @param confirm_url [String, nil] The block step's unblock dialog.
   # @param build_url [String, nil] The Buildkite build, linked when `confirm_url` is nil.
-  def offer_message(candidate:, apps:, confirm_url:, build_url:, github_repo:)
+  def offer_message(candidate:, apps:, confirm_url:, build_url:)
     app_sections = apps.map { |app| app_section(app) }
 
     <<~MSG
       #{SLACK_TITLE}: confirm submitting build `#{candidate[:build_code]}` (version #{candidate[:marketing_version]}) to App Store review for WordPress and Jetpack.#{confirm_line(confirm_url, build_url)}
 
       *Build*
-      #{PromotionCandidates.slack_candidate_line(candidate, github_repo: github_repo)}
+      #{PromotionCandidates.slack_candidate_line(candidate)}
 
       #{app_sections.join("\n\n")}
     MSG
