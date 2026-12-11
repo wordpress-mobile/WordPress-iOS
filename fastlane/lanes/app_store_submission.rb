@@ -257,14 +257,16 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     end
   end
 
-  # The Buildkite steps the gather lane uploads: a block step to choose a build, then the step that submits it.
+  # The Buildkite steps the gather lane uploads: a block step to choose a build, the step that submits it, and the step
+  # that drafts the GitHub release.
   #
   # @raise [ArgumentError] If a build code is not valid, which also keeps every option apart from DECLINE_VALUE.
   def steps(candidates:, apps:)
     invalid = candidates.map { |candidate| candidate[:build_code] }.reject { |build_code| valid_build_code?(build_code) }
     raise ArgumentError, "Invalid build code(s): #{invalid.inspect}" unless invalid.empty?
 
-    { 'steps' => [pick_block_step(candidates, apps), submit_step] }
+    # The draft release waits for the submission to succeed. When the person chooses not to submit, both steps do nothing.
+    { 'steps' => [pick_block_step(candidates, apps), submit_step, 'wait', finalize_step] }
   end
 
   def steps_yaml(candidates:, apps:)
@@ -299,6 +301,16 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     {
       'label' => ':rocket: Submit build to App Store review',
       'command' => '.buildkite/commands/submit-build-for-app-store-review.sh',
+      'plugins' => [PromotionCandidates::CI_TOOLKIT_PLUGIN_REF],
+      'agents' => { 'queue' => 'mac' }
+    }
+  end
+
+  # Its script reads the chosen build code from meta-data, like submit_step's.
+  def finalize_step
+    {
+      'label' => ':package: Draft the GitHub release',
+      'command' => '.buildkite/commands/finalize-app-store-submission.sh',
       'plugins' => [PromotionCandidates::CI_TOOLKIT_PLUGIN_REF],
       'agents' => { 'queue' => 'mac' }
     }
