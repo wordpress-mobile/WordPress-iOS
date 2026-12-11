@@ -35,8 +35,12 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     { name: name, versions: versions, beta_state: beta_state }
   end
 
+  def nothing(candidate_value, apps)
+    S.nothing_to_release(candidate: candidate_value, apps: apps, beta_groups: ['Public Beta Testers'])
+  end
+
   def reason(candidate_value, apps)
-    S.nothing_to_release_reason(candidate: candidate_value, apps: apps, beta_groups: ['Public Beta Testers'])
+    nothing(candidate_value, apps)&.fetch(:reason)
   end
 
   # Build codes and Buildkite builds
@@ -85,37 +89,37 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal '27.0', S.version_named([version('27.0', 'PREPARE_FOR_SUBMISSION')], '27.0.0')[:version]
   end
 
-  def submitted?(versions)
-    S.already_submitted?(versions, build_code: BUILD_CODE, marketing_version: '27.8')
+  def test_submitted_states
+    assert S.submitted?(version('27.8', 'WAITING_FOR_REVIEW'))
+    assert S.submitted?(version('27.8', 'PENDING_DEVELOPER_RELEASE'))
+    assert S.submitted?(version('27.8', 'READY_FOR_DISTRIBUTION'))
   end
 
-  def test_already_submitted
-    assert submitted?([version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
-    assert submitted?([version('27.8', 'READY_FOR_DISTRIBUTION', BUILD_CODE)])
+  def test_unsent_editable_and_rejected_states_are_not_submitted
+    refute S.submitted?(version('27.8', 'READY_FOR_REVIEW'))
+    refute S.submitted?(version('27.8', 'PREPARE_FOR_SUBMISSION'))
+    refute S.submitted?(version('27.8', 'REJECTED'))
   end
 
-  def test_not_submitted_while_editable
-    refute submitted?([version('27.8', 'PREPARE_FOR_SUBMISSION', BUILD_CODE)])
-    refute submitted?([version('27.8', 'REJECTED', BUILD_CODE)])
-  end
-
-  def test_not_submitted_with_another_build_or_without_facts
-    refute submitted?([version('27.8', 'WAITING_FOR_REVIEW', '27.8.0.1')])
-    refute submitted?([])
-    refute submitted?(S::UNKNOWN)
+  def test_an_unknown_state_is_not_submitted
+    refute S.submitted?(version('27.8', 'SOME_NEW_STATE'))
+    assert_equal({ action: :submit }, plan([live_release, version('27.8', 'SOME_NEW_STATE', BUILD_CODE)]))
   end
 
   # Nothing to release
 
   def test_no_candidate
-    assert_equal 'No processed build is in the WordPress public beta group (Public Beta Testers).', reason(nil, [])
+    assert_equal({ reason: 'No processed build is in the WordPress public beta group (Public Beta Testers).', needs_person: false }, nothing(nil, []))
   end
 
   def test_version_not_newer_than_live
     apps = [app('WordPress', [version('27.8', 'READY_FOR_DISTRIBUTION', '27.8.0.1')]), app('Jetpack', [])]
     assert_equal(
-      'The newest public beta build, `27.8.0.33012`, is version 27.8, and WordPress 27.8 is already live on the App Store.',
-      reason(candidate, apps)
+      {
+        reason: 'The newest public beta build, `27.8.0.33012`, is version 27.8, and WordPress 27.8 is already live on the App Store.',
+        needs_person: false
+      },
+      nothing(candidate, apps)
     )
   end
 
@@ -130,10 +134,45 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       app('Jetpack', [live_release, version('27.8', 'PENDING_DEVELOPER_RELEASE', BUILD_CODE)])
     ]
     assert_equal(
-      'The newest public beta build, `27.8.0.33012` (27.8), is already submitted: ' \
-      'WordPress 27.8 is waiting for review, Jetpack 27.8 is pending developer release.',
-      reason(candidate, apps)
+      {
+        reason: 'The newest public beta build, `27.8.0.33012` (27.8), is already submitted: ' \
+                'WordPress 27.8 is waiting for review, Jetpack 27.8 is pending developer release.',
+        needs_person: false
+      },
+      nothing(candidate, apps)
     )
+  end
+
+  def test_no_app_to_submit_with_a_failure_needs_a_person
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', '27.8.0.100')]),
+      app('Jetpack', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
+    ]
+    assert_equal(
+      {
+        reason: 'No app can be submitted with the newest public beta build, `27.8.0.33012` (27.8), and a person needs to act in App Store Connect. ' \
+                'WordPress: App Store version 27.8 is waiting for review with build `27.8.0.100`, so this build cannot be attached to it. ' \
+                'Jetpack: already submitted: App Store version 27.8 is waiting for review with this build.',
+        needs_person: true
+      },
+      nothing(candidate, apps)
+    )
+  end
+
+  def test_unsent_version_with_this_build_is_not_reported_as_submitted
+    unsent = [live_release, version('27.8', 'READY_FOR_REVIEW', BUILD_CODE)]
+    result = nothing(candidate, [app('WordPress', unsent), app('Jetpack', unsent)])
+    assert result[:needs_person]
+    refute_includes result[:reason], 'is already submitted'
+    assert_includes result[:reason], 'WordPress: App Store version 27.8 is ready for review'
+  end
+
+  def test_one_app_submittable_and_one_failing_is_offered
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'REJECTED', '27.8.0.1')]),
+      app('Jetpack', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION')])
+    ]
+    assert_nil nothing(candidate, apps)
   end
 
   def test_one_app_submitted_is_still_offered
@@ -162,7 +201,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   def test_plan_submits_into_an_editable_version
     assert_equal({ action: :submit }, plan([live_release]))
     assert_equal({ action: :submit }, plan([live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', '27.8.0.1')]))
-    assert_equal({ action: :submit }, plan([live_release, version('27.8', 'METADATA_REJECTED', BUILD_CODE)]))
+    assert_equal({ action: :submit }, plan([live_release, version('27.8', 'DEVELOPER_REJECTED', BUILD_CODE)]))
     assert_equal({ action: :submit }, plan([live_release, version('27.7.1', 'PREPARE_FOR_SUBMISSION')]))
   end
 
@@ -182,6 +221,27 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       },
       plan([live_release, version('27.8', 'IN_REVIEW', '27.8.0.1')])
     )
+  end
+
+  def test_plan_fails_for_an_unsent_version_even_with_this_build
+    expected = {
+      action: :fail,
+      reason: 'App Store version 27.8 is ready for review: it was added to a review submission that was not sent. ' \
+              'Submit it or remove it from the submission in App Store Connect, then run this step again'
+    }
+    assert_equal expected, plan([live_release, version('27.8', 'READY_FOR_REVIEW', BUILD_CODE)])
+    assert_equal expected, plan([live_release, version('27.8', 'READY_FOR_REVIEW', '27.8.0.1')])
+  end
+
+  def test_plan_fails_for_a_rejected_version
+    assert_equal(
+      {
+        action: :fail,
+        reason: 'App Store version 27.8 was rejected by Apple (metadata rejected). Resolve the rejection in App Store Connect, then run this step again'
+      },
+      plan([live_release, version('27.8', 'METADATA_REJECTED', BUILD_CODE)])
+    )
+    assert_equal :fail, plan([live_release, version('27.7.1', 'REJECTED')])[:action]
   end
 
   def test_plan_fails_when_another_version_is_in_review
