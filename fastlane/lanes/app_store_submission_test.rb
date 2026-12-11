@@ -26,7 +26,6 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       marketing_version: '27.8',
       subject: 'Fix a crash',
       pr: '26500',
-      age: '5d ago',
       ci_state: 'passed'
     }.merge(overrides)
   end
@@ -318,7 +317,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       :point_right: <https://example.com/unblock|Confirm the App Store submission>
 
       *Build*
-      • :white_check_mark: `27.8.0.33012` · CI passed · _5d ago_ · Fix a crash (<https://github.com/wordpress-mobile/WordPress-iOS/pull/26500|#26500>)
+      • :white_check_mark: `27.8.0.33012` · CI passed · Fix a crash (<https://github.com/wordpress-mobile/WordPress-iOS/pull/26500|#26500>)
 
       *WordPress*
       • Live on the App Store: 27.7
@@ -335,7 +334,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   def test_offer_message_with_unknown_and_missing_facts
     apps = [app('WordPress', [], S::UNKNOWN)]
     message = S.offer_message(
-      candidate: candidate(subject: '', pr: nil, age: nil, ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build', github_repo: REPO
+      candidate: candidate(subject: '', pr: nil, ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build', github_repo: REPO
     )
 
     assert_includes message, ":warning: Couldn't link to the confirmation. Open <https://example.com/build|the build> and unblock the submission step."
