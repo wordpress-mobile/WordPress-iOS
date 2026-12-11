@@ -204,6 +204,78 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
     assert(yaml.lines.any? { |line| line.include?('label: 27.7.0.33012 · CI passed') && line.include?('…') })
   end
 
+  # Public beta pick
+
+  def block_job(unblocked_at:, name: 'Jane Doe')
+    {
+      'type' => 'manual',
+      'step_key' => 'promote_to_public_beta_block',
+      'state' => unblocked_at ? 'unblocked' : 'blocked',
+      'unblocked_at' => unblocked_at,
+      'unblocked_by' => name && { 'name' => name, 'email' => 'jane@example.com' }
+    }
+  end
+
+  def promote_job(state)
+    { 'type' => 'script', 'name' => ':rocket: Promote selected build to public beta', 'step_key' => nil, 'state' => state }
+  end
+
+  def wednesday_build(number, build_code:, unblocked_at:, name: 'Jane Doe', promote_state: 'passed')
+    jobs = [{ 'type' => 'script', 'name' => ':testflight: Gather builds to promote', 'state' => 'passed' }, block_job(unblocked_at: unblocked_at, name: name)]
+    jobs << promote_job(promote_state) if promote_state
+    {
+      'number' => number,
+      'web_url' => "https://buildkite.com/org/pipeline/builds/#{number}",
+      'created_at' => '2026-12-07T00:00:00.000Z',
+      'meta_data' => { 'build_to_promote' => build_code },
+      'jobs' => jobs
+    }
+  end
+
+  def test_public_beta_pick
+    builds = [wednesday_build(40_001, build_code: '27.8.0.33012', unblocked_at: '2026-12-09T01:41:12.788Z')]
+    assert_equal(
+      {
+        name: 'Jane Doe',
+        picked_at: Time.utc(2026, 12, 9, 1, 41, 12.788r),
+        url: 'https://buildkite.com/org/pipeline/builds/40001',
+        promotion_state: 'passed'
+      },
+      P.public_beta_pick(builds, build_code: '27.8.0.33012')
+    )
+  end
+
+  def test_public_beta_pick_takes_the_latest_unblock
+    builds = [
+      wednesday_build(40_001, build_code: '27.8.0.33012', unblocked_at: '2026-12-02T10:00:00Z', name: 'Early'),
+      wednesday_build(40_003, build_code: '27.8.0.33012', unblocked_at: '2026-12-09T10:00:00Z', name: 'Late', promote_state: 'failed'),
+      wednesday_build(40_002, build_code: '27.8.0.33012', unblocked_at: '2026-12-05T10:00:00Z', name: 'Middle')
+    ]
+    pick = P.public_beta_pick(builds, build_code: '27.8.0.33012')
+    assert_equal 'Late', pick[:name]
+    assert_equal 'failed', pick[:promotion_state]
+  end
+
+  def test_public_beta_pick_needs_the_same_build_code
+    builds = [wednesday_build(40_001, build_code: '27.8.0.33013', unblocked_at: '2026-12-09T10:00:00Z')]
+    assert_nil P.public_beta_pick(builds, build_code: '27.8.0.33012')
+  end
+
+  def test_public_beta_pick_needs_an_unblocked_block_step
+    waiting = wednesday_build(40_001, build_code: '27.8.0.33012', unblocked_at: nil, promote_state: nil)
+    no_jobs = wednesday_build(40_002, build_code: '27.8.0.33012', unblocked_at: '2026-12-09T10:00:00Z').merge('jobs' => nil)
+    assert_nil P.public_beta_pick([waiting, no_jobs], build_code: '27.8.0.33012')
+    assert_nil P.public_beta_pick([], build_code: '27.8.0.33012')
+  end
+
+  def test_public_beta_pick_without_a_name_or_a_promote_step
+    builds = [wednesday_build(40_001, build_code: '27.8.0.33012', unblocked_at: '2026-12-09T10:00:00Z', name: nil, promote_state: nil)]
+    pick = P.public_beta_pick(builds, build_code: '27.8.0.33012')
+    assert_nil pick[:name]
+    assert_nil pick[:promotion_state]
+    assert_equal Time.utc(2026, 12, 9, 10), pick[:picked_at]
+  end
+
   # Helpers
 
   def test_sanitize_subject_neutralizes_dollar_and_backtick

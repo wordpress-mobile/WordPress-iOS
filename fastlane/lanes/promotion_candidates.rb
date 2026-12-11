@@ -20,6 +20,9 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # Matched via the Buildkite API to find the block step's job and build its unblock URL.
   BLOCK_LABEL = ':testflight: Promote to public beta'
   BLOCK_STEP_KEY = 'promote_to_public_beta_block'
+  # Matched via the Buildkite API to tell whether the promotion that followed a pick passed. Builds that already ran
+  # have no step key on this step, so the label is the match.
+  PROMOTE_STEP_LABEL = ':rocket: Promote selected build to public beta'
   # Written verbatim into the generated steps so `buildkite-agent pipeline upload` interpolates it.
   CI_TOOLKIT_PLUGIN_REF = '$CI_TOOLKIT_PLUGIN'
 
@@ -146,7 +149,7 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
           ]
         },
         {
-          'label' => ':rocket: Promote selected build to public beta',
+          'label' => PROMOTE_STEP_LABEL,
           'command' => '.buildkite/commands/promote-build-to-public.sh',
           'plugins' => [CI_TOOLKIT_PLUGIN_REF],
           'agents' => { 'queue' => 'mac' }
@@ -158,6 +161,36 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   def promotion_steps_yaml(candidates)
     # `line_width: -1` keeps each label on one line (no YAML folding).
     promotion_steps(candidates).to_yaml(line_width: -1)
+  end
+
+  # Who picked `build_code` for public beta, and when, from the Buildkite builds whose block step chose it.
+  #
+  # A build counts only when its meta-data names `build_code` and its block step has an unblock time, so a build that
+  # merely mentions the code, or whose block step is still waiting, is never reported as a pick. With several picks of
+  # the same build, the latest wins.
+  #
+  # @param buildkite_builds [Array<Hash>] Buildkite API build objects, with `meta_data` and `jobs`.
+  # @return [Hash, nil] `{ name:, picked_at:, url:, promotion_state: }`, or nil when no pick is found. `name` is nil when
+  #   Buildkite doesn't say who unblocked the step. `promotion_state` is the Buildkite job state of the promote step,
+  #   nil when the build has no such job.
+  def public_beta_pick(buildkite_builds, build_code:)
+    buildkite_builds.filter_map { |build| pick_in_build(build, build_code: build_code) }.max_by { |pick| pick[:picked_at] }
+  end
+
+  # The pick recorded in one Buildkite build, or nil. See public_beta_pick.
+  def pick_in_build(build, build_code:)
+    return nil unless build.is_a?(Hash) && build.dig('meta_data', META_DATA_KEY) == build_code
+
+    jobs = Array(build['jobs'])
+    block = jobs.find { |job| job['step_key'] == BLOCK_STEP_KEY }
+    picked_at = parse_time(block&.dig('unblocked_at'))
+    return nil if picked_at.nil?
+
+    { name: block.dig('unblocked_by', 'name'), picked_at: picked_at, url: build['web_url'], promotion_state: promote_job_state(jobs) }
+  end
+
+  def promote_job_state(jobs)
+    jobs.find { |job| job['type'] == 'script' && job['name'] == PROMOTE_STEP_LABEL }&.dig('state')
   end
 
   # Neutralizes only the characters that actually misbehave downstream — `$` (Buildkite
