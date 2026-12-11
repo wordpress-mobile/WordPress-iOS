@@ -32,10 +32,10 @@ platform :ios do
     candidate = build && app_store_candidate(build)
     apps = candidate ? app_store_facts(build_code: candidate[:build_code]) : []
 
-    reason = AppStoreSubmission.nothing_to_release_reason(candidate: candidate, apps: apps, beta_groups: WORDPRESS_PUBLIC_BETA_GROUPS)
-    if reason
-      notify_slack(AppStoreSubmission.nothing_to_release_message(reason))
-      UI.important("Nothing to release: #{reason}")
+    nothing = AppStoreSubmission.nothing_to_release(candidate: candidate, apps: apps, beta_groups: WORDPRESS_PUBLIC_BETA_GROUPS)
+    if nothing
+      notify_slack(AppStoreSubmission.nothing_to_release_message(nothing[:reason]), cc_release_managers: nothing[:needs_person])
+      UI.important("Nothing to release: #{nothing[:reason]}")
       next
     end
 

@@ -8,7 +8,8 @@ require_relative 'promotion_candidates'
 #
 # The offer states what is known about the build and each app and leaves the decision to a person. It is withheld only
 # when a fact makes the submission impossible or a no-op: there is no build, its version is not newer than the live
-# one, or both apps already submitted it.
+# one, or no app can be submitted (each one already submitted the build, or has a version that needs a person in App
+# Store Connect).
 #
 # An App Store version is a hash: `{ version: '27.8', state: 'PREPARE_FOR_SUBMISSION', build_code: '27.8.0.33012' }`.
 # `state` is the App Store Connect `appVersionState`, and `build_code` is nil when no build is attached. A fact that
@@ -34,17 +35,25 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
   # WordPress and Jetpack share build codes and marketing versions, so WordPress's state decides for both.
   REFERENCE_APP = 'WordPress'
 
-  # Versions in these states can still be edited and submitted. Any other state means the version was submitted.
-  EDITABLE_STATES = %w[PREPARE_FOR_SUBMISSION DEVELOPER_REJECTED REJECTED METADATA_REJECTED INVALID_BINARY].freeze
+  # Versions in these states can be edited and submitted.
+  EDITABLE_STATES = %w[PREPARE_FOR_SUBMISSION DEVELOPER_REJECTED INVALID_BINARY].freeze
   LIVE_STATES = %w[READY_FOR_DISTRIBUTION PROCESSING_FOR_DISTRIBUTION].freeze
   # `deliver` treats a version waiting for review as the editable one and would rename it to the new version, and App
   # Store Connect allows one review at a time, so a version in these states blocks a submission of another version.
   IN_REVIEW_STATES = %w[WAITING_FOR_REVIEW IN_REVIEW].freeze
-  # Every state except REPLACED_WITH_NEW_VERSION, which only old versions have.
-  CURRENT_STATES = (
-    EDITABLE_STATES + IN_REVIEW_STATES + LIVE_STATES +
-    %w[READY_FOR_REVIEW WAITING_FOR_EXPORT_COMPLIANCE ACCEPTED PENDING_APPLE_RELEASE PENDING_DEVELOPER_RELEASE]
+  # Versions in these states were sent to Apple. A state not listed here, including one App Store Connect adds later,
+  # is not treated as submitted.
+  SUBMITTED_STATES = (
+    IN_REVIEW_STATES + %w[WAITING_FOR_EXPORT_COMPLIANCE ACCEPTED PENDING_APPLE_RELEASE PENDING_DEVELOPER_RELEASE] + LIVE_STATES
   ).freeze
+  # `deliver` moves a version to this state when it adds it to a review submission, just before sending it. A version
+  # left here was never sent, so it is not submitted, and deliver can't submit it again.
+  UNSENT_STATE = 'READY_FOR_REVIEW'
+  # A rejected version's review submission stays open, so deliver would change the version and then fail to submit it.
+  # Resolving a rejection is left to a person.
+  REJECTED_STATES = %w[REJECTED METADATA_REJECTED].freeze
+  # Every state except REPLACED_WITH_NEW_VERSION, which only old versions have.
+  CURRENT_STATES = (EDITABLE_STATES + REJECTED_STATES + [UNSENT_STATE] + SUBMITTED_STATES).freeze
 
   # @return [Boolean] True for a four-part numeric build code such as `27.8.0.33012`. Build codes go into shell
   #   commands, so anything else is refused.
@@ -88,26 +97,24 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
   end
 
   def submitted?(version)
-    !EDITABLE_STATES.include?(version[:state])
-  end
-
-  # True when `build_code` is attached to its App Store version and that version was submitted or released.
-  def already_submitted?(versions, build_code:, marketing_version:)
-    return false if versions == UNKNOWN
-
-    version = version_named(versions, marketing_version)
-    !version.nil? && version[:build_code] == build_code && submitted?(version)
+    SUBMITTED_STATES.include?(version[:state])
   end
 
   # Why there is nothing to offer, or nil when the build should be offered.
   #
   # @param candidate [Hash, nil] The newest public beta build: a PromotionCandidates candidate plus `marketing_version`.
-  # @param apps [Array<Hash>] One `{ name:, versions: }` per app. `versions` may be UNKNOWN.
+  # @param apps [Array<Hash>] One `{ name:, versions: }` per app. `versions` may be UNKNOWN, which counts as an app that
+  #   can be submitted, so unknown facts never withhold the offer.
   # @param beta_groups [Array<String>] The WordPress public beta group names, for the message.
-  def nothing_to_release_reason(candidate:, apps:, beta_groups:)
-    return "No processed build is in the #{REFERENCE_APP} public beta group (#{beta_groups.join(', ')})." if candidate.nil?
+  # @return [Hash, nil] `{ reason:, needs_person: }`. `needs_person` is true when an app has a version that a person has
+  #   to deal with in App Store Connect.
+  def nothing_to_release(candidate:, apps:, beta_groups:)
+    return { reason: "No processed build is in the #{REFERENCE_APP} public beta group (#{beta_groups.join(', ')}).", needs_person: false } if candidate.nil?
 
-    not_newer_than_live_reason(candidate, apps) || already_submitted_reason(candidate, apps)
+    live_reason = not_newer_than_live_reason(candidate, apps)
+    return { reason: live_reason, needs_person: false } if live_reason
+
+    no_app_to_submit(candidate, apps)
   end
 
   def not_newer_than_live_reason(candidate, apps)
@@ -119,34 +126,48 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
       "and #{REFERENCE_APP} #{live} is already live on the App Store."
   end
 
-  def already_submitted_reason(candidate, apps)
-    build_code, marketing_version = candidate.values_at(:build_code, :marketing_version)
-    return nil unless apps.all? { |app| already_submitted?(app[:versions], build_code: build_code, marketing_version: marketing_version) }
+  def no_app_to_submit(candidate, apps)
+    plans = app_plans(candidate, apps)
+    return nil if plans.values.any? { |plan| plan[:action] == :submit }
+    return { reason: already_submitted_reason(candidate, apps), needs_person: false } if plans.values.all? { |plan| plan[:action] == :skip }
 
+    details = plans.map { |name, plan| "#{name}: #{plan[:reason]}." }
+    {
+      reason: "No app can be submitted with the newest public beta build, `#{candidate[:build_code]}` (#{candidate[:marketing_version]}), " \
+              "and a person needs to act in App Store Connect. #{details.join(' ')}",
+      needs_person: true
+    }
+  end
+
+  # Each app's submission plan, by app name. An app whose versions are UNKNOWN counts as one that can be submitted.
+  def app_plans(candidate, apps)
+    build_code, marketing_version = candidate.values_at(:build_code, :marketing_version)
+    apps.to_h do |app|
+      next [app[:name], { action: :submit }] if app[:versions] == UNKNOWN
+
+      [app[:name], submission_plan(app[:versions], build_code: build_code, marketing_version: marketing_version)]
+    end
+  end
+
+  def already_submitted_reason(candidate, apps)
+    marketing_version = candidate[:marketing_version]
     states = apps.map do |app|
       "#{app[:name]} #{marketing_version} is #{humanize_state(version_named(app[:versions], marketing_version)[:state])}"
     end
-    "The newest public beta build, `#{build_code}` (#{marketing_version}), is already submitted: #{states.join(', ')}."
+    "The newest public beta build, `#{candidate[:build_code]}` (#{marketing_version}), is already submitted: #{states.join(', ')}."
   end
 
   # What the submit lane should do for one app.
   #
   # @return [Hash] `{ action: :submit }`, `{ action: :skip, reason: }` when the build is already submitted, or
-  #   `{ action: :fail, reason: }` when another version makes the submission impossible.
+  #   `{ action: :fail, reason: }` when a version makes the submission impossible or needs a person first. Fails are
+  #   decided before deliver changes anything.
   def submission_plan(versions, build_code:, marketing_version:)
+    needs_person = needs_person_reason(versions)
+    return { action: :fail, reason: needs_person } if needs_person
+
     target = version_named(versions, marketing_version)
-
-    if target && submitted?(target)
-      if target[:build_code] == build_code
-        return { action: :skip, reason: "already submitted: App Store version #{marketing_version} is #{humanize_state(target[:state])} with this build" }
-      end
-
-      return {
-        action: :fail,
-        reason: "App Store version #{marketing_version} is #{humanize_state(target[:state])} with #{build_text(target[:build_code])}, " \
-                'so this build cannot be attached to it'
-      }
-    end
+    return submitted_target_plan(target, build_code: build_code) if target && submitted?(target)
 
     blocking = versions.find { |version| IN_REVIEW_STATES.include?(version[:state]) }
     if blocking
@@ -158,6 +179,32 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
     end
 
     { action: :submit }
+  end
+
+  # The plan when the build's App Store version was already submitted: a skip with this build, a failure with another.
+  def submitted_target_plan(target, build_code:)
+    state = humanize_state(target[:state])
+    return { action: :skip, reason: "already submitted: App Store version #{target[:version]} is #{state} with this build" } if target[:build_code] == build_code
+
+    {
+      action: :fail,
+      reason: "App Store version #{target[:version]} is #{state} with #{build_text(target[:build_code])}, so this build cannot be attached to it"
+    }
+  end
+
+  # Why a version needs a person in App Store Connect before anything can be submitted, or nil.
+  def needs_person_reason(versions)
+    unsent = versions.find { |version| version[:state] == UNSENT_STATE }
+    if unsent
+      return "App Store version #{unsent[:version]} is #{humanize_state(unsent[:state])}: it was added to a review submission " \
+             'that was not sent. Submit it or remove it from the submission in App Store Connect, then run this step again'
+    end
+
+    rejected = versions.find { |version| REJECTED_STATES.include?(version[:state]) }
+    return nil if rejected.nil?
+
+    "App Store version #{rejected[:version]} was rejected by Apple (#{humanize_state(rejected[:state])}). " \
+      'Resolve the rejection in App Store Connect, then run this step again'
   end
 
   # The per-app result for a plan that is not `:submit`, in the shape result_message takes.
