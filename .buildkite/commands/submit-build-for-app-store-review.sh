@@ -1,22 +1,19 @@
 #!/bin/bash -eu
 
-# Submits the build gathered by the preceding step to App Store review, once a person has
-# confirmed the block step. The build code is the first argument; the Yes/No confirmation is
-# read from Buildkite meta-data. No build, just gems.
+# Submits the build chosen in the preceding block step to App Store review. Does nothing when
+# the person chose not to submit this week. No build, just gems.
 
-BUILD_CODE="${1:-}"
+# `build_to_submit` and `dont_submit` must stay in sync with AppStoreSubmission::META_DATA_KEY
+# and AppStoreSubmission::DECLINE_VALUE in fastlane/lanes/app_store_submission.rb.
+BUILD_CODE="$(buildkite-agent meta-data get "build_to_submit" --default "")"
 
-# `app_store_ready_to_submit` must stay in sync with AppStoreSubmission::META_DATA_KEY in
-# fastlane/lanes/app_store_submission.rb, which is the key the block-step field writes.
-READY="$(buildkite-agent meta-data get "app_store_ready_to_submit" --default "no")"
-
-if [[ "${READY}" != "yes" ]]; then
-  echo "--- :no_entry_sign: Submission not confirmed (app_store_ready_to_submit=${READY}); skipping."
+if [[ "${BUILD_CODE}" == "dont_submit" ]]; then
+  echo "--- :no_entry_sign: Chose not to submit a build this week; skipping."
   exit 0
 fi
 
 if [[ -z "${BUILD_CODE}" ]]; then
-  echo "+++ :x: No build code was provided to submit."
+  echo "+++ :x: No build was chosen to submit."
   exit 1
 fi
 

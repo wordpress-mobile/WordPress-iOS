@@ -7,7 +7,7 @@ require 'spaceship'
 # Submits a public beta build to App Store review without rebuilding:
 #
 #   Wednesday → `promote_build` (promote.rb): a person picks a trunk build → public beta
-#   Monday    → `gather_app_store_candidate`: offers the newest public beta build, a person confirms
+#   Monday    → `gather_app_store_candidate`: lists the public beta builds, a person chooses one or none
 #               → `submit_build_for_app_store_review`
 #
 # Reuses the Slack, Buildkite and App Store Connect helpers in promote.rb.
@@ -19,42 +19,46 @@ APP_STORE_SUBMISSION_APPS = [
 ].freeze
 
 platform :ios do
-  # Offers the newest WordPress public beta build for App Store review in Slack and opens a Yes/No block step, unless
-  # there is nothing to release. Uploads the steps here (not from the CI script) so it can read back the block step's
-  # job id for the Slack link.
+  # Lists the WordPress public beta builds newer than the live version in Slack, with what is known about each, and
+  # opens a block step for a person to choose one or none, unless there is nothing to release. Uploads the steps here
+  # (not from the CI script) so it can read back the block step's job id for the Slack link.
   #
   # @called_by CI (`.buildkite/commands/gather-app-store-candidate.sh`)
-  desc 'Offer the newest public beta build for App Store review and open the confirmation block step'
+  desc 'List the public beta builds for App Store review and open the block step to choose one'
   lane :gather_app_store_candidate do
     ensure_promotion_on_trunk!
 
-    build = newest_public_beta_build
-    candidate = build && app_store_candidate(build)
-    apps = candidate ? app_store_facts(build_code: candidate[:build_code]) : []
+    apps = app_store_facts
+    builds = AppStoreSubmission.candidate_builds(
+      wordpress_public_beta_builds,
+      live_version: AppStoreSubmission.reference_live_version(apps),
+      limit: PROMOTION_CANDIDATE_LIMIT
+    )
+    candidates = app_store_candidates(builds)
 
-    nothing = AppStoreSubmission.nothing_to_release(candidate: candidate, apps: apps, beta_groups: WORDPRESS_PUBLIC_BETA_GROUPS)
+    nothing = AppStoreSubmission.nothing_to_release(candidates: candidates, apps: apps, beta_groups: WORDPRESS_PUBLIC_BETA_GROUPS)
     if nothing
       notify_slack(AppStoreSubmission.nothing_to_release_message(nothing[:reason]), cc_release_managers: nothing[:needs_person])
       UI.important("Nothing to release: #{nothing[:reason]}")
       next
     end
 
-    write_promotion_steps_file(AppStoreSubmission.steps_yaml(build_code: candidate[:build_code], marketing_version: candidate[:marketing_version]))
+    write_promotion_steps_file(AppStoreSubmission.steps_yaml(candidates: candidates, apps: apps))
     upload_promotion_steps
-    confirm_url = promotion_unblock_dialog_url(block_step_key: AppStoreSubmission::BLOCK_STEP_KEY, block_label: AppStoreSubmission::BLOCK_LABEL)
+    pick_url = promotion_unblock_dialog_url(block_step_key: AppStoreSubmission::BLOCK_STEP_KEY, block_label: AppStoreSubmission::BLOCK_LABEL)
     notify_slack(
-      AppStoreSubmission.offer_message(
-        candidate: candidate,
+      AppStoreSubmission.candidates_message(
+        candidates: candidates,
         apps: apps,
-        confirm_url: confirm_url,
+        pick_url: pick_url,
         build_url: ENV.fetch('BUILDKITE_BUILD_URL', nil)
       ),
       cc_release_managers: true
     )
 
-    UI.success("Offered #{candidate[:build_code]} for App Store review and opened the block step.")
+    UI.success("Listed #{candidates.count} build(s) for App Store review and opened the block step.")
   rescue StandardError => e
-    notify_slack(":x: *Weekly App Store submission* failed before the confirmation could open: #{e.message}", cc_release_managers: true)
+    notify_slack(":x: *Weekly App Store submission* failed before the picker could open: #{e.message}", cc_release_managers: true)
     raise
   end
 
@@ -101,30 +105,53 @@ end
 # Helper Functions
 #################################################
 
-# The newest processed build in the WordPress public beta groups, or nil.
-def newest_public_beta_build
-  app = app_store_connect_app
-  group_ids = app.get_beta_groups.select { |group| WORDPRESS_PUBLIC_BETA_GROUPS.include?(group.name) }.map(&:id)
-  UI.user_error!("Beta group(s) #{WORDPRESS_PUBLIC_BETA_GROUPS.join(', ')} not found for #{WORDPRESS_BUNDLE_IDENTIFIER} in App Store Connect") if group_ids.empty?
-
-  # One page: the newest build is all we need (see app_store_connect_valid_builds).
+# The newest processed builds in the WordPress public beta groups, newest first. One page, as in
+# app_store_connect_valid_builds: only the newest builds can be newer than the live version.
+def wordpress_public_beta_builds
   Spaceship::ConnectAPI.get_builds(
-    filter: { app: app.id, betaGroups: group_ids.join(','), processingState: 'VALID' },
-    includes: 'preReleaseVersion',
+    filter: {
+      app: app_store_connect_app.id,
+      betaGroups: public_beta_group_ids(WORDPRESS_BUNDLE_IDENTIFIER, WORDPRESS_PUBLIC_BETA_GROUPS).join(','),
+      processingState: 'VALID'
+    },
+    includes: 'preReleaseVersion,buildBetaDetail',
     sort: '-uploadedDate',
-    limit: 1
-  ).to_models.first
+    limit: 50
+  ).to_models
 end
 
-# The build as a PromotionCandidates candidate, with its marketing version, and its commit subject and CI result when the
-# Buildkite build that uploaded it can be found.
-def app_store_candidate(build)
-  buildkite_build = trunk_buildkite_build_or_nil(build.version)
-  index = buildkite_build ? { AppStoreSubmission.buildkite_build_number(build.version) => buildkite_build } : {}
-  PromotionCandidates.candidate(build, buildkite_builds_by_number: index).merge(marketing_version: build.pre_release_version&.version.to_s)
+def public_beta_group_ids(bundle_identifier, group_names)
+  group_ids = app_store_connect_app(bundle_identifier).get_beta_groups.select { |group| group_names.include?(group.name) }.map(&:id)
+  UI.user_error!("Beta group(s) #{group_names.join(', ')} not found for #{bundle_identifier} in App Store Connect") if group_ids.empty?
+
+  group_ids
 end
 
-# The trunk Buildkite build that uploaded `build_code`, or nil when it can't be found. Best-effort: the offer then
+# The builds as AppStoreSubmission candidates. Each fact is best-effort: one that can't be fetched is shown as unknown.
+def app_store_candidates(builds)
+  jetpack_group_ids = fact_or_unknown('Jetpack public beta groups') { public_beta_group_ids(JETPACK_BUNDLE_IDENTIFIER, JETPACK_PUBLIC_BETA_GROUPS) }
+  builds.map { |build| app_store_candidate(build, jetpack_group_ids: jetpack_group_ids) }
+end
+
+# The build as a PromotionCandidates candidate, plus its marketing version, its beta review state in each app, and who
+# picked it for public beta. The commit subject and CI result come from the Buildkite build that uploaded it.
+def app_store_candidate(build, jetpack_group_ids:)
+  build_code = build.version
+  buildkite_build = trunk_buildkite_build_or_nil(build_code)
+  index = buildkite_build ? { AppStoreSubmission.buildkite_build_number(build_code) => buildkite_build } : {}
+
+  PromotionCandidates.candidate(build, buildkite_builds_by_number: index).merge(
+    marketing_version: build.pre_release_version&.version.to_s,
+    beta_states: {
+      # The build came from the WordPress public beta groups, so only Jetpack's membership needs a lookup.
+      'WordPress' => build.build_beta_detail&.external_build_state || AppStoreSubmission::UNKNOWN,
+      'Jetpack' => jetpack_public_beta_state(build_code, jetpack_group_ids)
+    },
+    pick: public_beta_pick_or_unknown(build_code)
+  )
+end
+
+# The trunk Buildkite build that uploaded `build_code`, or nil when it can't be found. Best-effort: the list then
 # shows the commit and CI result as unknown.
 def trunk_buildkite_build_or_nil(build_code)
   buildkite_build = fetch_buildkite_build(AppStoreSubmission.buildkite_build_number(build_code))
@@ -148,14 +175,32 @@ def fetch_buildkite_build(number)
   JSON.parse(response.body)
 end
 
-# The facts shown in the offer, per app. Each fact that can't be fetched is AppStoreSubmission::UNKNOWN.
-def app_store_facts(build_code:)
+# Who picked `build_code` for public beta (see PromotionCandidates.public_beta_pick), nil when no pick is found, or
+# UNKNOWN when the Buildkite builds can't be fetched.
+def public_beta_pick_or_unknown(build_code)
+  fact_or_unknown("public beta pick of #{build_code}") do
+    PromotionCandidates.public_beta_pick(buildkite_builds_that_picked(build_code), build_code: build_code)
+  end
+end
+
+# The Buildkite builds whose block step stored `build_code` as the public beta pick. Buildkite filters on the meta-data;
+# PromotionCandidates.public_beta_pick checks it again.
+def buildkite_builds_that_picked(build_code)
+  org = ENV.fetch('BUILDKITE_ORGANIZATION_SLUG', BUILDKITE_ORGANIZATION)
+  pipeline = ENV.fetch('BUILDKITE_PIPELINE_SLUG', BUILDKITE_PIPELINE)
+  uri = URI("https://api.buildkite.com/v2/organizations/#{org}/pipelines/#{pipeline}/builds")
+  uri.query = URI.encode_www_form("meta_data[#{PromotionCandidates::META_DATA_KEY}]" => build_code)
+
+  response = buildkite_api_get(uri)
+  UI.user_error!("Buildkite API request for the builds that picked #{build_code} failed (#{response.code})") unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+# The App Store facts in the list, per app. Each fact that can't be fetched is AppStoreSubmission::UNKNOWN.
+def app_store_facts
   APP_STORE_SUBMISSION_APPS.map do |app|
-    {
-      name: app[:name],
-      versions: fact_or_unknown("#{app[:name]} App Store versions") { app_store_versions(app[:identifier]) },
-      beta_state: fact_or_unknown("#{app[:name]} beta review state") { external_beta_state(app[:identifier], build_code) }
-    }
+    { name: app[:name], versions: fact_or_unknown("#{app[:name]} App Store versions") { app_store_versions(app[:identifier]) } }
   end
 end
 
@@ -176,16 +221,19 @@ def app_store_versions(bundle_identifier)
   end
 end
 
-# The build's external TestFlight state, such as `BETA_APPROVED`, or nil when the app has no build with this code.
-def external_beta_state(bundle_identifier, build_code)
-  build = Spaceship::ConnectAPI.get_builds(
-    filter: { app: app_store_connect_app(bundle_identifier).id, version: build_code },
-    includes: 'buildBetaDetail',
-    limit: 1
-  ).to_models.first
-  return nil if build.nil?
+# The build's external TestFlight state in Jetpack, such as `BETA_APPROVED`; nil when Jetpack's public beta groups don't
+# have a build with this code; or UNKNOWN.
+def jetpack_public_beta_state(build_code, group_ids)
+  return AppStoreSubmission::UNKNOWN if group_ids == AppStoreSubmission::UNKNOWN
 
-  build.build_beta_detail&.external_build_state || AppStoreSubmission::UNKNOWN
+  fact_or_unknown("Jetpack beta review state of #{build_code}") do
+    build = Spaceship::ConnectAPI.get_builds(
+      filter: { app: app_store_connect_app(JETPACK_BUNDLE_IDENTIFIER).id, version: build_code, betaGroups: group_ids.join(',') },
+      includes: 'buildBetaDetail',
+      limit: 1
+    ).to_models.first
+    build && (build.build_beta_detail&.external_build_state || AppStoreSubmission::UNKNOWN)
+  end
 end
 
 # Submits one app's build, returning a per-app result like distribute_build_to_apps does.
