@@ -88,19 +88,19 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
 
   def test_candidate_adds_commit_pr_and_ci_state_from_the_matching_buildkite_build
     index = { '33012' => { 'number' => 33_012, 'state' => 'failed', 'message' => "Fix a crash (#26500)\n\nDetails" } }
-    candidate = P.candidate(build('27.7.0.33012', '27.7', hours_ago(3)), buildkite_builds_by_number: index, now: NOW)
+    candidate = P.candidate(build('27.7.0.33012', '27.7', hours_ago(3)), buildkite_builds_by_number: index)
 
     assert_equal(
-      { build_code: '27.7.0.33012', subject: 'Fix a crash (#26500)', pr: '26500', age: '3h ago', ci_state: 'failed' },
+      { build_code: '27.7.0.33012', subject: 'Fix a crash (#26500)', pr: '26500', ci_state: 'failed' },
       candidate
     )
   end
 
   def test_candidate_without_a_matching_buildkite_build
     index = { '33012' => { 'state' => 'passed', 'message' => 'Other' } }
-    candidate = P.candidate(build('27.6.0.1', '27.6', hours_ago(50)), buildkite_builds_by_number: index, now: NOW)
+    candidate = P.candidate(build('27.6.0.1', '27.6', hours_ago(50)), buildkite_builds_by_number: index)
 
-    assert_equal({ build_code: '27.6.0.1', subject: '', pr: nil, age: '2d ago', ci_state: nil }, candidate)
+    assert_equal({ build_code: '27.6.0.1', subject: '', pr: nil, ci_state: nil }, candidate)
   end
 
   # CI result
@@ -127,37 +127,37 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   # Rendering
 
   def passed_candidate
-    { build_code: '27.7.0.33012', subject: 'Fix a crash', pr: '26500', age: '3h ago', ci_state: 'passed' }
+    { build_code: '27.7.0.33012', subject: 'Fix a crash', pr: '26500', ci_state: 'passed' }
   end
 
   def unknown_candidate
-    { build_code: '27.7.0.33010', subject: '', pr: nil, age: '1d ago', ci_state: nil }
+    { build_code: '27.7.0.33010', subject: '', pr: nil, ci_state: nil }
   end
 
   def test_candidate_label
-    assert_equal '27.7.0.33012 · CI passed · 3h ago · Fix a crash (#26500)', P.candidate_label(passed_candidate)
-    assert_equal '27.7.0.33010 · CI result unknown · 1d ago', P.candidate_label(unknown_candidate)
+    assert_equal '27.7.0.33012 · CI passed · Fix a crash (#26500)', P.candidate_label(passed_candidate)
+    assert_equal '27.7.0.33010 · CI result unknown', P.candidate_label(unknown_candidate)
   end
 
   def test_candidate_label_truncates_the_subject
     label = P.candidate_label(passed_candidate.merge(subject: 'a' * 80, pr: nil, ci_state: 'failed'))
-    assert_equal "27.7.0.33012 · CI failed · 3h ago · #{'a' * 60}…", label
+    assert_equal "27.7.0.33012 · CI failed · #{'a' * 60}…", label
   end
 
   def test_slack_candidate_line
     assert_equal(
-      '• :white_check_mark: `27.7.0.33012` · CI passed · _3h ago_ · Fix a crash (<https://github.com/org/repo/pull/26500|#26500>)',
+      '• :white_check_mark: `27.7.0.33012` · CI passed · Fix a crash (<https://github.com/org/repo/pull/26500|#26500>)',
       P.slack_candidate_line(passed_candidate, github_repo: 'org/repo')
     )
     assert_equal(
-      '• :grey_question: `27.7.0.33010` · CI result unknown · _1d ago_',
+      '• :grey_question: `27.7.0.33010` · CI result unknown',
       P.slack_candidate_line(unknown_candidate, github_repo: 'org/repo')
     )
   end
 
   def test_slack_candidate_line_escapes_the_subject
     line = P.slack_candidate_line(passed_candidate.merge(subject: 'A <b> & c', pr: nil, ci_state: 'failed'), github_repo: 'org/repo')
-    assert_equal '• :x: `27.7.0.33012` · CI failed · _3h ago_ · A &lt;b&gt; &amp; c', line
+    assert_equal '• :x: `27.7.0.33012` · CI failed · A &lt;b&gt; &amp; c', line
   end
 
   # Block step
@@ -181,8 +181,8 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
     refute field.key?('default')
     assert_equal(
       [
-        { 'label' => '27.7.0.33012 · CI passed · 3h ago · Fix a crash (#26500)', 'value' => '27.7.0.33012' },
-        { 'label' => '27.7.0.33010 · CI failed · 1d ago', 'value' => '27.7.0.33010' }
+        { 'label' => '27.7.0.33012 · CI passed · Fix a crash (#26500)', 'value' => '27.7.0.33012' },
+        { 'label' => '27.7.0.33010 · CI failed', 'value' => '27.7.0.33010' }
       ],
       field['options']
     )
@@ -213,13 +213,5 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
 
   def test_sanitize_subject_neutralizes_dollar_and_backtick
     assert_equal "Don't use HOME code", P.sanitize_subject("Don't  use $HOME `code`")
-  end
-
-  def test_relative_age
-    assert_equal 'just now', P.relative_age(hours_ago(0), now: NOW)
-    assert_equal '5m ago', P.relative_age((NOW - 300).iso8601, now: NOW)
-    assert_equal '47h ago', P.relative_age(hours_ago(47), now: NOW)
-    assert_equal '2d ago', P.relative_age(hours_ago(48), now: NOW)
-    assert_nil P.relative_age(nil, now: NOW)
   end
 end

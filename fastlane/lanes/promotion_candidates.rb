@@ -5,7 +5,7 @@ require 'yaml'
 
 # Chooses the builds offered for the weekly public beta and renders them for the Buildkite picker and Slack.
 #
-# The list shows what is known about each build (age, commit, CI result) and leaves the choice to a person. Nothing
+# The list shows what is known about each build (commit, CI result) and leaves the choice to a person. Nothing
 # here filters, reorders or preselects a build based on that information: a build whose CI failed is listed like any
 # other.
 #
@@ -81,7 +81,7 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # Buildkite build number: an old release build such as `27.6.0.1` would match Buildkite build #1.
   #
   # @param buildkite_builds_by_number [Hash{String=>Hash}] Buildkite API build objects, by build number.
-  def candidate(build, buildkite_builds_by_number:, now: Time.now)
+  def candidate(build, buildkite_builds_by_number:)
     build_code = build.version
     buildkite_build = buildkite_builds_by_number[build_code.to_s.split('.').last]
 
@@ -91,7 +91,6 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
       # the Slack list wants the full subject.
       subject: sanitize_subject(buildkite_build&.dig('message').to_s.lines.first&.strip),
       pr: buildkite_build && pull_request_number_from_message(buildkite_build['message']),
-      age: relative_age(build.uploaded_date, now: now),
       # nil when no Buildkite trunk build matched.
       ci_state: buildkite_build&.dig('state')
     }
@@ -107,11 +106,10 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
     CI_STATE_EMOJI.fetch(state.to_s, UNKNOWN_CI_EMOJI)
   end
 
-  # The option label in the Buildkite select, e.g. `27.7.0.33012 · CI passed · 3h ago · Fix a crash (#26500)`.
+  # The option label in the Buildkite select, e.g. `27.7.0.33012 · CI passed · Fix a crash (#26500)`.
   # The fixed-width parts come first so they line up down the list.
   def candidate_label(candidate)
     parts = [candidate[:build_code], ci_result_text(candidate[:ci_state])]
-    parts << candidate[:age] unless candidate[:age].nil?
     commit = label_commit(candidate)
     parts << commit unless commit.empty?
     parts.join(' · ')
@@ -120,7 +118,6 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # One Slack bullet per candidate, with the same parts as candidate_label plus a CI emoji and a PR link.
   def slack_candidate_line(candidate, github_repo:)
     parts = ["`#{candidate[:build_code]}`", ci_result_text(candidate[:ci_state])]
-    parts << "_#{candidate[:age]}_" unless candidate[:age].nil?
     commit = slack_commit(candidate, github_repo: github_repo)
     parts << commit unless commit.empty?
     "• #{ci_result_emoji(candidate[:ci_state])} #{parts.join(' · ')}"
@@ -210,25 +207,6 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # Parses an ISO-8601 timestamp, returning nil instead of raising.
   def parse_time(value)
     Time.parse(value.to_s)
-  rescue StandardError
-    nil
-  end
-
-  # A coarse relative age like `3h ago` / `2d ago`, or nil if unparseable.
-  def relative_age(iso_timestamp, now: Time.now)
-    parsed = parse_time(iso_timestamp)
-    return nil if parsed.nil?
-
-    seconds = now - parsed
-    return 'just now' if seconds < 60
-
-    minutes = (seconds / 60).floor
-    return "#{minutes}m ago" if minutes < 60
-
-    hours = (minutes / 60).floor
-    return "#{hours}h ago" if hours < 48
-
-    "#{(hours / 24).floor}d ago"
   rescue StandardError
     nil
   end
