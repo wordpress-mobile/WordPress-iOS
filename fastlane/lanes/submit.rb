@@ -47,8 +47,7 @@ platform :ios do
         candidate: candidate,
         apps: apps,
         confirm_url: confirm_url,
-        build_url: ENV.fetch('BUILDKITE_BUILD_URL', nil),
-        github_repo: GITHUB_REPO
+        build_url: ENV.fetch('BUILDKITE_BUILD_URL', nil)
       ),
       cc_release_managers: true
     )
@@ -117,7 +116,7 @@ def newest_public_beta_build
   ).to_models.first
 end
 
-# The build as a PromotionCandidates candidate, with its marketing version, and its commit, PR and CI result when the
+# The build as a PromotionCandidates candidate, with its marketing version, and its commit subject and CI result when the
 # Buildkite build that uploaded it can be found.
 def app_store_candidate(build)
   buildkite_build = trunk_buildkite_build_or_nil(build.version)

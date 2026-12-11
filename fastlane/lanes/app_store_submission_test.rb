@@ -10,7 +10,6 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   S = AppStoreSubmission
 
   BUILD_CODE = '27.8.0.33012'
-  REPO = 'wordpress-mobile/WordPress-iOS'
 
   def version(name, state, build_code = nil)
     { version: name, state: state, build_code: build_code }
@@ -24,8 +23,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     {
       build_code: BUILD_CODE,
       marketing_version: '27.8',
-      subject: 'Fix a crash',
-      pr: '26500',
+      subject: 'Fix a crash (#26500)',
       ci_state: 'passed'
     }.merge(overrides)
   end
@@ -309,7 +307,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       app('WordPress', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', '27.8.0.32999')]),
       app('Jetpack', S::UNKNOWN, nil)
     ]
-    message = S.offer_message(candidate: candidate, apps: apps, confirm_url: 'https://example.com/unblock', build_url: nil, github_repo: REPO)
+    message = S.offer_message(candidate: candidate, apps: apps, confirm_url: 'https://example.com/unblock', build_url: nil)
 
     assert_equal <<~MSG, message
       :apple: *Weekly App Store submission*: confirm submitting build `27.8.0.33012` (version 27.8) to App Store review for WordPress and Jetpack.
@@ -317,7 +315,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
       :point_right: <https://example.com/unblock|Confirm the App Store submission>
 
       *Build*
-      • :white_check_mark: `27.8.0.33012` · CI passed · Fix a crash (<https://github.com/wordpress-mobile/WordPress-iOS/pull/26500|#26500>)
+      • :white_check_mark: `27.8.0.33012` · CI passed · Fix a crash (#26500)
 
       *WordPress*
       • Live on the App Store: 27.7
@@ -334,7 +332,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   def test_offer_message_with_unknown_and_missing_facts
     apps = [app('WordPress', [], S::UNKNOWN)]
     message = S.offer_message(
-      candidate: candidate(subject: '', pr: nil, ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build', github_repo: REPO
+      candidate: candidate(subject: '', ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build'
     )
 
     assert_includes message, ":warning: Couldn't link to the confirmation. Open <https://example.com/build|the build> and unblock the submission step."
