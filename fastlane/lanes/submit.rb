@@ -7,7 +7,7 @@ require 'spaceship'
 # Submits a public beta build to App Store review without rebuilding:
 #
 #   Wednesday → `promote_build` (promote.rb): a person picks a trunk build → public beta
-#   Monday    → `gather_app_store_candidate`: lists the public beta builds, a person chooses one or none
+#   Monday    → `gather_app_store_candidates`: lists the public beta builds, a person chooses one or none
 #               → `submit_build_for_app_store_review`
 #
 # Reuses the Slack, Buildkite and App Store Connect helpers in promote.rb.
@@ -23,9 +23,9 @@ platform :ios do
   # opens a block step for a person to choose one or none, unless there is nothing to release. Uploads the steps here
   # (not from the CI script) so it can read back the block step's job id for the Slack link.
   #
-  # @called_by CI (`.buildkite/commands/gather-app-store-candidate.sh`)
+  # @called_by CI (`.buildkite/commands/gather-app-store-candidates.sh`)
   desc 'List the public beta builds for App Store review and open the block step to choose one'
-  lane :gather_app_store_candidate do
+  lane :gather_app_store_candidates do
     ensure_promotion_on_trunk!
 
     apps = app_store_facts
