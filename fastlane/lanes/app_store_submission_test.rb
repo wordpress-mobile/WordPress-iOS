@@ -1,0 +1,319 @@
+# frozen_string_literal: true
+
+# Pure-Ruby unit suite for AppStoreSubmission. Run directly: `ruby fastlane/lanes/app_store_submission_test.rb`.
+require 'minitest/autorun'
+require 'yaml'
+require_relative 'app_store_submission'
+
+# Exercises the weekly App Store submission's decisions, messages and steps.
+class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLength -- one suite for the whole module
+  S = AppStoreSubmission
+
+  BUILD_CODE = '27.8.0.33012'
+  REPO = 'wordpress-mobile/WordPress-iOS'
+
+  def version(name, state, build_code = nil)
+    { version: name, state: state, build_code: build_code }
+  end
+
+  def live_release
+    version('27.7', 'READY_FOR_DISTRIBUTION', '27.7.0.32000')
+  end
+
+  def candidate(overrides = {})
+    {
+      build_code: BUILD_CODE,
+      marketing_version: '27.8',
+      subject: 'Fix a crash',
+      pr: '26500',
+      age: '5d ago',
+      ci_state: 'passed'
+    }.merge(overrides)
+  end
+
+  def app(name, versions, beta_state = 'BETA_APPROVED')
+    { name: name, versions: versions, beta_state: beta_state }
+  end
+
+  def reason(candidate_value, apps)
+    S.nothing_to_release_reason(candidate: candidate_value, apps: apps, beta_groups: ['Public Beta Testers'])
+  end
+
+  # Build codes and Buildkite builds
+
+  def test_valid_build_code
+    assert S.valid_build_code?(BUILD_CODE)
+    refute S.valid_build_code?('27.8.0')
+    refute S.valid_build_code?('27.8.0.1; rm -rf /')
+    refute S.valid_build_code?(nil)
+  end
+
+  def test_buildkite_build_number_is_the_last_part
+    assert_equal '33012', S.buildkite_build_number(BUILD_CODE)
+  end
+
+  def test_uploaded_build_code_needs_the_branch_and_the_meta_data
+    build = { 'branch' => 'trunk', 'meta_data' => { 'testflight_build_code_jetpack' => BUILD_CODE } }
+    assert S.uploaded_build_code?(build, build_code: BUILD_CODE, branch: 'trunk')
+    refute S.uploaded_build_code?(build.merge('branch' => 'release/27.8'), build_code: BUILD_CODE, branch: 'trunk')
+    refute S.uploaded_build_code?(build, build_code: '27.8.0.1', branch: 'trunk')
+    refute S.uploaded_build_code?(build.merge('meta_data' => nil), build_code: BUILD_CODE, branch: 'trunk')
+    refute S.uploaded_build_code?(nil, build_code: BUILD_CODE, branch: 'trunk')
+  end
+
+  # Versions
+
+  def test_live_and_current_versions
+    versions = [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION'), version('27.9', 'PREPARE_FOR_SUBMISSION')]
+    assert_equal '27.7', S.live_version(versions)
+    assert_equal '27.9', S.current_version(versions)[:version]
+  end
+
+  def test_no_live_or_current_version
+    assert_nil S.live_version([])
+    assert_nil S.current_version([live_release])
+  end
+
+  def test_unknown_versions
+    assert_equal S::UNKNOWN, S.live_version(S::UNKNOWN)
+    assert_equal S::UNKNOWN, S.current_version(S::UNKNOWN)
+  end
+
+  def test_versions_compare_numerically
+    versions = [version('27.9', 'READY_FOR_DISTRIBUTION'), version('27.10', 'PROCESSING_FOR_DISTRIBUTION')]
+    assert_equal '27.10', S.live_version(versions)
+    assert_equal '27.0', S.version_named([version('27.0', 'PREPARE_FOR_SUBMISSION')], '27.0.0')[:version]
+  end
+
+  def submitted?(versions)
+    S.already_submitted?(versions, build_code: BUILD_CODE, marketing_version: '27.8')
+  end
+
+  def test_already_submitted
+    assert submitted?([version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
+    assert submitted?([version('27.8', 'READY_FOR_DISTRIBUTION', BUILD_CODE)])
+  end
+
+  def test_not_submitted_while_editable
+    refute submitted?([version('27.8', 'PREPARE_FOR_SUBMISSION', BUILD_CODE)])
+    refute submitted?([version('27.8', 'REJECTED', BUILD_CODE)])
+  end
+
+  def test_not_submitted_with_another_build_or_without_facts
+    refute submitted?([version('27.8', 'WAITING_FOR_REVIEW', '27.8.0.1')])
+    refute submitted?([])
+    refute submitted?(S::UNKNOWN)
+  end
+
+  # Nothing to release
+
+  def test_no_candidate
+    assert_equal 'No processed build is in the WordPress public beta group (Public Beta Testers).', reason(nil, [])
+  end
+
+  def test_version_not_newer_than_live
+    apps = [app('WordPress', [version('27.8', 'READY_FOR_DISTRIBUTION', '27.8.0.1')]), app('Jetpack', [])]
+    assert_equal(
+      'The newest public beta build, `27.8.0.33012`, is version 27.8, and WordPress 27.8 is already live on the App Store.',
+      reason(candidate, apps)
+    )
+  end
+
+  def test_only_wordpress_live_version_counts
+    apps = [app('WordPress', [live_release]), app('Jetpack', [version('27.8', 'READY_FOR_DISTRIBUTION')])]
+    assert_nil reason(candidate, apps)
+  end
+
+  def test_both_apps_already_submitted
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]),
+      app('Jetpack', [live_release, version('27.8', 'PENDING_DEVELOPER_RELEASE', BUILD_CODE)])
+    ]
+    assert_equal(
+      'The newest public beta build, `27.8.0.33012` (27.8), is already submitted: ' \
+      'WordPress 27.8 is waiting for review, Jetpack 27.8 is pending developer release.',
+      reason(candidate, apps)
+    )
+  end
+
+  def test_one_app_submitted_is_still_offered
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]),
+      app('Jetpack', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', BUILD_CODE)])
+    ]
+    assert_nil reason(candidate, apps)
+  end
+
+  def test_unknown_facts_never_withhold_the_offer
+    assert_nil reason(candidate, [app('WordPress', S::UNKNOWN), app('Jetpack', S::UNKNOWN)])
+    assert_nil reason(candidate, [app('WordPress', [version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)]), app('Jetpack', S::UNKNOWN)])
+  end
+
+  def test_no_live_version_is_offered
+    assert_nil reason(candidate, [app('WordPress', []), app('Jetpack', [])])
+  end
+
+  # Submission plan
+
+  def plan(versions)
+    S.submission_plan(versions, build_code: BUILD_CODE, marketing_version: '27.8')
+  end
+
+  def test_plan_submits_into_an_editable_version
+    assert_equal({ action: :submit }, plan([live_release]))
+    assert_equal({ action: :submit }, plan([live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', '27.8.0.1')]))
+    assert_equal({ action: :submit }, plan([live_release, version('27.8', 'METADATA_REJECTED', BUILD_CODE)]))
+    assert_equal({ action: :submit }, plan([live_release, version('27.7.1', 'PREPARE_FOR_SUBMISSION')]))
+  end
+
+  def test_plan_skips_a_build_already_submitted
+    assert_equal(
+      { action: :skip, reason: 'already submitted: App Store version 27.8 is waiting for review with this build' },
+      plan([live_release, version('27.8', 'WAITING_FOR_REVIEW', BUILD_CODE)])
+    )
+    assert_equal :skip, plan([version('27.8', 'READY_FOR_DISTRIBUTION', BUILD_CODE)])[:action]
+  end
+
+  def test_plan_fails_when_the_version_was_submitted_with_another_build
+    assert_equal(
+      {
+        action: :fail,
+        reason: 'App Store version 27.8 is in review with build `27.8.0.1`, so this build cannot be attached to it'
+      },
+      plan([live_release, version('27.8', 'IN_REVIEW', '27.8.0.1')])
+    )
+  end
+
+  def test_plan_fails_when_another_version_is_in_review
+    assert_equal(
+      {
+        action: :fail,
+        reason: 'App Store version 27.7 is waiting for review. Wait for the review to finish, ' \
+                'or remove it from review in App Store Connect, then run this step again'
+      },
+      plan([version('27.6', 'READY_FOR_DISTRIBUTION'), version('27.7', 'WAITING_FOR_REVIEW', '27.7.0.1')])
+    )
+  end
+
+  # Steps
+
+  def steps_from_yaml
+    YAML.safe_load(S.steps_yaml(build_code: BUILD_CODE, marketing_version: '27.8')).fetch('steps')
+  end
+
+  def test_steps_block_step
+    block, = steps_from_yaml
+    assert_equal ':apple: Submit to App Store review', block['block']
+    assert_equal 'submit_to_app_store_block', block['key']
+    assert_equal 'running', block['blocked_state']
+    assert_equal 'Submit build 27.8.0.33012 (version 27.8) to App Store review? This submits the matching WordPress and Jetpack builds.', block['prompt']
+  end
+
+  def test_steps_confirmation_field
+    block, = steps_from_yaml
+    field = block.fetch('fields').first
+    assert_equal 'app_store_ready_to_submit', field['key']
+    assert field['required']
+    refute field.key?('default')
+    assert_equal [{ 'label' => 'Yes', 'value' => 'yes' }, { 'label' => 'No', 'value' => 'no' }], field['options']
+  end
+
+  def test_steps_submit_step
+    steps = steps_from_yaml
+    assert_equal 2, steps.count
+
+    submit = steps.last
+    assert_equal ':rocket: Submit build to App Store review', submit['label']
+    assert_equal '.buildkite/commands/submit-build-for-app-store-review.sh 27.8.0.33012', submit['command']
+    assert_equal ['$CI_TOOLKIT_PLUGIN'], submit['plugins']
+    assert_equal({ 'queue' => 'mac' }, submit['agents'])
+  end
+
+  def test_plan_result
+    assert_equal({ ok: true, skipped: true, reason: 'r' }, S.plan_result({ action: :skip, reason: 'r' }))
+    assert_equal({ ok: false, error: 'r' }, S.plan_result({ action: :fail, reason: 'r' }))
+    assert_raises(ArgumentError) { S.plan_result({ action: :submit }) }
+  end
+
+  def test_steps_refuse_an_invalid_build_code
+    assert_raises(ArgumentError) { S.steps(build_code: '27.8.0.1 && echo', marketing_version: '27.8') }
+  end
+
+  # Messages
+
+  def test_nothing_to_release_message
+    assert_equal ':apple: *Weekly App Store submission*: nothing to release. Because.', S.nothing_to_release_message('Because.')
+  end
+
+  def test_offer_message
+    apps = [
+      app('WordPress', [live_release, version('27.8', 'PREPARE_FOR_SUBMISSION', '27.8.0.32999')]),
+      app('Jetpack', S::UNKNOWN, nil)
+    ]
+    message = S.offer_message(candidate: candidate, apps: apps, confirm_url: 'https://example.com/unblock', build_url: nil, github_repo: REPO)
+
+    assert_equal <<~MSG, message
+      :apple: *Weekly App Store submission*: confirm submitting build `27.8.0.33012` (version 27.8) to App Store review for WordPress and Jetpack.
+
+      :point_right: <https://example.com/unblock|Confirm the App Store submission>
+
+      *Build*
+      • :white_check_mark: `27.8.0.33012` · CI passed · _5d ago_ · Fix a crash (<https://github.com/wordpress-mobile/WordPress-iOS/pull/26500|#26500>)
+
+      *WordPress*
+      • Live on the App Store: 27.7
+      • Beta review: beta approved
+      • Next App Store version: 27.8, prepare for submission, build `27.8.0.32999`
+
+      *Jetpack*
+      • Live on the App Store: unknown
+      • Beta review: no build with this code
+      • Next App Store version: unknown
+    MSG
+  end
+
+  def test_offer_message_with_unknown_and_missing_facts
+    apps = [app('WordPress', [], S::UNKNOWN)]
+    message = S.offer_message(
+      candidate: candidate(subject: '', pr: nil, age: nil, ci_state: nil), apps: apps, confirm_url: nil, build_url: 'https://example.com/build', github_repo: REPO
+    )
+
+    assert_includes message, ":warning: Couldn't link to the confirmation. Open <https://example.com/build|the build> and unblock the submission step."
+    assert_includes message, '• :grey_question: `27.8.0.33012` · CI result unknown'
+    assert_includes message, "• Live on the App Store: none\n• Beta review: unknown\n• Next App Store version: none"
+  end
+
+  def test_result_message_all_submitted
+    results = { 'WordPress' => { ok: true }, 'Jetpack' => { ok: true } }
+    assert_equal <<~MSG.chomp, S.result_message(build_code: BUILD_CODE, marketing_version: '27.8', results: results)
+      :rocket: *Submitted to App Store review*: build `27.8.0.33012` (version 27.8)
+
+      • WordPress: :white_check_mark: submitted for review
+      • Jetpack: :white_check_mark: submitted for review
+
+      Each submitted version uses a phased release. Once Apple approves it, release it by hand in App Store Connect.
+    MSG
+    refute S.result_needs_attention?(results)
+  end
+
+  def test_result_message_with_a_skip_and_a_failure
+    results = {
+      'WordPress' => { ok: true, skipped: true, reason: 'already submitted: App Store version 27.8 is waiting for review with this build' },
+      'Jetpack' => { ok: false, error: 'Something broke' }
+    }
+    assert_equal <<~MSG.chomp, S.result_message(build_code: BUILD_CODE, marketing_version: '27.8', results: results)
+      :warning: *App Store submission finished with errors*: build `27.8.0.33012` (version 27.8)
+
+      • WordPress: :fast_forward: skipped, already submitted: App Store version 27.8 is waiting for review with this build
+      • Jetpack: :x: Something broke
+    MSG
+    assert S.result_needs_attention?(results)
+  end
+
+  def test_result_message_all_skipped
+    results = { 'WordPress' => { ok: true, skipped: true, reason: 'x' }, 'Jetpack' => { ok: true, skipped: true, reason: 'y' } }
+    assert S.result_message(build_code: BUILD_CODE, marketing_version: '27.8', results: results)
+            .start_with?(':fast_forward: *App Store submission: nothing new to submit*')
+    assert S.result_needs_attention?(results)
+  end
+end
