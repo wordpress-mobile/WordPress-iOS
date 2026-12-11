@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/buildkite/pipeline-schema/main/schema.json
 ---
 
-# Weekly App Store submission, run by a Buildkite schedule. Offers the newest public beta build and opens a block
-# step to confirm submitting it to App Store review.
+# Weekly App Store submission, run by a Buildkite schedule. Lists the public beta builds and opens a block step to
+# choose one to submit to App Store review, or none.
 
 agents:
   queue: mac
@@ -10,8 +10,8 @@ env:
   IMAGE_ID: $IMAGE_ID
 
 steps:
-  - label: ":apple: Gather the build to submit to the App Store"
-    command: ".buildkite/commands/gather-app-store-candidate.sh"
+  - label: ":apple: Gather the builds to submit to the App Store"
+    command: ".buildkite/commands/gather-app-store-candidates.sh"
     plugins: [$CI_TOOLKIT_PLUGIN]
 
 # Backstop: the gather lane posts its own failures to Slack, but a setup failure (gems/
