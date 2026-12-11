@@ -200,7 +200,7 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   end
 
   def test_promotion_steps_yaml_keeps_each_label_on_one_line
-    yaml = P.promotion_steps_yaml([passed_candidate.merge(subject: 'word ' * 20)])
+    yaml = P.promotion_steps_yaml([passed_candidate.merge(subject: 'word ' * 30)])
     assert(yaml.lines.any? { |line| line.include?('label: 27.7.0.33012 · CI passed') && line.include?('…') })
   end
 
