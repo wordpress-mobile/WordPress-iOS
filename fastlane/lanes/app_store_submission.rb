@@ -29,8 +29,9 @@ module AppStoreSubmission # rubocop:disable Metrics/ModuleLength -- decision and
   UNKNOWN = :unknown
 
   # The block step writes the chosen build code, or DECLINE_VALUE, here; the steps after it read it back.
-  # NOTE: `.buildkite/commands/submit-build-for-app-store-review.sh` reads this key and DECLINE_VALUE as string
-  # literals, so keep them in sync.
+  # NOTE: `.buildkite/commands/submit-build-for-app-store-review.sh` and
+  # `.buildkite/commands/finalize-app-store-submission.sh` read this key and DECLINE_VALUE as string literals, so keep
+  # them in sync.
   META_DATA_KEY = 'build_to_submit'
   # Not a valid build code (see valid_build_code?), so it can't be mistaken for one.
   DECLINE_VALUE = 'dont_submit'

@@ -373,7 +373,7 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
   def test_steps_finalize_step
     finalize = steps_from_yaml.last
     assert_equal ':package: Draft the GitHub release', finalize['label']
-    assert_equal '.buildkite/commands/finalize-app-store-submission.sh 27.8.0.33012', finalize['command']
+    assert_equal '.buildkite/commands/finalize-app-store-submission.sh', finalize['command']
     assert_equal ['$CI_TOOLKIT_PLUGIN'], finalize['plugins']
     assert_equal({ 'queue' => 'mac' }, finalize['agents'])
   end
