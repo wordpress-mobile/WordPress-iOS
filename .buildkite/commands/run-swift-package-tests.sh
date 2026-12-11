@@ -1,8 +1,7 @@
 #!/bin/bash -eu
 
 SWIFT_TEST_EXIT_STATUS=0
-if ! skip_reason=$("$(dirname "${BASH_SOURCE[0]}")/should-skip-job.sh" swift-packages) ||
-   [[ -z "$skip_reason" || "$skip_reason" == false ]]; then
+if [[ -z ${SKIP_SWIFT_PACKAGES:-} || "$SKIP_SWIFT_PACKAGES" == false ]]; then
   echo "--- :swift: Restoring Swift Packages cache"
   restore_swiftpm_cache --package-resolved Package.resolved --artifacts .build
 
@@ -16,7 +15,7 @@ if ! skip_reason=$("$(dirname "${BASH_SOURCE[0]}")/should-skip-job.sh" swift-pac
   echo "--- :swift: Saving Swift Packages cache"
   save_swiftpm_cache --package-resolved Package.resolved --artifacts .build
 else
-  echo "--- :fast_forward: Swift package tests skipped: $skip_reason"
+  echo "--- :fast_forward: Swift package tests skipped: $SKIP_SWIFT_PACKAGES"
 fi
 
 # Runs here rather than in its own job, to save starting another Mac VM for a few seconds of work.
