@@ -73,8 +73,8 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
     end.map(&:first)
   end
 
-  # Maps an App Store Connect build to a candidate hash, with the commit, PR and CI result of the Buildkite build that
-  # made it.
+  # Maps an App Store Connect build to a candidate hash, with the commit subject and CI result of the Buildkite build
+  # that made it.
   #
   # The match uses the last part of the build code, which is the Buildkite build number, looked up among the recent
   # trunk builds that were fetched. Looking a number up on its own would be wrong for build codes that don't end in a
@@ -90,7 +90,6 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
       # Cleaned but NOT truncated: the Buildkite select label truncates (see candidate_label);
       # the Slack list wants the full subject.
       subject: sanitize_subject(buildkite_build&.dig('message').to_s.lines.first&.strip),
-      pr: buildkite_build && pull_request_number_from_message(buildkite_build['message']),
       # nil when no Buildkite trunk build matched.
       ci_state: buildkite_build&.dig('state')
     }
@@ -110,30 +109,17 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # The fixed-width parts come first so they line up down the list.
   def candidate_label(candidate)
     parts = [candidate[:build_code], ci_result_text(candidate[:ci_state])]
-    commit = label_commit(candidate)
-    parts << commit unless commit.empty?
+    subject = truncate_label(candidate[:subject])
+    parts << subject unless subject.empty?
     parts.join(' · ')
   end
 
-  # One Slack bullet per candidate, with the same parts as candidate_label plus a CI emoji and a PR link.
-  def slack_candidate_line(candidate, github_repo:)
+  # One Slack bullet per candidate, with the same parts as candidate_label plus a CI emoji.
+  def slack_candidate_line(candidate)
     parts = ["`#{candidate[:build_code]}`", ci_result_text(candidate[:ci_state])]
-    commit = slack_commit(candidate, github_repo: github_repo)
-    parts << commit unless commit.empty?
-    "• #{ci_result_emoji(candidate[:ci_state])} #{parts.join(' · ')}"
-  end
-
-  # The truncated commit subject and PR number, or an empty string when neither is known.
-  def label_commit(candidate)
-    subject = truncate_label(candidate[:subject])
-    candidate[:pr].nil? ? subject : "#{subject} (##{candidate[:pr]})".strip
-  end
-
-  # The escaped commit subject and PR link, or an empty string when neither is known.
-  def slack_commit(candidate, github_repo:)
     subject = slack_escape(candidate[:subject])
-    pr = candidate[:pr]
-    pr.nil? ? subject : "#{subject} (<https://github.com/#{github_repo}/pull/#{pr}|##{pr}>)".strip
+    parts << subject unless subject.empty?
+    "• #{ci_result_emoji(candidate[:ci_state])} #{parts.join(' · ')}"
   end
 
   # The Buildkite steps the gather lane uploads: a block step to choose a build, then the step that promotes it.
@@ -174,13 +160,6 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
     promotion_steps(candidates).to_yaml(line_width: -1)
   end
 
-  # Extracts the squash-merge PR number, e.g. `25704` from `Fix thing (#25704)`. Uses the
-  # LAST `(#nnn)` on the subject line: GitHub appends the merge PR there, so an earlier match
-  # would be a quoted/reverted PR (`Revert "Fix (#100)" (#200)` → 200, not 100).
-  def pull_request_number_from_message(message)
-    message.to_s.lines.first.to_s.scan(/\(#(\d+)\)/).last&.first
-  end
-
   # Neutralizes only the characters that actually misbehave downstream — `$` (Buildkite
   # interpolates it at pipeline upload) and the backtick (a Slack code-span delimiter) —
   # then collapses whitespace. Apostrophes and quotes are left intact (YAML and Slack handle
@@ -191,9 +170,10 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
     text.to_s.gsub(/[`$]/, ' ').gsub(/\s+/, ' ').strip
   end
 
-  # Truncates to a one-line length with an ellipsis — for the Buildkite select label, which
-  # should stay short. Not applied to the Slack list, which has no width constraint.
-  def truncate_label(text, limit: 60)
+  # Truncates to a one-line length with an ellipsis, for the Buildkite select label. The limit leaves room for the
+  # PR number that a squash merge puts at the end of the subject. Not applied to the Slack list, which has no width
+  # constraint.
+  def truncate_label(text, limit: 100)
     text = text.to_s
     text.length > limit ? "#{text[0...limit].strip}…" : text
   end
