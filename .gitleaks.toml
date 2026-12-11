@@ -11,8 +11,10 @@ useDefault = true
 description = "Fake invite keys and expired download tokens in the WordPressKit API test fixtures"
 targetRules = ["generic-api-key"]
 paths = [
-  '''^Tests/WordPressKitTests/JSON/''',
-  '''^Tests/WordPressKitTests/WordPressKitTests/Mock Data/''',
+  '''^Tests/WordPressKitTests/JSON/backup-get-backup-status-complete-success\.json$''',
+  '''^Tests/WordPressKitTests/WordPressKitTests/Mock Data/backup-get-backup-status-complete-without-download-id-success\.json$''',
+  '''^Tests/WordPressKitTests/WordPressKitTests/Mock Data/sites-invites-links-generate\.json$''',
+  '''^Tests/WordPressKitTests/WordPressKitTests/Mock Data/sites-invites\.json$''',
 ]
 
 [[allowlists]]
