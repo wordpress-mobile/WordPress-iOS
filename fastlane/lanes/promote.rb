@@ -288,14 +288,14 @@ rescue StandardError => e
   UI.user_error!("Unable to list builds from App Store Connect: #{e.message}")
 end
 
-# Recent trunk builds keyed by build number, for adding the commit, PR and CI result to candidates. Best-effort.
+# Recent trunk builds keyed by build number, for adding the commit subject and CI result to candidates. Best-effort.
 def buildkite_builds_by_number
   buildkite_recent_trunk_builds.each_with_object({}) do |build, index|
     number = build['number']
     index[number.to_s] = build unless number.nil?
   end
 rescue StandardError => e
-  message = "Could not fetch Buildkite builds (#{e.message}). The candidates are listed without their commit, PR or CI result."
+  message = "Could not fetch Buildkite builds (#{e.message}). The candidates are listed without their commit or CI result."
   UI.important(message)
   notify_slack(":warning: *Weekly public beta promotion*: #{message}")
   {}
@@ -418,7 +418,7 @@ end
 def post_candidates_to_slack(candidates:, pick_url: nil)
   build_url = ENV.fetch('BUILDKITE_BUILD_URL', nil)
 
-  candidate_lines = candidates.map { |candidate| PromotionCandidates.slack_candidate_line(candidate, github_repo: GITHUB_REPO) }
+  candidate_lines = candidates.map { |candidate| PromotionCandidates.slack_candidate_line(candidate) }
 
   choose_line =
     if pick_url

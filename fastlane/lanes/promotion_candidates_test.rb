@@ -91,7 +91,7 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
     candidate = P.candidate(build('27.7.0.33012', '27.7', hours_ago(3)), buildkite_builds_by_number: index)
 
     assert_equal(
-      { build_code: '27.7.0.33012', subject: 'Fix a crash (#26500)', pr: '26500', ci_state: 'failed' },
+      { build_code: '27.7.0.33012', subject: 'Fix a crash (#26500)', ci_state: 'failed' },
       candidate
     )
   end
@@ -100,7 +100,7 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
     index = { '33012' => { 'state' => 'passed', 'message' => 'Other' } }
     candidate = P.candidate(build('27.6.0.1', '27.6', hours_ago(50)), buildkite_builds_by_number: index)
 
-    assert_equal({ build_code: '27.6.0.1', subject: '', pr: nil, ci_state: nil }, candidate)
+    assert_equal({ build_code: '27.6.0.1', subject: '', ci_state: nil }, candidate)
   end
 
   # CI result
@@ -127,11 +127,11 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   # Rendering
 
   def passed_candidate
-    { build_code: '27.7.0.33012', subject: 'Fix a crash', pr: '26500', ci_state: 'passed' }
+    { build_code: '27.7.0.33012', subject: 'Fix a crash (#26500)', ci_state: 'passed' }
   end
 
   def unknown_candidate
-    { build_code: '27.7.0.33010', subject: '', pr: nil, ci_state: nil }
+    { build_code: '27.7.0.33010', subject: '', ci_state: nil }
   end
 
   def test_candidate_label
@@ -140,23 +140,23 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   end
 
   def test_candidate_label_truncates_the_subject
-    label = P.candidate_label(passed_candidate.merge(subject: 'a' * 80, pr: nil, ci_state: 'failed'))
-    assert_equal "27.7.0.33012 · CI failed · #{'a' * 60}…", label
+    label = P.candidate_label(passed_candidate.merge(subject: 'a' * 120, ci_state: 'failed'))
+    assert_equal "27.7.0.33012 · CI failed · #{'a' * 100}…", label
   end
 
   def test_slack_candidate_line
     assert_equal(
-      '• :white_check_mark: `27.7.0.33012` · CI passed · Fix a crash (<https://github.com/org/repo/pull/26500|#26500>)',
-      P.slack_candidate_line(passed_candidate, github_repo: 'org/repo')
+      '• :white_check_mark: `27.7.0.33012` · CI passed · Fix a crash (#26500)',
+      P.slack_candidate_line(passed_candidate)
     )
     assert_equal(
       '• :grey_question: `27.7.0.33010` · CI result unknown',
-      P.slack_candidate_line(unknown_candidate, github_repo: 'org/repo')
+      P.slack_candidate_line(unknown_candidate)
     )
   end
 
   def test_slack_candidate_line_escapes_the_subject
-    line = P.slack_candidate_line(passed_candidate.merge(subject: 'A <b> & c', pr: nil, ci_state: 'failed'), github_repo: 'org/repo')
+    line = P.slack_candidate_line(passed_candidate.merge(subject: 'A <b> & c', ci_state: 'failed'))
     assert_equal '• :x: `27.7.0.33012` · CI failed · A &lt;b&gt; &amp; c', line
   end
 
@@ -205,11 +205,6 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   end
 
   # Helpers
-
-  def test_pull_request_number_uses_the_last_reference_on_the_subject_line
-    assert_equal '200', P.pull_request_number_from_message(%(Revert "Fix (#100)" (#200)\n\nBody (#300)))
-    assert_nil P.pull_request_number_from_message('No PR here')
-  end
 
   def test_sanitize_subject_neutralizes_dollar_and_backtick
     assert_equal "Don't use HOME code", P.sanitize_subject("Don't  use $HOME `code`")
