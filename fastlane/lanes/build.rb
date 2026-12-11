@@ -411,7 +411,7 @@ platform :ios do
 
     # Resolve the marketing version from App Store Connect so we never re-upload a
     # version it has already approved. WordPress and Jetpack ship in lockstep and share a
-    # build code (see promote.rb / docs/testflight-promotion.md), so resolve the version
+    # build code (see promote.rb / docs/release-process.md), so resolve the version
     # JOINTLY across both apps rather than from each app's own state alone — otherwise
     # Apple approving one before the other would drift their build codes apart and break
     # promotion. Reader has no App Store Connect app wired up yet (nil identifier), so it
@@ -634,7 +634,7 @@ platform :ios do
 
   # The marketing version to stamp on WordPress AND Jetpack. They ship in lockstep and
   # share a build code (promote.rb distributes one build code to both — see
-  # docs/testflight-promotion.md), but they're separate App Store Connect records Apple
+  # docs/release-process.md), but they're separate App Store Connect records Apple
   # can approve minutes-to-days apart. Resolving from each app's own state alone would
   # drift their build codes during that skew and break promotion; instead resolve BOTH
   # and take the higher. The max is >= each app's own 90062-safe version (so it's still
