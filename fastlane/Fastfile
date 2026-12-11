@@ -5,6 +5,7 @@ fastlane_require 'dotenv'
 fastlane_require 'open-uri'
 fastlane_require 'git'
 
+require_relative 'lanes/app_store_submission'
 require_relative 'lanes/promotion_candidates'
 require_relative 'lanes/static_release_notes'
 require_relative 'lanes/xcconfig_helper'
@@ -186,6 +187,7 @@ import 'lanes/localization_catalog.rb'
 import 'lanes/promote.rb'
 import 'lanes/release.rb'
 import 'lanes/screenshots.rb'
+import 'lanes/submit.rb'
 
 ########################################################################
 
