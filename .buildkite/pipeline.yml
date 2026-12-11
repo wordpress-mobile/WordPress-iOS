@@ -107,6 +107,8 @@ steps:
     steps:
       - label: "🔬 :swift: Swift Package Tests and String Catalog Coverage"
         command: .buildkite/commands/run-swift-package-tests.sh
+        env:
+          SKIP_SWIFT_PACKAGES: "$SKIP_SWIFT_PACKAGES"
         skip: "$SKIP_VALIDATION"
         plugins: [$CI_TOOLKIT_PLUGIN]
         notify:

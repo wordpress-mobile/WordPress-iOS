@@ -25,9 +25,28 @@ export CLAUDE_PLUGIN="iangmaia/claude-summarize#ce99c67dd57cdf236c3daca82b86a335
 SKIP_BUILD=false
 SKIP_VALIDATION=false
 SKIP_LOCALIZATION=false
+SKIP_SWIFT_PACKAGES=false
 if command -v pr_changed_files >/dev/null 2>&1; then
-    SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build) || SKIP_BUILD=false
-    SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation) || SKIP_VALIDATION=false
-    SKIP_LOCALIZATION=$(.buildkite/commands/should-skip-job.sh localization) || SKIP_LOCALIZATION=false
+    push_base=''
+    if [ "${PIPELINE:-pipeline.yml}" = pipeline.yml ] && [ -z "${BUILDKITE_TAG:-}" ] &&
+       [ "${WORDPRESS_CI_FULL_BUILD:-}" != 1 ] && [ "${BUILDKITE_BRANCH:-}" = trunk ] &&
+       [ "${BUILDKITE_PULL_REQUEST:-}" = false ]; then
+        case "${BUILDKITE_SOURCE:-}" in
+            webhook|api|trigger_job)
+                push_base=$(.buildkite/commands/push-base.sh) || {
+                    echo 'Running all jobs because the trunk comparison base is unavailable.' >&2
+                    push_base=''
+                }
+                ;;
+        esac
+    fi
+    SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build "$push_base") || SKIP_BUILD=false
+    SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation "$push_base") || SKIP_VALIDATION=false
+    SKIP_LOCALIZATION=$(.buildkite/commands/should-skip-job.sh localization "$push_base") || SKIP_LOCALIZATION=false
+    SKIP_SWIFT_PACKAGES=$(.buildkite/commands/should-skip-job.sh swift-packages "$push_base") || SKIP_SWIFT_PACKAGES=false
+    # Unit and UI tests download these builds, including when their comparison fails.
+    if [ "$SKIP_VALIDATION" = false ]; then
+        SKIP_BUILD=false
+    fi
 fi
-export SKIP_BUILD SKIP_VALIDATION SKIP_LOCALIZATION
+export SKIP_BUILD SKIP_VALIDATION SKIP_LOCALIZATION SKIP_SWIFT_PACKAGES
