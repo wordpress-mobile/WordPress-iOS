@@ -88,6 +88,10 @@ ENV['FL_GIT_BRANCH_DONT_USE_ENV_VARS'] = 'true'
 VERSION_CALCULATOR = Fastlane::Wpmreleasetoolkit::Versioning::MarketingVersionCalculator.new
 VERSION_FORMATTER = Fastlane::Wpmreleasetoolkit::Versioning::FourPartVersionFormatter.new
 BUILD_CODE_FORMATTER = Fastlane::Wpmreleasetoolkit::Versioning::FourPartBuildCodeFormatter.new
+# Only local builds and the release-branch lanes use the versions in this file. Trunk TestFlight builds ignore it
+# (see `build_and_upload_app_for_testflight`). `write` saves the attributes only, so it removes the comment at the
+# top of the file.
+# TODO: Decide what to do with the file once the release-branch lanes are removed.
 PUBLIC_VERSION_FILE = Fastlane::Wpmreleasetoolkit::Versioning::IOSVersionFile.new(xcconfig_path: PUBLIC_CONFIG_FILE)
 
 BUILDKITE_ORGANIZATION = 'automattic'
