@@ -31,7 +31,7 @@ JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
 # A list so the roster can grow.
 RELEASE_MANAGERS = ['@tonyli'].freeze
 
-# Where the gather lane writes the generated block + promote steps (gitignored `build/`).
+# Where the gather lanes write the generated block step and the steps after it (gitignored `build/`).
 PROMOTION_STEPS_FILE = File.join(PROJECT_ROOT_FOLDER, 'build', 'promote-steps.yml')
 
 platform :ios do
@@ -59,9 +59,10 @@ platform :ios do
       next
     end
 
-    write_promotion_steps_file(candidates: candidates)
+    write_promotion_steps_file(PromotionCandidates.promotion_steps_yaml(candidates))
     upload_promotion_steps
-    post_candidates_to_slack(candidates: candidates, pick_url: promotion_unblock_dialog_url)
+    pick_url = promotion_unblock_dialog_url(block_step_key: PromotionCandidates::BLOCK_STEP_KEY, block_label: PromotionCandidates::BLOCK_LABEL)
+    post_candidates_to_slack(candidates: candidates, pick_url: pick_url)
 
     UI.success("Prepared #{candidates.count} promotion candidate(s) and opened the block step.")
   rescue StandardError => e
@@ -348,10 +349,10 @@ def release_managers_footer
   "cc Release Managers: #{RELEASE_MANAGERS.join(', ')}"
 end
 
-def write_promotion_steps_file(candidates:)
+def write_promotion_steps_file(steps_yaml)
   FileUtils.mkdir_p(File.dirname(PROMOTION_STEPS_FILE))
-  File.write(PROMOTION_STEPS_FILE, PromotionCandidates.promotion_steps_yaml(candidates))
-  UI.message("Wrote promotion steps for #{candidates.count} build(s) to #{PROMOTION_STEPS_FILE}")
+  File.write(PROMOTION_STEPS_FILE, steps_yaml)
+  UI.message("Wrote the promotion steps to #{PROMOTION_STEPS_FILE}")
 end
 
 # Source `shared-pipeline-vars` first so `$CI_TOOLKIT_PLUGIN` is interpolated.
@@ -360,13 +361,16 @@ def upload_promotion_steps
 end
 
 # The block step's unblock-dialog URL, or nil (callers fall back to the build URL).
-def promotion_unblock_dialog_url
+#
+# @param block_step_key [String] The `key` of the uploaded block step.
+# @param block_label [String] The block step's label, matched only when the API doesn't return the step key.
+def promotion_unblock_dialog_url(block_step_key:, block_label:)
   org = ENV.fetch('BUILDKITE_ORGANIZATION_SLUG', BUILDKITE_ORGANIZATION)
   pipeline = ENV.fetch('BUILDKITE_PIPELINE_SLUG', BUILDKITE_PIPELINE)
   build_number = ENV.fetch('BUILDKITE_BUILD_NUMBER', nil)
   return nil if build_number.nil?
 
-  job_id = block_step_job_id(org: org, pipeline: pipeline, build_number: build_number)
+  job_id = block_step_job_id(org: org, pipeline: pipeline, build_number: build_number, block_step_key: block_step_key, block_label: block_label)
   return nil if job_id.nil?
 
   # Deliberately the `…/jobs/<id>/unblock_dialog` deep link, NOT the job's canonical
@@ -382,11 +386,11 @@ def promotion_unblock_dialog_url
 end
 
 # Polls the build for the just-uploaded block step's job id (it takes a moment to register).
-def block_step_job_id(org:, pipeline:, build_number:)
+def block_step_job_id(org:, pipeline:, build_number:, block_step_key:, block_label:)
   uri = URI("https://api.buildkite.com/v2/organizations/#{org}/pipelines/#{pipeline}/builds/#{build_number}")
 
   5.times do |attempt|
-    job = find_promotion_block_job(uri)
+    job = find_promotion_block_job(uri, block_step_key: block_step_key, block_label: block_label)
     return job['id'] if job
 
     sleep(2) unless attempt == 4
@@ -399,17 +403,17 @@ rescue StandardError => e
   nil
 end
 
-def find_promotion_block_job(uri)
+def find_promotion_block_job(uri, block_step_key:, block_label:)
   response = buildkite_api_get(uri)
   return nil unless response.is_a?(Net::HTTPSuccess)
 
   manual_jobs = JSON.parse(response.body).fetch('jobs', []).select { |job| job['type'] == 'manual' }
 
-  # Match on the stable step key the block was generated with (PromotionCandidates::BLOCK_STEP_KEY);
-  # fall back to the emoji-prefixed label only if the API didn't surface a step key, so a
-  # second manual step whose label merely contains ours can't shadow the match.
-  manual_jobs.find { |job| job['step_key'] == PromotionCandidates::BLOCK_STEP_KEY } ||
-    manual_jobs.find { |job| job['label'].to_s.include?(PromotionCandidates::BLOCK_LABEL) }
+  # Match on the stable step key the block was generated with; fall back to the emoji-prefixed
+  # label only if the API didn't surface a step key, so a second manual step whose label merely
+  # contains ours can't shadow the match.
+  manual_jobs.find { |job| job['step_key'] == block_step_key } ||
+    manual_jobs.find { |job| job['label'].to_s.include?(block_label) }
 end
 
 # Posts the candidate list. Links straight to the unblock dialog when we resolved the block
