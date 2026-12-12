@@ -3863,8 +3863,7 @@ translators: %s: Block name e.g. \"Image block\" */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Angre";
 
 /* Label for size of media when it's not possible to calculate it. */

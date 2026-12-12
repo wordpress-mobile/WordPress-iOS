@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Desfazer";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Você receberá lembretes para publicar <strong>uma vez<\/strong> por semana em %1$@ às %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Você receberá notificações no aplicativo";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6634,9 +6632,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Data de criação";
-
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "O aplicativo está usando esta senha.";
 
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Usada pela última vez";
@@ -6987,9 +6982,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Erro ao carregar os registros";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Exportar como arquivo";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Emissão de registros detalhados";
 
@@ -7038,9 +7030,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Novo chat com o bot";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Novo tíquete de suporte";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Sem conversas";
 
@@ -7049,21 +7038,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Nenhum registro encontrado";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Salvar como um arquivo para compartilhar ou armazenar";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Envie registros diretamente para a equipe de suporte";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Compartilhar";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Compartilhar registro de atividades";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Compartilhando com o suporte!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Inicie uma conversa usando o botão acima";
@@ -7734,24 +7708,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Sem categoria";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld de palavras";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld de palavras";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld palavra";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld palavras";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld palavras";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld palavras";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "ex. 1112345678";
@@ -9167,7 +9123,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Gravar vídeo";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Adicionar";
 
 /* Button name in the more menu */
@@ -9392,29 +9348,17 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Continuar enviando";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Todos enviados";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Cancelar todos os uploads";
-
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Cancelar uploads";
 
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Todos os uploads em andamento serão cancelados. Esta ação não pode ser desfeita.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Falha ao dispensar tudo";
-
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Falha ao tentar novamente";
 
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Fechar";
-
-/* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Ignorar";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Tentar novamente";
@@ -12407,9 +12351,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Support email label. */
 "support.row.contactEmail.title" = "E-mail";
 
-/* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Entre em contato com o suporte";
-
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Depuração";
 
@@ -12828,12 +12769,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Fazer login";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Entrar no WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Você precisa entrar no WordPress.com para ter acesso à sua conta.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Adicionar anexos";
