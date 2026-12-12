@@ -18,6 +18,7 @@ fastlane/reader_metadata/
 .github/workflows/    @wordpress-mobile/apps-infra-tooling
 .github/dependabot.yml @wordpress-mobile/apps-infra-tooling
 Dangerfile*           @wordpress-mobile/apps-infra-tooling
+.gitleaks*            @wordpress-mobile/apps-infra-tooling
 
 # Toolchain and environment pins
 .ruby-version         @wordpress-mobile/apps-infra-tooling
