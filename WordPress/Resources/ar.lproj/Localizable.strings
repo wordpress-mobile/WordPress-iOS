@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-11-11 13:55:41+0000 */
+/* Translation-Revision-Date: 2026-12-10 10:57:19+0000 */
 /* Plural-Forms: nplurals=6; plural=(n == 0) ? 0 : ((n == 1) ? 1 : ((n == 2) ? 2 : ((n % 100 >= 3 && n % 100 <= 10) ? 3 : ((n % 100 >= 11 && n % 100 <= 99) ? 4 : 5)))); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ar */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "تراجع";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "ستحصل على تذكير للتدوين <strong>مرة واحدة<\/strong> في الأسبوع يوم %1$@ في %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "ستتلقى تنبيهات في التطبيق";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6539,6 +6537,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "إضافة تعليق";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "يحظر خادمك تسجيل الدخول باستخدام كلمات مرور التطبيقات. تواصل مع مزود خدمة الاستضافة للحصول على المساعدة.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "تم إلغاء تسجيل الدخول";
 
@@ -6565,6 +6566,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "تعذر تحديد نقطة نهاية XML-RPC للموقع الإلكتروني";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "يتطلب هذا التطبيق أن يكون عمر المستخدم 13 عامًا أو أكثر. يشير حساب على  Apple إلى أن عمرك أقل من 13 عامًا، ولذلك تم تسجيل خروجك وإزالة مواقعك من هذا الجهاز.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "يتطلب هذا التطبيق أن يكون عمر المستخدم 13 عامًا أو أكثر. يشير حساب Apple الخاص بك إلى أن عمرك أقل من 13 عامًا، لذا لا يمكنك تسجيل الدخول.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "متطلبات العمر غير مستوفاة";
 
 /* Age between dates equaling one hour. */
 "an hour" = "ساعة";
@@ -6635,9 +6645,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "تاريخ الإنشاء";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "كلمة مرور التطبيق هذه قيد الاستخدام حاليًا بواسطة التطبيق.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "آخر استخدام";
 
@@ -6661,6 +6668,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of application passwords list */
 "applicationPassword.list.title" = "كلمات مرور التطبيقات";
+
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "إبطال";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "كلمة مرور التطبيق هذه قيد الاستخدام حاليًا من قِبل التطبيق، ولا يمكن إبطالها من هنا.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "تعذّر إبطال كلمة مرور التطبيق";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "هل تريد إبطال “%1$@”؟ ستفقد التطبيقات التي تستخدم كلمة المرور هذه إمكانية الوصول إلى موقعك.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "لم يؤكد الموقع إبطال كلمة مرور التطبيق. يُرجى المحاولة مرة أخرى.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "إبطال كلمة مرور التطبيق";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "تعذّر على التطبيق التحقق من كلمة مرور التطبيق التي يستخدمها حاليًا. أعد المحاولة قبل إبطال كلمة مرور.";
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "يتعذر العثور على عنوان الموقع للموقع الحالي";
@@ -6987,9 +7015,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "حدث خطأ أثناء تحميل السجلات";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "التصدير كملف";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "تسجيل دخول شامل";
 
@@ -7038,9 +7063,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "محادثة روبوت جديدة";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "بطاقة دعم جديدة";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "لا توجد محادثات";
 
@@ -7049,21 +7071,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "تعذر العثور على أي سجلات";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "حفظ كملف للمشاركة أو التخزين";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "إرسال السجلات مباشرة إلى فريق الدعم";
-
-/* Button to share content */
-"com.jetpack.support.share" = "مشاركة";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "مشاركة سجل النشاط";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "المشاركة مع فريق الدعم!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "بدء محادثة جديدة باستخدام الزر أعلاه";
@@ -7119,6 +7126,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "إرسال";
 
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "المحادثة";
+
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "تم النقل إلى الدعم البشري";
 
@@ -7133,9 +7143,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Shown while the user's support conversations are loading. */
 "com.jetpack.support.unified.conversations.loading" = "جارٍ تحميل المحادثات...";
-
-/* Title of the screen listing the user's support conversations. */
-"com.jetpack.support.unified.conversations.title" = "الحصول على مساعدة";
 
 /* Message shown when a support request fails. */
 "com.jetpack.support.unified.error.message" = "حدث خطأ ما. يُرجى المحاولة مرة أخرى لاحقًا.";
@@ -7272,6 +7279,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "الرد على %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "حفظ التغييرات";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "إرسال الرد";
 
@@ -7281,8 +7291,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "حذف المسودة";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "تجاهل التغييرات";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "متابعة التحرير";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "حفظ";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "حفظ المسودة";
@@ -7295,6 +7311,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "التعليقات مغلقة على هذه التدوينة.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "فشل حفظ التغييرات.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "فشل إرسال الرد.";
@@ -7310,6 +7329,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "اترك ردًا...";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "تحرير التعليق";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "رد";
@@ -7349,6 +7371,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "حذف نهائيًا";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "تحرير";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "المزيد";
@@ -7437,6 +7462,42 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "فشل الإعجاب بالتعليق";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "مراجعة التعليقات المعلّقة";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "مراجعة";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "اكتملت المراجعة";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "تم إخضاع ⁦%1$d⁩ من التعليقات للإشراف.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "تم إخضاع ⁦%1$d⁩ من التعليقات للإشراف.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "لم تُخضع أي تعليقات للإشراف خلال هذه الجلسة.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "⁦%1$d⁩ من ⁦%2$d⁩";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "تخطٍّ";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "تم تخطي ⁦%1$d⁩ من التعليقات.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "تم تخطي ⁦%1$d⁩ من التعليقات.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "المراجعة معلّقة";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "خطأ أثناء نقل التعليق إلى سلة المهملات";
 
@@ -7488,6 +7549,12 @@ Example: Reply to Pamela Nguyen */
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "سلة المهملات";
 
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "لا توجد نتائج";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "ابحث في التعليقات";
+
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "قد يكون اسم المستخدم أو كلمة المرور المخزَّنان في التطبيق غير محدَّثين. يرجى إعادة إدخال كلمة المرور في الإعدادات والمحاولة مرة أخرى.";
 
@@ -7520,6 +7587,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Create Sheet button title */
 "createSheet.post" = "التدوينة";
+
+/* Create Sheet button title */
+"createSheet.postFromAudio" = "إنشاء تدوينة من ملف صوتي";
 
 /* Success notice shown after a new draft custom post is created on the server. */
 "customPost.notice.draftSaved" = "تم حفظ المسودة";
@@ -8041,6 +8111,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "عرض المزيد";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "أعد تحميل المحرر لمواصلة التحرير.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "إعادة تحميل المحرر";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "توقف المحرر عن العمل";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "خطأ محرر";
 
@@ -8049,6 +8128,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "فشل في إدراج الوسائط";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "يتعذر تحميل الوسائط المحددة. قد لا يتم تنزيله بالكامل على هذا الجهاز.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "تتعذر معالجة الوسائط التي تم التقاطها.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "تعذّر إدراج بعض ملفات الوسائط";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "تعذّر تحميل ⁦%1$d⁩ من العناصر ولذلك تم تخطيها. قد لا يتم تنزيلها بالكامل على هذا الجهاز.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "يتعذر تحميل عنصر واحد ولذلك تم تخطيه. قد لا يتم تنزيله بالكامل على هذا الجهاز.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "الكل";
@@ -8070,24 +8164,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "غير مصنف";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld من الكلمات";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld من الكلمات";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld كلمة";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld من الكلمات";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld من الكلمات";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld من الكلمات";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "على سبيل المثال 1122334455";
@@ -9515,7 +9591,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "تسجيل فيديو";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "إضافة";
 
 /* Button name in the more menu */
@@ -9532,6 +9608,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "تحديد";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "إلغاء";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "تم";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "موافق";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "إلغاء";
@@ -9553,6 +9638,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "محذوف!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "حذف";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "هل أنت متأكد من رغبتك في حذف هذا العنصر نهائيًا؟";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "النصّ البديل";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "النصّ البديل";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "النصّ البديل";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "تسمية توضيحية للصورة";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "تسمية توضيحية";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "تسمية توضيحية";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "وصف الصورة";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "الوصف";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "الوصف";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "عنوان الصورة";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "العنوان";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "العنوان";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "المُعرّف %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "الأبعاد";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "اسم الملف";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "حجم الملف";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "نوع الملف";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "نوع MIME";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "تاريخ الرفع";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "عنوان الموقع";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "الصوت";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "مستند";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "معاينة الصورة";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "معاينة الفيديو";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "إلغاء المشاركة";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "عنوان موقع المصدر غير صالح.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "يتعذر حذف الوسائط";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "يتعذر حفظ التغييرات";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "يتعذر مشاركة الوسائط";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "لا توجد وسائط لهذا المرشح";
@@ -9577,6 +9755,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "الصور";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "تصفية";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "الفيديوهات";
@@ -9625,6 +9806,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "لا توجد وسائط مطابقة لبحثك";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "غير محدَّدة";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "محدَّدة";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "جارٍ الحذف";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "حذف العناصر المحددة";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "هل أنت متأكد من رغبتك في حذف هذه العناصر نهائيًّا؟";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "تعذَّر حذف بعض العناصر. يُرجى المحاولة مرة أخرى.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "تحديد";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "تحضير العناصر لمشاركتها";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "تتعذر مشاركة العناصر المحددة.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "تحديد العناصر";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "تم تحديد ⁦%1$d⁩ من الصور";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "تم تحديد ⁦%1$d⁩ من الصور";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "تم تحديد ⁦%1$d⁩ من العناصر";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "تم تحديد ⁦%1$d⁩ من العناصر";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "تتعذر مشاركة العناصر المحددة.";
@@ -9731,6 +9954,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "تعذر الوصول إلى الملف المحدد.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "تعذَّر الاتصال بموقعك. تأكد من أنك ما زلت مسجلاً الدخول إلى الموقع";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "يتعذر علينا تحديد نوع الملف.";
 
@@ -9752,11 +9978,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "مواصلة الرفع";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "تم رفع الكل";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "إلغاء كل عمليات الرفع";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "اكتمل رفع الكل";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "إلغاء الملفات المرفوعة";
@@ -9764,23 +9987,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "سيتم إلغاء جميع الملفات المرفوعة الجارية. لا يمكن التراجع عن هذا.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "فشل تجاهل الكل";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "إلغاء رفع الكل";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "إزالة جميع الملفات التي تعذّر رفعها";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "فشلت إعادة المحاولة";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "إلغاء الرفع";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "إغلاق";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "لا توجد عمليات رفع";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "تجاهل";
+"mediaLibrary.uploads.remove" = "إزالة";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "إعادة المحاولة";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "الملفات المرفوعة";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Image Playground";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "مكتبة الصور المجانية";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "الوسائط الخارجية";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "مكتبة الصور المجانية";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "خلفية الصورة";
@@ -9884,6 +10128,9 @@ Example: Reply to Pamela Nguyen */
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "يحتوي تطبيق Jetpack على كل وظائف تطبيق ووردبريس، إلى جانب وصول حصري الآن إلى ميزات Stats وReader وNotifications والمزيد.";
 
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "يضم تطبيق Jetpack جميع الوظائف المتاحة في تطبيق ووردبريس، ويتيح الآن أيضًا الوصول الحصري إلى ميزة الإحصاءات والتنبيهات والمزيد.";
+
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "التبديل مجاني، ولا يستغرق سوى بضع دقائق.";
 
@@ -9965,6 +10212,9 @@ Example: Reply to Pamela Nguyen */
 /* Noun. Title. Links to the blog's Settings screen. */
 "mySite.menu.jetpackSettings" = "إعدادات Jetpack";
 
+/* Section title for the maintenance table section in the blog details screen */
+"mySite.menu.maintenance.section.title" = "الصيانة";
+
 /* Noun. Title. Links to the Me screen. */
 "mySite.menu.me" = "أنا";
 
@@ -10003,6 +10253,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Noun. Title. Links to the blog's Settings screen. */
 "mySite.menu.siteSettings" = "إعدادات الموقع";
+
+/* Title for the social row in the blog details screen */
+"mySite.menu.social.row.title" = "التواصل الاجتماعي";
 
 /* Noun. Abbv. of Statistics. Links to a blog's Stats screen. */
 "mySite.menu.stats" = "الإحصاءات";
@@ -10444,6 +10697,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "محرر مرئي";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "متابعة";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "مغادرة";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "إذا غادرت الآن، فسيتوقف أي شيء لا يزال قيد التقدم، مثل رفع الوسائط، ولن تتم إضافته إلى صفحتك.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "إذا غادرت الآن، فستتوقف أي عملية لا تزال قيد التنفيذ، مثل رفع ملفات الوسائط، ولن تُضاف إلى تدوينتك.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "صفحتك غير جاهزة حتى الآن";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "تدوينتك غير جاهزة حتى الآن";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "هناك شيء ما في المحرر، مثل رفع الوسائط، لا يزال قيد التقدم. إذا تابعت، فقد يكون هذا العنصر مفقودًا من صفحتك أو لا يعمل على النحو المطلوب.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "هناك شيء ما في المحرر، مثل رفع الوسائط، لا يزال قيد التقدم. إذا تابعت، فقد يكون هذا العنصر مفقودًا من تدوينتك أو لا يعمل على النحو المطلوب.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "عرض";
 
@@ -10554,6 +10831,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "هل تريد بالتأكيد حذف \"%@s\" نهائيًا؟";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "لم تعد هذه التدوينة متاحة على هذا الجهاز. يُرجى تحديث القائمة والمحاولة مجددًا.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "يرفع التطبيق التغييرات التي سبق إجراؤها على الخادم. يرجى المحاولة مرة أخرى لاحقًا.";
@@ -11362,6 +11642,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "التنبيهات";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "إشارة مرجعية";
 
@@ -11536,14 +11819,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "حديثة";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "لقد وصلت إلى الحد الأقصى البالغ 1000 تدوينة محفوظة. أزل بعض التدوينات من قائمتك لتتمكن من حفظ المزيد.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "احفظ هذه التدوينة لتتمكن من العودة إلى قراءتها وقتما تشاء. تتم مزامنة التدوينات المحفوظة عبر أجهزتك المسجّل الدخول إليها باستخدام حساب WordPress.com نفسه.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "حفظ المقالات لوقت لاحق";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "تم الحفظ";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "اضغط على أيقونة الإشارة المرجعية الموجودة على التدوينة لحفظها في قائمتك.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "لا توجد تدوينات محفوظة";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "يتعذر تحميل تدويناتك المحفوظة";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "الملف المحدد ليس ملف تصدير صالحًا للتدوينات المحفوظة.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "يتم حفظ ⁦%1$d⁩ من التدوينات على هذا الجهاز فقط. يمكن حفظ ما يصل إلى 1,000 تدوينة في حسابك. أزل بعضها لإفساح المجال لها.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "لم يتم حفظ ⁦%1$d⁩ من التدوينات إلا على هذا الجهاز. يمكن حفظ ما يصل إلى 1,000 تدوينة في حسابك. أزل بعضها لإفساح المجال لها.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "تم الوصول إلى حد التدوينات المحفوظة";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "⁦%1$d⁩ من التعليقات";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "⁦%1$d⁩ من التعليقات";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "تم حفظ %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "إعدادات التدوينات المحفوظة";
@@ -11578,11 +11894,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "⁦%1$d⁩ تم استيراده، و⁦%2$d⁩ تم تخطِّيه، وفشل ⁦%3$d⁩.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "جارٍ حفظ التدوينات في حسابك...";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "تدوينات محفوظة";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "سجّل الدخول إلى WordPress.com لاستيراد أو تصدير التدوينات المحفوظة.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "تدوينات محفوظة";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "إزالة";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "تعذّرت إزالة التدوينة من قائمة التدوينات المحفوظة.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "مسح المحفوظات";
@@ -11710,6 +12038,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "إلغاء متابعة %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "نبذة عن";
 
 /* Field title */
 "reader.userProfile.site" = "الموقع";
@@ -12074,6 +12405,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "تحديد نطاق";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "ابدأ مجانًا وقم بالترقية إلى اسم نطاق مخصص في أي وقت.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "البدء مجّانًا";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "ابدأ مجانًا مع %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "إضافة";
 
@@ -12428,6 +12768,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "المشتركون";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "عدد الإعجابات على التدوينة الأخيرة %1$@: %2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "إجمالي المشتركين في ووردبريس.كوم: %@";
 
@@ -12683,6 +13026,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "يتم حفظ سجلات لمدّة تصل إلى سبعة أيام.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "أنت تتحدث مع الذكاء الاصطناعي التابع لفريق الدعم %1$@.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "التمكين";
 
@@ -12773,11 +13119,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "النص المكتوب في Jetpack Mobile Bot";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "تعرّف على ما يحدث داخل التطبيق في الخلفية.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "سجلات التطبيق";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "التشخيصات";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "احصل على إجابات من فريق الدعم لدينا في أي وقت";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
-"support.root.getHelp.title" = "احصل على المساعدة";
+"support.root.getHelp.title" = "الحصول على مساعدة";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "كيف يمكننا مساعدتك؟";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "وثائق وبرامج تعليمية لمساعدتك على البدء.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "مركز المساعدة";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "جارٍ تحميل ملف الدعم الشخصي";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "ملف الدعم الشخصي";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "سجّل الدخول إلى WordPress.com للوصول إلى محادثة الدعم.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "تسجيل الدخول إلى WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "أدوات للمساعدة في تشخيص المشكلات";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "تقرير حالة النظام";
+
+/* Title of the support screen. */
+"support.root.title" = "الدعم";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "اطرح سؤالاً في المنتدى الاجتماعي واحصل على المساعدة من مجموعة المتطوعين لدينا.";
@@ -12790,9 +13175,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Support email label. */
 "support.row.contactEmail.title" = "البريد الإلكتروني";
-
-/* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "الاتصال بالدعم";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "تصحيح الأخطاء";
@@ -12866,6 +13248,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "الوسوم";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "أعد تسجيل الدخول إلى WordPress.com لتحديث هذا الموقع.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "التفعيل";
@@ -13204,6 +13589,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "يتعذر تحميل مواقع حسابك. يرجى المحاولة مرة أخرى لاحقًا.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "يُرجى تسجيل الدخول باستخدام حساب WordPress.com الذي استخدمته من قبل.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "يرجى تسجيل الدخول باستخدام عنوان البريد الإلكتروني %@";
 
@@ -13221,12 +13609,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "تسجيل الدخول";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "تسجيل الدخول إلى ووردبريس.كوم";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "يتعين عليك تسجيل الدخول إلى ووردبريس.كوم للوصول إلى حسابك.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "إضافة مرفقات";

@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-10-23 11:38:35+0000 */
+/* Translation-Revision-Date: 2026-12-11 02:13:27+0000 */
 /* Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ru */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Назад";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Вы получите уведомление о том, что нужно написать в блог <strong>однократно<\/strong> в неделю по %1$@ в %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Вы получите уведомления в приложении";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6539,11 +6537,23 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Добавить комментарий";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Ваш сервер блокирует вход с помощью паролей приложений. Обратитесь к поставщику услуг хостинга.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Вход отменён";
 
 /* A message to inform users to type the site address in the text field. */
 "addSite.selfHosted.enterSiteAddress" = "Введите адрес сайта WordPress, к которому требуется подключиться.";
+
+/* Button to proceed with signing in to a self-hosted site over an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.continue" = "Продолжить в любом случае";
+
+/* Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name. */
+"addSite.selfHosted.insecureConnectionAlert.message" = "%1$@ использует HTTP, что не является зашифрованным. Ваш логин, пароль и данные сайта могут быть просмотрены другими пользователями в сети. Вы хотите продолжить?";
+
+/* Title of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.title" = "Этот сайт не использует безопасное соединение";
 
 /* Error message shown when failing to load details from a self-hosted WordPress site */
 "addSite.selfHosted.loadingSiteInfoFailure" = "Не удалось загрузить подробные данные сайта WordPress";
@@ -6565,6 +6575,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Невозможно определить оконечную точку XML-RPC сайта";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Это приложение предназначено для пользователей не младше 13 лет. Согласно данным вашей учётной записи Apple, вам не исполнилось 13 лет, поэтому был выполнен выход из системы и ваши сайты были удалены с этого устройства.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Это приложение предназначено для пользователей не младше 13 лет. В вашей учётной записи Apple указан возраст менее 13 лет, поэтому вы не можете войти в систему.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Несоответствие требованиям к возрасту";
 
 /* Age between dates equaling one hour. */
 "an hour" = "час";
@@ -6635,9 +6654,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Дата создания";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Этот пароль приложения используется приложением.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Последнее использование";
 
@@ -6662,6 +6678,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Пароли приложений";
 
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Отозвать";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Этот пароль приложения сейчас используется приложением и не может быть отозван.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Не удалось отозвать пароль приложения";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "Отозвать «%1$@»? Приложения, использующие этот пароль, потеряют доступ к вашему сайту.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "Сайт не подтвердил, что пароль приложения был отозван. Повторите попытку.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Отозвать пароль приложения";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "Приложению не удалось проверить, какой пароль приложения оно использует. Повторите попытку перед отзывом пароля.";
+
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Не удалось найти URL-адрес текущего сайта";
 
@@ -6670,6 +6707,12 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Необходимо выполнить вход по учётным данным пользователя «%@»";
+
+/* Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"applicationPasswordRepository.error.authorizationHeaderBlocked" = "Ваш сервер блокирует вход с использованием паролей приложений. Обратитесь к своему хостинг-провайдеру за помощью.";
+
+/* Error message when application password creation is skipped because the site uses an insecure HTTP connection */
+"applicationPasswordRepository.error.insecureConnection" = "Сайт использует незашифрованное соединение (HTTP).";
 
 /* Error message when the site's REST API is not accessible for application password creation */
 "applicationPasswordRepository.error.restApiInaccessible" = "Не удалось открыть REST API сайта";
@@ -6990,9 +7033,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Ошибка при загрузке журналов";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Экспортировать как файл";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Расширенное ведение журнала";
 
@@ -7041,9 +7081,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Новый бот-чат";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Новый тикет службы поддержки";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Нет обсуждений";
 
@@ -7052,21 +7089,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Журналов не найдено";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Сохранить как файл для публикации или хранения";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Отправлять журналы напрямую в службу поддержки";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Поделиться";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Передать журнал действий";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Передача в службу поддержки";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Начать новую беседу, нажав кнопку выше";
@@ -7121,6 +7143,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Отправить";
+
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Обсуждение";
 
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Передано в службу поддержки";
@@ -7275,6 +7300,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Ответ пользователю %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Сохранение изменений";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "Отправка ответа";
 
@@ -7284,8 +7312,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "Удалить черновик";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Отменить изменения";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "Продолжить редактирование";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Сохранить";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "Сохранить черновик";
@@ -7298,6 +7332,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "Возможность оставлять комментарии к этой записи заблокирована.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Не удалось сохранить изменения.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "Не удалось отправить ответ.";
@@ -7313,6 +7350,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "Ответить…";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Редактировать комментарий";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "Ответить";
@@ -7352,6 +7392,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "Удалить навсегда";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Редактировать";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "Ещё";
@@ -7420,7 +7463,7 @@ Example: Reply to Pamela Nguyen */
 "commentDetail.status.spam" = "Спам";
 
 /* Status label on the comment detail screen for a trashed comment */
-"commentDetail.status.trash" = "Корзина";
+"commentDetail.status.trash" = "Отправлено в корзину";
 
 /* Button in an alert confirming discaring a new draft */
 "commentEdit.closeConfirmationAlert.deleteDraft" = "Отменить изменения";
@@ -7439,6 +7482,45 @@ Example: Reply to Pamela Nguyen */
 
 /* Error title */
 "comments.failedToLike" = "Не удалось поставить комментарию отметку «Нравится»";
+
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Проверить комментарии, ожидающие утверждения";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "Проверить";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "Проверка завершена";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "Комментарии (%1$d) модерируются.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "Комментарии (%1$d) модерируются.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "В этом сеансе нет модерируемых комментариев.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d из %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Пропустить";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "Пропущено: %1$d";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "Комментарии (%1$d) пропущены.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "Комментарии (%1$d) пропущены.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "В ожидании рассмотрения";
 
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Ошибка при удалении комментария";
@@ -7490,6 +7572,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "Корзина";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Нет результатов";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Поиск комментариев";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Имя пользователя или пароль, сохранённые в приложении, могли устареть. Введите ещё раз ваш пароль в настройках и попробуйте снова.";
@@ -7688,6 +7776,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Personialize home screen button title */
 "dasboard.personalizeHomeButton" = "Настроить главный экран";
+
+/* Button on the Dashboard design card that opens the list of designs. */
+"dashboard.designCard.action" = "Выберите дизайн";
+
+/* Notice shown after a design chosen from the Dashboard design card is applied to the site. */
+"dashboard.designCard.applied" = "Дизайн применён";
+
+/* Notice shown when applying a design chosen from the Dashboard design card fails. */
+"dashboard.designCard.applyFailed" = "Не удалось применить дизайн";
+
+/* Body of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.body" = "Выберите внешний вид для вашего сайта. Вы можете изменить его в любое время.";
+
+/* Title of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.title" = "Выберите дизайн";
 
 /* Button to dismiss the extensive logging alert */
 "dashboard.extensiveLogging.alert.dismiss" = "Скрыть";
@@ -8047,6 +8150,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Развернуть";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Перезагрузите редактор, чтобы продолжить редактирование.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Перезагрузить редактор";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Редактор перестал работать";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Ошибка редактора";
 
@@ -8055,6 +8167,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Не удалось вставить медиафайл";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Не удалось загрузить выбранный медиафайл. Возможно, он был не полностью загружен на это устройство.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Не удалось обработать записанный медиафайл.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Не удалось вставить некоторые медиафайлы";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "Элементы (%1$d) не удалось загрузить, и они были пропущены. Возможно, они были не полностью загружены на это устройство.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "Не удалось загрузить 1 элемент, и он был пропущен. Возможно, он был не полностью загружен на это устройство.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Все";
@@ -8077,23 +8204,23 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Без рубрики";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d слов";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d слов";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d слово";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d слов";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d слов";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "Слов: %1$ld";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d слов";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "например: 1122334455";
@@ -9530,7 +9657,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Записать видео";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Добавить";
 
 /* Button name in the more menu */
@@ -9547,6 +9674,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Выбрать";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Отмена";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Готово";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "OK";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Поделиться";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Отменить";
@@ -9568,6 +9707,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Удалено!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Удалить";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Вы уверены, что хотите безвозвратно удалить этот элемент?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Текст альтернативы";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Альтернативный текст";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Текст альтернативного описания";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Подпись к изображению";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Подпись";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Подпись";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Описание изображения";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Описание";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Описание";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Заголовок изображения";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Название";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Название";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Размеры";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Имя файла";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Размер файла";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Тип файла";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "Тип MIME";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Загружено";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Аудио";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Документ";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Предпросмотр изображения";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Предпросмотр видео";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Отменить загрузку";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "URL источника недействителен.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Не удалось удалить медиа";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Не удалось сохранить изменения";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Не удалось поделиться медиафайлом";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Нет медиафайлов по этому фильтру";
@@ -9592,6 +9824,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Изображения";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Фильтр";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Видео";
@@ -9640,6 +9875,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Нет медиафайлов по критериям поиска";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Не выбрано";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Выбрано";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Удаление";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Удалить выбранные элементы";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Вы уверены, что хотите безвозвратно удалить эти элементы?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Некоторые элементы не удалось удалить. Попробуйте ещё раз.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Выбрать";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Подготовка элементов для обмена";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "Выбранными элементами нельзя поделиться.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Выберите элементы";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "Выбрано %1$d изображений";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d изображение выбрано";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "Выбрано %1$d элементов";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d элемент выбран";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Невозможно поделиться выбранными элементами.";
@@ -9746,6 +10023,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Нет доступа к выбранному файлу.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Не удалось подключиться к вашему сайту. Убедитесь, что вы всё ещё авторизованы на нём.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Не удалось определить тип файла.";
 
@@ -9767,11 +10047,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Продолжить загрузку";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Все загруженные";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Отменить все загрузки";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Все загруженные";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Отменить загрузки";
@@ -9779,23 +10056,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Все текущие загрузки будут отменены. Это действие невозможно отменить.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Удалить все неудачные";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Отменить все загрузки";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Удалить все неудачные";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Повторить все неудачные";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Отменить загрузку";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Закрыть";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Нет загрузок";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Удалить";
+"mediaLibrary.uploads.remove" = "Удалить";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Повторить";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Загрузки";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Песочница изображений";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Бесплатная библиотека фотографий";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Внешние медиа";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Бесплатная библиотека фотографий";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Песочница изображений";
@@ -9898,6 +10196,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Приложение Jetpack обладает всеми возможностями приложения WordPress, а теперь и исключительным доступом к статистике, «Чтиву», уведомлениям и другим функциям.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Приложение Jetpack обладает всеми возможностями приложения WordPress, а теперь и исключительным доступом к статистике, уведомлениям и другим функциям.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Переход бесплатен и занимает всего минуту.";
@@ -10474,6 +10775,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Визуальный редактор";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "Продолжить";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Покинуть страницу";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Если вы выйдете сейчас, все незавершённые процессы, например загрузка медиафайлов, остановятся, и файлы не добавятся на страницу.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Если вы выйдете сейчас, все незавершённые процессы, например загрузка медиафайлов, остановятся, и файлы не добавятся в запись.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Ваша страница ещё не готова";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Ваша запись ещё не готова";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "Какие-то процессы в редакторе, например загрузка медиафайла, всё ещё выполняются. Если вы продолжите, файл может отсутствовать на странице или отображаться некорректно.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "Какие-то процессы в редакторе, например загрузка медиафайла, всё ещё выполняются. Если вы продолжите, файл может отсутствовать в записи или отображаться некорректно.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Просмотр";
 
@@ -10584,6 +10909,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Вы хотите навсегда удалить \"%@\"?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Эта запись больше не доступна на этом устройстве. Обновите список и попробуйте снова.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "Приложение загружает на сервер внесённые ранее изменения Повторите попытку позже.";
@@ -11392,6 +11720,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Уведомления";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Закладка";
 
@@ -11566,14 +11897,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Недавние";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "Достигнут лимит в 1000 сохранённых записей. Удалите некоторые из них, чтобы сохранить ещё.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Сохраните эту запись и вернитесь к чтению в любое удобное время. Сохранённые записи синхронизируются на всех ваших устройствах, подключённых к одной учётной записи WordPress.com.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Сохранить записи на потом";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Сохранено";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Коснитесь значка закладки в записи, чтобы сохранить её в списке.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Нет сохранённых записей";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Не удалось загрузить сохранённые записи";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Выбранный файл не является допустимым файлом экспорта сохранённых записей.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "Записи (%1$d) сохраняются только на этом устройстве. В вашей учётной записи можно сохранить до 1000 записей. Удалите некоторые из них, чтобы освободить место.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "%1$d запись сохраняется только на этом устройстве. В вашей учётной записи можно сохранить до 1000 записей. Удалите некоторые из них, чтобы освободить место.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Достигнут лимит сохранённых записей";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "Комментарии: %1$d";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "Комментарии: %1$d";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "Сохранено %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Настройки сохранённых записей";
@@ -11608,11 +11972,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "Импортировано: %1$d, пропущено: %2$d, не удалось импортировать: %3$d.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Сохранение записей в учётной записи…";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Сохранённые записи";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Войдите в WordPress.com, чтобы импортировать или экспортировать сохранённые записи.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Сохранённые записи";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Удалить";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Не удалось удалить запись из сохранённых записей.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Очистить историю";
@@ -11743,6 +12119,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "Отписаться от %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "Сведения";
 
 /* Field title */
 "reader.userProfile.site" = "Сайт";
@@ -12113,6 +12492,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Выберите домен";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Начните с бесплатной версии и перейдите на пользовательский домен в любое время.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Попробовать бесплатную версию";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "Начните бесплатно с %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Добавить";
 
@@ -12124,6 +12512,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Navigation title for the custom taxonomies screen */
 "siteCustomTaxonomies.navigationTitle" = "Таксономии";
+
+/* Title for the button that applies the previewed design to an existing site. */
+"siteDesignPreview.applyButton" = "Применить";
 
 /* Accessibility label for audio items in the media collection view. The parameter is the creation date of the audio. */
 "siteMedia.accessibilityLabelAudio" = "Аудиозапись, %@";
@@ -12467,6 +12858,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Подписчики";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "Оценки «Нравится» к последней записи %1$@: %2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Всего подписчиков WordPress.com: %@";
 
@@ -12722,6 +13116,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Журналы хранятся в течение 7 дней.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "Вы общаетесь с ИИ из службы поддержки %1$@.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Включить";
 
@@ -12812,11 +13209,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Расшифровка мобильного бота Jetpack";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Узнайте, что происходит внутри приложения.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Журналы приложения";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Диагностика";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "Получайте ответы от нашей службы поддержки в любое время";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
 "support.root.getHelp.title" = "Справка";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "Чем мы можем вам помочь?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Документация и обучающие материалы, которые помогут вам начать работу.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Справочный центр";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Загрузка профиля поддержки";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Профиль поддержки";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Чтобы получить доступ к чату поддержки, войдите на WordPress.com.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "Вход в WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Инструменты для диагностики проблем";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Отчёт о статусе системы";
+
+/* Title of the support screen. */
+"support.root.title" = "Поддержка";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Задайте вопрос на форуме сообщества, и наши волонтёры вам помогут.";
@@ -12831,7 +13267,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.contactEmail.title" = "Электронная почта";
 
 /* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Обратиться в службу поддержки";
+"support.row.contactUs.title" = "Поддержка";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Отладка";
@@ -12905,6 +13341,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Метки";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Войдите в WordPress.com ещё раз, чтобы обновить этот сайт.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Активация";
@@ -13243,6 +13682,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Не удается загрузить сайты, связанные с вашей учётной записью. Повторите попытку позже.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Пожалуйста, войдите в систему с учётной записью WordPress.com, которую вы использовали ранее.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Войдите по адресу электронной почты %@";
 
@@ -13255,17 +13697,17 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button title for signing in with a different WordPress.com account */
 "wpComLogin.loginDenied.useDifferentAccount" = "Использовать другую учётную запись";
 
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. */
+"wpcom.signInGate.message" = "Ваш вход в WordPress.com больше не действителен. Войдите снова, чтобы продолжить.";
+
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. %1$@ is the email address of the account to sign in with. */
+"wpcom.signInGate.messageWithEmail" = "Ваш вход в WordPress.com больше не действителен. Войдите через %1$@, чтобы продолжить.";
+
 /* Button title to log out the current WordPress.com account */
 "wpcom.token.alert.button.logout" = "Выйти";
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Войти";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Войти в WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Чтобы перейти к вашей учётной записи, вам необходимо выполнить вход в WordPress.com.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Добавать вложения";
