@@ -674,13 +674,15 @@ final class MySiteViewController: UIViewController, UIScrollViewDelegate, NoSite
                 }
 
                 // Display site creation flow if not in phase two
-                let wizardLauncher = SiteCreationWizardLauncher()
-                guard let wizard = wizardLauncher.ui else {
-                    return
+                Task { @MainActor in
+                    let wizardLauncher = await SiteCreationWizardLauncher.makeAfterPendingAssignments()
+                    guard let wizard = wizardLauncher.ui else {
+                        return
+                    }
+                    RootViewCoordinator.shared.isSiteCreationActive = true
+                    self.present(wizard, animated: true)
+                    SiteCreationAnalyticsHelper.trackSiteCreationAccessed(source: source, flow: wizardLauncher.flow)
                 }
-                RootViewCoordinator.shared.isSiteCreationActive = true
-                self.present(wizard, animated: true)
-                SiteCreationAnalyticsHelper.trackSiteCreationAccessed(source: source, flow: wizardLauncher.flow)
             }
         )
     }
