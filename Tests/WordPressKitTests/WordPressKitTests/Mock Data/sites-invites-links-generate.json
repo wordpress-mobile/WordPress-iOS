@@ -19,6 +19,7 @@
 	},
 	{
 		"invite_key": "7feec5f2707601deaf15b6b2abb9f6ca",
+		"invite_key_validation": "515e38a7801cffab02e791acb839d6d6",
 		"link": "https://wordpress.com/accept-invite/01234/wfasdfa",
 		"role": "contributor",
 		"is_group_invite": true
