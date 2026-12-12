@@ -135,6 +135,13 @@ msgctxt "screenshot-text-6"
 msgid "Stay up to date with instant notifications."
 msgstr ""
 
+#. translators: This is a standard chunk of text used to tell a user what's new with a release when nothing major has changed.
+msgctxt "standard-whats-new-1"
+msgid ""
+"You may not notice anything obviously different about this release, but expect"
+" a faster, more stable app. The proof is in the using!"
+msgstr ""
+
 msgctxt "v27.5-whats-new"
 msgid ""
 "Save a post in the Reader on your iPhone, then open it on your iPad. Your Word"
