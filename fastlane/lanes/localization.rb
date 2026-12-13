@@ -531,7 +531,7 @@ platform :ios do
   end
 
   # Downloads translations of the fixed "What's New" text used by every release into `fastlane/static_release_notes/`,
-  # and commits them. The daily translation sync runs it, so new translations reach `trunk` through that job's PR.
+  # and commits them.
   #
   # @param [Boolean] skip_commit If true, leaves the changes uncommitted.
   # @called_by CI, daily (`sync_translations`)

@@ -94,9 +94,8 @@ end
 # Helpers
 #################################################
 
-# Downloads the fixed release note translations, logging a failure instead of raising: a GlotPress problem with this
-# one string must not stop the sync of the app's strings. A failed download leaves its changes uncommitted, so the PR
-# doesn't get them.
+# Logs a failure instead of raising, so a GlotPress problem with this one string doesn't stop the sync. A failed
+# download's files stay uncommitted and out of the PR.
 def download_static_release_notes_or_continue
   download_static_release_notes
 rescue StandardError => e
