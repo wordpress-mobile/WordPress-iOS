@@ -76,12 +76,11 @@ class StaticReleaseNotesTest < Minitest::Test
     refute_path_exists File.join(@root, 'wordpress', 'default', S::GITKEEP)
   end
 
-  def test_normalize_removes_gitkeep_next_to_release_notes
-    write('wordpress', 'fr-FR', '', file: S::GITKEEP)
+  def test_normalize_keeps_gitkeep_next_to_release_notes
     write('wordpress', 'fr-FR', 'Français')
     S.normalize_locale_folders('wordpress', locales: %w[fr-FR], root: @root)
 
-    assert_equal %w[release_notes.txt], Dir.children(File.join(@root, 'wordpress', 'fr-FR'))
+    assert_equal [S::GITKEEP, S::FILE_NAME], Dir.children(File.join(@root, 'wordpress', 'fr-FR')).sort
   end
 
   def test_normalize_replaces_blank_release_notes_with_gitkeep

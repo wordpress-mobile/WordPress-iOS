@@ -59,8 +59,8 @@ module StaticReleaseNotes
     end
   end
 
-  # Makes sure every locale in `locales` has a folder, and that each locale folder holds either a non-blank
-  # `release_notes.txt` or only a `.gitkeep`.
+  # Makes sure every locale in `locales` has a folder with a `.gitkeep`, as `download_localized_app_store_metadata`
+  # does for the per-release metadata, and that no locale folder holds a blank `release_notes.txt`.
   #
   # A blank `release_notes.txt` is deleted: `deliver` would read it as that locale's text and skip the `default/`
   # fallback, leaving the locale without a "What's New", which App Store Connect rejects.
@@ -84,11 +84,7 @@ module StaticReleaseNotes
     notes = File.join(folder, FILE_NAME)
     FileUtils.rm_f(notes) if File.file?(notes) && File.read(notes).strip.empty?
 
-    gitkeep = File.join(folder, GITKEEP)
-    if Dir.children(folder).reject { |child| child == GITKEEP }.empty?
-      FileUtils.touch(gitkeep)
-    else
-      FileUtils.rm_f(gitkeep)
-    end
+    # `default/` holds the source text and never needs one, as in `fastlane/metadata/default`.
+    FileUtils.touch(File.join(folder, GITKEEP)) unless File.basename(folder) == DEFAULT_LOCALE
   end
 end
