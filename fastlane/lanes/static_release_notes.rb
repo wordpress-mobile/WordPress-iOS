@@ -47,18 +47,6 @@ module StaticReleaseNotes
     text
   end
 
-  # @return [Hash{String=>String}] The stripped text of every locale folder with a non-blank `release_notes.txt`,
-  #   by locale folder name. `default` is excluded.
-  def localized_texts(app, root: DEFAULT_ROOT)
-    Dir.glob(File.join(directory(app, root: root), '*', FILE_NAME)).each_with_object({}) do |path, texts|
-      locale = File.basename(File.dirname(path))
-      next if locale == DEFAULT_LOCALE
-
-      text = File.read(path).strip
-      texts[locale] = text unless text.empty?
-    end
-  end
-
   # Makes sure every locale in `locales` has a folder with a `.gitkeep`, as `download_localized_app_store_metadata`
   # does for the per-release metadata, and that no locale folder holds a blank `release_notes.txt`.
   #

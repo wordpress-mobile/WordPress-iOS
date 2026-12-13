@@ -53,21 +53,6 @@ class StaticReleaseNotesTest < Minitest::Test
     assert_raises(S::Error) { S.default_text('wordpress', root: @root) }
   end
 
-  def test_localized_texts_skips_default_blank_and_empty_folders
-    write('jetpack', 'default', 'English')
-    write('jetpack', 'fr-FR', "Français\n")
-    write('jetpack', 'ja', '日本語')
-    write('jetpack', 'de-DE', "\n")
-    write('jetpack', 'he', '', file: S::GITKEEP)
-    write('wordpress', 'es-ES', 'Español')
-
-    assert_equal({ 'fr-FR' => 'Français', 'ja' => '日本語' }, S.localized_texts('jetpack', root: @root))
-  end
-
-  def test_localized_texts_is_empty_without_directory
-    assert_empty S.localized_texts('jetpack', root: @root)
-  end
-
   def test_normalize_creates_missing_folders_with_gitkeep
     write('wordpress', 'default', 'English')
     S.normalize_locale_folders('wordpress', locales: %w[default fr-FR], root: @root)
