@@ -47,8 +47,9 @@ module StaticReleaseNotes
     text
   end
 
-  # Makes sure every locale in `locales` has a folder with a `.gitkeep`, as `download_localized_app_store_metadata`
-  # does for the per-release metadata, and that no locale folder holds a blank `release_notes.txt`.
+  # Makes sure every locale in `locales` has a folder, with a `.gitkeep` unless it is `default`, as
+  # `download_localized_app_store_metadata` does for the per-release metadata, and that no locale folder holds a blank
+  # `release_notes.txt`.
   #
   # A blank `release_notes.txt` is deleted: `deliver` would read it as that locale's text and skip the `default/`
   # fallback, leaving the locale without a "What's New", which App Store Connect rejects.

@@ -22,8 +22,8 @@ class StaticReleaseNotesTest < Minitest::Test
     FileUtils.remove_entry(@root)
   end
 
-  def write(app, locale, content, file: S::FILE_NAME)
-    path = File.join(@root, app, locale, file)
+  def write(app, locale, content)
+    path = File.join(@root, app, locale, S::FILE_NAME)
     FileUtils.mkdir_p(File.dirname(path))
     File.write(path, content)
     path
