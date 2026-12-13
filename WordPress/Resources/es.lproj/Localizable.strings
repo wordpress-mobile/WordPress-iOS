@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-11-22 13:12:23+0000 */
+/* Translation-Revision-Date: 2026-12-10 06:41:13+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: es */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Deshacer";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Recibirás un recordatorio para bloguear <strong>una vez<\/strong> a la semana el %1$@ a las %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Recibirás avisos en la aplicación";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6548,6 +6546,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* A message to inform users to type the site address in the text field. */
 "addSite.selfHosted.enterSiteAddress" = "Introduce la dirección del sitio WordPress que quieres conectar.";
 
+/* Button to proceed with signing in to a self-hosted site over an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.continue" = "Continuar de todos modos";
+
+/* Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name. */
+"addSite.selfHosted.insecureConnectionAlert.message" = "%1$@ utiliza HTTP, que no está cifrado. Tu nombre de usuario, contraseña y datos del sitio podrían ser vistos por otras personas de la red. ¿Quieres continuar?";
+
+/* Title of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.title" = "Esta página no usa una conexión segura";
+
 /* Error message shown when failing to load details from a self-hosted WordPress site */
 "addSite.selfHosted.loadingSiteInfoFailure" = "No han podido cargar los detalles del sitio WordPress";
 
@@ -6647,9 +6654,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Fecha de creación";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "La aplicación está usando esta contraseña de aplicación.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Último uso";
 
@@ -6674,6 +6678,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Contraseñas de aplicación";
 
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Revocar";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "La aplicación está utilizando ahora mismo esta contraseña y no se puede revocar desde aquí.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "No se ha podido revocar la contraseña de la aplicación";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "¿Quieres revocar «%1$@»? Las apps que usen esta contraseña dejarán de tener acceso a tu sitio.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "La página no ha confirmado que se haya revocado la contraseña de la aplicación. Inténtalo de nuevo.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Revocar la contraseña de aplicación";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "La app no ha podido verificar qué contraseña de aplicación está usando. Inténtalo de nuevo antes de revocar una contraseña.";
+
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "No se puede encontrar la URL del sitio actual";
 
@@ -6682,6 +6707,12 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Debes acceder con el usuario \"%@\"";
+
+/* Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"applicationPasswordRepository.error.authorizationHeaderBlocked" = "Tu servidor está bloqueando el inicio de sesión con contraseñas de aplicación. Contacta con tu proveedor de alojamiento para que te ayude.";
+
+/* Error message when application password creation is skipped because the site uses an insecure HTTP connection */
+"applicationPasswordRepository.error.insecureConnection" = "La página usa una conexión sin cifrar (HTTP).";
 
 /* Error message when the site's REST API is not accessible for application password creation */
 "applicationPasswordRepository.error.restApiInaccessible" = "No se puede acceder a la API REST del sitio";
@@ -7002,9 +7033,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Error al cargar los registros";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Exportar como archivo";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Registro extenso";
 
@@ -7053,9 +7081,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Nuevo chat de bots";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Nueva petición de asistencia";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "No hay conversaciones";
 
@@ -7064,21 +7089,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "No se han encontrado registros";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Guardar como archivo para compartir o guardar";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Enviar registros directamente al equipo de soporte";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Compartir";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Compartir registro de actividad";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Compartiendo con el equipo de soporte";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Inicia una nueva conversación con el botón de arriba";
@@ -7133,6 +7143,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Enviar";
+
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Conversación";
 
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Transferido al soporte humano";
@@ -7764,6 +7777,21 @@ Example: Reply to Pamela Nguyen */
 /* Personialize home screen button title */
 "dasboard.personalizeHomeButton" = "Personaliza tu pantalla de inicio";
 
+/* Button on the Dashboard design card that opens the list of designs. */
+"dashboard.designCard.action" = "Elige un diseño";
+
+/* Notice shown after a design chosen from the Dashboard design card is applied to the site. */
+"dashboard.designCard.applied" = "Diseño aplicado";
+
+/* Notice shown when applying a design chosen from the Dashboard design card fails. */
+"dashboard.designCard.applyFailed" = "No he podido aplicar el diseño";
+
+/* Body of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.body" = "Elige un diseño para tu página web. Puedes cambiarlo cuando quieras.";
+
+/* Title of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.title" = "Elige un diseño";
+
 /* Button to dismiss the extensive logging alert */
 "dashboard.extensiveLogging.alert.dismiss" = "Cerrar";
 
@@ -8176,23 +8204,23 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Sin categorizar";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld palabras";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d palabras";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld palabras";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d palabras";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld palabra";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d palabra";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld palabras";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d palabras";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld palabras";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d palabras";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld palabras";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d palabras";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "p.ej. 1122334455";
@@ -9629,7 +9657,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Grabar vídeo";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Añadir";
 
 /* Button name in the more menu */
@@ -9646,6 +9674,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Seleccionar";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Cancelar";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Hecho";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "Aceptar";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Compartir";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Cancelar";
@@ -9667,6 +9707,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "¡Borrado!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Borrar";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "¿Seguro que quieres borrar este elemento de forma permanente?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Texto alternativo";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Texto alternativo";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Texto alternativo";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Leyenda de la imagen";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Leyenda";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Leyenda";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Descripción de la imagen";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Descripción";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Descripción";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Título de la imagen";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Título";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Título";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Dimensiones";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Nombre de archivo";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Tamaño del archivo";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Tipo de archivo";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "Tipo MIME";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Subida";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Audio";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Documento";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Vista previa de la imagen";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Vista previa del vídeo";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Cancelar compartir";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "La URL de origen no es válida.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "No se pueden eliminar los archivos de medios";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "No se pueden guardar los cambios";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "No se pueden compartir archivos de medios";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "No hay medios que coincidan con este filtro";
@@ -9691,6 +9824,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Imágenes";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filtrar";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Vídeos";
@@ -9739,6 +9875,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Ningún medio coincide con tu búsqueda";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "No seleccionado";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Seleccionado";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Eliminando";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Borrar los elementos seleccionados";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "¿Seguro que quieres borrar permanentemente estos elementos?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "No se han podido eliminar algunos elementos. Por favor, inténtalo de nuevo.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Seleccionar";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Preparar elementos para compartir";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "Los elementos seleccionados no se pueden compartir.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Elementos seleccionados";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d imágenes seleccionadas";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d imagen seleccionada";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d elementos seleccionados";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d elemento seleccionado";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "No se pueden compartir los elementos seleccionados.";
@@ -9845,6 +10023,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "No he podido acceder al archivo seleccionado.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "No se ha podido conectar a tu página web. Comprueba que sigas conectado a ella.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "No se ha podido determinar el tipo de archivo.";
 
@@ -9866,11 +10047,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Sigue subiendo";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Todo subido";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Cancelar todas las subidas";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Todo subido";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Cancelar subidas";
@@ -9878,23 +10056,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Se cancelarán todas las subidas que estén en curso. Esta acción no se puede deshacer.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Descartar todos los que han fallado";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Cancelar todas las subidas";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Eliminar todo lo que haya fallado";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Volver a intentar todos los que han fallado";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Cancelar la subida";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Cerrar";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "No hay archivos subidos";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Descartar";
+"mediaLibrary.uploads.remove" = "Eliminar";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Reintentar";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Subidas";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Zona de pruebas de imágenes";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Biblioteca de fotos gratuitas";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Medios externos";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Biblioteca de fotos gratuitas";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Campo de juegos de imágenes";
@@ -10710,6 +10909,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "¿Estás seguro de que quieres borrar permanentemente \"%@\"?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Esta entrada ya no está disponible en este dispositivo. Actualiza la lista e inténtalo de nuevo.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "La aplicación está subiendo al servidor los cambios realizados anteriormente. Vuelve a intentarlo más tarde.";
@@ -12311,6 +12513,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Navigation title for the custom taxonomies screen */
 "siteCustomTaxonomies.navigationTitle" = "Taxonomías";
 
+/* Title for the button that applies the previewed design to an existing site. */
+"siteDesignPreview.applyButton" = "Aplicar";
+
 /* Accessibility label for audio items in the media collection view. The parameter is the creation date of the audio. */
 "siteMedia.accessibilityLabelAudio" = "Audio, %@";
 
@@ -13062,7 +13267,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.contactEmail.title" = "Correo electrónico";
 
 /* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Contactar con el soporte técnico";
+"support.row.contactUs.title" = "Contactar con el soporte";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Depuración";
@@ -13136,6 +13341,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Etiquetas";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Accede a WordPress.com de nuevo para acceder a este sitio.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Activando";
@@ -13474,6 +13682,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "No se pueden cargar los sitios de tu cuenta. Inténtalo de nuevo más tarde.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Por favor, accede con la cuenta de WordPress.com que usabas antes.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Accede con la dirección de correo electrónico %@";
 
@@ -13486,17 +13697,17 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button title for signing in with a different WordPress.com account */
 "wpComLogin.loginDenied.useDifferentAccount" = "Utilizar una cuenta distinta";
 
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. */
+"wpcom.signInGate.message" = "Tu sesión de WordPress.com ya no es válida. Inicia sesión de nuevo para continuar.";
+
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. %1$@ is the email address of the account to sign in with. */
+"wpcom.signInGate.messageWithEmail" = "Tu nombre de usuario de WordPress.com ya no es válido. Inicia sesión con %1$@ para continuar.";
+
 /* Button title to log out the current WordPress.com account */
 "wpcom.token.alert.button.logout" = "Salir";
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Acceder";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Iniciar sesión en WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Debes iniciar sesión en WordPress.com para acceder a tu cuenta.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Añadir adjuntos";

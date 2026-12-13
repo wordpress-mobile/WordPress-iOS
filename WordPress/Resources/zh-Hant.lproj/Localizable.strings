@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-10-23 09:55:36+0000 */
+/* Translation-Revision-Date: 2026-12-10 10:57:22+0000 */
 /* Plural-Forms: nplurals=1; plural=0; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: zh_TW */
@@ -5708,8 +5708,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "復原";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6363,8 +6362,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "你會每週收到<strong>一次<\/strong>通知，時間為 %1$@ 的 %2$@。";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "你會在應用程式中收到通知";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6527,6 +6525,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "新增留言";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "你的伺服器封鎖了使用應用程式密碼的登入。 請聯絡你的主機服務提供者。";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "登入已取消";
 
@@ -6553,6 +6554,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "無法判斷網站的 XML-RPC 端點";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "此應用程式的使用者必須年滿 13 歲。 你的 Apple 帳號回報為未滿 13 歲，因此你已登出，且你的網站已從此裝置移除。";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "此應用程式的使用者必須年滿 13 歲。 你的 Apple 帳號回報未滿 13 歲，因此無法登入。";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "不符合年齡要求";
 
 /* Age between dates equaling one hour. */
 "an hour" = "一小時";
@@ -6623,9 +6633,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "建立日期";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "應用程式正在使用這組應用程式密碼。";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "最後使用時間";
 
@@ -6649,6 +6656,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of application passwords list */
 "applicationPassword.list.title" = "應用程式密碼";
+
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "撤銷";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "應用程式正在使用這組應用程式密碼，無法在這裡撤銷密碼。";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "無法撤銷應用程式密碼";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "要撤銷「%1$@」？ 使用此密碼的應用程式將無法存取你的網站。";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "網站並未確認應用程式密碼是否撤銷， 請再試一次。";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "撤銷應用程式密碼";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "應用程式無法驗證正在使用哪一筆應用程式密碼， 請在撤銷密碼前重試。";
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "找不到目前的網站 URL";
@@ -6972,9 +7000,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "載入記錄檔時發生錯誤";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "匯出為檔案";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "詳細記錄";
 
@@ -7023,9 +7048,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "新的 Bot 對談";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "新的客服支援單";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "沒有對談";
 
@@ -7034,21 +7056,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "找不到記錄";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "儲存為可分享或儲存的檔案";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "將記錄直送支援團隊";
-
-/* Button to share content */
-"com.jetpack.support.share" = "分享";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "分享活動記錄";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "與支援團隊分享！";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "使用上方按鈕開始新的對談";
@@ -7104,6 +7111,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "傳送";
 
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "對談";
+
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "已轉移至人力支援";
 
@@ -7120,7 +7130,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.unified.conversations.loading" = "正在載入對話…";
 
 /* Title of the screen listing the user's support conversations. */
-"com.jetpack.support.unified.conversations.title" = "取得協助";
+"com.jetpack.support.unified.conversations.title" = "取得說明";
 
 /* Message shown when a support request fails. */
 "com.jetpack.support.unified.error.message" = "發生錯誤。 請稍後再試。";
@@ -7257,6 +7267,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "回覆 %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "正在儲存變更";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "正在傳送回覆";
 
@@ -7266,8 +7279,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "刪除草稿";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "捨棄變更";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "繼續編輯";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "儲存";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "儲存草稿";
@@ -7280,6 +7299,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "已關閉這篇文章的留言功能。";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "無法儲存變更。";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "無法傳送回覆。";
@@ -7295,6 +7317,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "進行回覆…";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "編輯留言";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "回覆";
@@ -7334,6 +7359,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "永久刪除";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "編輯";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "更多";
@@ -7422,6 +7450,45 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "無法對留言按讚";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "審核待確認的留言";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "審核";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "審核完成";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "%1$d 則已審核的留言。";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "%1$d 則已審核的留言。";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "此連線階段未審核任何留言。";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "第 %1$d 則，共 %2$d 則";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "略過";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "已略過 %1$d 則。";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "已略過 %1$d 則留言。";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "已略過 %1$d 則留言。";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%2$@ %1$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "待審核";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "將留言移至垃圾桶時發生錯誤";
 
@@ -7472,6 +7539,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "垃圾桶";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "沒有結果";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "搜尋留言";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "儲存在應用程式中的使用者名稱或密碼可能已過期。 請在設定中重新輸入密碼，然後再試一次。";
@@ -8026,6 +8099,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "顯示更多項目";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "前往網站編輯器即可繼續編輯。";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "重新載入編輯器";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "編輯器已停止運作";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "編輯器錯誤";
 
@@ -8034,6 +8116,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "無法插入媒體檔";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "無法載入選取的媒體。 可能未完全下載到此裝置。";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "無法處理擷取的媒體。";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "無法插入部分媒體";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "無法載入並已略過 %1$d 個項目。 這些檔案可能未完全下載到此裝置。";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "無法載入並已略過 1 個項目。 可能未完全下載到此裝置。";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "全部";
@@ -8055,24 +8152,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "未分類";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld 字";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld 字";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld 字";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld 字";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld 字";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld 字";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "例如：1122334455";
@@ -9509,7 +9588,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "拍攝影片";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "新增";
 
 /* Button name in the more menu */
@@ -9526,6 +9605,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "選取";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "取消";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "完成";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "確定";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "取消";
@@ -9548,6 +9636,99 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "已刪除！";
 
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "刪除";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "你確定要永久刪除這個項目嗎？";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "替代文字";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "替代文字";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "替代文字";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "圖片說明文字";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "說明文字";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "說明文字";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "圖片內容說明";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "說明";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "說明";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "圖片標題";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "標題";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "標題";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID：%1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "「尺寸」";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "檔案名稱";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "檔案大小";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "檔案類型";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME 類型";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "已上傳";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "音訊";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "文件";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "圖片預覽";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "影片預覽";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "取消分享";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "來源 URL 無效。";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "無法刪除媒體";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "無法儲存變更";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "無法儲存要分享的媒體";
+
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "此篩選條件沒有媒體";
 
@@ -9568,6 +9749,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "圖片";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "篩選";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "影片";
@@ -9616,6 +9800,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "沒有符合你搜尋條件的媒體";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "未選取";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "已選取";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "正在刪除";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "要刪除選取的項目嗎？";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "你確定要永久刪除這些項目嗎？";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "無法刪除部分項目。 請再試一次。";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "選取";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "正在準備要分享的項目";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "無法分享選取項目。";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "選取項目";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "已選取 %1$d 張圖片";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "已選取 %1$d 張圖片";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "已選取 %1$d 個項目";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "已選取 %1$d 個項目";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "無法分享選取的項目。";
@@ -9722,6 +9948,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "無法存取所選檔案。";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "無法連線至你的網站。 檢查自己是否尚未登出。";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "無法判斷檔案類型。";
 
@@ -9743,11 +9972,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "繼續上傳";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "全部上傳完畢";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "取消所有上傳";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "所有上傳內容";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "取消上傳";
@@ -9755,23 +9981,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "所有進行中的上傳都會取消。 此動作無法復原。";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "全部移除失敗";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "取消所有上傳內容";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "無法全部移除";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "全部重試失敗";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "取消上傳";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "關閉";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "未上傳";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "移除";
+"mediaLibrary.uploads.remove" = "移除";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "重試";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "上傳內容";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "影像樂園";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "免費相片圖庫";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "外部媒體";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "免費相片圖庫";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "影像樂園";
@@ -9874,6 +10121,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Jetpack 應用程式具備 WordPress 應用程式所有功能，現在還可獨家使用統計資料、閱讀器、通知等功能。";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Jetpack 應用程式具備 WordPress 應用程式所有功能，現在還可獨家使用統計、閱讀器、通知等功能。";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "切換完全免費，只要 1 分鐘就能完成。";
@@ -10441,6 +10691,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "視覺化編輯器";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "繼續";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "離開";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "如果現在離開，任何仍在進行中的項目（例如媒體上傳）都會停止，且不會新增至頁面。";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "如果現在離開，任何仍在進行中的項目（例如媒體上傳）都會停止，且不會新增至你的文章。";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "你的頁面尚未就緒";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "你的文章尚未就緒";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "編輯器中的某些項目（例如媒體上傳）仍在進行中。 如果繼續，這些項目可能從你的頁面上遺失或損毀。";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "編輯器中的某些項目（例如媒體上傳）仍在進行中。 如果繼續，這些項目可能從你的文章上遺失或損毀。";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "檢視";
 
@@ -10551,6 +10825,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "你確定要永久刪除「%@」？";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "此裝置無法再顯示此文章。 請重新整理清單，然後再試一次。";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "應用程式正在將先前的變更上傳至伺服器。 請稍後再試。";
@@ -11347,6 +11624,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "通知";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "書籤";
 
@@ -11521,14 +11801,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "近期";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "你已達到 1,000 篇的已儲存文章數量上限。 請移除部分文章以儲存更多新文章。";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "儲存這篇文章，即可隨時返回閱讀。 已儲存文章會在登入相同 WordPress.com 帳號的裝置上同步。";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "儲存文章以供稍後使用";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "已儲存";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "點選文章上的書籤圖示，即可將文章儲存至清單。";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "沒有已儲存文章";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "無法載入你的已儲存文章";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "所選的檔案不是有效的已儲存文章匯出檔。";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d 文章只會儲存在此裝置上。 你的帳號最多可儲存 1,000 篇文章。 請移除部分文章以騰出空間。";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "%1$d 篇文章只會儲存在此裝置上。 你的帳號最多可儲存 1,000 篇文章。 請移除部分文章以騰出空間。";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "已達到已儲存文章的數量上限";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d 則留言";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d 則留言";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "儲存時間：%1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "已儲存文章設定";
@@ -11563,11 +11876,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d 篇已匯入、%2$d 篇已略過、%3$d 篇失敗。";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "正在將文章儲存到你的帳號……";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "已儲存文章";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "登入 WordPress.com 以匯入或匯出已儲存文章。";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "已儲存文章";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "移除";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "無法從已儲存文章移除文章。";
 
 /* Reader Search */
 "reader.search.clearHistory" = "清除記錄";
@@ -11698,6 +12023,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "停止追蹤 %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "關於";
 
 /* Field title */
 "reader.userProfile.site" = "網站";
@@ -12062,6 +12390,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "選取網域";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "免費開始使用並隨時升級自訂網域名稱。";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "開始免費使用";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "開始免費使用 %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "新增";
 
@@ -12416,6 +12753,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "訂閱者";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "最新文章「%1$@」的按讚數：%2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "WordPress.com 訂閱者總人數：%@";
 
@@ -12668,6 +13008,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "可儲存最多七天的記錄。";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "你正在與 %1$@ 支援團隊的 AI 聊天。";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "啟用";
 
@@ -12758,11 +13101,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Jetpack 行動版 Bot 文字稿";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "瞭解應用程式在幕後執行什麼動作。";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "應用程式記錄檔";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "診斷";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "隨時取得支援團隊的解答";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
-"support.root.getHelp.title" = "取得協助";
+"support.root.getHelp.title" = "取得說明";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "需要哪方面的協助呢？";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "協助你開始使用的說明檔案與教學課程。";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "說明中心";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "正在載入支援設定檔";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "支援設定檔";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "登入 WordPress.com 存取支援聊天。";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "登入 WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "協助診斷問題的工具";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "系統狀態報告";
+
+/* Title of the support screen. */
+"support.root.title" = "支援";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "在社群論壇中提問，讓我們的志工團隊提供協助。";
@@ -12775,9 +13157,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Support email label. */
 "support.row.contactEmail.title" = "電子郵件";
-
-/* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "聯絡支援團隊";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "偵錯";
@@ -12848,6 +13227,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "標籤";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "再次登入 WordPress.com，更新此網站。";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "正在啟用";
@@ -13186,6 +13568,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "無法載入帳號的網站， 請稍後再試。";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "請使用之前使用的 WordPress.com 帳號登入。";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "請使用電子郵件地址 %@ 登入";
 
@@ -13203,12 +13588,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "登入";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "登入 WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "登入 WordPress.com 才能存取帳號。";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "新增附件";

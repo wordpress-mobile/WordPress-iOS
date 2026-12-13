@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-11-20 23:30:59+0000 */
+/* Translation-Revision-Date: 2026-12-10 00:19:50+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: de */
@@ -10,7 +10,7 @@
 "\nThis user is registered. Their name, web address, and email address cannot be edited." = "\nDieser Benutzer ist registriert. Sein Name, seine Webadresse und seine E-Mail-Adresse können nicht bearbeitet werden.";
 
 /* Message of Delete Site confirmation alert; substitution is site's host. */
-"\nTo confirm, please re-enter your site's address before deleting.\n\n" = "\nGib bitte die Adresse deiner Website vor dem Löschen zur Bestätigung nochmals ein.\n";
+"\nTo confirm, please re-enter your site's address before deleting.\n\n" = "\nGib bitte die Adresse deiner Website vor dem Löschen zur Bestätigung nochmals ein.\n\n";
 
 /* Message of Close Account confirmation alert */
 "\nTo confirm, please re-enter your username before closing.\n\n" = "\nBitte gib den Benutzernamen vor dem Schließen erneut an, um den Vorgang zu bestätigen.\n\n";
@@ -69,7 +69,7 @@
 "%1$s. Currently selected: %2$s" = "%1$s. Aktuell ausgewählt: %2$s";
 
 /* Post Stats label for week date range. Ex: Mar 25 - Mar 31, 2019 */
-"%@ - %@, %@" = "%1$@–%2$@ %3$@";
+"%@ - %@, %@" = "%1$@ – %2$@ %3$@";
 
 /* Accessibility identifier for buttons. */
 "%@ Button" = "%@-Button";
@@ -81,65 +81,65 @@
 "%@ Tags" = "%@ Schlagwörter";
 
 /* Accessibility label for value in billions. Ex: 66.6 billion. */
-"%@ billion" = "%@ Milliarden";
+"%@ billion" = "%@ Milliarden";
 
 /* Number of Comments per Page */
-"%@ comments" = "%@ Kommentare";
+"%@ comments" = "%@ Kommentare";
 
 /* Number of days after which comments should autoclose */
-"%@ days" = "%@ Tage";
+"%@ days" = "%@ Tage";
 
 /* Comments Threading Levels
    Number of Threading Levels */
-"%@ levels" = "%@ Ebenen";
+"%@ levels" = "%@ Ebenen";
 
 /* Number of Links */
-"%@ links" = "%@ Links";
+"%@ links" = "%@ Links";
 
 /* Accessibility label for value in millions. Ex: 66.6 million. */
-"%@ million" = "%@ Millionen";
+"%@ million" = "%@ Millionen";
 
 /* Amount of disk quota being used. First argument is the total percentage being used second argument is total quota allowed in GB.Ex: 33% of 14 GB on your site. */
 "%@ of %@ on your site" = "%1$@ von %2$@ auf deiner Website";
 
 /* Amount of disk quota being used. First argument is the total percentage being used second argument is total quota allowed in GB.Ex: 33% of 14 GB used on your site. */
-"%@ of %@ used on your site" = "%1$@ von %2$@, die auf deiner Seite verwendet wird";
+"%@ of %@ used on your site" = "%1$@ von %2$@ auf deiner Website verwendet";
 
 /* Accessibility label for value in quadrillion. Ex: 66.6 quadrillion. */
-"%@ quadrillion" = "%@ Billiarden";
+"%@ quadrillion" = "%@ Billiarden";
 
 /* Accessibility label for value in quintillions. Ex: 66.6 quintillion. */
-"%@ quintillion" = "%@ Trillionen";
+"%@ quintillion" = "%@ Trillionen";
 
 /* Accessibility label for value in thousands. Ex: 66.6 thousand. */
-"%@ thousand" = "%@ Tausend";
+"%@ thousand" = "%@ Tausend";
 
 /* Accessibility label for value in trillions. Ex: 66.6 trillion. */
-"%@ trillion" = "%@ Billionen";
+"%@ trillion" = "%@ Billionen";
 
 /* Accessibility value for a Stats' Posting Activity Month if the user selected a day with posts. The first parameter is day (e.g. November 2019). The second parameter is the number of posts. */
-"%@. %d posts." = "%1$@. %2$d Beiträge.";
+"%@. %d posts." = "%1$@. %2$d Beiträge.";
 
 /* Accessibility value for a Stats' Posting Activity Month if the user selected a day with posts. The first parameter is day (e.g. November 2019). */
 "%@. 1 post." = "%@. Ein Beitrag.";
 
 /* Label displaying value in billions. Ex: 66.6B. */
-"%@B" = "%@ Mrd.";
+"%@B" = "%@ Mrd.";
 
 /* Label displaying value in quintillions. Ex: 66.6E. */
-"%@E" = "%@ Trill.";
+"%@E" = "%@ Trill.";
 
 /* Label displaying value in thousands. Ex: 66.6K. */
-"%@K" = "%@ Tsd.";
+"%@K" = "%@ Tsd.";
 
 /* Label displaying value in millions. Ex: 66.6M. */
-"%@M" = "%@ Mio.";
+"%@M" = "%@ Mio.";
 
 /* Label displaying value in quadrillions. Ex: 66.6P. */
-"%@P" = "%@ Brd.";
+"%@P" = "%@ Brd.";
 
 /* Label displaying value in trillions. Ex: 66.6T. */
-"%@T" = "%@ Bio.";
+"%@T" = "%@ Bio.";
 
 /* Number of posts displayed in Posting Activity when a day is selected. %d will contain the actual number (singular). */
 "%d Post" = "%d Beitrag";
@@ -149,37 +149,37 @@
 
 /* Age between dates over one day.
    Number of days */
-"%d days" = "%d Tage";
+"%d days" = "%d Tage";
 
 /* Age between dates over one hour. */
-"%d hours" = "%d Stunden";
+"%d hours" = "%d Stunden";
 
 /* Age between dates over one month. */
-"%d months" = "%d Monate";
+"%d months" = "%d Monate";
 
 /* Sepoken image size in pixels (e.g. 300 pixels) */
 "%d pixels" = "%d Pixel";
 
 /* Number of posts */
-"%d posts" = "%d Beiträge";
+"%d posts" = "%d Beiträge";
 
 /* Message for a notice informing the user their scan completed and %d threats were found */
 "%d potential threats found" = "%d potenzielle Bedrohungen gefunden";
 
 /* Age between dates over one year. */
-"%d years" = "%d Jahre";
+"%d years" = "%d Jahre";
 
 /* One menu area available in the theme */
-"%i menu area in this theme" = "%i Menübereich in diesem Theme";
+"%i menu area in this theme" = "%i Menübereich in diesem Theme";
 
 /* The number of menu areas available in the theme */
-"%i menu areas in this theme" = "%i Menübereiche in diesem Theme";
+"%i menu areas in this theme" = "%i Menübereiche in diesem Theme";
 
 /* One menu is available in the site and area */
-"%i menu available" = "%i Menü verfügbar";
+"%i menu available" = "%i Menü verfügbar";
 
 /* The number of menus on the site and area. */
-"%i menus available" = "%i Menüs verfügbar";
+"%i menus available" = "%i Menüs verfügbar";
 
 /* Alert displayed to the user when multiple media items have failed to upload. */
 "%ld files not uploaded" = "%ld Dateien nicht hochgeladen";
@@ -188,7 +188,7 @@
 "%ld files successfully uploaded" = "%ld Dateien erfolgreich hochgeladen";
 
 /* Displays the number of words and characters in text */
-"%li words, %li characters" = "%1$li Wörter, %2$li Zeichen";
+"%li words, %li characters" = "%1$li Wörter, %2$li Zeichen";
 
 /* translators: Block name. %s: The localized block name
 translators: %s: Block name e.g. \"Image block\" */
@@ -219,7 +219,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "%s has no URL set" = "Für %s wurde keine URL festgelegt";
 
 /* translators: %s: embed block variant's label e.g: \"Twitter\". */
-"%s link" = "%s Link";
+"%s link" = "%s-Link";
 
 /* translators: %s: embed block variant's label e.g: \"Twitter\". */
 "%s previews not yet available" = "%s-Vorschauen noch nicht verfügbar";
@@ -244,7 +244,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "(no title)" = "(kein Titel)";
 
 /* Example Comment notification displayed in the prologue carousel of the app. Username should be marked with * characters and will be displayed as bold text. */
-"*Johann Brandt* responded to your post" = "*Johan Brandt* hat auf deinen Beitrag geantwortet";
+"*Johann Brandt* responded to your post" = "*Johann Brandt* hat auf deinen Beitrag geantwortet";
 
 /* Example Like notification displayed in the prologue carousel of the app. Username should be marked with * characters and will be displayed as bold text. */
 "*Madison Ruiz* liked your post" = "*Madison Ruiz* gefällt dein Beitrag";
@@ -259,7 +259,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "1 draft post uploaded" = "1 Beitragsentwurf hochgeladen";
 
 /* Alert displayed to the user when a single media item has failed to upload. */
-"1 file not uploaded" = "1 Datei nicht hochgeladen";
+"1 file not uploaded" = "1 Datei nicht hochgeladen";
 
 /* System notification displayed to the user when a single media item has uploaded successfully. */
 "1 file successfully uploaded" = "1 Datei erfolgreich hochgeladen";
@@ -289,7 +289,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "720p" = "720p";
 
 /* Age between dates less than one hour. */
-"< 1 hour" = "< 1 Stunde";
+"< 1 hour" = "< 1 Stunde";
 
 /* A short description of how many times a week the user will receive a blogging reminder. The '%d' placeholder will be populated with a count of the number of times a week they'll be reminded, and should be surrounded by <strong> HTML tags. */
 "<strong>%d<\/strong> times a week" = "<strong>%d<\/strong>-mal pro Woche";
@@ -353,7 +353,7 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Account Settings Title
    Link to Account Settings section */
-"Account Settings" = "Konto-Einstellungen";
+"Account Settings" = "Kontoeinstellungen";
 
 /* Overlay message displayed when account successfully closed */
 "Account closed" = "Konto geschlossen";
@@ -436,13 +436,13 @@ translators: %s: Block name e.g. \"Image block\" */
 "Add link to %s" = "Link hinzufügen zu %s";
 
 /* No comment provided by engineer. */
-"Add menu item above" = "Menüeintrag oben hinzufügen";
+"Add menu item above" = "Menüeintrag darüber hinzufügen";
 
 /* No comment provided by engineer. */
-"Add menu item below" = "Unten Menüpunkt hinzufügen";
+"Add menu item below" = "Menüeintrag darunter hinzufügen";
 
 /* No comment provided by engineer. */
-"Add menu item to children" = "Bei untergeordneten Einträgen Menüeintrag hinzufügen";
+"Add menu item to children" = "Untergeordneten Menüeintrag hinzufügen";
 
 /* Screen reader text for Menus button that adds a new menu to a site. */
 "Add new menu" = "Neues Menü hinzufügen";
@@ -523,7 +523,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "All set!" = "Fertig!";
 
 /* Insights 'All-Time' header */
-"All-Time" = "Gesamte Zeit";
+"All-Time" = "Gesamtzeitraum";
 
 /* Settings: Comments Enabled */
 "Allow Comments" = "Kommentare zulassen";
@@ -538,7 +538,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Allow WordPress.com login" = "WordPress.com-Anmeldung zulassen";
 
 /* A short description of the comment like sharing setting. */
-"Allow all comments to be Liked by you and your readers" = "Zulassen, dass deine Leser und du alle Kommentare mit „Gefällt mir“ kennzeichnen können.";
+"Allow all comments to be Liked by you and your readers" = "Zulassen, dass deine Leser und du alle Kommentare liken können";
 
 /* Button label for approving our request to allow push notifications */
 "Allow notifications" = "Benachrichtigungen erlauben";
@@ -547,10 +547,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "Allow push notifications" = "Push-Benachrichtigungen erlauben";
 
 /* Allowlisted IP Addresses Title */
-"Allowlisted IP Addresses" = "IP-Adressen als zulässig gespeichert";
+"Allowlisted IP Addresses" = "Zulässige IP-Adressen";
 
 /* Jetpack Settings: Allowlisted IP addresses */
-"Allowlisted IP addresses" = "IP-Adressen als zulässig gespeichert";
+"Allowlisted IP addresses" = "Zulässige IP-Adressen";
 
 /* Image alt attribute option title. */
 "Alt Text" = "Alternativtext";
@@ -568,7 +568,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Always Send Crash Logs" = "Crash-Logs immer senden";
 
 /* A failure reason for when an error HTTP status code was returned from the site, with the specific error code. */
-"An HTTP error code %i was returned." = "Es wurde ein HTTP-Fehlercode %i zurückgegeben.";
+"An HTTP error code %i was returned." = "Es wurde der HTTP-Fehlercode %i zurückgegeben.";
 
 /* A failure reason for when an error HTTP status code was returned from the site. */
 "An HTTP error code was returned." = "Es wurde ein HTTP-Fehlercode zurückgegeben.";
@@ -587,7 +587,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "An active internet connection is required to view the history" = "Eine aktive Internetverbindung wird benötigt, um den Verlauf anzusehen.";
 
 /* Default error message displayed when unable to close user account. */
-"An error occured while closing account." = "Beim Verbinden des Kontos ist ein Fehler aufgetreten.";
+"An error occured while closing account." = "Beim Schließen des Kontos ist ein Fehler aufgetreten.";
 
 /* An error description explaining that a Menu could not be created. */
 "An error occurred creating the Menu." = "Beim Erstellen des Menüs ist ein Fehler aufgetreten.";
@@ -611,10 +611,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "An error occurred updating the Menu." = "Beim Aktualisieren des Menüs ist ein Fehler aufgetreten.";
 
 /* Error recorded when all of the media associated with a post fail to be attached to the post on the server. */
-"An error occurred when attempting to attach uploaded media to the post." = "Beim Versuch, externe Medien an den Beitrag anzuhängen, ist ein Fehler aufgetreten.";
+"An error occurred when attempting to attach uploaded media to the post." = "Beim Versuch, hochgeladene Medien an den Beitrag anzuhängen, ist ein Fehler aufgetreten.";
 
 /* Used when a remote response doesn't have a specific message for a specific request */
-"An error occurred while processing your request: " = "Beim Verarbeiten deiner Anforderung ist ein Fehler aufgetreten. ";
+"An error occurred while processing your request: " = "Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten: ";
 
 /* Text displayed when a stat section failed to load. */
 "An error occurred." = "Ein Fehler ist aufgetreten.";
@@ -632,7 +632,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Anonymous" = "Anonym";
 
 /* Verb. Opens the editor to answer the blogging prompt. */
-"Answer" = "Antwort";
+"Answer" = "Antworten";
 
 /* Title for a call-to-action button in the create new bottom action sheet.
    Title for a call-to-action button on the prompts card. */
@@ -651,7 +651,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "App Settings" = "App-Einstellungen";
 
 /* The title of the app appearance settings screen */
-"Appearance" = "Design";
+"Appearance" = "Erscheinungsbild";
 
 /* No comment provided by engineer. */
 "Applies the setting" = "Wendet die Einstellung an";
@@ -697,10 +697,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "Are you sure you want to restore your site back to %1$@? This will remove content and options created or changed since then." = "Möchtest du deine Website wirklich auf %1$@ zurücksetzen? Damit werden Inhalte und Optionen, die seit diesem Zeitpunkt erstellt oder geändert wurden, entfernt.";
 
 /* Title that asks the user if they are the trying to login.  %1$@ is a placeholder for the browser name (Chrome/Firefox), %2$@ is a placeholder for the users location */
-"Are you trying to log in to %1$@ near %2$@?" = "Versuchst du dich bei %1$@ in der Nähe von %2$@ anzumelden?";
+"Are you trying to log in to %1$@ near %2$@?" = "Versuchst du, dich bei %1$@ in der Nähe von %2$@ anzumelden?";
 
 /* Title that asks the user if they are the trying to log in.  %1$@ is a placeholder for the users location */
-"Are you trying to log in to your web browser near %1$@?" = "Versuchst du dich in der Nähe von %1$@ in deinem Webbrowser anzumelden?";
+"Are you trying to log in to your web browser near %1$@?" = "Versuchst du, dich in der Nähe von %1$@ in deinem Webbrowser anzumelden?";
 
 /* No comment provided by engineer. */
 "Arrange your content into columns, add Call to Action buttons, and overlay images with text." = "Ordne deinen Inhalt in Spalten an und füge Buttons mit Handlungsaufrufen sowie überlagerte Texte auf Bildern hinzu.";
@@ -716,7 +716,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Attach File as Link" = "Datei als Link anhängen";
 
 /* No comment provided by engineer. */
-"Audio Player" = "Audio-Player";
+"Audio Player" = "Audioplayer";
 
 /* translators: accessibility text. %s: Audio caption. */
 "Audio caption. %s" = "Audiobeschriftung. %s";
@@ -725,13 +725,13 @@ translators: %s: Block name e.g. \"Image block\" */
 "Audio caption. Empty" = "Audiobeschriftung. Leer";
 
 /* No comment provided by engineer. */
-"Authenticating" = "Authentifizierung";
+"Authenticating" = "Wird authentifiziert";
 
 /* Title for the error view when the authentication failed for any reason */
 "Authentication Failed" = "Authentifizierung fehlgeschlagen";
 
 /* Popup title to ask for user credentials. */
-"Authentication required for host: %@" = "Autorisierung erforderlich für Host: %@ ";
+"Authentication required for host: %@" = "Authentifizierung erforderlich für Host: %@";
 
 /* Label for list of stats by content author.
    Title for a badge displayed beside the comment writer's name. Shown when the comment is written by the post author. */
@@ -920,7 +920,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Border Radius" = "Eckenradius";
 
 /* No comment provided by engineer. */
-"Border Settings" = "Rand-Einstellungen";
+"Border Settings" = "Randeinstellungen";
 
 /* Text snippet summarizing what comment paging does. */
 "Break comment threads into multiple pages." = "Kommentar-Threads auf mehrere Seiten aufteilen.";
@@ -947,7 +947,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Button Link URL" = "Button-Link-URL";
 
 /* Title for a list of different button styles. */
-"Button Style" = "Buttonstil";
+"Button Style" = "Button-Stil";
 
 /* No comment provided by engineer. */
 "Button position" = "Button-Position";
@@ -981,7 +981,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Can't publish an empty page" = "Eine leere Seite kann nicht veröffentlicht werden";
 
 /* Alert message that is shown when trying to publish empty post */
-"Can't publish an empty post" = "Leerer Beitrag kann nicht veröffentlicht werden";
+"Can't publish an empty post" = "Ein leerer Beitrag kann nicht veröffentlicht werden";
 
 /* Alert dismissal title
    Button label that dismisses the qr log in flow and returns the user back to the previous screen
@@ -1021,7 +1021,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Cancel and Keep Changes" = "Abbrechen und Änderungen beibehalten";
 
 /* Dialog box title for when the user is canceling an upload. */
-"Cancel media uploads" = "Medien-Uploads abbrechen";
+"Cancel media uploads" = "Medienuploads abbrechen";
 
 /* No comment provided by engineer. */
 "Cancel search" = "Suche abbrechen";
@@ -1059,10 +1059,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "Change Password" = "Passwort ändern";
 
 /* No comment provided by engineer. */
-"Change block position" = "Block-Position ändern";
+"Change block position" = "Blockposition ändern";
 
 /* Accessibility hint for web preview device switching button */
-"Change the device type used for preview" = "Ändere den Geräte-Typ, der für die Vorschau verwendet wird";
+"Change the device type used for preview" = "Ändere den Gerätetyp, der für die Vorschau verwendet wird";
 
 /* Instructions for editing the sharing label. */
 "Change the text of the sharing buttons' label. This text won't appear until you add at least one sharing button." = "Ändere die Beschriftung der Teilen-Buttons. Dieser Text wird erst angezeigt, wenn du mindestens einen Teilen-Button hinzufügst.";
@@ -1099,7 +1099,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Check your network connection and try again. Or draft a post." = "Überprüfe deine Netzwerkverbindung und versuche es noch einmal. Oder entwirf einen Beitrag.";
 
 /* Overlay message displayed while checking if site has premium purchases */
-"Checking purchases…" = "Überprüfe Käufe …";
+"Checking purchases…" = "Käufe werden überprüft …";
 
 /* Screen reader text expressing the menu item is a child of another menu item. Argument is a name for another menu item. */
 "Child of %@" = "Untergeordneter Menüeintrag von %@";
@@ -1227,7 +1227,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Colorful backgrounds" = "Farbige Hintergründe";
 
 /* translators: %d: column index. */
-"Column %d" = "Spalte %d";
+"Column %d" = "Spalte %d";
 
 /* No comment provided by engineer. */
 "Column Settings" = "Spalteneinstellungen";
@@ -1315,7 +1315,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Confirm" = "Bestätigen";
 
 /* Close Account alert title */
-"Confirm Close Account" = "Bestätige das Schließen des Kontos";
+"Confirm Close Account" = "Kontoschließung bestätigen";
 
 /* Title of Delete Site confirmation alert */
 "Confirm Delete Site" = "Löschen der Website bestätigen";
@@ -1424,7 +1424,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Could not toggle Seen: missing postID." = "„Gesehen“ konnte nicht umgeschaltet werden: postID fehlt.";
 
 /* Error message informing the user that there was a problem unsubscribing to a site or feed. */
-"Could not unfollow the site at the address specified." = "Konnte Website-Abo für die Website an der angegeben Adresse nicht beenden.";
+"Could not unfollow the site at the address specified." = "Konnte Website-Abo für die Website an der angegebenen Adresse nicht beenden.";
 
 /* The app failed to unsubscribe from the comments for the post */
 "Could not unsubscribe from comments" = "Abmeldung von den Kommentaren fehlgeschlagen";
@@ -1460,7 +1460,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Couldn't load tags. Tap to retry." = "Schlagwörter konnten nicht geladen werden. Tippe, um es erneut zu versuchen.";
 
 /* Indicating that referrer couldn't be marked as spam */
-"Couldn't mark as spam" = "Konnte nicht als Spam markieren";
+"Couldn't mark as spam" = "Konnte nicht als Spam markiert werden";
 
 /* Indicating that referrer couldn't be unmarked as spam */
 "Couldn't unmark as spam" = "Spam-Markierung konnte nicht entfernt werden";
@@ -1476,7 +1476,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Country" = "Land";
 
 /* Register Domain - Address information field Country Code */
-"Country Code" = "Ländercode";
+"Country Code" = "Ländervorwahl";
 
 /* Label for switch to turn on/off sending crashes info */
 "Crash reports" = "Absturzberichte";
@@ -1520,7 +1520,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Create link" = "Link erstellen";
 
 /* Menus alert message for alerting the user to unsaved changes while trying to create a new menu. */
-"Creating a new menu will discard changes you've made to the current menu. Are you sure you want to continue?" = "Durch Erstellen eines neuen Menüs werden Änderungen, die du am aktuellen Menü vorgenommen hast, verworfen. Bist du sicher, dass du weitermachen möchtest? ";
+"Creating a new menu will discard changes you've made to the current menu. Are you sure you want to continue?" = "Durch das Erstellen eines neuen Menüs werden die Änderungen, die du am aktuellen Menü vorgenommen hast, verworfen. Möchtest du wirklich fortfahren?";
 
 /* User-facing string, presented to reflect that site assembly is underway. */
 "Creating dashboard" = "Das Dashboard wird erstellt";
@@ -1532,7 +1532,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Current Theme" = "Aktuelles Theme";
 
 /* Period Accessibility label. Prefix the current selected period. Ex. Current period: 2019 */
-"Current period: %@" = "Aktuelle Periode: %@";
+"Current period: %@" = "Aktueller Zeitraum: %@";
 
 /* Week Period Accessibility label. Prefix the current selected period. Ex. Current period: Jan 6 to Jan 12. */
 "Current period: %@ to %@" = "Aktueller Zeitraum: %1$@ bis %2$@";
@@ -1584,7 +1584,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Dark" = "Dunkel";
 
 /* Title for a threat that includes the number of database rows affected */
-"Database %1$d threats" = "Datenbankbedrohung %1$d";
+"Database %1$d threats" = "%1$d Datenbankbedrohungen";
 
 /* Title for a threat */
 "Database threat" = "Datenbank-Bedrohung";
@@ -1614,7 +1614,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Default Category" = "Standardkategorie";
 
 /* Menu name for the default menu that is automatically generated. */
-"Default Menu" = "Standard-Menu";
+"Default Menu" = "Standard-Menü";
 
 /* Label for selecting the default post format
    Title for screen to select a default post format for a blog */
@@ -1653,7 +1653,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Description" = "Beschreibung";
 
 /* Shortened version of the main title to be used in back navigation. */
-"Design" = "Gestalten";
+"Design" = "Design";
 
 /* Navigates to design system gallery only available in development builds */
 "Design System" = "Design-System";
@@ -1794,7 +1794,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Double tap to open Bottom Sheet with available options" = "Zweimal tippen, um die Ansicht am unteren Rand mit den verfügbaren Optionen zu öffnen";
 
 /* No comment provided by engineer. */
-"Double tap to preview page." = "Zur Vorschau der Seite zweimal tippen";
+"Double tap to preview page." = "Zur Vorschau der Seite zweimal tippen.";
 
 /* No comment provided by engineer. */
 "Double tap to preview post." = "Zur Vorschau des Beitrags zweimal tippen.";
@@ -1824,7 +1824,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Double tap to toggle setting" = "Zum Umschalten der Einstellung zweimal tippen";
 
 /* No comment provided by engineer. */
-"Double tap to view embed options." = "Tippe zweimal, um die eingebetteten Optionen anzuzeigen.";
+"Double tap to view embed options." = "Zum Anzeigen der Einbettungsoptionen zweimal tippen.";
 
 /* Title for the Jetpack Download Backup Site Screen */
 "Download Backup" = "Backup herunterladen";
@@ -1881,7 +1881,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Edit IP or IP Range" = "IP oder IP-Bereich bearbeiten";
 
 /* Moderation Keyword Edition Title */
-"Edit Moderation Word" = "Schlüsselwort für Freischaltung bearbeiten";
+"Edit Moderation Word" = "Wort für Moderation bearbeiten";
 
 /* Button title. Opens the editor to edit an existing post.
    Opens the editor to edit an existing post. */
@@ -1903,7 +1903,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Edit media" = "Medium bearbeiten";
 
 /* Explanation for the option to enable the block editor */
-"Edit new posts and pages with the block editor." = "Bearbeite neue Beiträge und Seiten mit dem Block-Editor.";
+"Edit new posts and pages with the block editor." = "Bearbeite neue Beiträge und Seiten mit dem Blockeditor.";
 
 /* Title for the edit sharing buttons section */
 "Edit sharing buttons" = "Teilen-Buttons bearbeiten";
@@ -2048,7 +2048,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Error activating %@." = "Fehler beim Aktivieren von %@.";
 
 /* Message displayed when approving a comment fails. */
-"Error approving comment." = "Fehler beim Genehmigen eines Kommentars.";
+"Error approving comment." = "Fehler bei der Freigabe des Kommentars.";
 
 /* This secondary message is displayed if a user encounters a general error. */
 "Error communicating with the server, please try again" = "Fehler bei der Kommunikation mit dem Server. Bitte versuche es erneut";
@@ -2084,7 +2084,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Error loading plugins" = "Fehler beim Laden der Plugins";
 
 /* Text displayed when there is a failure loading a blogging prompt. */
-"Error loading prompt" = "Fehler beim Laden des Themenvorschlags";
+"Error loading prompt" = "Fehler beim Laden der Schreibanregung";
 
 /* Text displayed when there is a failure loading notification comments. */
 "Error loading the comment" = "Es gab einen Fehler beim Laden des Kommentars";
@@ -2166,7 +2166,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Export Content Error" = "Fehler beim Export der Inhalte";
 
 /* Title of Export Content confirmation alert */
-"Export Your Content" = "Exportiere deine Inhalte";
+"Export Your Content" = "Inhalte exportieren";
 
 /* Overlay message displayed while starting content export */
 "Exporting content…" = "Inhalt wird exportiert …";
@@ -2220,10 +2220,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "File" = "Datei";
 
 /* Period Stats 'File Downloads' header */
-"File Downloads" = "Heruntergeladene Dateien";
+"File Downloads" = "Dateidownloads";
 
 /* No comment provided by engineer. */
-"File block settings" = "Blockeinstellungen der Datei";
+"File block settings" = "Datei-Block-Einstellungen";
 
 /* No comment provided by engineer. */
 "File name" = "Dateiname";
@@ -2248,7 +2248,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Fitness & Exercise" = "Fitness und Sport";
 
 /* Button title that attempts to fix all fixable threats */
-"Fix All" = "Alles beheben";
+"Fix All" = "Alle beheben";
 
 /* Button title, confirm fixing all threats */
 "Fix all threats" = "Alle Bedrohungen beheben";
@@ -2356,7 +2356,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Get active! Comment on posts from blogs you follow." = "Leg los! Kommentiere Beiträge aus Blogs, denen du folgst.";
 
 /* Accessibility hint for the find out more button in the Feature Announcements screen. */
-"Get more details for this release" = "Weitere Details zu dieser Release erhalten";
+"Get more details for this release" = "Weitere Details zu dieser Version erhalten";
 
 /* Displayed in the Notifications Tab as a message, when the Follow Filter shows no notifications */
 "Get noticed: comment on posts you've read." = "Mach auf dich aufmerksam: Kommentiere Beiträge, die du gelesen hast.";
@@ -2377,7 +2377,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Go to Reader" = "Reader aufrufen";
 
 /* Instruction telling the user how to enable notifications in their device's system Settings app. The section names here should match those in Settings. */
-"Go to Settings → Notifications → WordPress, and toggle Allow Notifications." = "Gehe zu Einstellungen &rarr; Benachrichtigungen &rarr; WordPress und schalte die Option für Benachrichtigungen ein.";
+"Go to Settings → Notifications → WordPress, and toggle Allow Notifications." = "Gehe zu Einstellungen → Mitteilungen → WordPress und schalte die Option für Mitteilungen ein.";
 
 /* Button label for going to settings to approve push notifications
    Opens WPiOS Settings.app Section */
@@ -2476,7 +2476,7 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Moderation Keys Title
    Settings: Comments Moderation */
-"Hold for Moderation" = "Zur Freischaltung überprüfen";
+"Hold for Moderation" = "Zur Moderation zurückhalten";
 
 /* Title for dashboard view on the My Site screen
    Title for the dashboard screen. */
@@ -2518,7 +2518,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Icon & Text" = "Icon und Text";
 
 /* Title of a button style */
-"Icon Only" = "Nur Symbol";
+"Icon Only" = "Nur Icon";
 
 /* Message to show when site icon update failed */
 "Icon update failed" = "Icon-Aktualisierung fehlgeschlagen";
@@ -2527,7 +2527,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "If you remove %@, that user will no longer be able to access this site, but any content that was created by %@ will remain on the site." = "Wenn du %1$@ entfernst, kann dieser Benutzer nicht mehr auf diese Website zugreifen, aber alle von %2$@ erstellten Inhalte bleiben weiterhin auf der Website.";
 
 /* First line of remove viewer warning in confirmation dialog. */
-"If you remove this viewer, he or she will not be able to visit this site." = "Wenn du diesen Leser entfernst, kann der Leser diese Website nicht besuchen.";
+"If you remove this viewer, he or she will not be able to visit this site." = "Wenn du diesen Besucher entfernst, kann diese Person deine Website nicht mehr aufrufen.";
 
 /* Detailed instructions on Start Over settings page. This is the first paragraph. */
 "If you want a site but do not want any of the posts and pages you have now, our support team can delete your posts, pages, media, and comments for you." = "Wenn du eine Website haben möchtest, aber ohne deine aktuellen Beiträge und Seiten, kann unser Support-Team deine Beiträge, Seiten, Medien und Kommentare für dich löschen.";
@@ -2563,7 +2563,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Image file not found." = "Bilddatei nicht gefunden.";
 
 /* Explain what is the purpose of the tagline */
-"In a few words, explain what this site is about." = "Erkläre in ein paar Worten, worum es auf der Website geht. ";
+"In a few words, explain what this site is about." = "Erkläre in ein paar Worten, worum es auf deiner Website geht.";
 
 /* The app successfully disabled notifications for the subscription */
 "In-app notifications disabled" = "Benachrichtigungen in der App deaktiviert";
@@ -2607,7 +2607,7 @@ translators: %s: Block name e.g. \"Image block\" */
 
 /* Button title used in media editor. Placeholder will be the number of items that will be inserted.
    Button title used in media picker to insert media (photos / videos) into a post. Placeholder will be the number of items that will be inserted. */
-"Insert %@" = "Einfügen %@:";
+"Insert %@" = "%@ einfügen";
 
 /* No comment provided by engineer. */
 "Insert Audio Block" = "Audioblock einfügen";
@@ -2672,10 +2672,10 @@ translators: %s: Block name e.g. \"Image block\" */
 "Installing %@…" = "%@ wird installiert …";
 
 /* The Jetpack view title used while the is installing */
-"Installing Jetpack" = "Jetpack installieren";
+"Installing Jetpack" = "Jetpack wird installiert";
 
 /* The Jetpack view message used while the state is installing */
-"Installing Jetpack on your site. This can take up to a few minutes to complete." = "Installation von Jetpack auf deiner Seite. Dies kann bis zu einigen Minuten dauern.";
+"Installing Jetpack on your site. This can take up to a few minutes to complete." = "Jetpack wird auf deiner Website installiert. Dieser Vorgang kann einige Minuten dauern.";
 
 /* Message displayed in an alert when user tries to install a first plugin on their site. */
 "Installing the first plugin on your site can take up to 1 minute. During this time you won’t be able to make changes to your site." = "Die Installation des ersten Plugins auf deiner Website kann bis zu einer Minute dauern. Während dieser Zeit kannst du keine Änderungen an deiner Website vornehmen.";
@@ -2720,7 +2720,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Invitation Sent!" = "Einladung verschickt!";
 
 /* Send Person Invite */
-"Invite" = "Einladung";
+"Invite" = "Einladen";
 
 /* Title for the Invite Link section of the Invite Person screen. */
 "Invite Link" = "Einladungslink";
@@ -2729,7 +2729,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Invite People" = "Personen einladen";
 
 /* Title of a notification displayed prompting the user to create a new blog post. The %@ will be replaced with the blog's title. */
-"It's time to blog on %@!" = "Am %@ ist es Zeit, einen Beitrag zu veröffentlichen!";
+"It's time to blog on %@!" = "Es ist Zeit, auf %@ einen Beitrag zu veröffentlichen!";
 
 /* Title of a notification displayed prompting the user to create a new blog post */
 "It's time to blog!" = "Es ist Zeit, einen Beitrag zu veröffentlichen!";
@@ -2746,14 +2746,14 @@ translators: %s: Block name e.g. \"Image block\" */
 "Jetpack %@ or later is required. Do you want to update Jetpack?" = "Jetpack %@ oder höher ist erforderlich. Möchtest du Jetpack aktualisieren?";
 
 /* Title of the button which opens the Jetpack FAQ page. */
-"Jetpack FAQ" = "Jetpack FAQ";
+"Jetpack FAQ" = "Jetpack-FAQ";
 
 /* Description that explains that we are unable to auto fix the threat */
 "Jetpack Scan cannot automatically fix this threat. We suggest that you resolve the threat manually: ensure that WordPress, your theme, and all of your plugins are up to date, and remove the offending code, theme, or plugin from your site." = "Jetpack Scan kann diese Bedrohung nicht automatisch beheben. Wir empfehlen dir, die Bedrohung manuell zu entfernen: Stelle sicher, dass WordPress, dein Theme und alle deine Plugins auf dem neuesten Stand sind, und entferne anschließend den betroffenen Code, das betroffene Theme oder das betroffene Plugin von deiner Website.";
 
 /* Description for a label when the scan has failed
    Error message shown when the scan start has failed. */
-"Jetpack Scan couldn't complete a scan of your site. Please check to see if your site is down – if it's not, try again. If it is, or if Jetpack Scan is still having problems, contact our support team." = "Jetpack Scan konnte einen Scan deiner Website ausführen. Schau bitte nach, ob deine Website erreichbar ist. Wenn ja, versuche es erneut. Wenn sie nicht erreichbar ist oder wenn mit Jetpack Scan weiterhin Probleme auftreten, wende dich bitte an unser Support-Team.";
+"Jetpack Scan couldn't complete a scan of your site. Please check to see if your site is down – if it's not, try again. If it is, or if Jetpack Scan is still having problems, contact our support team." = "Jetpack Scan konnte keinen Scan deiner Website abschließen. Schau bitte nach, ob deine Website erreichbar ist. Wenn ja, versuche es erneut. Wenn sie nicht erreichbar ist oder wenn mit Jetpack Scan weiterhin Probleme auftreten, wende dich bitte an unser Support-Team.";
 
 /* Description for a label when there are threats on the site, displays the number of threats, and the site's title */
 "Jetpack Scan found %1$d potential threats with %2$@. Please review them below and take action or tap the fix all button. We are here to help if you need us." = "Jetpack Scan hat %1$d potenzielle Bedrohungen bei %2$@ gefunden. Prüfe diese bitte unten und führe die erforderliche Aktion aus oder tippe auf den Button „Alle beheben“. Wir sind da, um zu helfen, wenn du uns brauchst.";
@@ -2780,16 +2780,16 @@ translators: %s: Block name e.g. \"Image block\" */
 "Jetpack Scan will rollback the affected file to the version from %1$@." = "Jetpack Scan setzt die betroffene Datei auf die Version vom %1$@ zurück.";
 
 /* Description that explains how we will fix the threat */
-"Jetpack Scan will update to a newer version." = "Jetpack Scan wird auf eine neuere Version aktualisiert.";
+"Jetpack Scan will update to a newer version." = "Jetpack Scan aktualisiert auf eine neuere Version.";
 
 /* Insights 'Jetpack Social Connections' header */
 "Jetpack Social Connections" = "Jetpack-Social-Verbindungen";
 
 /* The default Jetpack view message used when an error occurred */
-"Jetpack could not be installed at this time." = "Jetpack konnte zu diesem Zeitpunkt noch nicht installiert werden.";
+"Jetpack could not be installed at this time." = "Jetpack kann derzeit nicht installiert werden.";
 
 /* Subject of new Zendesk ticket. */
-"Jetpack for iOS Support" = "Jetpack for iOS Support";
+"Jetpack for iOS Support" = "Support für Jetpack für iOS";
 
 /* The Jetpack view title for the success state */
 "Jetpack installed" = "Jetpack installiert";
@@ -2841,16 +2841,16 @@ translators: %s: Block name e.g. \"Image block\" */
 "Last Name" = "Nachname";
 
 /* Content of a weekly roundup push notification containing stats about the user's site. The % markers are placeholders and will be replaced by the appropriate number of views and comments. The numbers indicate the order, so they can be rearranged if necessary – 1 is views, 2 is comments. */
-"Last week you had %1$@ views and %2$@ comments." = "Letzte Woche hattest du %1$@ Aufrufe und %2$@ Kommentare.";
+"Last week you had %1$@ views and %2$@ comments." = "Letzte Woche hattest du %1$@ Aufrufe und %2$@ Kommentare.";
 
 /* Content of a weekly roundup push notification containing stats about the user's site. The % markers are placeholders and will be replaced by the appropriate number of views and likes. The numbers indicate the order, so they can be rearranged if necessary – 1 is views, 2 is likes. */
 "Last week you had %1$@ views and %2$@ likes." = "Letzte Woche hattest du %1$@ Aufrufe und %2$@ Likes.";
 
 /* Content of a weekly roundup push notification containing stats about the user's site. The % markers are placeholders and will be replaced by the appropriate number of views, comments, and likes. The numbers indicate the order, so they can be rearranged if necessary – 1 is views, 2 is comments, 3 is likes. */
-"Last week you had %1$@ views, %2$@ comments and %3$@ likes." = "Letzte Woche hattest du %1$@ Aufrufe, %2$@ Kommentare und %3$@ Likes.";
+"Last week you had %1$@ views, %2$@ comments and %3$@ likes." = "Letzte Woche hattest du %1$@ Aufrufe, %2$@ Kommentare und %3$@ Likes.";
 
 /* Content of a weekly roundup push notification containing stats about the user's site. The % marker is a placeholder and will be replaced by the appropriate number of views */
-"Last week you had %@ views." = "Letzte Woche hattest du %@ Aufrufe.";
+"Last week you had %@ views." = "Letzte Woche hattest du %@ Aufrufe.";
 
 /* Insights latest post summary header */
 "Latest Post Summary" = "Übersicht des neuesten Beitrags";
@@ -2885,7 +2885,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Let Us Help" = "Wir helfen dir";
 
 /* Title for the button that will dismiss this view. */
-"Let me know when finished!" = "Lass mich wissen, wenn du fertig bist!";
+"Let me know when finished!" = "Mich benachrichtigen, sobald es fertig ist!";
 
 /* Lifestyle site intent topic */
 "Lifestyle" = "Lifestyle";
@@ -2904,7 +2904,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Like" = "Like";
 
 /* A comment is marked as liked */
-"Liked" = "Geliked";
+"Liked" = "Gelikt";
 
 /* Filters Likes Notifications
    Label for Period Overview likes
@@ -3009,7 +3009,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Loading prompts..." = "Schreibanregungen werden geladen …";
 
 /* Loading message shown while the Unsupported Block Editor is loading. */
-"Loading the block editor." = "Der Block-Editors wird geladen.";
+"Loading the block editor." = "Der Blockeditor wird geladen.";
 
 /* Loading tags
    Loading. Verb
@@ -3054,7 +3054,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Looking for stats?" = "Du suchst die Statistiken?";
 
 /* Message asking the user to sign into Jetpack with WordPress.com credentials */
-"Looks like you have Jetpack set up on your site. Congrats! Log in with your WordPress.com credentials to enable Stats and Notifications." = "Es sieht so aus, als wäre Jetpack auf deiner Website aktiviert. Glückwunsch!\nBitte melde dich mit deinen WordPress.com-Anmeldedaten an, um Website-Statistiken und Benachrichtigungen zu aktivieren.";
+"Looks like you have Jetpack set up on your site. Congrats! Log in with your WordPress.com credentials to enable Stats and Notifications." = "Wie es aussieht, hast du Jetpack auf deiner Website eingerichtet. Herzlichen Glückwunsch! Melde dich mit deinen WordPress.com-Zugangsdaten an, um „Statistiken“ und „Benachrichtigungen“ zu aktivieren.";
 
 /* No comment provided by engineer. */
 "Main Navigation" = "Hauptnavigation";
@@ -3090,7 +3090,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Mark Unread" = "Als ungelesen markieren";
 
 /* Confirmation title for marking all notifications under a filter as read. %1$@ is replaced by the filter name. */
-"Mark all %1$@ notifications as read?" = "Alle %1$@-Benachrichtigungen als gelesen markieren?";
+"Mark all %1$@ notifications as read?" = "Alle Benachrichtigungen unter „%1$@“ als gelesen markieren?";
 
 /* Confirmation title for marking all notifications as read. */
 "Mark all notifications as read?" = "Alle Benachrichtigungen als gelesen markieren?";
@@ -3131,35 +3131,35 @@ translators: %s: Block name e.g. \"Image block\" */
 "Media Cache" = "Medien-Cache";
 
 /* Label for size of media cache in the app. */
-"Media Cache Size" = "Größe des Medien-Cache";
+"Media Cache Size" = "Größe des Medien-Caches";
 
 /* Title for action sheet with media options. */
-"Media Options" = "Medien-Optionen";
+"Media Options" = "Medienoptionen";
 
 /* Media Settings Title
    User action to edit media settings. */
 "Media Settings" = "Medieneinstellungen";
 
 /* Message to indicate progress of uploading media to server */
-"Media Uploading" = "Hochladen von Mediendaten";
+"Media Uploading" = "Medienupload";
 
 /* Downloadable/Restorable items: Media Uploads */
-"Media Uploads" = "Medien-Uploads";
+"Media Uploads" = "Medienuploads";
 
 /* Error message to show to users when trying to upload a media object with no local file associated */
 "Media doesn't have an associated file to upload." = "Mit den Medien ist keine Datei zum Hochladen verknüpft.";
 
 /* Error message to show to users when trying to upload a media object with file size is larger than the max file size allowed in the site */
-"Media filesize (%@) is too large to upload. Maximum allowed is %@" = "Die Größe der Mediendatei (%1$@) ist zu groß für den Upload. Maximal zulässig sind %2$@";
+"Media filesize (%@) is too large to upload. Maximum allowed is %@" = "Die Mediendatei (%1$@) ist zu groß für den Upload. Maximal zulässig sind %2$@";
 
 /* translators: %s: block title e.g: \"Paragraph\". */
-"Media options" = "Medien-Optionen";
+"Media options" = "Medienoptionen";
 
 /* Alert displayed to the user when multiple media items have uploaded successfully. */
-"Media uploaded (%ld files)" = "Hochgeladene Medien (%ld Dateien)";
+"Media uploaded (%ld files)" = "Hochgeladene Medien (%ld Dateien)";
 
 /* Alert displayed to the user when a single media item has uploaded successfully. */
-"Media uploaded (1 file)" = "Hochgeladene Medien (1 Datei)";
+"Media uploaded (1 file)" = "Hochgeladene Medien (1 Datei)";
 
 /* Medium image size. Should be the same as in core WP. */
 "Medium" = "Mittel";
@@ -3197,7 +3197,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "Mobile" = "Mobil";
 
 /* Jetpack Monitor Settings: Monitor site's uptime */
-"Monitor your site's uptime" = "Überwache die Laufzeit deiner Website";
+"Monitor your site's uptime" = "Verfügbarkeit deiner Website überwachen";
 
 /* Post Stats months and years header. */
 "Months and Years" = "Monate und Jahre";
@@ -3211,7 +3211,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "More Options" = "Weitere Optionen";
 
 /* Label for the posting activity legend. */
-"More Posts" = "Weitere Beiträge";
+"More Posts" = "Mehr Beiträge";
 
 /* No comment provided by engineer. */
 "More support options" = "Weitere Support-Optionen";
@@ -3284,7 +3284,7 @@ translators: %s: Block name e.g. \"Image block\" */
 "My Site" = "Meine Website";
 
 /* Example post title used in the login prologue screens. */
-"My Top Ten Cafes" = "Meine Top 10 Cafés";
+"My Top Ten Cafes" = "Meine Top-10-Cafés";
 
 /* No comment provided by engineer. */
 "NEW" = "NEU";
@@ -3335,19 +3335,19 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "New" = "Neu";
 
 /* Blocklist Keyword Insertion Title */
-"New Blocklist Word" = "Neues Sperrlisten-Wort";
+"New Blocklist Word" = "Neues Sperrlistenwort";
 
 /* IP Address or Range Insertion Title */
-"New IP or IP Range" = "Neue IP- oder IP-Bereich";
+"New IP or IP Range" = "Neue IP oder neuer IP-Bereich";
 
 /* Moderation Keyword Insertion Title */
-"New Moderation Word" = "Neues Schlüsselwort für Freischaltung";
+"New Moderation Word" = "Neues Moderationswort";
 
 /* New Post 3D Touch Shortcut */
 "New Post" = "Neuer Beitrag";
 
 /* Menu item title text used as default when creating a new menu item. */
-"New item" = "Neuer Menupunkt";
+"New item" = "Neuer Eintrag";
 
 /* Placeholder text for password field */
 "New password" = "Neues Passwort";
@@ -3373,7 +3373,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Next notification" = "Nächste Benachrichtigung";
 
 /* Accessibility label */
-"Next period" = "Nächste Periode";
+"Next period" = "Nächster Zeitraum";
 
 /* Empty state message (People Management). %@ can be 'users' or 'followers' */
 "No %@ yet" = "Noch keine %@";
@@ -3403,27 +3403,27 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "No application can handle this request. Please install a Web browser." = "Diese Anfrage kann von keiner Anwendung verarbeitet werden. Installiere bitte einen Webbrowser.";
 
 /* Advises the user that no Domain suggestions could be found for the search query. */
-"No available addresses matching your search" = "Keine Adressen verfügbar, die deiner Suche entsprechen";
+"No available addresses matching your search" = "Es wurden keine verfügbaren Adressen gefunden, die deiner Suche entsprechen";
 
 /* A short message that informs the user their account has no available sites. */
 "No available sites" = "Keine verfügbaren Websites";
 
 /* No comment provided by engineer. */
-"No blocks found" = "Keine Blöcke gefunden.";
+"No blocks found" = "Keine Blöcke gefunden";
 
 /* An option in a list. Automatically approve no comments. */
 "No comments" = "Keine Kommentare";
 
 /* Displayed in the Notifications Tab as a title, when the Comments Filter shows no notifications
    Displayed when there are no comments in the Comments views. */
-"No comments yet" = "Keine Kommentare bisher";
+"No comments yet" = "Noch keine Kommentare";
 
 /* Displayed during Site Creation, when searching for Verticals and the network is unavailable.
    Title for the error view when there's no connection */
 "No connection" = "Keine Verbindung";
 
 /* No comment provided by engineer. */
-"No custom placeholder set" = "Kein individueller Platzhalter eingestellt";
+"No custom placeholder set" = "Kein individueller Platzhalter festgelegt";
 
 /* Text displayed when Period stat section has no data. */
 "No data for this period" = "Keine Daten für diesen Zeitraum";
@@ -3452,13 +3452,13 @@ translators: %s: Select control button label e.g. \"Button width\" */
 
 /* Error message shown when the user is browsing Notifications without an internet connection.
    Error message shown when the user is browsing Reader without an internet connection. */
-"No internet connection. Some content may be unavailable while offline." = "Keine Internetverbindung. Einige Inhalte sind möglicherweise nicht verfügbar, wenn sie offline sind.";
+"No internet connection. Some content may be unavailable while offline." = "Keine Internetverbindung. Einige Inhalte sind möglicherweise nicht verfügbar, während du offline bist.";
 
 /* Error message shown when the user is browsing Site Pages without an internet connection. */
-"No internet connection. Some pages may be unavailable while offline." = "Keine Internetverbindung. Einige Seiten sind möglicherweise nicht verfügbar, wenn sie offline sind.";
+"No internet connection. Some pages may be unavailable while offline." = "Keine Internetverbindung. Einige Seiten sind möglicherweise nicht verfügbar, während du offline bist.";
 
 /* Error message shown when the user is browsing Site Posts without an internet connection. */
-"No internet connection. Some posts may be unavailable while offline." = "Keine Internetverbindung. Einige Beiträge sind möglicherweise nicht verfügbar, wenn sie offline sind.";
+"No internet connection. Some posts may be unavailable while offline." = "Keine Internetverbindung. Einige Beiträge sind möglicherweise nicht verfügbar, während du offline bist.";
 
 /* Displayed in the Notifications Tab as a title, when the Likes Filter shows no notifications */
 "No likes yet" = "Noch keine Likes";
@@ -3567,7 +3567,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Nothing found." = "Nichts gefunden.";
 
 /* A message title */
-"Nothing liked yet" = "Noch nichts mit „Gefällt mir“ markiert";
+"Nothing liked yet" = "Noch nichts gelikt";
 
 /* Notifications Details Accessibility Identifier */
 "Notification Details Table" = "Tabelle für Benachrichtigungsdetails";
@@ -3627,7 +3627,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 
 /* Comments +2 Days Section Header
    Notifications +2 Days Section Header */
-"Older than 2 days" = "Älter als 2 Tage";
+"Older than 2 days" = "Älter als 2 Tage";
 
 /* Comments Months Section Header
    Notifications Months Section Header */
@@ -3677,7 +3677,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Open Block Actions Menu" = "Menü mit den Blockaktionen öffnen";
 
 /* Opens iOS's Device Settings for WordPress App */
-"Open Device Settings" = "Geräte-Einstellungen öffnen";
+"Open Device Settings" = "Geräteeinstellungen öffnen";
 
 /* No comment provided by engineer. */
 "Open Jetpack Security settings" = "Jetpack-Security-Einstellungen öffnen";
@@ -3768,7 +3768,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Page" = "Seite";
 
 /* Name of the button to open the page settings */
-"Page Settings" = "Seiten-Einstellungen";
+"Page Settings" = "Seiteneinstellungen";
 
 /* translators: accessibility text. %s: Page break text. */
 "Page break block. %s" = "Seitenumbruch-Block. %s";
@@ -3819,7 +3819,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Period" = "Zeitraum";
 
 /* Close Account confirmation action title */
-"Permanently Close Account" = "Konto dauerhaft schließen";
+"Permanently Close Account" = "Konto endgültig schließen";
 
 /* Delete Site confirmation action title */
 "Permanently Delete Site" = "Website endgültig löschen";
@@ -3843,13 +3843,13 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Playback Settings" = "Wiedergabeeinstellungen";
 
 /* Suggestion to add content before trying to publish post or page */
-"Please add some content before trying to publish." = "Bitte füge vor der Veröffentlichung beliebige Inhalte hinzu.";
+"Please add some content before trying to publish." = "Bitte füge vor der Veröffentlichung Inhalte hinzu.";
 
 /* Politely asks the user to check their internet connection before trying again. */
 "Please check your internet connection and try again." = "Bitte überprüfe deine Internetverbindung und versuche es erneut.";
 
 /* Confirmation title presented before fixing all the threats, displays the number of threats to be fixed */
-"Please confirm you want to fix all %1$d active threats" = "Bitte bestätige, dass du alle %1$d aktiven Bedrohungen beheben möchtest";
+"Please confirm you want to fix all %1$d active threats" = "Bitte bestätige, dass du alle %1$d aktiven Bedrohungen beheben möchtest";
 
 /* Confirmation title presented before fixing a single threat */
 "Please confirm you want to fix this threat" = "Bitte bestätige, dass du diese Bedrohung beheben möchtest";
@@ -3858,10 +3858,10 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Please contact support for assistance." = "Für Hilfe wende dich bitte an den Support.";
 
 /* Subtitle message shown when the Unsupported Block Editor fails to load. It asks users to verify that the block editor is enabled on their site before trying again. */
-"Please ensure the block editor is enabled on your site and try again." = "Stelle sicher, dass der Block-Editor auf deiner Website aktiviert ist und versuche es erneut.";
+"Please ensure the block editor is enabled on your site and try again." = "Stelle sicher, dass der Blockeditor auf deiner Website aktiviert ist und versuche es erneut.";
 
 /* Message asking users to make sure that the block editor is enabled on their site in order for the Unsupported Block Editor to load properly. */
-"Please ensure the block editor is enabled on your site. If it is not enabled, it will not load." = "Stelle sicher, dass der Block-Editor auf deiner Website aktiviert ist. Falls er nicht aktiviert ist, wird er nicht geladen.";
+"Please ensure the block editor is enabled on your site. If it is not enabled, it will not load." = "Stelle sicher, dass der Blockeditor auf deiner Website aktiviert ist. Falls er nicht aktiviert ist, wird er nicht geladen.";
 
 /* No comment provided by engineer. */
 "Please enter a site address." = "Bitte gib eine Website-Adresse ein.";
@@ -3894,16 +3894,16 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Please enter a valid State" = "Bitte gib ein gültiges Bundesland ein";
 
 /* Register Domain - Domain contact information validation error message for an input field */
-"Please enter a valid address" = "Bitte gib eine gültige Adresse ein.";
+"Please enter a valid address" = "Bitte gib eine gültige Adresse ein";
 
 /* No comment provided by engineer. */
 "Please enter a valid email address." = "Bitte gib eine gültige E-Mail-Adresse ein.";
 
 /* Register Domain - Domain contact information validation error message for an input field */
-"Please enter a valid phone number" = "Bitte gib eine gültige Telefonnummer an.";
+"Please enter a valid phone number" = "Bitte gib eine gültige Telefonnummer an";
 
 /* Popup message to ask for user credentials (fields shown below). */
-"Please enter your credentials" = "Bitte Zugangsdaten eingeben";
+"Please enter your credentials" = "Bitte gib deine Zugangsdaten ein";
 
 /* Instructions for alert asking for email. */
 "Please enter your email address." = "Bitte gib deine E-Mail-Adresse ein.";
@@ -3945,7 +3945,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Plugin feature requires a custom domain." = "Für die Plugin-Funktion ist eine individuelle Domain erforderlich.";
 
 /* Error displayed when trying to install a plugin on a site for the first time. */
-"Plugin feature requires a verified email address." = "Die Plugin-Funktion erfordert eine bestätigte E-Mail-Adresse.";
+"Plugin feature requires a verified email address." = "Die Plugin-Funktion erfordert eine verifizierte E-Mail-Adresse.";
 
 /* Error displayed when trying to install a plugin on a site for the first time. */
 "Plugin feature requires admin privileges." = "Die Plugin-Funktion erfordert Administratorrechte.";
@@ -3979,13 +3979,13 @@ translators: %s: Select control button label e.g. \"Button width\" */
 /* Menu item label for linking a post.
    Noun. Type of content being selected is a blog post
    Title shown when selecting a post type of Post from the Share Extension. */
-"Post" = "Veröffentlichen";
+"Post" = "Beitrag";
 
 /* Name of the button to open the post settings */
 "Post Settings" = "Beitragseinstellungen";
 
 /* Window title for Post Stats view. */
-"Post Stats" = "Beitrags-Status";
+"Post Stats" = "Beitragsstatistiken";
 
 /* The footer text appears within the footer displaying when the post has been created. */
 "Post created on %@" = "Beitrag erstellt am %@";
@@ -4055,16 +4055,16 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Preview Unavailable" = "Vorschau nicht verfügbar";
 
 /* No comment provided by engineer. */
-"Preview page" = "Seiten-Vorschau anzeigen";
+"Preview page" = "Seitenvorschau anzeigen";
 
 /* No comment provided by engineer. */
-"Preview post" = "Beitrags-Vorschau anzeigen";
+"Preview post" = "Beitragsvorschau anzeigen";
 
 /* Accessibility label for the previous notification button */
 "Previous notification" = "Vorherige Benachrichtigung";
 
 /* Accessibility label */
-"Previous period" = "Vorherige Periode";
+"Previous period" = "Vorheriger Zeitraum";
 
 /* Primary Site Picker's Title
    Primary Web Site */
@@ -4112,7 +4112,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Projects" = "Projekte";
 
 /* Title of the notification presented when a prompt is skipped */
-"Prompt skipped" = "Aufforderung übersprungen";
+"Prompt skipped" = "Schreibanregung übersprungen";
 
 /* Title label for blogging prompts in the create new bottom action sheet.
    Title label for the Prompts card in My Sites tab.
@@ -4141,7 +4141,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Publishing page..." = "Seite wird veröffentlicht …";
 
 /* A short message that informs the user a post is being published to the server from the share extension. */
-"Publishing post..." = "Beitrag veröffentlichen ...";
+"Publishing post..." = "Beitrag wird veröffentlicht …";
 
 /* Title of screen showing site purchases */
 "Purchases" = "Käufe";
@@ -4150,7 +4150,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Push Notifications" = "Push-Benachrichtigungen";
 
 /* Suggests to enable Push Notification Settings in Settings.app */
-"Push Notifications have been turned off in iOS Settings App. Toggle \"Allow Notifications\" to turn them back on." = "Push-Benachrichtigungen wurden in den iOS-App-Einstellungen deaktiviert. Schalte „Benachrichtigungen erlauben“ ein, um sie wieder zu erhalten.";
+"Push Notifications have been turned off in iOS Settings App. Toggle \"Allow Notifications\" to turn them back on." = "Push-Benachrichtigungen wurden in den iOS-Einstellungen deaktiviert. Schalte „Benachrichtigungen erlauben“ ein, um sie wieder zu erhalten.";
 
 /* This is the string we display when asking the user to approve push notifications in the settings app after previously having denied them. */
 "Push notifications have been turned off in iOS settings. Toggle “Allow Notifications” to turn them back on." = "Push-Benachrichtigungen wurden in den iOS-Einstellungen deaktiviert. Aktiviere „Benachrichtigungen erlauben“, um sie wieder zu aktivieren.";
@@ -4159,7 +4159,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Rate Us" = "Bewerte uns";
 
 /* In the share extension, this is the text used right before attributing a quote to a website. Example: 'Read on www.site.com'. We are looking for the 'Read on' text in this situation. */
-"Read on" = "Weiterlesen";
+"Read on" = "Weiterlesen auf";
 
 /* Link to privacy policy */
 "Read privacy policy" = "Datenschutzerklärung lesen";
@@ -4238,7 +4238,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Remind me" = "Später daran erinnern";
 
 /* Title of the completion screen of the Blogging Reminders Settings screen when the reminders are removed. */
-"Reminders removed" = "Entfernte Erinnerungen";
+"Reminders removed" = "Erinnerungen entfernt";
 
 /* Alert button to confirm a plugin to be removed
    Remove Action */
@@ -4315,7 +4315,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Replace video" = "Video ersetzen";
 
 /* VoiceOver accessibility hint, informing the user the button can be used to reply to a comment. */
-"Replies to a comment." = "Antworten auf einen Kommentar.";
+"Replies to a comment." = "Antwortet auf einen Kommentar.";
 
 /* Setting: indicates if Replies to Comments will be notified */
 "Replies to your comments" = "Antworten zu deinen Kommentaren";
@@ -4329,7 +4329,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Reply to %1$@" = "%1$@ antworten";
 
 /* An explanation of a setting. */
-"Require manual approval for comments that include more than this number of links." = "Kommentare mit mehr als dieser Anzahl von Links müssen manuell genehmigt werden.";
+"Require manual approval for comments that include more than this number of links." = "Für Kommentare, die mehr als diese Anzahl von Links enthalten, ist eine manuelle Freigabe erforderlich.";
 
 /* Explains the effect of the 'No comments' auto approval setting. */
 "Require manual approval for everyone's comments." = "Alle Kommentare müssen manuell freigegeben werden.";
@@ -4347,7 +4347,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Research" = "Umfragen";
 
 /* Screen title. Resize and crop an image. */
-"Resize & Crop" = "Größe ändern & Zuschneiden";
+"Resize & Crop" = "Größe ändern und zuschneiden";
 
 /* The largest resolution allowed for uploading */
 "Resolution" = "Auflösung";
@@ -4371,7 +4371,7 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Restore site" = "Website wiederherstellen";
 
 /* Button title for restore site action */
-"Restore to this point" = "Zu diesem Punkt wiederherstellen";
+"Restore to this point" = "Zu diesem Zeitpunkt wiederherstellen";
 
 /* A prompt to attempt the failed network request again
    A prompt to attempt the failed network request again.
@@ -4504,13 +4504,13 @@ translators: %s: Select control button label e.g. \"Button width\" */
 "Search" = "Suche";
 
 /* Label for list of search term */
-"Search Term" = "Begriff suchen";
+"Search Term" = "Suchbegriff";
 
 /* Period Stats 'Search Terms' header */
 "Search Terms" = "Suchbegriffe";
 
 /* No comment provided by engineer. */
-"Search block label. Current text is" = "Blocklabel suchen Aktueller Text ist";
+"Search block label. Current text is" = "Suchblock-Beschriftung. Aktueller Text ist";
 
 /* No comment provided by engineer. */
 "Search blocks" = "Blöcke suchen";
@@ -4614,10 +4614,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Selects this domain to use for your site." = "Wählt diese Domain aus, um sie für deine Website zu verwenden.";
 
 /* Screen reader hint (non-imperative) about what does the menu item selection button do */
-"Selects this item" = "Dieses Element auswählen";
+"Selects this item" = "Wählt dieses Element aus";
 
 /* Accessibility hint for a topic in the Site Creation intents view. */
-"Selects this topic as the intent for your site." = "Dieses Thema wird als Intent für deine Website ausgewählt.";
+"Selects this topic as the intent for your site." = "Dieses Thema wird als Schwerpunkt für deine Website ausgewählt.";
 
 /* Title of a row displayed on the debug screen used to send a pretend error message to the crash logging provider to ensure everything is working correctly */
 "Send Log Message" = "Log-Nachricht senden";
@@ -4644,10 +4644,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Set as Featured Image" = "Als Beitragsbild festlegen";
 
 /* Notice confirming that an image has been set as the post's featured image. */
-"Set as featured image" = "Als Beitragsbild festlegen";
+"Set as featured image" = "Als Beitragsbild festgelegt";
 
 /* The Jetpack view button title for the success state */
-"Set up" = "Einrichtung";
+"Set up" = "Einrichten";
 
 /* Title for the Jetpack Installation & Connection */
 "Set up Jetpack" = "Jetpack einrichten";
@@ -4661,7 +4661,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Settings" = "Einstellungen";
 
 /* Descriptive text for the Notifications Tab Settings */
-"Settings for notifications that appear in the Notifications tab." = "Einstellungen für Benachrichtigungen, die auf der Registerkarte „Benachrichtigungen“ angezeigt werden.";
+"Settings for notifications that appear in the Notifications tab." = "Einstellungen für Benachrichtigungen, die im Tab „Benachrichtigungen“ angezeigt werden.";
 
 /* Descriptive text for the Email Notifications Settings */
 "Settings for notifications that are sent to the email tied to your account." = "Einstellungen für Benachrichtigungen, die an die E-Mail-Adresse für dein Konto gesendet werden.";
@@ -4713,7 +4713,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Sharing error" = "Fehler beim Teilen";
 
 /* Title for the `show like button` setting */
-"Show Like button" = "„Gefällt mir“-Button anzeigen";
+"Show Like button" = "Like-Button anzeigen";
 
 /* Show site purchases action title */
 "Show Purchases" = "Käufe anzeigen";
@@ -4775,7 +4775,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Site achievements" = "Website-Auszeichnungen";
 
 /* No comment provided by engineer. */
-"Site address must be at least 4 characters." = "Website-Adresse muss mindestens 4 Zeichen lang sein.";
+"Site address must be at least 4 characters." = "Die Website-Adresse muss mindestens 4 Zeichen lang sein.";
 
 /* Downloadable/Restorable items: Site Database */
 "Site database" = "Website-Datenbank";
@@ -4830,7 +4830,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error message shown when a media upload fails for a general network issue and the user should try again in a moment.
    Error message shown when the app fails to save user selected interests
    Error message shown when user tries to share the app with others, but failed due to unknown errors. */
-"Something went wrong. Please try again." = "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.";
+"Something went wrong. Please try again." = "Ein Fehler ist aufgetreten. Bitte versuche es erneut.";
 
 /* Invite Validation Alert
    Update User Failed Title */
@@ -4843,10 +4843,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Sorry, can't log in" = "Keine Anmeldung möglich";
 
 /* No comment provided by engineer. */
-"Sorry, site addresses can only contain lowercase letters (a-z) and numbers." = "Website-Adressen können leider nur Kleinbuchstaben (a-z) und Zahlen enthalten.";
+"Sorry, site addresses can only contain lowercase letters (a-z) and numbers." = "Website-Adressen dürfen leider nur Kleinbuchstaben (a-z) und Zahlen enthalten.";
 
 /* No comment provided by engineer. */
-"Sorry, site addresses may not contain the character &#8220;_&#8221;!" = "Website-Adressen dürfen leider nicht das Zeichen &#8222;_&#8220; enthalten!";
+"Sorry, site addresses may not contain the character &#8220;_&#8221;!" = "Website-Adressen dürfen leider nicht das Zeichen „_“ enthalten!";
 
 /* No comment provided by engineer. */
 "Sorry, site addresses must have letters too!" = "Website-Adressen müssen auch Buchstaben enthalten!";
@@ -4873,7 +4873,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Sorry, that username is unavailable." = "Dieser Benutzername ist leider nicht verfügbar.";
 
 /* No comment provided by engineer. */
-"Sorry, usernames can only contain lowercase letters (a-z) and numbers." = "Benutzernamen können leider nur Kleinbuchstaben (a-z) und Zahlen enthalten.";
+"Sorry, usernames can only contain lowercase letters (a-z) and numbers." = "Benutzernamen dürfen leider nur Kleinbuchstaben (a-z) und Zahlen enthalten.";
 
 /* No comment provided by engineer. */
 "Sorry, usernames may not contain the character &#8220;_&#8221;!" = "Benutzernamen dürfen keinen Unterstrich enthalten.";
@@ -4991,13 +4991,13 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Switch to HTML Preview" = "Zur HTML-Vorschau wechseln";
 
 /* Switches the Editor to Rich Text Mode */
-"Switch to Visual Mode" = "Zum Visual-Modus wechseln";
+"Switch to Visual Mode" = "Zum visuellen Modus wechseln";
 
 /* Switches the Content to Rich Text Preview */
 "Switch to Visual Preview" = "Zur visuellen Vorschau wechseln";
 
 /* Switches from the classic editor to block editor. */
-"Switch to block editor" = "Zum Block-Editor wechseln";
+"Switch to block editor" = "Zum Blockeditor wechseln";
 
 /* Message of the notice shown when toggling the HTML editor mode */
 "Switched to HTML mode" = "Zum HTML-Modus gewechselt";
@@ -5057,7 +5057,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Tags and Categories" = "Schlagwörter und Kategorien";
 
 /* No comment provided by engineer. */
-"Take a Photo" = "Nimm ein Foto auf";
+"Take a Photo" = "Foto aufnehmen";
 
 /* No comment provided by engineer. */
 "Take a Video" = "Video aufnehmen";
@@ -5112,7 +5112,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Tap to hide the keyboard" = "Zum Ausblenden der Tastatur hier tippen";
 
 /* Title for a push notification with fixed content that invites the user to load today's blogging prompt. */
-"Tap to load today's prompt..." = "Tippe, um den heutigen Themenvorschlag anzuzeigen";
+"Tap to load today's prompt..." = "Tippe, um die heutige Schreibanregung anzuzeigen …";
 
 /* Accessibility hint for referrer action row. */
 "Tap to mark referrer as not spam." = "Tippe zum Markieren des Referrers als „Kein Spam“.";
@@ -5127,10 +5127,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Tap to see all the tags for this post" = "Tippe, um alle Schlagwörter für diesen Beitrag anzuzeigen";
 
 /* Accessibility hint */
-"Tap to select the next period" = "Antippen, um die nächste Periode auszuwählen";
+"Tap to select the next period" = "Antippen, um den nächsten Zeitraum auszuwählen";
 
 /* Accessibility hint */
-"Tap to select the previous period" = "Antippen, um die vorherige Periode auszuwählen";
+"Tap to select the previous period" = "Antippen, um den vorherigen Zeitraum auszuwählen";
 
 /* Accessibility hint for a button that opens a new view with more details. */
 "Tap to view more details." = "Tippen, um mehr Details anzuzeigen.";
@@ -5166,7 +5166,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Text color" = "Textfarbe";
 
 /* No comment provided by engineer. */
-"Text formatting controls are located within the toolbar positioned above the keyboard while editing a text block" = "Die Textformatierungsmöglichkeiten findest du beim Bearbeiten eines Textblocks in der Werkzeugleiste über der Tastatur.";
+"Text formatting controls are located within the toolbar positioned above the keyboard while editing a text block" = "Die Textformatierungsmöglichkeiten findest du beim Bearbeiten eines Textblocks in der Werkzeugleiste über der Tastatur";
 
 /* Message of alert when theme activation succeeds */
 "Thanks for choosing %@ by %@" = "Danke, dass du dich für %1$@ von %2$@ entschieden hast.";
@@ -5175,7 +5175,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "That doesn't look like a WordPress site." = "Das sieht nicht nach einer WordPress-Website aus.";
 
 /* No comment provided by engineer. */
-"That email address has already been used. Please check your inbox for an activation email. If you don't activate you can try again in a few days." = "Diese E-Mail-Adresse wurde schon benutzt. Bitte suche in deinem Posteingang nach einer Aktivierungsmail. Wenn du es nicht aktivierst, kannst du es in ein paar Tagen noch einmal probieren.";
+"That email address has already been used. Please check your inbox for an activation email. If you don't activate you can try again in a few days." = "Diese E-Mail-Adresse wurde bereits verwendet. Bitte suche in deinem Posteingang nach einer Aktivierungs-E-Mail. Wenn du dein Konto nicht aktivierst, kannst du es in ein paar Tagen erneut versuchen.";
 
 /* No comment provided by engineer. */
 "That site address is not allowed." = "Diese Website-Adresse ist nicht erlaubt.";
@@ -5187,10 +5187,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "That username is currently reserved but may be available in a couple of days." = "Dieser Benutzername ist momentan reserviert, ist aber vielleicht in einigen Tagen verfügbar.";
 
 /* No comment provided by engineer. */
-"That username is not allowed." = "Dieser Benutzername ist nicht erlaubt!";
+"That username is not allowed." = "Dieser Benutzername ist nicht zulässig.";
 
 /* Error message shown when a media upload fails because the user isn't connected to the Internet. */
-"The Internet connection appears to be offline." = "Die Internetverbindung scheint offline zu sein.";
+"The Internet connection appears to be offline." = "Es besteht anscheinend keine Internetverbindung.";
 
 /* Message informing the user that the site title can only be changed by an administrator user. */
 "The Site Title can only be changed by a user with the administrator role." = "Der Website-Titel kann nur von einem Benutzer mit Administratorrolle geändert werden.";
@@ -5229,7 +5229,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The language in which this site is primarily written." = "Die Sprache, in der diese Website vornehmlich geschrieben wird.";
 
 /* Description for label when there are no threats on a users site and how long ago the scan ran. */
-"The last Jetpack scan ran %1$@ and did not find any risks.\n\nTo review your site again run a manual scan, or wait for Jetpack to scan your site later today." = "Der letzte Jetpack Scan wurde am %1$@ ausgeführt. Dabei wurden keine Risiken festgestellt.\n\nUm deine Website noch einmal zu prüfen, führe einen manuellen Scan aus oder warte, bis deine Website heute zu einem späteren Zeitpunkt von Jetpack gescannt wird.";
+"The last Jetpack scan ran %1$@ and did not find any risks.\n\nTo review your site again run a manual scan, or wait for Jetpack to scan your site later today." = "Der letzte Jetpack Scan wurde %1$@ ausgeführt. Dabei wurden keine Risiken festgestellt.\n\nUm deine Website noch einmal zu prüfen, führe einen manuellen Scan aus oder warte, bis deine Website heute zu einem späteren Zeitpunkt von Jetpack gescannt wird.";
 
 /* Description that informs for label when there are no threats on a users site */
 "The last jetpack scan did not find any risks.\n\nTo review your site again run a manual scan, or wait for Jetpack to scan your site later today." = "Beim letzten Jetpack Scan wurden keine Risiken festgestellt.\n\nUm deine Website noch einmal zu prüfen, führe einen manuellen Scan aus oder warte, bis deine Website heute zu einem späteren Zeitpunkt von Jetpack gescannt wird.";
@@ -5250,16 +5250,16 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The serialization of the request failed." = "Das Serialisieren der Anfrage ist fehlgeschlagen.";
 
 /* A failure reason for when the response couldn't be serialized. */
-"The serialization of the response failed." = "Das Serialisieren der Anwort ist fehlgeschlagen.";
+"The serialization of the response failed." = "Die Serialisierung der Antwort ist fehlgeschlagen.";
 
 /* No comment provided by engineer. */
 "The server returned an empty response. This usually means you need to increase the memory limit for your site." = "Der Server hat eine leere Antwort zurückgegeben. Das bedeutet normalerweise, dass du die Arbeitsspeichergrenze für deine Website erhöhen musst.";
 
 /* No comment provided by engineer. */
-"The site address must be shorter than 64 characters." = "Die Website-Adresse muss kürzer als 64 Zeichen sein.";
+"The site address must be shorter than 64 characters." = "Die Website-Adresse muss kürzer als 64 Zeichen sein.";
 
 /* No comment provided by engineer. */
-"The site at %@ uses WordPress %@. We recommend to update to the latest version, or at least %@" = "Die Website unter %1$@ nutzt WordPress %2$@. Wir empfehlen ein Update auf die aktuellste Version oder mindestens auf %3$@";
+"The site at %@ uses WordPress %@. We recommend to update to the latest version, or at least %@" = "Die Website unter %1$@ nutzt WordPress %2$@. Wir empfehlen ein Update auf die neueste Version oder mindestens auf %3$@";
 
 /* Message shown when site deletion API failed */
 "The site could not be deleted." = "Die Website konnte nicht gelöscht werden.";
@@ -5268,7 +5268,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The site could not be exported." = "Die Website konnte nicht exportiert werden.";
 
 /* People: Invitation Error */
-"The specified user cannot be found. Please, verify if it's correctly spelt." = "Der angegebene Benutzer wird nicht gefunden. Überprüfe bitte, dass er richtig geschrieben wurde.";
+"The specified user cannot be found. Please, verify if it's correctly spelt." = "Der angegebene Benutzer wurde nicht gefunden. Bitte überprüfe, ob er richtig geschrieben ist.";
 
 /* Title for the technical details section in Threat Details */
 "The technical details" = "Die technischen Details";
@@ -5311,7 +5311,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "There has been an unexpected error." = "Es ist ein unerwarteter Fehler aufgetreten.";
 
 /* Displayed when there's a pending Email Change. The variable is the new email address. */
-"There is a pending change of your email to %@. Please check your inbox for a confirmation link." = "Es steht eine Änderung deiner E-Mail an %@ an. Bitte prüfe deinen Posteingang auf einen Bestätigungslink.";
+"There is a pending change of your email to %@. Please check your inbox for a confirmation link." = "Es steht eine Änderung deiner E-Mail-Adresse zu %@ aus. Bitte prüfe deinen Posteingang auf einen Bestätigungslink.";
 
 /* Displayed during Site Creation, when searching for Verticals and the server returns an error.
    The Jetpack view title used when an error occurred
@@ -5413,7 +5413,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "This will be included in tweets when people share using the Twitter button." = "Dieser wird in Tweets eingefügt, die andere über den Twitter-Button teilen.";
 
 /* Warning when confirming to remove a plugin that's active */
-"This will deactivate the plugin and delete all associated files and data." = "Dadurch wird das Plugin deaktiviert und alle zugehörigen Dateien und Daten gelöscht.";
+"This will deactivate the plugin and delete all associated files and data." = "Dadurch wird das Plugin deaktiviert und alle zugehörigen Dateien und Daten werden gelöscht.";
 
 /* Warning when confirming to remove a plugin that's inactive */
 "This will delete all associated files and data." = "Dadurch werden alle zugehörigen Dateien und Daten gelöscht.";
@@ -5460,7 +5460,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Time Zone" = "Zeitzone";
 
 /* WordPress.com Marketing Footer Text */
-"Tips for getting the most out of WordPress.com." = "Tipps, um das Meiste aus WordPress.com herauszukriegen.";
+"Tips for getting the most out of WordPress.com." = "Tipps, um das meiste aus WordPress.com herauszuholen.";
 
 /* Accessibility label for web page preview title
    Label for list of stats by content title.
@@ -5495,7 +5495,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Today" = "Heute";
 
 /* Title for a push notification showing today's blogging prompt. */
-"Today's Prompt 💡" = "Heutiger Themenvorschlag 💡";
+"Today's Prompt 💡" = "Heutige Schreibanregung 💡";
 
 /* Insights Management 'Today's Stats' title */
 "Today's Stats" = "Statistiken von heute";
@@ -5543,7 +5543,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Transferred Domain" = "Übertragene Domain";
 
 /* translators: %s: block title e.g: \"Paragraph\". */
-"Transform %s to" = "%s umwandeln in ";
+"Transform %s to" = "%s umwandeln in";
 
 /* No comment provided by engineer. */
 "Transform block…" = "Block umwandeln …";
@@ -5584,7 +5584,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Try it now" = "Jetzt versuchen";
 
 /* The title of a notice telling users that the classic editor is deprecated and will be removed in a future version of the app. */
-"Try the new Block Editor" = "Probiere den neuen Block-Editor aus";
+"Try the new Block Editor" = "Probiere den neuen Blockeditor aus";
 
 /* Destructive menu title to remove the prompt card from the dashboard. */
 "Turn off prompts" = "Schreibanregungen ausschalten";
@@ -5623,7 +5623,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "URL" = "URL";
 
 /* Menus label for describing which menu the location uses in the header. */
-"USES" = "VERWENDUNGEN";
+"USES" = "VERWENDET";
 
 /* Title of a prompt saying the app needs an internet connection before it can load posts */
 "Unable to Load Posts" = "Beiträge können nicht geladen werden";
@@ -5635,7 +5635,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Unable to create new invite links." = "Neue Einladungslinks können nicht erstellt werden.";
 
 /* An error message shown when there is an issue creating new invite links. */
-"Unable to disable invite links." = "Einladungslinks können nicht deaktiviert werden";
+"Unable to disable invite links." = "Einladungslinks können nicht deaktiviert werden.";
 
 /* Message displayed when opening the link to the downloadable backup fails. */
 "Unable to download file" = "Datei kann nicht heruntergeladen werden";
@@ -5654,7 +5654,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Unable to load posts right now." = "Aktuell können keine Beiträge geladen werden.";
 
 /* Title message shown when the Unsupported Block Editor fails to load. */
-"Unable to load the block editor right now." = "Block-Editor kann momentan nicht geladen werden.";
+"Unable to load the block editor right now." = "Der Blockeditor kann momentan nicht geladen werden.";
 
 /* Text displayed in HUD if there was an error attempting to load a media image. */
 "Unable to load the image. Please choose a different one or try again later." = "Das Bild konnte nicht geladen werden. Bitte wähle ein anderes oder versuche es später noch einmal.";
@@ -5679,13 +5679,13 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Unable to update plan prices. There is a problem with the supplied blog." = "Tarifpreise können nicht aktualisiert werden. Es gibt ein Problem mit dem angegebenen Blog.";
 
 /* Alert displayed to the user when a single post has failed to upload. */
-"Unable to upload 1 post" = "1 Beitrag konnte nicht hochgeladen werden";
+"Unable to upload 1 post" = "1 Beitrag konnte nicht hochgeladen werden";
 
 /* Alert displayed to the user when a single post and multiple files have failed to upload. */
-"Unable to upload 1 post, %ld files" = "1 Beitrag, %Id Dateien konnten nicht hochgeladen werden";
+"Unable to upload 1 post, %ld files" = "1 Beitrag, %ld Dateien konnten nicht hochgeladen werden";
 
 /* Alert displayed to the user when a single post and 1 file has failed to upload. */
-"Unable to upload 1 post, 1 file" = "1 Beitrag, 1 Datei konnten nicht hochgeladen werden";
+"Unable to upload 1 post, 1 file" = "1 Beitrag, 1 Datei konnten nicht hochgeladen werden";
 
 /* Message displayed when visiting the Jetpack settings page fails. */
 "Unable to visit Jetpack settings for site" = "Jetpack-Einstellungen der Website können nicht aufgerufen werden";
@@ -5694,17 +5694,17 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Unable to visit site" = "Website kann nicht besucht werden";
 
 /* Error reason to display when the writing of a image to a file fails */
-"Unable to write image to file" = "Konnte keine Bilder speichern";
+"Unable to write image to file" = "Bild konnte nicht als Datei gespeichert werden";
 
 /* Unapproves a Comment
    Unapproves a comment */
 "Unapprove" = "Freigabe aufheben";
 
 /* Unapproves a Comment */
-"Unapprove Comment" = "Kommentar zurückweisen";
+"Unapprove Comment" = "Kommentarfreigabe aufheben";
 
 /* VoiceOver accessibility hint, informing the user the button can be used to unapprove a comment */
-"Unapproves the Comment." = "Weist den Kommentar zurück.";
+"Unapproves the Comment." = "Hebt die Freigabe des Kommentars auf.";
 
 /* When the App can't figure out what language a blog is configured to use. */
 "Undefined" = "Nicht definiert";
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Rückgängig machen";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -5782,7 +5781,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Update Link" = "Link aktualisieren";
 
 /* Title for sheet displayed allowing user to update their site icon */
-"Update Site Icon" = "Website-Symbol aktualisieren";
+"Update Site Icon" = "Website-Icon aktualisieren";
 
 /* A notice message that's shown after the user updates their profile information. */
 "Updates might take some time to sync with your Gravatar profile." = "Es kann einige Zeit dauern, bis die Updates mit deinem Gravatar-Profil synchronisiert sind.";
@@ -5804,7 +5803,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Describes a status of a plugin
    Updating label title */
-"Updating" = "Aktualisiere";
+"Updating" = "Wird aktualisiert";
 
 /* No comment provided by engineer. */
 "Upgrade your plan to upload audio" = "Führe ein Tarif-Upgrade durch, um Audiodateien hochzuladen";
@@ -5819,16 +5818,16 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Upload failed" = "Upload fehlgeschlagen";
 
 /* Local notification displayed to the user when a single draft post and multiple files have uploaded successfully. */
-"Uploaded 1 draft post, %ld files" = "1 Beitragsentwurf, %ld Dateien hochgeladen";
+"Uploaded 1 draft post, %ld files" = "1 Beitragsentwurf, %ld Dateien hochgeladen";
 
 /* Local notification displayed to the user when a single draft post and 1 file has been uploaded successfully. */
 "Uploaded 1 draft post, 1 file" = "1 Beitragsentwurf, 1 Datei hochgeladen";
 
 /* System notification displayed to the user when a single post and multiple files have uploaded successfully. */
-"Uploaded 1 post, %ld files" = "1 Beitrag, %Id Dateien wurden hochgeladen";
+"Uploaded 1 post, %ld files" = "1 Beitrag, %ld Dateien wurden hochgeladen";
 
 /* System notification displayed to the user when a single post and 1 file has uploaded successfully. */
-"Uploaded 1 post, 1 file" = "1 Beitrag, 1 Datei wurde hochgeladen";
+"Uploaded 1 post, 1 file" = "1 Beitrag, 1 Datei wurden hochgeladen";
 
 /* Title for the user uploaded themes section, should be the same as in Calypso */
 "Uploaded themes" = "Hochgeladene Themes";
@@ -5837,7 +5836,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Uploading" = "Wird hochgeladen";
 
 /* Title for alert when trying to save/exit a post before media upload process is complete. */
-"Uploading media" = "Medien werden hochgeladen…";
+"Uploading media" = "Medien werden hochgeladen";
 
 /* Message of an alert informing users that the video they are trying to select is not allowed. */
 "Uploading videos longer than 5 minutes requires a paid plan." = "Für den Upload von Videos, die länger als 5 Minuten sind, ist ein kostenpflichtiger Tarif erforderlich.";
@@ -5849,7 +5848,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Use" = "Verwenden";
 
 /* Option to enable the block editor for new posts */
-"Use block editor" = "Block-Editor verwenden";
+"Use block editor" = "Blockeditor verwenden";
 
 /* No comment provided by engineer. */
 "Use icon button" = "Icon-Button verwenden";
@@ -5874,29 +5873,29 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Username mentions" = "Erwähnung deines Benutzernamens";
 
 /* No comment provided by engineer. */
-"Username must be at least 4 characters." = "Benutzernamen müssen aus mindestens 4 Zeichen bestehen.";
+"Username must be at least 4 characters." = "Der Benutzername muss mindestens 4 Zeichen lang sein.";
 
 /* Blog Users */
 "Users" = "Benutzer";
 
 /* Push Authentication Alert Title */
-"Verify Log In" = "Verifiziere Anmeldung";
+"Verify Log In" = "Anmeldung bestätigen";
 
 /* Description for the version label in the What's new page. */
-"Version " = "Version";
+"Version " = "Version ";
 
 /* Version of a plugin to install
    Version of an installed plugin */
-"Version %@" = "Version %@";
+"Version %@" = "Version %@";
 
 /* Message to show what version is currently installed when a new plugin version is available */
-"Version %@ installed" = "Version %@ installiert";
+"Version %@ installed" = "Version %@ installiert";
 
 /* Message to show when a new plugin version is available */
-"Version %@ is available" = "Version %@ ist verfügbar";
+"Version %@ is available" = "Version %@ ist verfügbar";
 
 /* Message shown if a video preview image is unavailable while the video is being uploaded. */
-"Video Preview Unavailable" = "Video-Vorschau nicht verfügbar.";
+"Video Preview Unavailable" = "Videovorschau nicht verfügbar";
 
 /* translators: accessibility text. %s: video caption. */
 "Video caption. %s" = "Videobeschriftung. %s";
@@ -5905,7 +5904,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Video caption. Empty" = "Videobeschriftung. Leer";
 
 /* Message shown if a video export is canceled by the user. */
-"Video export canceled." = "Video-Export abgebrochen";
+"Video export canceled." = "Der Video-Export wurde abgebrochen.";
 
 /* Title of an alert informing users that the video they are trying to select is not allowed. */
 "Video not uploaded" = "Video nicht hochgeladen";
@@ -5922,10 +5921,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "View all comments" = "Alle Kommentare anzeigen";
 
 /* Displays More Rows */
-"View all…" = "Alle anzeigen…";
+"View all…" = "Alle anzeigen …";
 
 /* Displays Less Rows */
-"View less…" = "Weniger anzeigen…";
+"View less…" = "Weniger anzeigen …";
 
 /* Accessibility label for View more button in Stats.
    Accessibility label for viewing more posting activity.
@@ -6016,7 +6015,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "We are having trouble loading data" = "Wir haben Probleme beim Laden der Daten";
 
 /* No comment provided by engineer. */
-"We are working hard to add more blocks with each release." = "Wir arbeiten hart daran, mit jeder Veröffentlichung weitere Blöcke hinzuzufügen.";
+"We are working hard to add more blocks with each release." = "Wir arbeiten mit Hochdruck daran, mit jeder Veröffentlichung weitere Blöcke hinzuzufügen.";
 
 /* Message for error displayed when preparing a backup fails. */
 "We couldn't create your backup. Please try again later." = "Wir konnten dein Backup nicht erstellen. Bitte versuche es später erneut.";
@@ -6055,7 +6054,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "We're doing the final setup—almost done…" = "Die finale Einrichtung läuft – fast fertig …";
 
 /* Detail text display informing the user that we're fixing threats */
-"We're hard at work in the background fixing these threats. In the meantime feel free to continue to use your site as normal, you can check back on progress at any time." = "Wir arbeiten im Hintergrund daran, diese Bedrohungen zu beheben. In der Zwischenzeit kannst du deine Website ganz normal verwenden und jederzeit nachsehen, wie weit der Scan schon ist.";
+"We're hard at work in the background fixing these threats. In the meantime feel free to continue to use your site as normal, you can check back on progress at any time." = "Wir arbeiten im Hintergrund daran, diese Bedrohungen zu beheben. In der Zwischenzeit kannst du deine Website ganz normal verwenden und jederzeit den aktuellen Fortschritt prüfen.";
 
 /* Description for the Jetpack Restore Status message. %1$@ is a placeholder for the selected date. */
 "We're restoring your site back to %1$@." = "Wir stellen deine Website auf %1$@ wieder her.";
@@ -6093,7 +6092,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Weekly Roundup: %@" = "Wöchentliche Zusammenfassung: %@";
 
 /* A message title */
-"Welcome to the Reader" = "Willkommen zum Reader";
+"Welcome to the Reader" = "Willkommen im Reader";
 
 /* No comment provided by engineer. */
 "Welcome to the world of blocks" = "Willkommen in der Welt der Blöcke";
@@ -6105,14 +6104,14 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "We’ll always send important emails regarding your account, but you can get some helpful extras, too." = "Wichtige E-Mails zu deinem Konto senden wir dir auf jeden Fall, aber du kannst auch ein paar nützliche Extras dazubekommen.";
 
 /* The message of a notice telling users that the classic editor is deprecated and will be removed in a future version of the app. */
-"We’ll be removing the classic editor for new posts soon, but this won’t affect editing any of your existing posts or pages. Get a head start by enabling the Block Editor now in site settings." = "Für neue Beiträge wird der klassische Editor bald nicht mehr verfügbar sein. Das betrifft jedoch nicht die Bearbeitung bestehender Beiträge oder Seiten. Du kannst den Block-Editor bereits jetzt in den Website-Einstellungen aktivieren.";
+"We’ll be removing the classic editor for new posts soon, but this won’t affect editing any of your existing posts or pages. Get a head start by enabling the Block Editor now in site settings." = "Für neue Beiträge wird der klassische Editor bald nicht mehr verfügbar sein. Das betrifft jedoch nicht die Bearbeitung bestehender Beiträge oder Seiten. Du kannst den Blockeditor bereits jetzt in den Website-Einstellungen aktivieren.";
 
 /* Hint displayed when we fail to fetch the status of the backup in progress.
    Hint displayed when we fail to fetch the status of the restore in progress. */
 "We’ll notify you when its done." = "Wir benachrichtigen dich, wenn es fertig ist.";
 
 /* Description of Blogging Prompts displayed in the Feature Introduction view. */
-"We’ll show you a new prompt each day on your dashboard to help get those creative juices flowing!" = "Wir zeigen dir jeden Tag einen neuen Themenvorschlag in deinem Dashboard, um deine Kreativität anzuregen!";
+"We’ll show you a new prompt each day on your dashboard to help get those creative juices flowing!" = "Wir zeigen dir jeden Tag eine neue Schreibanregung in deinem Dashboard, um deine Kreativität zu wecken!";
 
 /* Hint displayed when we fail to fetch the status of the backup in progress. */
 "We’ll still attempt to backup your site." = "Wir versuchen trotzdem, ein Backup deiner Website zu erstellen.";
@@ -6154,13 +6153,13 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "What's your website about?" = "Worum geht es auf deiner Website?";
 
 /* Text rendered at the bottom of the Discussion Moderation Keys editor */
-"When a comment contains any of these words in its content, name, URL, e-mail or IP, it will be held in the moderation queue. You can enter partial words, so \"press\" will match \"WordPress\"." = "Wenn ein Kommentar eines dieser Wörter im Inhalt, Namen, in der URL, E-Mail-Adresse oder der IP enthält, wird er in die Warteschlange zur Freischaltung verschoben. Du kannst auch Teilbegriffe eingeben. So wird beispielsweise bei der Eingabe von „press“ als Ergebnis „WordPress“ angezeigt.";
+"When a comment contains any of these words in its content, name, URL, e-mail or IP, it will be held in the moderation queue. You can enter partial words, so \"press\" will match \"WordPress\"." = "Wenn ein Kommentar eines dieser Wörter im Inhalt, Namen, in der URL, E-Mail-Adresse oder der IP enthält, wird er in der Moderations-Warteschlange zurückgehalten. Du kannst auch Teilbegriffe eingeben. So wird beispielsweise bei der Eingabe von „press“ als Ergebnis „WordPress“ angezeigt.";
 
 /* Text rendered at the bottom of the Discussion Blocklist Keys editor */
 "When a comment contains any of these words in its content, name, URL, e-mail, or IP, it will be marked as spam. You can enter partial words, so \"press\" will match \"WordPress\"." = "Wenn ein Kommentar eines dieser Wörter im Inhalt, Namen, in der URL, E-Mail-Adresse oder der IP enthält, wird er als Spam gekennzeichnet. Du kannst auch Teilbegriffe eingeben. So wird beispielsweise bei der Eingabe von „press“ als Ergebnis „WordPress“ angezeigt.";
 
 /* No comment provided by engineer. */
-"Width Settings" = "Breite-Einstellungen";
+"Width Settings" = "Einstellungen der Breite";
 
 /* Help text when editing email address */
 "Will not be publicly displayed." = "Wird nicht öffentlich angezeigt.";
@@ -6205,13 +6204,13 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "WordPress.com Account" = "WordPress.com-Konto";
 
 /* Title for the WordPress.com themes section, should be the same as in Calypso */
-"WordPress.com Themes" = "WordPress.com Kostenlos";
+"WordPress.com Themes" = "WordPress.com-Themes";
 
 /* WordPress.com Notification Settings Title */
 "WordPress.com Updates" = "WordPress.com-Neuigkeiten";
 
 /* Jetpack Settings: WordPress.com Login settings */
-"WordPress.com login" = "WordPress.com Anmeldung";
+"WordPress.com login" = "WordPress.com-Anmeldung";
 
 /* Link to a WordPress.org page for the plugin */
 "WordPress.org Plugin Page" = "WordPress.org-Plugin-Seite";
@@ -6233,7 +6232,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Write Post" = "Beitrag verfassen";
 
 /* Placeholder text for inline compose view */
-"Write a reply…" = "Schreib eine Antwort …";
+"Write a reply…" = "Schreibe eine Antwort …";
 
 /* Title for the writing section in site settings screen */
 "Writing" = "Schreiben";
@@ -6261,7 +6260,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Yesterday" = "Gestern";
 
 /* Main message on dialog that prompts user to confirm or cancel the replacement of a featured image. */
-"You already have a featured image set. Do you want to replace it with the new image?" = "Es ist bereits ein Beitragsbild eingestellt. Möchtest du es mit einem neuen Bild ersetzen?";
+"You already have a featured image set. Do you want to replace it with the new image?" = "Es ist bereits ein Beitragsbild festgelegt. Möchtest du es durch das neue Bild ersetzen?";
 
 /* Paragraph displayed in the tableview header. The placholders are for the current username, highlight text and the current display name. */
 "You are about to change your username, which is currently %@. %@" = "Du bist dabei, deinen Benutzernamen zu ändern, bisher %1$@. %2$@";
@@ -6270,10 +6269,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "You are changing your username to %@. Changing your username will also affect your Gravatar profile and IntenseDebate profile addresses. \nConfirm your new username to continue." = "Du änderst deinen Benutzernamen auf %@. Das Ändern deines Benutzernamens wird sich auf deine Gravatar-Profil- und IntenseDebate-Profiladressen auswirken. \nBestätige deinen neuen Benutzernamen, um fortzufahren.";
 
 /* This is a notification the user receives if they are trying to save a post (or exit) before the media upload process is complete. */
-"You are currently uploading media. Please wait until this completes." = "Medien werden hochgeladen… Bitte warte, bis der Vorgang abgeschlossen ist.";
+"You are currently uploading media. Please wait until this completes." = "Medien werden hochgeladen … Bitte warte, bis der Vorgang abgeschlossen ist.";
 
 /* This prompt is displayed when the user attempts to stop media uploads in the post editor. */
-"You are currently uploading media. This action will cancel uploads in progress.\n\nAre you sure?" = "Medien werden hochgeladen… Durch diese Aktion werden alle laufenden Uploads abgebrochen.\n\nBist du sicher?";
+"You are currently uploading media. This action will cancel uploads in progress.\n\nAre you sure?" = "Medien werden hochgeladen … Durch diese Aktion werden alle laufenden Uploads abgebrochen.\n\nBist du sicher?";
 
 /* No comment provided by engineer. */
 "You can also rearrange blocks by tapping a block and then tapping the up and down arrows that appear on the bottom left side of the block to move it up or down." = "Du kannst Blöcke auch neu anordnen, indem du auf einen Block tippst und ihn dann mit den Aufwärts- und Abwärtspfeilen, die unten links auf dem Block erscheinen, nach oben oder unten verschiebst.";
@@ -6297,10 +6296,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "You can update this any time" = "Du kannst dies jederzeit aktualisieren";
 
 /* Prompt shown on the completion screen of the Blogging Reminders Settings screen. */
-"You can update this any time via My Site > Site Settings" = "Unter „Meine Website“ &rarr; „Einstellungen“ kannst du dies jederzeit aktualisieren.";
+"You can update this any time via My Site > Site Settings" = "Unter „Meine Website“ > „Einstellungen“ kannst du dies jederzeit aktualisieren";
 
 /* No comment provided by engineer. */
-"You cannot use that email address to signup. We are having problems with them blocking some of our email. Please use another email provider." = "Du kannst diese E-Mail-Adresse nicht zur Registrierung verwenden. Es gibt Probleme, da sie einige unserer E-Mails blockieren. Verwende bitte einen anderen E-Mail-Provider.";
+"You cannot use that email address to signup. We are having problems with them blocking some of our email. Please use another email provider." = "Du kannst dich leider nicht mit dieser E-Mail-Adresse registrieren, da dein E-Mail-Anbieter einen Teil unserer E-Mails blockiert. Nutze bitte eine E-Mail-Adresse eines anderen E-Mail-Anbieters.";
 
 /* Displayed when the user views drafts in the pages list and there are no pages */
 "You don't have any draft pages" = "Du hast keine Seitenentwürfe";
@@ -6339,7 +6338,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "You have no reminders set." = "Du hast keine Erinnerungen festgelegt.";
 
 /* Title of message with options that shown when there are unsaved changes and the author cancelled editing a Comment. */
-"You have unsaved changes." = "Es gibt nicht gespeicherte Änderungen.";
+"You have unsaved changes." = "Du hast ungespeicherte Änderungen.";
 
 /* Displayed when the user views published pages in the pages list and there are no pages */
 "You haven't published any pages yet" = "Du hast noch keine Seiten veröffentlicht";
@@ -6348,7 +6347,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "You haven't published any posts yet" = "Du hast noch keine Beiträge veröffentlicht";
 
 /* Title for a view milestone push notification */
-"You hit a milestone 🚀" = "Du hast einen Meilenstein erreicht 🚀 ";
+"You hit a milestone 🚀" = "Du hast einen Meilenstein erreicht 🚀";
 
 /* Text rendered at the bottom of the Allowlisted IP Addresses editor, should match Calypso. */
 "You may allowlist an IP address or series of addresses preventing them from ever being blocked by Jetpack. IPv4 and IPv6 are acceptable. To specify a range, enter the low value and high value separated by a dash. Example: 12.12.12.1-12.12.12.100." = "Du kannst eine IP-Adresse oder eine Reihe von IP-Adressen auf die Liste zulässiger IP-Adressen setzen und so dafür sorgen, dass diese niemals von Jetpack blockiert werden. IPv4 und IPv6 sind zulässig. Gib für einen Bereich den unteren und oberen Wert ein (getrennt durch einen Bindestrich). Beispiel: 12.12.12.1-12.12.12.100.";
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Du erhältst eine Erinnerung zum Bloggen <strong>einmal<\/strong> pro Woche am %1$@ um %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Du erhältst Benachrichtigungen in der App";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6431,7 +6429,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Your site icon is used across the web: in browser tabs, site previews on social media, and the WordPress.com Reader." = "Dein Website-Icon wird im Web verwendet: in Browser-Tabs, Website-Vorschauen in sozialen Medien und im WordPress.com-Reader.";
 
 /* Message to show to user when media upload failed because user doesn't have enough space on quota/disk */
-"Your site is out of storage space for media uploads." = "Deine Website hat für Medien-Uploads nicht mehr genügend Speicherplatz.";
+"Your site is out of storage space for media uploads." = "Deine Website hat für Medienuploads nicht mehr genügend Speicherplatz.";
 
 /* Title for label when there are threats on the users site */
 "Your site may be at risk" = "Deine Website ist möglicherweise gefährdet";
@@ -6440,7 +6438,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Your site will be ready shortly" = "Deine Website wird in Kürze bereit sein";
 
 /* Explanatory text bellow the Disconnect from WordPress.com button */
-"Your site will no longer send data to WordPress.com and Jetpack features will stop working. You will lose access to the site on the app and you will have to re-add it with the site credentials." = "Deine Website wird keine Daten mehr an WordPress.com senden und Jetpack-Funktionen werden nicht mehr ausgeführt werden. Du verlierst den Zugriff auf deine Website aus der App und musst diese erneut mit deinen Website-Zugangsdaten hinzufügen.";
+"Your site will no longer send data to WordPress.com and Jetpack features will stop working. You will lose access to the site on the app and you will have to re-add it with the site credentials." = "Deine Website wird keine Daten mehr an WordPress.com senden und Jetpack-Funktionen funktionieren nicht mehr. Du verlierst den Zugriff auf deine Website aus der App und musst diese erneut mit deinen Website-Zugangsdaten hinzufügen.";
 
 /* The default Jetpack view message */
 "Your website credentials will not be stored and are used only for the purpose of installing Jetpack." = "Deine Zugangsdaten werden nicht gespeichert und werden nur für die Installation von Jetpack verwendet.";
@@ -6521,7 +6519,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "activityLogs.filter.startDate" = "Startdatum";
 
 /* Notice shown to free plan users about limited activity log events */
-"activityLogs.freePlan.notice" = "Da du einen Kostenlos-Tarif hast, siehst du in deinem Aktivitätsprotokoll nur begrenzte Ereignisse.";
+"activityLogs.freePlan.notice" = "Da du einen Kostenlos-Tarif hast, siehst du in deinem Aktivitätsprotokoll nur eingeschränkte Ereignisse.";
 
 /* Title for activity logs screen
    Title for the activity logs screen */
@@ -6548,6 +6546,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* A message to inform users to type the site address in the text field. */
 "addSite.selfHosted.enterSiteAddress" = "Gib die Adresse der WordPress-Website ein, die du verbinden möchtest.";
 
+/* Button to proceed with signing in to a self-hosted site over an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.continue" = "Trotzdem fortfahren";
+
+/* Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name. */
+"addSite.selfHosted.insecureConnectionAlert.message" = "%1$@ verwendet HTTP, was nicht verschlüsselt ist. Dein Benutzername, dein Passwort und deine Website-Daten könnten von anderen im Netzwerk eingesehen werden. Möchtest du fortfahren?";
+
+/* Title of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.title" = "Diese Website verwendet keine sichere Verbindung";
+
 /* Error message shown when failing to load details from a self-hosted WordPress site */
 "addSite.selfHosted.loadingSiteInfoFailure" = "Die Details der WordPress-Website konnten nicht geladen werden";
 
@@ -6558,10 +6565,10 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "addSite.selfHosted.savingSiteFailure" = "Die WordPress-Website kann nicht gespeichert werden. Versuche es später noch einmal.";
 
 /* Title of the page to add a self-hosted site */
-"addSite.selfHosted.title" = "Selbstgehostete Website hinzufügen";
+"addSite.selfHosted.title" = "Selbst gehostete Website hinzufügen";
 
 /* Notice message shown when a user tries to add a WordPress.com site as self-hosted */
-"addSite.selfHosted.wpcomSiteRedirect" = "Diese Website wird auf WordPress.com gehostet. Melde dich bei deinem WordPress.com-Konto an.";
+"addSite.selfHosted.wpcomSiteRedirect" = "Diese Website wird auf WordPress.com gehostet. Melde dich mit deinem WordPress.com-Konto an.";
 
 /* Error message when XML-RPC is disabled on the WordPress site. The first argument is detailed error message */
 "addSite.selfHosted.xmlrpcDisabled" = "Es konnte keine Verbindung zur WordPress-Website hergestellt werden. XML-RPC wurde möglicherweise auf dem Server deaktiviert. Bitte wende dich an deinen Hosting-Anbieter, um dieses Problem zu beheben.";
@@ -6627,7 +6634,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "appUpdate.title" = "App-Update verfügbar";
 
 /* Format for latest version available */
-"appUpdate.versionFormat" = "Version %@";
+"appUpdate.versionFormat" = "Version %@";
 
 /* Section title for what's new in the latest update available */
 "appUpdate.whatsNew" = "Neues";
@@ -6646,9 +6653,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Erstellungsdatum";
-
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Dieses Anwendungspasswort wird aktuell von der App verwendet.";
 
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Zuletzt verwendet";
@@ -6674,6 +6678,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Anwendungspasswörter";
 
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Widerrufen";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Dieses Anwendungspasswort wird derzeit von der App verwendet und kann hier nicht widerrufen werden.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Das Anwendungspasswort konnte nicht widerrufen werden";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "„%1$@“ widerrufen? Apps, die dieses Passwort verwenden, verlieren den Zugriff auf deine Website.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "Die Website hat nicht bestätigt, dass das Anwendungspasswort widerrufen wurde. Bitte versuche es erneut.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Anwendungspasswort widerrufen";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "Die App konnte nicht verifizieren, welches Anwendungspasswort gerade verwendet wird. Versuche es erneut, bevor du ein Passwort widerrufst.";
+
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Die URL der aktuellen Website konnte nicht gefunden werden";
 
@@ -6681,7 +6706,13 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "applicationPasswordMigration.error.unsupported" = "WordPress.com-Websites werden über dein WordPress.com-Konto verwaltet. Daher sind Anwendungspasswörter nicht verfügbar.";
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
-"applicationPasswordMigration.error.usernameMismatch" = "Bitte melde dich mit dem Benutzer „%@“ an.";
+"applicationPasswordMigration.error.usernameMismatch" = "Bitte melde dich mit dem Benutzer „%@“ an";
+
+/* Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"applicationPasswordRepository.error.authorizationHeaderBlocked" = "Dein Server blockiert die Anmeldung mit Anwendungspasswörtern. Wende dich an deinen Hosting-Anbieter, um Hilfe zu erhalten.";
+
+/* Error message when application password creation is skipped because the site uses an insecure HTTP connection */
+"applicationPasswordRepository.error.insecureConnection" = "Die Website verwendet eine unverschlüsselte Verbindung (HTTP).";
 
 /* Error message when the site's REST API is not accessible for application password creation */
 "applicationPasswordRepository.error.restApiInaccessible" = "Zugriff auf die REST-API der Website ist nicht möglich";
@@ -6699,7 +6730,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "applicationPasswordRequired.feature.applicationPasswords" = "Verwaltung der Anwendungspasswörter";
 
 /* Feature name for the block editor in application password required prompt */
-"applicationPasswordRequired.feature.blockEditor" = "Block-Editor";
+"applicationPasswordRequired.feature.blockEditor" = "Blockeditor";
 
 /* Feature name for managing custom post types in the app */
 "applicationPasswordRequired.feature.customPosts" = "Individuelle Inhaltstypen";
@@ -6750,7 +6781,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "backup.download.header.download" = "Herunterladen";
 
 /* Shows when the download link will expire. %@ is the relative time (e.g., 'in 2 hours') */
-"backup.download.header.expiresIn" = "Läuft in %@ ab";
+"backup.download.header.expiresIn" = "Läuft %@ ab";
 
 /* Message displayed when a backup has finished. %@ is the date and time. */
 "backup.download.header.message" = "Dein Backup vom %@ ist fertig";
@@ -6814,7 +6845,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "blaze.overlay.descriptionOne" = "Bewirb jeden Beitrag oder jede Seite in nur wenigen Minuten für nur ein paar Dollar pro Tag.";
 
 /* Description for the Blaze overlay. */
-"blaze.overlay.descriptionThree" = "Verfolge die Performance deiner Kampagnen und kündige wann immer du magst.";
+"blaze.overlay.descriptionThree" = "Verfolge die Performance deiner Kampagne und kündige, wann immer du möchtest.";
 
 /* Description for the Blaze overlay. */
 "blaze.overlay.descriptionTwo" = "Deine Inhalte werden auf Millionen von WordPress- und Tumblr-Websites angezeigt.";
@@ -6925,7 +6956,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "bloggingRemindersPrompt.intro.title" = "Blog-Erinnerungen";
 
 /* Add self-hosted site button */
-"button.addSelfHostedSite" = "Selbstgehostete Website hinzufügen";
+"button.addSelfHostedSite" = "Selbst gehostete Website hinzufügen";
 
 /* Create WordPress.com site button */
 "button.createDotCoSite" = "WordPress.com-Website erstellen";
@@ -6973,7 +7004,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.clearAllActivityLogs" = "Alle Aktivitätsprotokolle löschen";
 
 /* Button to clear disk cache */
-"com.jetpack.support.clearDiskCache" = "Festplatten-Cache leeren";
+"com.jetpack.support.clearDiskCache" = "Speicher-Cache leeren";
 
 /* Description explaining the purpose of clearing disk cache */
 "com.jetpack.support.clearDiskCacheDescription" = "Entferne temporäre Dateien, um Speicherplatz freizugeben oder Probleme zu lösen.";
@@ -7002,9 +7033,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Fehler beim Laden der Protokolle";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Als Datei exportieren";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Umfassende Protokollierung";
 
@@ -7030,7 +7058,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.loadingBotConversations" = "Bot-Unterhaltungen werden geladen";
 
 /* Progress message while loading disk usage information */
-"com.jetpack.support.loadingDiskUsage" = "Festplattennutzung wird geladen";
+"com.jetpack.support.loadingDiskUsage" = "Speichernutzung wird geladen";
 
 /* Progress message shown in overlay while refreshing content */
 "com.jetpack.support.loadingLatestContent" = "Aktueller Inhalt wird geladen";
@@ -7053,9 +7081,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Neuer Bot-Chat";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Neues Support-Ticket";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Keine Unterhaltungen";
 
@@ -7064,21 +7089,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Keine Protokolle gefunden";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Als Datei zum Teilen oder Aufbewahren speichern";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Protokolle direkt an das Support-Team senden";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Teilen";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Aktivitätsprotokoll teilen";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Wird mit dem Support geteilt!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Starte eine neue Unterhaltung über den oben angezeigten Button";
@@ -7099,7 +7109,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.unableToLoadApplicationLogs" = "Anwendungsprotokolle konnten nicht geladen werden";
 
 /* Error title when bot conversations fail to load */
-"com.jetpack.support.unableToLoadConversations" = "Konversationen konnten nicht geladen werden";
+"com.jetpack.support.unableToLoadConversations" = "Unterhaltungen konnten nicht geladen werden";
 
 /* Error title when messages fail to load */
 "com.jetpack.support.unableToLoadMessages" = "Nachrichten konnten nicht geladen werden";
@@ -7134,8 +7144,11 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Senden";
 
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Unterhaltung";
+
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
-"com.jetpack.support.unified.conversation.transferred" = "An Support-Mitarbeiter übergeben";
+"com.jetpack.support.unified.conversation.transferred" = "An das Support-Team übergeben";
 
 /* Announced while waiting for the AI Assistant to answer. */
 "com.jetpack.support.unified.conversation.typing" = "Der KI-Assistent schreibt";
@@ -7414,7 +7427,7 @@ Example: Reply to Pamela Nguyen */
 "commentDetail.confirm.trashGeneric" = "Diesen Kommentar in den Papierkorb verschieben?";
 
 /* Confirmation title before trashing a comment that has replies. Warns the moderator that the comment has replies. Trashing the comment does not trash its replies. */
-"commentDetail.confirm.trashHasReplies" = "Dieser Kommentar verfügt über Antworten. Soll er dennoch in den Papierkorb verschoben werden?";
+"commentDetail.confirm.trashHasReplies" = "Dieser Kommentar hat Antworten. Soll er dennoch in den Papierkorb verschoben werden?";
 
 /* Error state title when the comment detail fails to load */
 "commentDetail.error.title" = "Dieser Kommentar konnte nicht geladen werden";
@@ -7763,6 +7776,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Personialize home screen button title */
 "dasboard.personalizeHomeButton" = "Deine Startansicht personalisieren";
+
+/* Button on the Dashboard design card that opens the list of designs. */
+"dashboard.designCard.action" = "Design auswählen";
+
+/* Notice shown after a design chosen from the Dashboard design card is applied to the site. */
+"dashboard.designCard.applied" = "Design angewendet";
+
+/* Notice shown when applying a design chosen from the Dashboard design card fails. */
+"dashboard.designCard.applyFailed" = "Das Design konnte nicht angewendet werden";
+
+/* Body of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.body" = "Wähle ein Erscheinungsbild für deine Website. Du kannst es jederzeit ändern.";
+
+/* Title of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.title" = "Design auswählen";
 
 /* Button to dismiss the extensive logging alert */
 "dashboard.extensiveLogging.alert.dismiss" = "Verwerfen";
@@ -8176,23 +8204,23 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Unkategorisiert";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld Wörter";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d Wörter";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld Wörter";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d Wörter";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld Wort";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d Wort";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld Wörter";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d Wörter";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld Wörter";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d Wörter";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld Wörter";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d Wörter";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "z. B. 1122334455";
@@ -8225,7 +8253,7 @@ Example: Reply to Pamela Nguyen */
 "experimentalFeatures.editorFeedbackTitle" = "Feedback geben";
 
 /* Communicates the future removal of the option to disable the experimental editor, displayed beneath the experimental features list */
-"experimentalFeatures.editorNote" = "Der experimentelle Block-Editor wird in einer zukünftigen Version zum Standard. Die Möglichkeit, ihn zu deaktivieren, entfällt dann.";
+"experimentalFeatures.editorNote" = "Der experimentelle Blockeditor wird in einer zukünftigen Version zum Standard. Die Möglichkeit, ihn zu deaktivieren, entfällt dann.";
 
 /* The title for the experimental features list */
 "experimentalFeaturesList.heading" = "Experimentelle Funktionen";
@@ -8363,7 +8391,7 @@ Example: Reply to Pamela Nguyen */
 "http:\/\/my-site-address (URL)" = "http:\/\/meine-website-adresse (URL)";
 
 /* The message for the first feedback alert */
-"in-app.feedback.alert.message" = "Gefällt dir die Jetpack-Mobil-App?";
+"in-app.feedback.alert.message" = "Gefällt dir die mobile Jetpack-App?";
 
 /* The 'no' button title for the first feedback alert */
 "in-app.feedback.alert.no" = "Nicht wirklich";
@@ -8384,7 +8412,7 @@ Example: Reply to Pamela Nguyen */
 "in-app.feedback.negative.alert.no" = "Jetzt nicht";
 
 /* The title for the negative feedback alert */
-"in-app.feedback.negative.alert.title" = "Hilf mit, uns zu verbessern";
+"in-app.feedback.negative.alert.title" = "Hilf uns, besser zu werden";
 
 /* The 'yes' button for the negative feedback alert */
 "in-app.feedback.negative.alert.yes" = "Gerne";
@@ -8417,13 +8445,13 @@ Example: Reply to Pamela Nguyen */
 "intelligence.unavailableView.appleIntelligenceDisabled.openSettings" = "Einstellungen öffnen";
 
 /* Title shown when Apple Intelligence is disabled */
-"intelligence.unavailableView.appleIntelligenceDisabled.title" = "Apple Intelligence ist erforderlich";
+"intelligence.unavailableView.appleIntelligenceDisabled.title" = "Apple Intelligence ist erforderlich";
 
 /* Message shown when Apple Intelligence is unavailable */
-"intelligence.unavailableView.appleIntelligenceUnvailable.message" = "Apple Intelligence ist auf diesem Gerät nicht verfügbar";
+"intelligence.unavailableView.appleIntelligenceUnvailable.message" = "Apple Intelligence ist auf diesem Gerät nicht verfügbar";
 
 /* Title shown when Apple Intelligence is unavailable */
-"intelligence.unavailableView.appleIntelligenceUnvailable.title" = "Apple Intelligence ist nicht verfügbar";
+"intelligence.unavailableView.appleIntelligenceUnvailable.title" = "Apple Intelligence ist nicht verfügbar";
 
 /* Description shown when the AI model is not ready */
 "intelligence.unavailableView.preparingModel.description" = "Das KI-Modell wird heruntergeladen oder vorbereitet. Versuche es bitte in Kürze noch einmal.";
@@ -8438,7 +8466,7 @@ Example: Reply to Pamela Nguyen */
 "inviteSubscribers.discardChanges" = "Änderungen verwerfen";
 
 /* A footer view (small text). The button title is inserted by the app via a parameter. */
-"inviteSubscribers.disclosure" = "Mit deinem Klick auf „%@“ bestätigst du, dass du die entsprechende Einwilligung eingeholt hast, um diesen Personen eine E-Mail zu senden. Spam-Beschwerden oder eine hohe Zustellfehlerrate von deinen Abonnenten können dazu führen, dass wir Maßnahmen gegen dein Konto ergreifen.";
+"inviteSubscribers.disclosure" = "Durch Tippen auf „%@“ bestätigst du, dass du die entsprechende Einwilligung eingeholt hast, um diesen Personen eine E-Mail zu senden. Spam-Beschwerden oder eine hohe Zustellfehlerrate von deinen Abonnenten können dazu führen, dass wir Maßnahmen gegen dein Konto ergreifen.";
 
 /* Field title (not shown, accessibility) */
 "inviteSubscribers.fieldTitleEmail" = "E-Mail-Adresse";
@@ -8492,7 +8520,7 @@ Example: Reply to Pamela Nguyen */
 "jetpack.connection.error.authentication" = "Ungültiges WordPress.com-Konto";
 
 /* Error message shown when a connection step is attempted in an invalid order */
-"jetpack.connection.error.context" = "Dieser Schritt ist noch nicht fertig";
+"jetpack.connection.error.context" = "Dieser Schritt ist noch nicht bereit";
 
 /* Title for the retry button shown when a connection step fails */
 "jetpack.connection.retry.button" = "Erneut versuchen";
@@ -8543,7 +8571,7 @@ Example: Reply to Pamela Nguyen */
 "jetpack.fullscreen.overlay.reader.continue.title" = "Weiter zum Reader";
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
-"jetpack.fullscreen.overlay.selfHosted.subtitle" = "Die Jetpack-Mobil-App wurde entwickelt, um mit dem Jetpack-Plugin zusammenzuarbeiten. Wechsle jetzt, um Zugang zu Statistiken, zum Reader, zu Benachrichtigungen und mehr zu erhalten.";
+"jetpack.fullscreen.overlay.selfHosted.subtitle" = "Die mobile Jetpack-App wurde entwickelt, um mit dem Jetpack-Plugin zusammenzuarbeiten. Wechsle jetzt, um Zugang zu Statistiken, zum Reader, zu Benachrichtigungen und mehr zu erhalten.";
 
 /* Title of a screen that prompts the user to switch the Jetpack app. */
 "jetpack.fullscreen.overlay.selfHosted.title" = "Deine Website hat das Jetpack-Plugin";
@@ -8603,7 +8631,7 @@ Example: Reply to Pamela Nguyen */
 "jetpack.plugin.modal.subtitle.jetpack.plugin" = "vollständiges Jetpack-Plugin";
 
 /* Jetpack Plugin Modal footnote terms and conditions */
-"jetpack.plugin.modal.terms" = "Allgemeine Geschäftsbedingungen";
+"jetpack.plugin.modal.terms" = "Allgemeinen Geschäftsbedingungen";
 
 /* Jetpack Plugin Modal title */
 "jetpack.plugin.modal.title" = "Bitte installiere das vollständige Jetpack-Plugin";
@@ -8642,7 +8670,7 @@ Example: Reply to Pamela Nguyen */
 "jetpack.prologue.prompt.watchStats" = "Deine Statistiken prüfen";
 
 /* Write a blog prompt for the jetpack prologue */
-"jetpack.prologue.prompt.writeBlog" = "Ein Blog schreiben";
+"jetpack.prologue.prompt.writeBlog" = "Einen Blog schreiben";
 
 /* Description for post access level that allows everyone to view the post */
 "jetpackPostAccessLevel.everybody.description" = "Jeder kann diesen Beitrag anzeigen";
@@ -8735,7 +8763,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackSocial.error.notAuthenticated" = "Du musst dich erneut anmelden, um Social-Media-Konten zu verwalten.";
 
 /* Generic fallback error for social sharing. */
-"jetpackSocial.error.unknown" = "Es ist ein Fehler aufgetreten. Bitte versuche es erneut.";
+"jetpackSocial.error.unknown" = "Ein Fehler ist aufgetreten. Bitte versuche es erneut.";
 
 /* Status text for a broken / invalid / refresh-failed connection. */
 "jetpackSocial.manageConnections.brokenStatus" = "Erfordert Aufmerksamkeit";
@@ -8867,7 +8895,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.accessibility.previousPeriod" = "Vorheriger Zeitraum";
 
 /* Accessibility hint for retry action */
-"jetpackStats.accessibility.retryLoadingStats" = "Doppeltippen, um erneut zu versuchen, Statistiken zu laden";
+"jetpackStats.accessibility.retryLoadingStats" = "Doppeltippen, um die Statistiken erneut zu laden";
 
 /* Accessibility hint for date range selection */
 "jetpackStats.accessibility.selectDateRange" = "Zeitraum auswählen";
@@ -8916,10 +8944,10 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.addChart.topListOption" = "Top-Liste";
 
 /* Plural item count for archive sections. %1$d is the number. */
-"jetpackStats.archiveSections.itemCount.plural" = "%1$d Artikel";
+"jetpackStats.archiveSections.itemCount.plural" = "%1$d Elemente";
 
 /* Singular item count for archive sections. %1$d is the number. */
-"jetpackStats.archiveSections.itemCount.singular" = "%1$d Artikel";
+"jetpackStats.archiveSections.itemCount.singular" = "%1$d Element";
 
 /* Title for the author details screen */
 "jetpackStats.authorDetails.title" = "Autor";
@@ -9108,7 +9136,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.contextMenu.copyFilePath" = "Dateipfad kopieren";
 
 /* Context menu action to copy name */
-"jetpackStats.contextMenu.copyName" = "Name kopieren";
+"jetpackStats.contextMenu.copyName" = "Namen kopieren";
 
 /* Context menu action to copy search term */
 "jetpackStats.contextMenu.copySearchTerm" = "Suchbegriff kopieren";
@@ -9183,7 +9211,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.datePicker.customRangeMenu" = "Individueller Zeitraum …";
 
 /* From date label */
-"jetpackStats.datePicker.from" = "Ab";
+"jetpackStats.datePicker.from" = "Von";
 
 /* Compare with same period last year option */
 "jetpackStats.datePicker.lastYear" = "Letztes Jahr";
@@ -9303,7 +9331,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.postDetails.recentWeeks" = "Letzte Wochen";
 
 /* Navigation title */
-"jetpackStats.postDetails.title" = "Beitrags-Statistiken";
+"jetpackStats.postDetails.title" = "Beitragsstatistiken";
 
 /* Section title */
 "jetpackStats.postDetails.top10" = "Top 10";
@@ -9519,7 +9547,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackinstallcard.menu.hide" = "Ausblenden";
 
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has an individual Jetpack plugin installed but not the full plugin. %1$@ is a placeholder for the plugin the user has installed. %1$@ is bold. */
-"jetpackinstallcard.notice.individual" = "Diese Website verwendet das %1$@-Plugin, das noch nicht alle Funktionen der App unterstützt. Bitte installiere das vollständige Jetpack-Plugin.";
+"jetpackinstallcard.notice.individual" = "Diese Website verwendet das Plugin %1$@, das noch nicht alle Funktionen der App unterstützt. Bitte installiere das vollständige Jetpack-Plugin.";
 
 /* Text displayed in the Jetpack install card on the Home screen and Menu screen when a user has multiple installed individual Jetpack plugins but not the full plugin. */
 "jetpackinstallcard.notice.multiple" = "Diese Website verwendet eigenständige Jetpack-Plugins, die noch nicht alle Funktionen der App unterstützen. Bitte installiere das vollständige Jetpack-Plugin.";
@@ -9570,7 +9598,7 @@ Example: Reply to Pamela Nguyen */
 "me.verifyEmail.message.withEmail" = "Verifiziere deine E-Mail-Adresse, um dein Konto zu sichern und auf weitere Funktionen zuzugreifen.\nSuche in deinem Posteingang unter %1$@ nach der Bestätigungs-E-Mail oder tippe auf „%2$@“, um eine neue E-Mail zu erhalten.";
 
 /* Title for email verification card */
-"me.verifyEmail.title" = "E-Mail-Adresse bestätigen";
+"me.verifyEmail.title" = "Deine E-Mail-Adresse verifizieren";
 
 /* Me tab menu items */
 "meMenu.submitFeedback" = "Feedback senden";
@@ -9585,7 +9613,7 @@ Example: Reply to Pamela Nguyen */
 "mediaExporter.error.lockdownMode" = "Dieses Element kann nicht zur Mediathek hinzugefügt werden, solange der Blockierungsmodus aktiviert ist.";
 
 /* An error message the app shows if media import fails */
-"mediaExporter.error.unknown" = "Die Datei konnte nicht zur Mediathek hinzugefügt werden";
+"mediaExporter.error.unknown" = "Dieses Element konnte nicht der Mediathek hinzugefügt werden";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unsupportedContentType" = "Nicht unterstützter Inhaltstyp";
@@ -9629,7 +9657,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Video aufnehmen";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Hinzufügen";
 
 /* Button name in the more menu */
@@ -9646,6 +9674,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Auswählen";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Abbrechen";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Fertig";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "OK";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Teilen";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Abbrechen";
@@ -9668,11 +9708,104 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Gelöscht!";
 
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Löschen";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Möchtest du dieses Element wirklich endgültig löschen?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Alternativtext";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Alternativtext";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Alternativtext";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Bildbeschriftung";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Beschriftung";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Beschriftung";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Bildbeschreibung";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Beschreibung";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Beschreibung";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Bildtitel";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Titel";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Titel";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Maße";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Dateiname";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Dateigröße";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Dateityp";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME-Typ";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Hochgeladen";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Audio";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Dokument";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Bildvorschau";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Videovorschau";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Teilen abbrechen";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "Die Quell-URL ist ungültig.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Medien konnten nicht gelöscht werden";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Änderungen konnten nicht gespeichert werden";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Medien konnten nicht geteilt werden";
+
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Keine Medien für diesen Filter";
 
 /* Message shown when the Media Library has no items */
-"mediaLibrary.empty.message" = "Bisher keine Medien";
+"mediaLibrary.empty.message" = "Noch keine Medien";
 
 /* Button label to retry loading after an error */
 "mediaLibrary.error.retry" = "Erneut versuchen";
@@ -9691,6 +9824,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Bilder";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filter";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Videos";
@@ -9739,6 +9875,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Keine Medien entsprechen deiner Suche";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Nicht ausgewählt";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Ausgewählt";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Wird gelöscht";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Ausgewählte Elemente löschen";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Möchtest du diese Elemente wirklich endgültig löschen?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Einige Elemente konnten nicht gelöscht werden. Bitte versuche es erneut.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Auswählen";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Elemente werden zum Teilen vorbereitet";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "Die ausgewählten Elemente können nicht geteilt werden.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Elemente auswählen";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d Bilder ausgewählt";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d Bild ausgewählt";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d Elemente ausgewählt";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d Element ausgewählt";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Die ausgewählten Elemente konnten nicht geteilt werden.";
@@ -9845,6 +10023,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Auf die ausgewählte Datei konnte nicht zugegriffen werden.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Es konnte keine Verbindung zu deiner Website hergestellt werden. Überprüfe, ob du dort noch angemeldet bist.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Der Dateityp konnte nicht ermittelt werden.";
 
@@ -9866,11 +10047,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Uploads fortsetzen";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Alles hochgeladen";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Alle Uploads abbrechen";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Alle hochgeladen";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Uploads abbrechen";
@@ -9878,23 +10056,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Alle laufenden Uploads werden abgebrochen. Dies kann nicht rückgängig gemacht werden.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Alle fehlgeschlagenen verwerfen";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Alle Uploads abbrechen";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Alle Fehlgeschlagenen entfernen";
 
 /* Bulk action: retry every failed upload. */
-"mediaLibrary.uploads.bulk.retryAll" = "Alle fehlgeschlagenen erneut versuchen";
+"mediaLibrary.uploads.bulk.retryAll" = "Fehlgeschlagene erneut versuchen";
+
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Upload abbrechen";
 
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Schließen";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Keine Uploads";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Verwerfen";
+"mediaLibrary.uploads.remove" = "Entfernen";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Erneut versuchen";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Uploads";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Image Playground";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Kostenlose Fotomediathek";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Externe Medien";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Kostenlose Fotomediathek";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Image Playground";
@@ -9903,7 +10102,7 @@ Example: Reply to Pamela Nguyen */
 "mediaPicker.noCameraAccessMessage" = "Diese App benötigt das Recht, auf die Kamera zuzugreifen, um neue Medien aufzunehmen. Wenn du dies zulassen möchtest, ändere bitte die Datenschutzeinstellungen.";
 
 /* Title for alert when access to camera is not granted */
-"mediaPicker.noCameraAccessTitle" = "Aufnehmen von Medien";
+"mediaPicker.noCameraAccessTitle" = "Medienaufnahme";
 
 /* Button that opens the Settings app */
 "mediaPicker.openSettings" = "Einstellungen öffnen";
@@ -9936,7 +10135,7 @@ Example: Reply to Pamela Nguyen */
 "mediaPreview.NofM" = "%1$@ von %2$@";
 
 /* Max image size in pixels (e.g. 300x300px) */
-"mediaSizeSlider.valueFormat" = "%1$d×%2$d px";
+"mediaSizeSlider.valueFormat" = "%1$d × %2$d px";
 
 /* The description in the Delete WordPress screen */
 "migration.deleteWordpress.description" = "Offenbar hast du die WordPress-App noch installiert.";
@@ -10170,7 +10369,7 @@ Example: Reply to Pamela Nguyen */
 "mySite.siteActions.hint" = "Tippe, um weitere Website-Aktionen anzuzeigen";
 
 /* Menu title for the personalize home option */
-"mySite.siteActions.personalizeHome" = "Startseite personalisieren";
+"mySite.siteActions.personalizeHome" = "Start personalisieren";
 
 /* Menu title for the change site icon option */
 "mySite.siteActions.siteIcon" = "Website-Icon ändern";
@@ -10380,7 +10579,7 @@ Example: Reply to Pamela Nguyen */
 "personalizeHome.dashboardCard.todaysStats" = "Statistiken von heute";
 
 /* Page title */
-"personalizeHome.navigationTitle" = "Personalisiere deine Startansicht";
+"personalizeHome.navigationTitle" = "Startansicht personalisieren";
 
 /* Section header for shortcuts */
 "personalizeHome.shortcutsSectionHeader" = "Kurzbefehle anzeigen oder ausblenden";
@@ -10458,7 +10657,7 @@ Example: Reply to Pamela Nguyen */
 "pluginDetails.install.title" = "Plugin installieren";
 
 /* Message shown while loading plugin details */
-"pluginDetails.loading" = "Plugininformationen werden geladen …";
+"pluginDetails.loading" = "Plugin-Informationen werden geladen …";
 
 /* Placeholder message shown when a plugin has no description */
 "pluginDetails.noDescription" = "Dieses Plugin hat keine Beschreibung angegeben.";
@@ -10509,7 +10708,7 @@ Example: Reply to Pamela Nguyen */
 "postCategories.title" = "Kategorien";
 
 /* Toggle label for allowing comments on post */
-"postDiscussion.allowComments.label" = "Kommentare erlauben";
+"postDiscussion.allowComments.label" = "Kommentare zulassen";
 
 /* Toggle label for allowing pings/trackbacks on post */
 "postDiscussion.allowPings.label" = "Pingbacks erlauben";
@@ -10571,7 +10770,7 @@ Example: Reply to Pamela Nguyen */
 "postEditor.moreMenu.saveDraft" = "Entwurf speichern";
 
 /* Post Editor / Button in the 'More' menu */
-"postEditor.moreMenu.sendFeedback" = "Feedback abschicken";
+"postEditor.moreMenu.sendFeedback" = "Feedback senden";
 
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Visueller Editor";
@@ -10583,10 +10782,10 @@ Example: Reply to Pamela Nguyen */
 "postEditor.notReadyAlert.leave" = "Verlassen";
 
 /* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
-"postEditor.notReadyAlert.leavePageMessage" = "Wenn du den Editor jetzt verlässt, werden noch nicht abgeschlossene Vorgänge, beispielsweise ein Medien-Upload, abgebrochen und die Inhalte werden nicht zu deiner Seite hinzugefügt.";
+"postEditor.notReadyAlert.leavePageMessage" = "Wenn du den Editor jetzt verlässt, werden noch nicht abgeschlossene Vorgänge, beispielsweise ein Medienupload, abgebrochen und die Inhalte werden nicht zu deiner Seite hinzugefügt.";
 
 /* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
-"postEditor.notReadyAlert.leavePostMessage" = "Wenn du den Editor jetzt verlässt, werden noch nicht abgeschlossene Vorgänge, beispielsweise ein Medien-Upload, abgebrochen und die Inhalte werden nicht zu deinem Beitrag hinzugefügt.";
+"postEditor.notReadyAlert.leavePostMessage" = "Wenn du den Editor jetzt verlässt, werden noch nicht abgeschlossene Vorgänge, beispielsweise ein Medienupload, abgebrochen und die Inhalte werden nicht zu deinem Beitrag hinzugefügt.";
 
 /* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
 "postEditor.notReadyAlert.pageTitle" = "Deine Seite ist noch nicht bereit";
@@ -10595,10 +10794,10 @@ Example: Reply to Pamela Nguyen */
 "postEditor.notReadyAlert.postTitle" = "Dein Beitrag ist noch nicht bereit";
 
 /* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
-"postEditor.notReadyAlert.savePageMessage" = "Ein Vorgang im Editor, beispielsweise ein Medien-Upload, ist noch nicht abgeschlossen. Wenn du fortfährst, fehlt das Element möglicherweise auf deiner Seite oder wird fehlerhaft dargestellt.";
+"postEditor.notReadyAlert.savePageMessage" = "Ein Vorgang im Editor, beispielsweise ein Medienupload, ist noch nicht abgeschlossen. Wenn du fortfährst, fehlt das Element möglicherweise auf deiner Seite oder wird fehlerhaft dargestellt.";
 
 /* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
-"postEditor.notReadyAlert.savePostMessage" = "Ein Vorgang im Editor, beispielsweise ein Medien-Upload, ist noch nicht abgeschlossen. Wenn du fortfährst, fehlt das Element möglicherweise in deinem Beitrag oder wird fehlerhaft dargestellt.";
+"postEditor.notReadyAlert.savePostMessage" = "Ein Vorgang im Editor, wie ein Medienupload, ist noch nicht abgeschlossen. Wenn du fortfährst, fehlt das Element möglicherweise in deinem Beitrag oder wird fehlerhaft dargestellt.";
 
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Anzeigen";
@@ -10616,7 +10815,7 @@ Example: Reply to Pamela Nguyen */
 "postEditor.recoverTrashedPostAlert.cancel" = "Abbrechen";
 
 /* Editor, alert for recovering a trashed post */
-"postEditor.recoverTrashedPostAlert.message" = "Ein in den Papierkorb verschobener %1$@ kann nicht bearbeitet werden. Um diesen %1$@ zu bearbeiten, musst du ihn wiederherstellen. Verschiebe ihn dazu zurück in den Entwurfsstatus.";
+"postEditor.recoverTrashedPostAlert.message" = "Inhalte (%1$@) im Papierkorb können nicht bearbeitet werden. Stelle das Element (%1$@) zunächst als Entwurf wieder her, um es zu bearbeiten.";
 
 /* Editor, alert for recovering a trashed post */
 "postEditor.recoverTrashedPostAlert.restore" = "Wiederherstellen";
@@ -10711,6 +10910,9 @@ Example: Reply to Pamela Nguyen */
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Möchtest du „%@“ wirklich endgültig löschen?";
 
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Dieser Beitrag ist auf diesem Gerät nicht mehr verfügbar. Aktualisiere die Liste und versuche es erneut.";
+
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "Die App lädt zuvor vorgenommene Änderungen auf den Server hoch. Bitte versuche es später noch einmal.";
 
@@ -10751,7 +10953,7 @@ Example: Reply to Pamela Nguyen */
 "postMediaUploadStatusView.retryUploads" = "Uploads erneut starten";
 
 /* Title for post media upload status view */
-"postMediaUploadStatusView.title" = "Medien-Uploads";
+"postMediaUploadStatusView.title" = "Medienuploads";
 
 /* Title of notification displayed when either a new or an existing draft is saved */
 "postNotice.draftSaved" = "Entwurf gespeichert";
@@ -10787,7 +10989,7 @@ Example: Reply to Pamela Nguyen */
 "postSaveErrorMessage.conflict" = "Der Inhalt wurde auf einem anderen Gerät geändert";
 
 /* Error message: item permanently deleted */
-"postSaveErrorMessage.deleted" = "„%@“ wurde dauerhaft gelöscht und kann nicht mehr aktualisiert werden";
+"postSaveErrorMessage.deleted" = "„%@“ wurde endgültig gelöscht und kann nicht mehr aktualisiert werden";
 
 /* A default value for an post without a title */
 "postSaveErrorMessage.postUntitled" = "Ohne Titel";
@@ -10842,13 +11044,13 @@ Example: Reply to Pamela Nguyen */
 "postSettings.excerpt.generator.length" = "Länge";
 
 /* Accessibility label for the length adjustment slider */
-"postSettings.excerpt.generator.lengthSlider" = "Längen-Slider";
+"postSettings.excerpt.generator.lengthSlider" = "Längenregler";
 
 /* Button to make excerpts longer */
 "postSettings.excerpt.generator.longer" = "Länger";
 
 /* Label for excerpt option number. %d is replaced with the option number. */
-"postSettings.excerpt.generator.option" = "Option %d";
+"postSettings.excerpt.generator.option" = "Option %d";
 
 /* Title shown when ready to generate excerpts */
 "postSettings.excerpt.generator.ready" = "Bereit zum Generieren";
@@ -11046,13 +11248,13 @@ Example: Reply to Pamela Nguyen */
 "postSettings.visibility.label" = "Sichtbarkeit";
 
 /* Navigation bar title of the Post Stats screen */
-"postStats.title" = "Beitrags-Statistiken";
+"postStats.title" = "Beitragsstatistiken";
 
 /* Post status title used in different contexts */
 "postStatus.any.title" = "Alle";
 
 /* Post status title */
-"postStatus.deleted.details" = "Dauerhaft gelöscht";
+"postStatus.deleted.details" = "Endgültig gelöscht";
 
 /* Post status title */
 "postStatus.deleted.title" = "Gelöscht";
@@ -11109,7 +11311,7 @@ Example: Reply to Pamela Nguyen */
 "postType.post" = "Beitrag";
 
 /* Details for a 'Private' privacy setting */
-"postVisibility.private.details" = "Nur sichtbar für Website-Administratoren und Redakteure";
+"postVisibility.private.details" = "Nur für Website-Administratoren und Redakteure sichtbar";
 
 /* Title for a 'Private' privacy setting */
 "postVisibility.private.title" = "Privat";
@@ -11187,13 +11389,13 @@ Example: Reply to Pamela Nguyen */
 "prepublishing.discardChanges.button" = "Änderungen verwerfen";
 
 /* Message for the discard changes confirmation dialog */
-"prepublishing.discardChanges.message" = "Du hast ungespeicherte Änderungen der Beitragseinstellungen. Möchtest du sie wirklich verwerfen?";
+"prepublishing.discardChanges.message" = "Du hast ungespeicherte Änderungen an den Beitragseinstellungen. Möchtest du sie wirklich verwerfen?";
 
 /* Title for the discard changes confirmation dialog */
 "prepublishing.discardChanges.title" = "Änderungen verwerfen?";
 
 /* Details for a publish button state in the pre-publishing sheet; count as a parameter */
-"prepublishing.mediaUploadFailedDetails" = "%@ Elemente konnten nicht hochgeladen werden";
+"prepublishing.mediaUploadFailedDetails" = "%@ Elemente konnten nicht hochgeladen werden";
 
 /* Title for a publish button state in the pre-publishing sheet */
 "prepublishing.mediaUploadFailedTitle" = "Der Upload von Medien ist fehlgeschlagen";
@@ -11226,13 +11428,13 @@ Example: Reply to Pamela Nguyen */
 "prepublishing.title" = "Veröffentlichung";
 
 /* Details label for a publish button state in the pre-publishing sheet */
-"prepublishing.uploadMediaManyItemsRemaining" = "%@ Elemente ausstehend";
+"prepublishing.uploadMediaManyItemsRemaining" = "%@ Elemente ausstehend";
 
 /* Details label for a publish button state in the pre-publishing sheet */
-"prepublishing.uploadMediaOneItemRemaining" = "%@ Element ausstehend";
+"prepublishing.uploadMediaOneItemRemaining" = "%@ Element ausstehend";
 
 /* Title for a publish button state in the pre-publishing sheet */
-"prepublishing.uploadingMedia" = "Hochladen von Medien";
+"prepublishing.uploadingMedia" = "Medien werden hochgeladen";
 
 /* Label for a cell in the pre-publishing sheet */
 "prepublishing.visibility" = "Sichtbarkeit";
@@ -11298,7 +11500,7 @@ Example: Reply to Pamela Nguyen */
 "reachability-utils.alert.title" = "Keine Verbindung";
 
 /* Message of error prompt shown when no internet connection is available */
-"reachability-utils.alert.utils" = "Die Internetverbindung wurde anscheinend unterbrochen.";
+"reachability-utils.alert.utils" = "Es besteht anscheinend keine Internetverbindung.";
 
 /* Navigation title */
 "reader.article.summary" = "Zusammenfassung";
@@ -11307,7 +11509,7 @@ Example: Reply to Pamela Nguyen */
 "reader.blocked.blog.message" = "Der Blog %@ wird nicht mehr in deinem Reader erscheinen. Tippe, um es rückgängig zu machen.";
 
 /* The formatted number of posts and followers for a site. '%1$@' is a placeholder for the blog post count. '%2$@' is a placeholder for the blog subscriber count. Example: `5,000 posts • 10M subscribers` */
-"reader.blog.header.values" = "%1$@ Beiträge • %2$@ Abonnenten";
+"reader.blog.header.values" = "%1$@ Beiträge • %2$@ Abonnenten";
 
 /* Error message title informing the user that a search for sites in the Reader could not be loaded. */
 "reader.blog.search.loading.error" = "Es gab ein Problem beim Laden der Blogs";
@@ -11352,7 +11554,7 @@ Example: Reply to Pamela Nguyen */
 "reader.comments.followingSettingAccessibilityIdentifier" = "Benachrichtigungseinstellungen für diesen Beitrag öffnen";
 
 /* Error message that informs reader comments from a private blog cannot be fetched. */
-"reader.comments.noPermissionToViewPrivateBlog" = "Du bist nicht berechtigt, diesen privaten Blog anzuzeigen.";
+"reader.comments.noPermissionToViewPrivateBlog" = "Du hast keine Berechtigung, diesen privaten Blog anzuzeigen.";
 
 /* Button to expand a collapsed comment to show its full content. */
 "reader.comments.showMore" = "Mehr anzeigen";
@@ -11361,10 +11563,10 @@ Example: Reply to Pamela Nguyen */
 "reader.comments.title" = "Kommentare";
 
 /* Plural format string for displaying the number of post likes. %1$d is the number of likes. The underscores denote underline and is not displayed. */
-"reader.detail.likes.plural" = "_%1$d Likes_";
+"reader.detail.likes.plural" = "_%1$d Likes_";
 
 /* Describes that only one user likes a post. The underscores denote underline and is not displayed. */
-"reader.detail.likes.single" = "_1 Like_";
+"reader.detail.likes.single" = "_1 Like_";
 
 /* Title for the Comment button on the Reader Detail toolbar.
 Note: Since the display space is limited, a short or concise translation is preferred. */
@@ -11382,7 +11584,7 @@ but tapping on this button will add a Like to the post. */
 /* Title for the Like button in the Reader Detail toolbar.
 This is shown when the user has already liked the post.
 Note: Since the display space is limited, a short or concise translation is preferred. */
-"reader.detail.toolbar.liked.button" = "Geliked";
+"reader.detail.toolbar.liked.button" = "Gelikt";
 
 /* Accessibility hint for the Liked button state. The button shows that the user has liked the post,
 but tapping on this button will remove their like from the post. */
@@ -11750,7 +11952,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.savedPosts.settings.exportEmpty" = "Keine gespeicherten Beiträge zum Exportieren.";
 
 /* Error message when export of saved Reader posts fails */
-"reader.savedPosts.settings.exportError" = "Es konnten keine gespeicherten Beiträge exportiert werden. Bitte versuche es erneut.";
+"reader.savedPosts.settings.exportError" = "Die gespeicherten Beiträge konnten nicht exportiert werden. Bitte versuche es erneut.";
 
 /* Status text shown while the saved Reader posts export file is being prepared */
 "reader.savedPosts.settings.exportingStatus" = "Export wird vorbereitet …";
@@ -11805,7 +12007,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.select.interests.follow.title" = "Schlagwörtern folgen";
 
 /* Label displayed to the user while loading their selected interests */
-"reader.select.interests.following" = "Neue Schlagwörter werden abonniert …";
+"reader.select.interests.following" = "Neuen Schlagwörtern wird gefolgt …";
 
 /* Reader select interests next button disabled title text */
 "reader.select.tags.continue" = "Wähle ein paar aus, um fortzufahren";
@@ -11859,10 +12061,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.subscribed.button.title" = "Abonniert";
 
 /* Short error message */
-"reader.subscription.invalidURLError" = "Bitte eine gültige URL eingeben";
+"reader.subscription.invalidURLError" = "Bitte gib eine gültige URL ein";
 
 /* Button subtitle */
-"reader.subscriptions.addSubscriptionButtonSubtitle" = "Website, Newsletter oder RSS-Feeds abonnieren";
+"reader.subscriptions.addSubscriptionButtonSubtitle" = "Websites, Newsletter oder RSS-Feeds abonnieren";
 
 /* Button title */
 "reader.subscriptions.addSubscriptionButtonTitle" = "Abonnement hinzufügen";
@@ -11895,7 +12097,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.tags.add.tag.action" = "Schlagwort hinzufügen";
 
 /* Placeholder text. A call to action for the user to type any tag to which they would like to subscribe. */
-"reader.tags.add.tag.placeholder" = "Füge ein beliebiges Schlagwort hinzu";
+"reader.tags.add.tag.placeholder" = "Beliebiges Schlagwort hinzufügen";
 
 /* Title of a feature to add a new tag to the tags subscribed by the user. */
 "reader.tags.add.tag.title" = "Schlagwort hinzufügen";
@@ -12000,7 +12202,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "relatedPostsSettings.settingsUpdateFailed" = "Aktualisierung der Einstellungen fehlgeschlagen";
 
 /* Label for configuration switch to show/hide the header for the related posts section */
-"relatedPostsSettings.showHeader" = "Header anzeigen";
+"relatedPostsSettings.showHeader" = "Überschrift anzeigen";
 
 /* Label for configuration switch to enable/disable related posts */
 "relatedPostsSettings.showRelatedPosts" = "Ähnliche Beiträge anzeigen";
@@ -12057,7 +12259,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "shareExtension.editor.attachmentActions.remove" = "Entfernen";
 
 /* Title for action sheet with media options. */
-"shareExtension.editor.attachmentActions.title" = "Medien-Optionen";
+"shareExtension.editor.attachmentActions.title" = "Medienoptionen";
 
 /* Share extension notice dismiss button. */
 "shareExtension.partialError.dismiss" = "OK";
@@ -12198,7 +12400,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "site.creation.assembly.step.domain.checkout.error.subtitle" = "Deine Website wurde erfolgreich erstellt. Wir haben jedoch ein Problem festgestellt, als wir deine individuelle Domain für den Bezahlvorgang vorbereitet haben. Bitte versuche es erneut oder kontaktiere den Support, um Hilfe zu erhalten.";
 
 /* Site name description that sits in the template website view. */
-"site.creation.domain.tooltip.description" = "Eine Domain, wie sie oben im Beispiel zu sehen ist, ermöglicht es anderen Personen, deine Website über ihren Internetbrowser zu finden und zu besuchen.";
+"site.creation.domain.tooltip.description" = "Wie im obigen Beispiel gezeigt, ermöglicht eine Domain es Personen, deine Website über ihren Webbrowser zu finden und aufzurufen.";
 
 /* Site name that is placed in the tooltip view. */
 "site.creation.domain.tooltip.site.name" = "DeineWebsite.com";
@@ -12276,7 +12478,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "site.plugins.filter.title" = "Filter";
 
 /* Message displayed when fetching installed plugins from the site */
-"site.plugins.loading" = "Plugins werden geladen …";
+"site.plugins.loading" = "Installierte Plugins werden geladen …";
 
 /* No installed plugins message */
 "site.plugins.noInstalledPlugins" = "Du hast noch keine Plugins installiert";
@@ -12310,6 +12512,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Navigation title for the custom taxonomies screen */
 "siteCustomTaxonomies.navigationTitle" = "Taxonomien";
+
+/* Title for the button that applies the previewed design to an existing site. */
+"siteDesignPreview.applyButton" = "Anwenden";
 
 /* Accessibility label for audio items in the media collection view. The parameter is the creation date of the audio. */
 "siteMedia.accessibilityLabelAudio" = "Audio, %@";
@@ -12504,7 +12709,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "siteSettings.themeStyles.footer.blockThemeSuggested" = "Deine Website verwendet kein Block-Theme, daher entspricht die Darstellung im Editor möglicherweise nicht ganz deinen Inhalten. Wenn etwas nicht richtig aussieht, kannst du die Editor-Stile deaktivieren.";
 
 /* Explanation for the option to enable theme styles when the feature is available */
-"siteSettings.themeStyles.footer.enabled" = "Passe den Block-Editor optisch an dein Theme an.";
+"siteSettings.themeStyles.footer.enabled" = "Lass den Blockeditor wie dein Theme aussehen.";
 
 /* Explanation for why the 'Use theme styles' toggle is disabled when the site doesn't have the Gutenberg plugin */
 "siteSettings.themeStyles.footer.gutenbergRequired" = "Installiere das Gutenberg-Plugin auf deiner Website, um die Unterstützung für Theme-Stile zu aktivieren.";
@@ -12570,13 +12775,13 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "stats.insights.label.totalLikes.same" = "Keine Veränderung gegenüber den vorherigen 7 Tagen";
 
 /* Stats insights views higher than previous 7 days */
-"stats.insights.label.views.sevenDays.higher" = "Deine Aufrufe in den letzten 7 Tagen sind %@ höher als in den vorherigen 7 Tagen.\n";
+"stats.insights.label.views.sevenDays.higher" = "Deine Aufrufe in den letzten 7 Tagen sind um %@ höher als in den vorherigen 7 Tagen.\n";
 
 /* Stats insights views lower than previous 7 days */
-"stats.insights.label.views.sevenDays.lower" = "Deine Aufrufe in den letzten 7 Tagen sind %@ niedriger als in den vorherigen 7 Tagen.\n";
+"stats.insights.label.views.sevenDays.lower" = "Deine Aufrufe in den letzten 7 Tagen sind um %@ niedriger als in den vorherigen 7 Tagen.\n";
 
 /* Stats insights label shown when the user's view count is the same as the previous 7 days. */
-"stats.insights.label.views.sevenDays.same" = "Deine Aufrufe in den letzten 7 Tagen sind unverändert gegenüber den vorherigen 7 Tagen.\n";
+"stats.insights.label.views.sevenDays.same" = "Deine Aufrufe in den letzten 7 Tagen sind unverändert gegenüber den vorherigen 7 Tagen.\n";
 
 /* Last 7-days legend label */
 "stats.insights.label.viewsVisitorsLastDays" = "Letzte 7 Tage";
@@ -12585,13 +12790,13 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "stats.insights.label.viewsVisitorsPreviousDays" = "Vorherige 7 Tage";
 
 /* Stats insights visitors higher than previous 7 days */
-"stats.insights.label.visitors.sevenDays.higher" = "Deine Besucherzahlen in den letzten 7 Tagen sind %@ höher als in den vorherigen 7 Tagen.\n";
+"stats.insights.label.visitors.sevenDays.higher" = "Deine Besucherzahlen in den letzten 7 Tagen sind um %@ höher als in den vorherigen 7 Tagen.\n";
 
 /* Stats insights visitors lower than previous 7 days */
-"stats.insights.label.visitors.sevenDays.lower" = "Deine Besucherzahlen in den letzten 7 Tagen sind %@ niedriger als in den vorherigen 7 Tagen.\n";
+"stats.insights.label.visitors.sevenDays.lower" = "Deine Besucherzahlen in den letzten 7 Tagen sind um %@ niedriger als in den vorherigen 7 Tagen.\n";
 
 /* Stats insights label shown when the user's visitor count is the same as the previous 7 days. */
-"stats.insights.label.visitors.sevenDays.same" = "Deine Besucherzahlen in den letzten 7 Tagen sind unverändert gegenüber den vorherigen 7 Tagen.\n";
+"stats.insights.label.visitors.sevenDays.same" = "Deine Besucherzahlen in den letzten 7 Tagen sind unverändert gegenüber den vorherigen 7 Tagen.\n";
 
 /* VoiceOver accessibility hint for the Latest Post Summary stats card, informing the user that tapping opens the post. */
 "stats.insights.latestPostSummary.card.accessibilityHint" = "Öffnet den Beitrag";
@@ -12669,7 +12874,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "stats.menu.disableNewStats" = "Neue Statistiken deaktivieren";
 
 /* Menu item to send feedback about new stats experience */
-"stats.menu.sendFeedback" = "Feedback abschicken";
+"stats.menu.sendFeedback" = "Feedback senden";
 
 /* Menu item to enable new stats experience */
 "stats.menu.tryNewStats" = "Neue Statistiken ausprobieren";
@@ -12891,7 +13096,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "subscribers.title" = "Abonnenten";
 
 /* Section title for prominent suggestions */
-"suggestions.section.prominent" = "In dieser Konversation";
+"suggestions.section.prominent" = "In dieser Unterhaltung";
 
 /* Section title for regular suggestions */
 "suggestions.section.regular" = "Website-Mitglieder";
@@ -12912,7 +13117,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.activityLogs.sectionFooter" = "Es werden Protokolle für einen Zeitraum von bis zu sieben Tagen gespeichert.";
 
 /* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
-"support.aiDisclosure.message" = "Du chattest mit der KI des Supports von %1$@.";
+"support.aiDisclosure.message" = "Du chattest mit der Support-KI von %1$@.";
 
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Aktivieren";
@@ -13059,7 +13264,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.contactEmail.emailNoteSet.detail" = "Nicht angegeben";
 
 /* Support email label. */
-"support.row.contactEmail.title" = "E-Mail";
+"support.row.contactEmail.title" = "E-Mail-Adresse";
 
 /* Option in Support view to contact the support team. */
 "support.row.contactUs.title" = "Support kontaktieren";
@@ -13068,7 +13273,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.debug.title" = "Fehlerdiagnose";
 
 /* Support email label. */
-"support.row.email.title" = "E-Mail";
+"support.row.email.title" = "E-Mail-Adresse";
 
 /* Option in Support view to enable extensive logging. */
 "support.row.extensiveLogging.title" = "Umfassende Protokollierung";
@@ -13137,6 +13342,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Schlagwörter";
 
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Melde dich erneut bei WordPress.com an, um diese Website zu aktualisieren.";
+
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Wird aktiviert";
 
@@ -13156,7 +13364,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "tips.sidebar.title" = "Seitenleiste";
 
 /* Tip for site picker */
-"tips.sitePickerTip.message" = "Antippen, um eine andere Website auszuwählen, oder eine neue Website erstellen";
+"tips.sitePickerTip.message" = "Antippen, um eine andere Website auszuwählen oder eine neue zu erstellen";
 
 /* Tip for site picker */
 "tips.sitePickerTip.title" = "Deine Websites";
@@ -13316,7 +13524,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "widget.alltime.nodata.view.title" = "Die Gesamtstatistiken konnten nicht geladen werden.";
 
 /* Title of the no site view in all time widget */
-"widget.alltime.nosite.view.title" = "Erstelle oder füge eine Website hinzu, um die Gesamtstatistiken anzuzeigen.";
+"widget.alltime.nosite.view.title" = "Erstelle eine Website oder füge eine hinzu, um die Gesamtstatistiken anzuzeigen.";
 
 /* Title of posts label in all time widget */
 "widget.alltime.posts.label" = "Beiträge";
@@ -13349,7 +13557,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "widget.thisweek.nodata.view.title" = "Die Statistiken dieser Woche konnten nicht geladen werden.";
 
 /* Title of the no site view in this week widget */
-"widget.thisweek.nosite.view.title" = "Erstelle oder füge eine Website hinzu, um die Statistiken dieser Woche anzuzeigen.";
+"widget.thisweek.nosite.view.title" = "Erstelle eine Website oder füge eine hinzu, um die Statistiken dieser Woche anzuzeigen.";
 
 /* Description of all time widget in the preview */
 "widget.thisweek.preview.description" = "Bleibe auf dem Laufenden über die Aktivitäten dieser Woche auf deiner WordPress-Website.";
@@ -13376,7 +13584,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "widget.today.nodata.view.title" = "Die heutigen Statistiken konnten nicht geladen werden.";
 
 /* Title of the no site view in today widget */
-"widget.today.nosite.view.title" = "Erstelle oder füge eine Website hinzu, um die heutigen Statistiken anzuzeigen.";
+"widget.today.nosite.view.title" = "Erstelle eine Website oder füge eine hinzu, um die heutigen Statistiken anzuzeigen.";
 
 /* Description of today widget in the preview */
 "widget.today.preview.description" = "Bleibe auf dem Laufenden über die heutigen Aktivitäten auf deiner WordPress-Website.";
@@ -13430,7 +13638,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "wordpress, sites, site, blogs, blog" = "wordpress, websites, website, blogs, blog";
 
 /* Error message that describes an unknown error had occurred */
-"wordpress-api.error.unknown" = "Etwas ist schiefgelaufen. Bitte versuche es später erneut.";
+"wordpress-api.error.unknown" = "Es ist ein Fehler aufgetreten. Bitte versuche es später erneut.";
 
 /* Jetpack Plugin Modal on WordPress primary button title */
 "wordpress.jetpack.plugin.modal.primary.button.title" = "Zur Jetpack-App wechseln";
@@ -13451,10 +13659,10 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "wordpress.jetpack.plugin.modal.title" = "Leider wird diese Website von der WordPress-App nicht unterstützt";
 
 /* Message to show when a request for a WP.com API endpoint is throttled */
-"wordpresskit.api.message.endpoint_throttled" = "Das Limit wurde erreicht. In einer Minute kannst du es erneut versuchen. Ein früherer Versuch verlängert nur die Wartezeit, bis die Sperre aufgehoben wird. Wenn Du einen Fehler vermutest, kontaktiere den Support.";
+"wordpresskit.api.message.endpoint_throttled" = "Das Limit wurde erreicht. In einer Minute kannst du es erneut versuchen. Ein früherer Versuch verlängert nur die Wartezeit, bis die Sperre aufgehoben wird. Wenn du einen Fehler vermutest, kontaktiere den Support.";
 
 /* Message to show to user when the app can't find WordPress.org REST API URL. */
-"wordpresskit.org-rest-api.not-found" = "Die REST-API-URL deiner Website konnte nicht gefunden werden. Die App braucht sie, um mit deiner Website zu kommunizieren. Wende dich an deinen Hoster, um dieses Problem zu lösen.";
+"wordpresskit.org-rest-api.not-found" = "Die REST-API-URL deiner Website konnte nicht gefunden werden. Die App braucht sie, um mit deiner Website zu kommunizieren. Wende dich an deinen Hosting-Anbieter, um dieses Problem zu lösen.";
 
 /* Description of the jetpack migration success card, used in My site. */
 "wp.migration.successCard.description" = "Willkommen bei der Jetpack-App. Du kannst die WordPress-App deinstallieren.";
@@ -13474,6 +13682,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Die Websites deines Kontos können nicht geladen werden. Bitte versuche es später erneut.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Bitte melde dich mit dem WordPress.com-Konto an, das du zuvor verwendet hast.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Bitte melde dich mit der E-Mail-Adresse %@ an";
 
@@ -13486,17 +13697,17 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button title for signing in with a different WordPress.com account */
 "wpComLogin.loginDenied.useDifferentAccount" = "Anderes Konto verwenden";
 
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. */
+"wpcom.signInGate.message" = "Deine WordPress.com-Anmeldung ist nicht mehr gültig. Melde dich erneut an, um fortzufahren.";
+
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. %1$@ is the email address of the account to sign in with. */
+"wpcom.signInGate.messageWithEmail" = "Deine WordPress.com-Anmeldung ist nicht mehr gültig. Melde dich mit %1$@ an, um fortzufahren.";
+
 /* Button title to log out the current WordPress.com account */
 "wpcom.token.alert.button.logout" = "Abmelden";
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Anmelden";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Bei WordPress.com anmelden";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Du musst dich bei WordPress.com anmelden, um auf dein Konto zuzugreifen.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Anhänge hinzufügen";
@@ -13520,7 +13731,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "• Posts" = "• Beiträge";
 
 /* Item 6 of delete screen section listing things that will be deleted. */
-"• Purchased Upgrades" = "• gekaufte Upgrades";
+"• Purchased Upgrades" = "• Gekaufte Upgrades";
 
 /* Item 2 of delete screen section listing things that will be deleted. */
 "• Users & Authors" = "• Benutzer und Autoren";

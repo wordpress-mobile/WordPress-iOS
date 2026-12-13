@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-11-20 13:35:00+0000 */
+/* Translation-Revision-Date: 2026-12-10 07:48:37+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: nl */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Ongedaan maken";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Je krijgt een herinnering om <strong>één keer per<\/strong> week te bloggen op %1$@ op %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Je krijgt meldingen in de app";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6548,6 +6546,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* A message to inform users to type the site address in the text field. */
 "addSite.selfHosted.enterSiteAddress" = "Het adres van de WordPress site invoeren die je wil verbinden.";
 
+/* Button to proceed with signing in to a self-hosted site over an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.continue" = "Toch doorgaan";
+
+/* Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name. */
+"addSite.selfHosted.insecureConnectionAlert.message" = "%1$@ gebruikt HTTP, wat niet versleuteld is. Je gebruikersnaam, wachtwoord en sitegegevens kunnen door anderen op het netwerk worden ingezien. Wil je doorgaan?";
+
+/* Title of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.title" = "Deze site gebruikt geen beveiligde verbinding";
+
 /* Error message shown when failing to load details from a self-hosted WordPress site */
 "addSite.selfHosted.loadingSiteInfoFailure" = "Kan de site details van WordPress niet laden";
 
@@ -6647,9 +6654,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Aanmaakdatum";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Dit applicatie wachtwoord wordt momenteel gebruikt door de app.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Laatste gebruik";
 
@@ -6674,6 +6678,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Applicatie wachtwoorden";
 
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Intrekken";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Dit applicatiewachtwoord wordt momenteel gebruikt door de app en kan hier niet worden ingetrokken.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Kon applicatiewachtwoord niet intrekken";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "“%1$@” intrekken? Apps die dit wachtwoord gebruiken, verliezen toegang tot je site.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "De site bevestigde niet dat het applicatiewachtwoord was ingetrokken. Probeer het opnieuw.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Applicatiewachtwoord intrekken";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "De app kon niet verifiëren welk applicatiewachtwoord het gebruikt. Opnieuw proberen voordat je een wachtwoord intrekt.";
+
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Kan de URL van de huidige site niet vinden";
 
@@ -6682,6 +6707,12 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Je moet je aanmelden met gebruiker \"%@\"";
+
+/* Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"applicationPasswordRepository.error.authorizationHeaderBlocked" = "Je server blokkeert aanmelden met applicatiewachtwoorden. Neem contact op met je hostingprovider voor hulp.";
+
+/* Error message when application password creation is skipped because the site uses an insecure HTTP connection */
+"applicationPasswordRepository.error.insecureConnection" = "De site gebruikt een onversleutelde verbinding (HTTP).";
 
 /* Error message when the site's REST API is not accessible for application password creation */
 "applicationPasswordRepository.error.restApiInaccessible" = "Kan geen toegang krijgen tot de REST API van de site";
@@ -7002,9 +7033,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Fout bij het laden van logs";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Exporteren als bestand";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Uitgebreide logging";
 
@@ -7053,9 +7081,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Nieuwe bot chat";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Nieuw ondersteuning ticket";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Geen conversaties";
 
@@ -7064,21 +7089,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Geen logs gevonden";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Als bestand opslaan om te delen of op te slaan";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Verzend logs rechtstreeks naar het ondersteuningsteam";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Delen";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Activiteiten log delen";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Delen met steun!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Begin een nieuwe conversatie via de knop hierboven";
@@ -7133,6 +7143,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Verzenden";
+
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Conversatie";
 
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Overgedragen aan menselijke ondersteuning";
@@ -7764,6 +7777,21 @@ Example: Reply to Pamela Nguyen */
 /* Personialize home screen button title */
 "dasboard.personalizeHomeButton" = "Je home scherm personaliseren";
 
+/* Button on the Dashboard design card that opens the list of designs. */
+"dashboard.designCard.action" = "Kies een ontwerp";
+
+/* Notice shown after a design chosen from the Dashboard design card is applied to the site. */
+"dashboard.designCard.applied" = "Ontwerp toegepast";
+
+/* Notice shown when applying a design chosen from the Dashboard design card fails. */
+"dashboard.designCard.applyFailed" = "Kon het ontwerp niet toepassen";
+
+/* Body of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.body" = "Kies een uitstraling voor je site. Je kunt deze op elk gewenst moment wijzigen.";
+
+/* Title of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.title" = "Kies een ontwerp";
+
 /* Button to dismiss the extensive logging alert */
 "dashboard.extensiveLogging.alert.dismiss" = "Negeren";
 
@@ -8176,23 +8204,23 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Niet gecategoriseerd";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld woorden";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d woorden";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld woorden";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d woorden";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld woord";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d woord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld woorden";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d woorden";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld woorden";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d woorden";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld woorden";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d woorden";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "bijv. 1122334455";
@@ -9629,7 +9657,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Video maken";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Toevoegen";
 
 /* Button name in the more menu */
@@ -9646,6 +9674,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Selecteer";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Annuleren";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Klaar";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "OK";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Delen";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Annuleren";
@@ -9667,6 +9707,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Verwijderd!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Verwijderen";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Weet je zeker dat je dit item permanent wilt verwijderen?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Alt-text";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Alt-text";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Alt-text";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Afbeelding bijschrift";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Bijschrift";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Bijschrift";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Afbeelding beschrijving";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Beschrijving";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Beschrijving";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Afbeelding titel";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Titel";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Titel";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Dimensies";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Bestandsnaam";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Bestand grootte";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Bestandstype";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME type";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Geüpload";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Audio";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Document";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Afbeelding voorbeeld";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Videovoorbeeld";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Delen annuleren";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "De bron URL is ongeldig.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Media niet te verwijderen";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Opslaan van wijzigingen mislukt";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Media niet te delen";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Geen media voor dit filter";
@@ -9691,6 +9824,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Afbeeldingen";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filter";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Video's";
@@ -9739,6 +9875,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Er komt geen media overeen met je zoekopdracht";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Niet geselecteerd";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Geselecteerd";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Aan het verwijderen";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Geselecteerde items verwijderen";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Weet je zeker dat je deze items definitief wilt verwijderen?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Sommige items konden niet worden verwijderd. Probeer het opnieuw.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Selecteren";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Items voorbereiden om te delen";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "De geselecteerde items kunnen niet worden gedeeld.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Items selecteren";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d Afbeeldingen geselecteerd";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d Afbeelding geselecteerd";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d Items geselecteerd";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d Item geselecteerd";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Kan de geselecteerde items niet delen.";
@@ -9845,6 +10023,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Er kon geen toegang worden verkregen tot het geselecteerde bestand.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Kon niet koppelen aan je site. Controleer of je nog bent ingelogd.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Het bestandstype kon niet worden bepaald.";
 
@@ -9866,11 +10047,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Doorgaan met uploaden";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Alles geüpload";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Alle uploads annuleren";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Alles geüpload";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Uploads annuleren";
@@ -9878,23 +10056,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Alle lopende uploads worden geannuleerd. Dit kan niet ongedaan worden gemaakt.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Alle mislukte negeren";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Alle uploads annuleren";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Alle mislukte verwijderen";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Alle mislukte opnieuw proberen";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Upload annuleren";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Sluiten";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Geen uploads";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Negeren";
+"mediaLibrary.uploads.remove" = "Verwijderen";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Opnieuw proberen";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Uploads";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Afbeelding playground";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Gratis fotobibliotheek";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Externe Media";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Gratis fotobibliotheek";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Afbeelding playground";
@@ -10710,6 +10909,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Weet je zeker dat je \"%@\" permanent wil verwijderen?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Dit bericht is niet langer beschikbaar op dit apparaat. De lijst verversen en opnieuw proberen.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "De app is bezig met het uploaden van eerder gemaakte wijzigingen naar de server. Probeer het later opnieuw.";
@@ -12311,6 +12513,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Navigation title for the custom taxonomies screen */
 "siteCustomTaxonomies.navigationTitle" = "Taxonomieën";
 
+/* Title for the button that applies the previewed design to an existing site. */
+"siteDesignPreview.applyButton" = "Toepassen";
+
 /* Accessibility label for audio items in the media collection view. The parameter is the creation date of the audio. */
 "siteMedia.accessibilityLabelAudio" = "Audio, %@";
 
@@ -13137,6 +13342,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Title for the tags screen */
 "tags.title" = "Tags";
 
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Meld je opnieuw aan bij WordPress.com om deze site updaten.";
+
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Activeren";
 
@@ -13474,6 +13682,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "De sites van je account kunnen niet worden geladen. Probeer het later opnieuw.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Meld je aan met het WordPress.com account dat je eerder gebruikte.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Meld je aan met e-mailadres %@";
 
@@ -13486,17 +13697,17 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button title for signing in with a different WordPress.com account */
 "wpComLogin.loginDenied.useDifferentAccount" = "Ander account gebruiken";
 
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. */
+"wpcom.signInGate.message" = "Je WordPress.com aanmelding is niet langer geldig. Opnieuw aanmelden om door te gaan.";
+
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. %1$@ is the email address of the account to sign in with. */
+"wpcom.signInGate.messageWithEmail" = "Je WordPress.com aanmelding is niet langer geldig. Aanmelden met %1$@ om door te gaan.";
+
 /* Button title to log out the current WordPress.com account */
 "wpcom.token.alert.button.logout" = "Uitloggen";
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Aanmelden";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Aanmelden bij WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Je moet aanmelden op WordPress.com om toegang te krijgen tot je account.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Bijlagen toevoegen";

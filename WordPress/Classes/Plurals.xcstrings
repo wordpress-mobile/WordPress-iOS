@@ -730,38 +730,38 @@
             "plural": {
               "zero": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld من الكلمات"
+                  "state": "needs_review",
+                  "value": "%1$d كلمة"
                 }
               },
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld كلمة"
+                  "state": "needs_review",
+                  "value": "%1$d word"
                 }
               },
               "two": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld من الكلمات"
+                  "state": "needs_review",
+                  "value": "%1$d words"
                 }
               },
               "few": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld من الكلمات"
+                  "state": "needs_review",
+                  "value": "%1$d كلمات"
                 }
               },
               "many": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld من الكلمات"
+                  "state": "needs_review",
+                  "value": "%1$d كلمة"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld من الكلمات"
+                  "state": "needs_review",
+                  "value": "%1$d كلمة"
                 }
               }
             }
@@ -773,13 +773,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld дума"
+                  "value": "%1$d дума"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld думи"
+                  "value": "%1$d думи"
                 }
               }
             }
@@ -790,26 +790,26 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld se změní na"
+                  "state": "needs_review",
+                  "value": "%1$d slovo"
                 }
               },
               "few": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld slov"
+                  "state": "needs_review",
+                  "value": "%1$d slova"
                 }
               },
               "many": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld slov"
+                  "state": "needs_review",
+                  "value": "%1$d slova"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld slov"
+                  "state": "needs_review",
+                  "value": "%1$d slov"
                 }
               }
             }
@@ -821,37 +821,37 @@
               "zero": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld gair"
+                  "value": "%1$d gair"
                 }
               },
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld gair"
+                  "value": "%1$d gair"
                 }
               },
               "two": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld air"
+                  "value": "%1$d air"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld gair"
+                  "value": "%1$d gair"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld gair"
+                  "value": "%1$d gair"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld o eiriau"
+                  "value": "%1$d gair"
                 }
               }
             }
@@ -863,13 +863,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               }
             }
@@ -881,13 +881,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld Wort"
+                  "value": "%1$d Wort"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld Wörter"
+                  "value": "%1$d Wörter"
                 }
               }
             }
@@ -899,13 +899,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld word"
+                  "value": "%1$d word"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld words"
+                  "value": "%1$d words"
                 }
               }
             }
@@ -917,13 +917,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld word"
+                  "value": "%1$d word"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld words"
+                  "value": "%1$d words"
                 }
               }
             }
@@ -935,13 +935,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld word"
+                  "value": "%1$d word"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld words"
+                  "value": "%1$d words"
                 }
               }
             }
@@ -953,13 +953,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld palabra"
+                  "value": "%1$d palabra"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld palabras"
+                  "value": "%1$d palabras"
                 }
               }
             }
@@ -970,14 +970,14 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld mot"
+                  "state": "needs_review",
+                  "value": "%1$d mot"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld mots"
+                  "state": "needs_review",
+                  "value": "%1$d mots"
                 }
               }
             }
@@ -988,26 +988,26 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld מילים"
+                  "state": "needs_review",
+                  "value": "מילה %1$d"
                 }
               },
               "two": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld מילים"
+                  "state": "needs_review",
+                  "value": "%1$d מילים"
                 }
               },
               "many": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld מילים"
+                  "state": "needs_review",
+                  "value": "%1$d מילים"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld מילים"
+                  "state": "needs_review",
+                  "value": "%1$d מילים"
                 }
               }
             }
@@ -1019,19 +1019,19 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld riječ"
+                  "value": "%1$d riječ"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld riječi"
+                  "value": "%1$d riječi"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld riječi"
+                  "value": "%1$d riječi"
                 }
               }
             }
@@ -1043,13 +1043,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld szó"
+                  "value": "%1$d szó"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld szó"
+                  "value": "%1$d szó"
                 }
               }
             }
@@ -1060,8 +1060,8 @@
             "plural": {
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld kata"
+                  "state": "needs_review",
+                  "value": "%1$d kata"
                 }
               }
             }
@@ -1073,13 +1073,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld orð"
+                  "value": "%1$d orð"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld orð"
+                  "value": "%1$d orð"
                 }
               }
             }
@@ -1090,14 +1090,14 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld parola"
+                  "state": "needs_review",
+                  "value": "%1$d parola"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld parole"
+                  "state": "needs_review",
+                  "value": "%1$d parole"
                 }
               }
             }
@@ -1108,8 +1108,8 @@
             "plural": {
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld単語"
+                  "state": "needs_review",
+                  "value": "%1$d語"
                 }
               }
             }
@@ -1120,8 +1120,8 @@
             "plural": {
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld개 단어"
+                  "state": "needs_review",
+                  "value": "%1$d개 단어"
                 }
               }
             }
@@ -1133,13 +1133,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               }
             }
@@ -1151,13 +1151,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld woord"
+                  "value": "%1$d woord"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld woorden"
+                  "value": "%1$d woorden"
                 }
               }
             }
@@ -1168,26 +1168,26 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld słowo"
+                  "state": "needs_review",
+                  "value": "%1$d słowo"
                 }
               },
               "few": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld słów"
+                  "state": "needs_review",
+                  "value": "%1$d słowa"
                 }
               },
               "many": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld słów"
+                  "state": "needs_review",
+                  "value": "%1$d słów"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld słów"
+                  "state": "needs_review",
+                  "value": "%1$d słowa"
                 }
               }
             }
@@ -1198,14 +1198,14 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld palavra"
+                  "state": "needs_review",
+                  "value": "%1$d palavra"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld palavras"
+                  "state": "needs_review",
+                  "value": "%1$d palavras"
                 }
               }
             }
@@ -1217,13 +1217,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld palavra"
+                  "value": "%1$d palavra"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld palavras"
+                  "value": "%1$d palavras"
                 }
               }
             }
@@ -1235,19 +1235,19 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld cuvânt"
+                  "value": "%1$d cuvânt"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld cuvinte"
+                  "value": "%1$d cuvinte"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld cuvinte"
+                  "value": "%1$d cuvinte"
                 }
               }
             }
@@ -1259,25 +1259,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Слов: %1$ld"
+                  "value": "%1$d слово"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Слов: %1$ld"
+                  "value": "%1$d слов"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Слов: %1$ld"
+                  "value": "%1$d слов"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Слов: %1$ld"
+                  "value": "%1$d слов"
                 }
               }
             }
@@ -1289,25 +1289,25 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld slovo"
+                  "value": "%1$d slovo"
                 }
               },
               "few": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld slová"
+                  "value": "%1$d slová"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld slova"
+                  "value": "%1$d slova"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld slov"
+                  "value": "%1$d slov"
                 }
               }
             }
@@ -1319,13 +1319,13 @@
               "one": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld fjalë"
+                  "value": "%1$d fjalë"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld fjalë"
+                  "value": "%1$d fjalë"
                 }
               }
             }
@@ -1337,13 +1337,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld ord"
+                  "value": "%1$d ord"
                 }
               }
             }
@@ -1355,7 +1355,7 @@
               "other": {
                 "stringUnit": {
                   "state": "needs_review",
-                  "value": "%1$ld คำ"
+                  "value": "%1$d คำ"
                 }
               }
             }
@@ -1367,13 +1367,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld sözcük"
+                  "value": "%1$d sözcük"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$ld sözcük"
+                  "value": "%1$d sözcük"
                 }
               }
             }
@@ -1384,8 +1384,8 @@
             "plural": {
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld 个字"
+                  "state": "needs_review",
+                  "value": "%1$d 个字词"
                 }
               }
             }
@@ -1396,8 +1396,8 @@
             "plural": {
               "other": {
                 "stringUnit": {
-                  "state": "translated",
-                  "value": "%1$ld 字"
+                  "state": "needs_review",
+                  "value": "%1$d 個字"
                 }
               }
             }
