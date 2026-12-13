@@ -530,11 +530,14 @@ platform :ios do
     )
   end
 
-  # Downloads translations of the fixed "What's New" text used by every release into `fastlane/static_release_notes/`.
-  # Unlike the metadata lanes above, this doesn't commit: a developer reviews and commits the result.
+  # Downloads translations of the fixed "What's New" text used by every release into `fastlane/static_release_notes/`,
+  # and commits them. The daily translation sync runs it, so new translations reach `trunk` through that job's PR.
   #
-  desc 'Downloads translations of the static release notes from GlotPress, without committing'
-  lane :download_static_release_notes do
+  # @param [Boolean] skip_commit If true, leaves the changes uncommitted.
+  # @called_by CI, daily (`sync_translations`)
+  #
+  desc 'Downloads translations of the static release notes from GlotPress and commits them'
+  lane :download_static_release_notes do |skip_commit: false|
     download_static_release_notes_for_app(
       app: 'wordpress',
       source_path: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'appstoreres', 'metadata', 'source', 'standard_whats_new_1.txt'),
@@ -550,7 +553,11 @@ platform :ios do
       metadata_directory: File.join(PROJECT_ROOT_FOLDER, 'fastlane', 'jetpack_metadata')
     )
 
-    UI.important("Review and commit the changes in #{StaticReleaseNotes::DEFAULT_ROOT}.")
+    next if skip_commit
+
+    # `git_add` first: `git_commit` can only commit files that git already tracks.
+    git_add(path: StaticReleaseNotes::DEFAULT_ROOT)
+    git_commit(path: StaticReleaseNotes::DEFAULT_ROOT, message: 'Update static release notes translations', allow_nothing_to_commit: true)
   end
 
   def download_static_release_notes_for_app(app:, source_path:, glotpress_project_url:, locales:, metadata_directory:)
