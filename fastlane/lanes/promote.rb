@@ -27,9 +27,10 @@ PROMOTION_PROCESSING_TIMEOUT_SECONDS = 15 * 60
 WORDPRESS_PUBLIC_BETA_GROUPS = ['Public Beta Testers'].freeze
 JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
 
-# Slack handles cc'd on messages that need someone to act: the build to pick, and any failure.
-# A list so the roster can grow.
-RELEASE_MANAGERS = ['@tonyli'].freeze
+# Slack mentions cc'd on messages that need someone to act: the build to pick, and any failure.
+# A list so the roster can grow. Use the `<@member ID>` form: the webhook posts `@name` as plain text, which
+# notifies nobody. Find a member ID in the person's Slack profile, under "Copy member ID".
+RELEASE_MANAGERS = ['<@U0391H05X1R>'].freeze # tonyli
 
 # Where the gather lane writes the generated block + promote steps (gitignored `build/`).
 PROMOTION_STEPS_FILE = File.join(PROJECT_ROOT_FOLDER, 'build', 'promote-steps.yml')
