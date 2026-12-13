@@ -70,6 +70,7 @@ platform :ios do
 
     sh('git', 'checkout', '-B', TRANSLATION_SYNC_BRANCH)
     download_localized_strings # commits each kind of downloaded file separately, if anything changed
+    download_static_release_notes_or_continue
     lint_localizations(allow_retry: false)
 
     publish_continuous_translation_pr(
@@ -92,6 +93,15 @@ end
 #################################################
 # Helpers
 #################################################
+
+# Downloads the fixed release note translations, logging a failure instead of raising: a GlotPress problem with this
+# one string must not stop the sync of the app's strings. A failed download leaves its changes uncommitted, so the PR
+# doesn't get them.
+def download_static_release_notes_or_continue
+  download_static_release_notes
+rescue StandardError => e
+  UI.error("Static release notes download failed; continuing without it: #{e.message}")
+end
 
 # True only for a CI build of `trunk` (including scheduled builds). Every other run is a dry run: it does the work
 # and reports what it would publish, but never pushes or touches GitHub.
