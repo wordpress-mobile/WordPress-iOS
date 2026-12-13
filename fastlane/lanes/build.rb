@@ -10,21 +10,6 @@ SENTRY_ORG_SLUG = 'a8c'
 SENTRY_PROJECT_SLUG_WORDPRESS = 'wordpress-ios'
 SENTRY_PROJECT_SLUG_JETPACK = 'jetpack-ios'
 
-# Prototype Builds in Firebase App Distribution
-PROTOTYPE_BUILD_XCODE_CONFIGURATION = 'Release-Alpha'
-FIREBASE_APP_CONFIG_WORDPRESS = {
-  app_name: 'WordPress',
-  app_icon: ':wordpress:', # Use Buildkite emoji
-  app_id: '1:124902176124:ios:ff9714d0b53aac821620f9',
-  testers_group: 'wordpress-ios---prototype-builds'
-}.freeze
-FIREBASE_APP_CONFIG_JETPACK = {
-  app_name: 'Jetpack',
-  app_icon: ':jetpack:', # Use Buildkite emoji
-  app_id: '1:124902176124:ios:121c494b82f283ec1620f9',
-  testers_group: 'jetpack-ios---prototype-builds'
-}.freeze
-
 # Shared options to use when invoking `build_app` (`gym`).
 #
 # - `manageAppVersionAndBuildNumber: false` prevents `xcodebuild` from bumping
@@ -538,44 +523,6 @@ platform :ios do
     end
   end
 
-  # Builds the WordPress app for a Prototype Build ("WordPress Alpha" scheme), and uploads it to Firebase App Distribution
-  #
-  # @called_by CI
-  #
-  desc 'Builds and uploads a Prototype Build'
-  lane :build_and_upload_wordpress_prototype_build do
-    sentry_check_cli_installed
-
-    update_certs_and_profiles_wordpress_enterprise
-
-    build_and_upload_prototype_build(
-      scheme: 'WordPress',
-      output_app_name: 'WordPress Alpha',
-      firebase_app_config: FIREBASE_APP_CONFIG_WORDPRESS,
-      sentry_project_slug: SENTRY_PROJECT_SLUG_WORDPRESS,
-      app_identifier: 'org.wordpress.alpha'
-    )
-  end
-
-  # Builds the Jetpack app for a Prototype Build ("Jetpack" scheme), and uploads it to Firebase App Distribution
-  #
-  # @called_by CI
-  #
-  desc 'Builds and uploads a Jetpack prototype build'
-  lane :build_and_upload_jetpack_prototype_build do
-    sentry_check_cli_installed
-
-    update_certs_and_profiles_jetpack_enterprise
-
-    build_and_upload_prototype_build(
-      scheme: 'Jetpack',
-      output_app_name: 'Jetpack Alpha',
-      firebase_app_config: FIREBASE_APP_CONFIG_JETPACK,
-      sentry_project_slug: SENTRY_PROJECT_SLUG_JETPACK,
-      app_identifier: 'com.jetpack.alpha'
-    )
-  end
-
   lane :resolve_packages do |derived_data_path: DERIVED_DATA_PATH|
     sh(
       'xcodebuild',
@@ -590,47 +537,6 @@ platform :ios do
   #################################################
   # Helper Functions
   #################################################
-
-  # Builds a Prototype Build for WordPress or Jetpack, then uploads it to Firebase App Distribution and comment with a link to it on the PR.
-  #
-  def build_and_upload_prototype_build(scheme:, output_app_name:, firebase_app_config:, sentry_project_slug:, app_identifier:)
-    build_number = ENV.fetch('BUILDKITE_BUILD_NUMBER', '0')
-    pr_or_branch = pull_request_number&.then { |num| "PR ##{num}" } || ENV.fetch('BUILDKITE_BRANCH', nil)
-
-    # Build
-    build_app(
-      scheme: scheme,
-      workspace: WORKSPACE_PATH,
-      configuration: PROTOTYPE_BUILD_XCODE_CONFIGURATION,
-      clean: true,
-      xcargs: { VERSION_LONG: build_number, VERSION_SHORT: pr_or_branch }.compact,
-      output_directory: BUILD_PRODUCTS_PATH,
-      output_name: output_app_name,
-      derived_data_path: DERIVED_DATA_PATH,
-      export_team_id: INTERNAL_TEAM_ID,
-      export_method: 'enterprise',
-      export_options: { **COMMON_EXPORT_OPTIONS, method: 'enterprise' }
-    )
-
-    upload_build_to_firebase_app_distribution(
-      firebase_app_config: firebase_app_config
-    )
-
-    # Upload dSYMs to Sentry
-    sentry_debug_files_upload(
-      auth_token: get_required_env('SENTRY_AUTH_TOKEN'),
-      org_slug: SENTRY_ORG_SLUG,
-      project_slug: sentry_project_slug,
-      path: lane_context[SharedValues::DSYM_OUTPUT_PATH]
-    )
-
-    upload_gutenberg_sourcemaps(
-      sentry_project_slug: sentry_project_slug,
-      release_version: release_version_current,
-      build_version: build_number,
-      app_identifier: app_identifier
-    )
-  end
 
   # The marketing version to stamp on WordPress AND Jetpack. They ship in lockstep and
   # share a build code (promote.rb distributes one build code to both — see
@@ -797,42 +703,6 @@ platform :ios do
     )
   end
 
-  # Uploads a build to Firebase App Distribution and post the corresponding PR comment
-  #
-  # @param [Hash<Symbol, String>] firebase_app_config A hash with the app name as the key and the Firebase app ID and testers group as the value
-  #   Typically one of FIREBASE_APP_CONFIG_WORDPRESS or FIREBASE_APP_CONFIG_JETPACK
-  #
-  def upload_build_to_firebase_app_distribution(firebase_app_config:)
-    release_notes = <<~NOTES
-      Pull Request: ##{pull_request_number || 'N/A'}
-      Branch: `#{ENV.fetch('BUILDKITE_BRANCH', 'N/A')}`
-      Commit: #{ENV.fetch('BUILDKITE_COMMIT', 'N/A')[0...7]}
-    NOTES
-
-    firebase_app_distribution(
-      app: firebase_app_config[:app_id],
-      service_credentials_json_data: get_required_env('FIREBASE_APP_DISTRIBUTION_ACCOUNT_KEY'),
-      release_notes: release_notes,
-      groups: firebase_app_config[:testers_group]
-    )
-
-    return if pull_request_number.nil?
-
-    # PR Comment
-    comment_body = prototype_build_details_comment(
-      app_display_name: firebase_app_config[:app_name],
-      app_icon: firebase_app_config[:app_icon],
-      metadata: { Configuration: PROTOTYPE_BUILD_XCODE_CONFIGURATION },
-      fold: true
-    )
-    comment_on_pr(
-      project: GITHUB_REPO,
-      pr_number: pull_request_number,
-      reuse_identifier: "prototype-build-link-#{firebase_app_config[:app_id]}",
-      body: comment_body
-    )
-  end
-
   def upload_gutenberg_sourcemaps(sentry_project_slug:, release_version:, build_version:, app_identifier:)
     gutenberg_bundle_source_map_folder = File.join(PROJECT_ROOT_FOLDER, 'WordPress', 'Frameworks', 'react-native-bundle-source-map')
 
@@ -841,8 +711,7 @@ platform :ios do
     # - Release version
     # - Build version
     # This conforms to the following format: <app_identifier>@<release_version>+<build_version>
-    # Here are a couple of examples:
-    # - Prototype build: com.jetpack.alpha@24.2+pr22654-07765b3
+    # For example:
     # - App Store build: org.wordpress@24.1+24.1.0.3
 
     sentry_upload_sourcemap(
