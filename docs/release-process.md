@@ -97,6 +97,7 @@ Phased release is on. Apple gives the update to more users each day for 7 days. 
 - **Build code.** Each build has the code `<version>.0.<Buildkite build number>`, for example `27.6.0.36754`. The last part identifies the CI build, and through it the commit.
 - **Version.** CI reads the version from App Store Connect when it builds: the version after the newest one that Apple has approved. Nobody edits a version number to start a release.
 - **During App Store review.** While Apple reviews a version, new `trunk` builds keep that version. Those builds cannot become the next release. If the review is still running on Wednesday, pick a build after Apple approves.
+- **Beta review warm-up.** Once a new version appears, a daily job submits one build to Nightly Beta Testers so Apple's first-of-version beta review can finish ahead of Wednesday's pick. The job does nothing once a build of that version is in review or approved, and Wednesday's pick expires any other in-review build so the chosen build takes priority.
 - **GitHub release.** The draft release points at the commit of the submitted build. Publishing it creates a tag named after the version, for example `27.6`.
 
 ## Release notes
