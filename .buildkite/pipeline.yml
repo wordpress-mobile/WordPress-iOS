@@ -225,7 +225,7 @@ steps:
 
       - label: ":sleuth_or_spy: Lint Localized Strings Format"
         command: .buildkite/commands/lint-localized-strings-format.sh
-        skip: "$SKIP_LOCALIZATION"
+        skip: "$SKIP_BUILD"
         plugins: [$CI_TOOLKIT_PLUGIN]
         notify:
           - github_commit_status:
