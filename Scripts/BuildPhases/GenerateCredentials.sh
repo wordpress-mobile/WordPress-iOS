@@ -94,10 +94,7 @@ INTERNAL_CONTRIBUTOR_MSG="If you are an internal contributor, run \`a8c-secrets 
 EXTERNAL_CONTRIBUTOR_MSG="If you are an external contributor, run \`make credentials\` to set up and use your own credentials"
 
 case $CONFIGURATION in
-  Release*)
-    # There are two release configurations: Release and Release-Alpha.
-    # Since they all start with "Release", we can use a
-    # pattern to check for them.
+  Release)
     echo "error: $COULD_NOT_FIND_SECRET_MSG. Cannot continue Release build. $INTERNAL_CONTRIBUTOR_MSG. $EXTERNAL_CONTRIBUTOR_RELEASE_MSG."
     exit 1
     ;;
