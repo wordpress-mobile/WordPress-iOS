@@ -353,7 +353,11 @@ NS_ENUM(NSInteger, SiteSettingsJetpack) {
 {
     if (!_editorSelectorCell) {
         _editorSelectorCell = [SwitchTableViewCell new];
-        _editorSelectorCell.name = NSLocalizedString(@"Use block editor", @"Option to enable the block editor for new posts");
+        _editorSelectorCell.name = NSLocalizedStringWithDefaultValue(@"siteSettings.editor.useBlockEditor",
+                                                                     nil,
+                                                                     [NSBundle mainBundle],
+                                                                     @"Use Block Editor",
+                                                                     @"Option to enable the block editor for new posts");
         _editorSelectorCell.flipSwitch.accessibilityIdentifier = @"useBlockEditorSwitch";
         __weak Blog *blog = self.blog;
         _editorSelectorCell.onChange = ^(BOOL value){
@@ -368,7 +372,11 @@ NS_ENUM(NSInteger, SiteSettingsJetpack) {
 {
     if (!_themeStylesSelectorCell) {
         _themeStylesSelectorCell = [SwitchTableViewCell new];
-        _themeStylesSelectorCell.name = NSLocalizedString(@"Use theme styles", @"Option to enable theme styles in the block editor");
+        _themeStylesSelectorCell.name = NSLocalizedStringWithDefaultValue(@"siteSettings.editor.useThemeStyles",
+                                                                          nil,
+                                                                          [NSBundle mainBundle],
+                                                                          @"Use Theme Styles",
+                                                                          @"Option to enable theme styles in the block editor");
         _themeStylesSelectorCell.flipSwitch.accessibilityIdentifier = @"useThemeStylesSwitch";
         __weak Blog *blog = self.blog;
         _themeStylesSelectorCell.onChange = ^(BOOL value){
@@ -386,7 +394,11 @@ NS_ENUM(NSInteger, SiteSettingsJetpack) {
 {
     if (!_thirdPartyBlocksSelectorCell) {
         _thirdPartyBlocksSelectorCell = [SwitchTableViewCell new];
-        _thirdPartyBlocksSelectorCell.name = NSLocalizedString(@"Use third-party blocks (beta)", @"Option to load blocks provided by plugins installed on the site");
+        _thirdPartyBlocksSelectorCell.name = NSLocalizedStringWithDefaultValue(@"siteSettings.editor.useThirdPartyBlocks",
+                                                                               nil,
+                                                                               [NSBundle mainBundle],
+                                                                               @"Use Third-Party Blocks (Beta)",
+                                                                               @"Option to load blocks provided by plugins installed on the site");
         _thirdPartyBlocksSelectorCell.flipSwitch.accessibilityIdentifier = @"useThirdPartyBlocksSwitch";
         __weak Blog *blog = self.blog;
         _thirdPartyBlocksSelectorCell.onChange = ^(BOOL value){
