@@ -124,6 +124,13 @@ final class CreateButtonCoordinator: NSObject {
         if actions.count == 1 {
             actions.first?.handler()
         } else {
+            // Avoid queuing a second sheet while a presentation or dismissal is already
+            // active on this hierarchy, which can stack overlapping modals on the root VC.
+            guard viewController.presentedViewController == nil,
+                viewController.transitionCoordinator == nil
+            else {
+                return
+            }
             let actionSheetVC = actionSheetController(with: viewController.traitCollection)
             viewController.present(
                 actionSheetVC,
