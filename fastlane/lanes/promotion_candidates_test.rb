@@ -10,12 +10,18 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
   P = PromotionCandidates
 
   PreReleaseVersion = Struct.new(:version)
-  Build = Struct.new(:version, :uploaded_date, :pre_release_version)
+  BetaAppReviewSubmission = Struct.new(:beta_review_state)
+  Build = Struct.new(:version, :uploaded_date, :pre_release_version, :beta_app_review_submission)
 
   NOW = Time.utc(2026, 12, 11, 12, 0, 0)
 
-  def build(code, marketing_version, uploaded_date)
-    Build.new(code, uploaded_date, marketing_version && PreReleaseVersion.new(marketing_version))
+  def build(code, marketing_version, uploaded_date, beta_review_state: nil)
+    Build.new(
+      code,
+      uploaded_date,
+      marketing_version && PreReleaseVersion.new(marketing_version),
+      beta_review_state && BetaAppReviewSubmission.new(beta_review_state)
+    )
   end
 
   def hours_ago(hours)
@@ -208,5 +214,68 @@ class PromotionCandidatesTest < Minitest::Test # rubocop:disable Metrics/ClassLe
 
   def test_sanitize_subject_neutralizes_dollar_and_backtick
     assert_equal "Don't use HOME code", P.sanitize_subject("Don't  use $HOME `code`")
+  end
+
+  # Nightly warm-up
+
+  def test_nightly_warmup_build_prefers_newest_passed_build_of_highest_version
+    builds = [
+      build('27.7.0.303', '27.7', hours_ago(1)),
+      build('27.7.0.302', '27.7', hours_ago(2)),
+      build('27.7.0.301', '27.7', hours_ago(3)),
+      build('27.6.0.400', '27.6', hours_ago(0.5))
+    ]
+    index = {
+      '303' => { 'state' => 'failed' },
+      '302' => { 'state' => 'passed' },
+      '301' => { 'state' => 'passed' },
+      '400' => { 'state' => 'passed' }
+    }
+
+    assert_equal '27.7.0.302', P.nightly_warmup_build(builds, buildkite_builds_by_number: index).version
+  end
+
+  def test_nightly_warmup_build_falls_back_to_newest_when_none_passed
+    builds = [
+      build('27.7.0.302', '27.7', hours_ago(1)),
+      build('27.7.0.301', '27.7', hours_ago(2))
+    ]
+    index = { '302' => { 'state' => 'failed' }, '301' => { 'state' => 'running' } }
+
+    assert_equal '27.7.0.302', P.nightly_warmup_build(builds, buildkite_builds_by_number: index).version
+    assert_equal '27.7.0.302', P.nightly_warmup_build(builds).version
+  end
+
+  def test_nightly_warmup_build_returns_nil_when_no_versioned_builds
+    assert_nil P.nightly_warmup_build([])
+    assert_nil P.nightly_warmup_build([build('27.7.0.1', nil, hours_ago(1))])
+  end
+
+  # Beta review checks
+
+  def test_beta_review_covered_detects_in_review_and_approved_builds
+    assert P.beta_review_covered?([build('27.7.0.1', '27.7', hours_ago(1), beta_review_state: 'WAITING_FOR_REVIEW')])
+    assert P.beta_review_covered?([build('27.7.0.1', '27.7', hours_ago(1), beta_review_state: 'IN_REVIEW')])
+    assert P.beta_review_covered?([build('27.7.0.1', '27.7', hours_ago(1), beta_review_state: 'APPROVED')])
+  end
+
+  def test_beta_review_covered_is_false_when_empty_unsubmitted_or_rejected
+    refute P.beta_review_covered?([])
+    refute P.beta_review_covered?([build('27.7.0.1', '27.7', hours_ago(1))])
+    refute P.beta_review_covered?([build('27.7.0.1', '27.7', hours_ago(1), beta_review_state: 'REJECTED')])
+  end
+
+  def test_competing_in_review_builds_excludes_the_target_build_and_non_active_states
+    builds = [
+      build('27.7.0.300', '27.7', hours_ago(4), beta_review_state: 'WAITING_FOR_REVIEW'),
+      build('27.7.0.301', '27.7', hours_ago(3), beta_review_state: 'IN_REVIEW'),
+      build('27.7.0.302', '27.7', hours_ago(2), beta_review_state: 'WAITING_FOR_REVIEW'),
+      build('27.7.0.299', '27.7', hours_ago(5), beta_review_state: 'APPROVED'),
+      build('27.7.0.298', '27.7', hours_ago(6), beta_review_state: 'REJECTED'),
+      build('27.7.0.297', '27.7', hours_ago(7))
+    ]
+
+    competing = P.competing_in_review_builds(builds, build_code: '27.7.0.302')
+    assert_equal %w[27.7.0.300 27.7.0.301], competing.map(&:version)
   end
 end

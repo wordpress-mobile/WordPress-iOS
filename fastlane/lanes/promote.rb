@@ -4,11 +4,12 @@ require 'json'
 require 'net/http'
 require 'spaceship'
 
-# Promotes an already-uploaded TestFlight build to public beta without rebuilding. Each
-# promotion is a metadata-only App Store Connect call:
+# Promotes an already-uploaded TestFlight build without rebuilding. Each promotion is a
+# metadata-only App Store Connect call:
 #
-#   per-commit → internal TestFlight (see build.rb)
-#   weekly     → `promote_build`: a person picks a trunk build → public beta groups
+#   per-commit  → internal TestFlight (see build.rb)
+#   daily 00:00 → `promote_nightly_build`: once per new version → nightly group (warms up Beta App Review)
+#   weekly      → `promote_build`: a person picks a trunk build → public beta groups
 #
 # WordPress and Jetpack share a build code — same CI run (build number) and a marketing
 # version resolved jointly across both apps (see `shared_testflight_marketing_version` in
@@ -23,9 +24,12 @@ PROMOTION_CANDIDATE_LIMIT = 12
 # hanging BuildWatcher, which polls forever when no timeout is set.
 PROMOTION_PROCESSING_TIMEOUT_SECONDS = 15 * 60
 
-# External public beta groups. The names differ per app.
+# External beta groups, by tier. The public groups differ per app; both apps share a
+# single nightly group.
 WORDPRESS_PUBLIC_BETA_GROUPS = ['Public Beta Testers'].freeze
 JETPACK_PUBLIC_BETA_GROUPS = ['Beta Testers'].freeze
+NIGHTLY_BETA_GROUP_NAME = 'Nightly Beta Testers'
+NIGHTLY_BETA_GROUPS = [NIGHTLY_BETA_GROUP_NAME].freeze
 
 # Slack mentions cc'd on messages that need someone to act: the build to pick, and any failure.
 # A list so the roster can grow. Use the `<@member ID>` form: the webhook posts `@name` as plain text, which
@@ -92,7 +96,8 @@ platform :ios do
     results = distribute_build_to_apps(
       build_code: build_code,
       app_version: app_version,
-      app_groups: public_beta_app_groups
+      app_groups: public_beta_app_groups,
+      expire_other_in_review_builds: true
     )
 
     post_promotion_result_to_slack(build_code: build_code, app_version: app_version, results: results, tier: 'public beta')
@@ -109,6 +114,69 @@ platform :ios do
     notify_slack(":x: *Public beta promotion* failed: #{e.message}", cc_release_managers: true) unless result_posted
     raise
   end
+
+  # Submits one build of the newest marketing version to the nightly group for each app
+  # that does not yet have an active or approved Beta App Review submission for that version.
+  # Runs daily so Apple's first-of-version Beta App Review clears ahead of the weekly pick;
+  # stays silent once every app is covered.
+  #
+  # @called_by CI (`.buildkite/commands/promote-nightly.sh`)
+  desc 'Warm up Beta App Review by promoting a build of a new version to nightly beta'
+  lane :promote_nightly_build do
+    # Set once the per-app result has been posted, so the rescue doesn't double-report a
+    # failure the result post already covered.
+    result_posted = false
+    ensure_promotion_on_trunk!
+
+    builds = app_store_connect_valid_builds
+    latest_line = PromotionCandidates.candidate_builds(builds, limit: builds.length)
+    if latest_line.empty?
+      UI.important('No processed builds in App Store Connect; nothing to promote to nightly.')
+      next
+    end
+
+    app_version = latest_line.first.pre_release_version&.version
+    apps_needing_warmup = nightly_beta_apps.reject do |app|
+      app_has_beta_review_submission?(app_identifier: app[:identifier], app_version: app_version)
+    end
+    if apps_needing_warmup.empty?
+      UI.important("Version #{app_version} already has a Beta App Review submission for every app; nothing to promote to nightly.")
+      next
+    end
+
+    buildkite_index = buildkite_builds_by_number(context: 'Nightly promotion')
+    build = PromotionCandidates.nightly_warmup_build(latest_line, buildkite_builds_by_number: buildkite_index)
+    build_code = build.version
+    UI.important("Promoting #{build_code} (version #{app_version}) to nightly beta for #{apps_needing_warmup.map { |app| app[:name] }.join(', ')}")
+
+    app_groups = apps_needing_warmup.map { |app| app.merge(changelog: "Nightly build #{build_code}.") }
+    results = distribute_build_to_apps(
+      build_code: build_code,
+      app_version: app_version,
+      app_groups: app_groups,
+      expire_other_in_review_builds: false
+    )
+
+    post_promotion_result_to_slack(
+      build_code: build_code,
+      app_version: app_version,
+      results: results,
+      tier: 'nightly',
+      cc_on_skip: false
+    )
+    result_posted = true
+
+    failed = results.reject { |_, result| result[:ok] }.keys
+    UI.user_error!("Nightly promotion failed for: #{failed.join(', ')}") unless failed.empty?
+
+    UI.success(promotion_outcome_summary(results, tier: 'nightly', build_code: build_code))
+  rescue StandardError => e
+    # The nightly job runs unattended, so a failure before the result post (App Store
+    # Connect outage, off-trunk) must not be a silent red job — surface it to Slack. Skip
+    # when the result post already reported per-app status, to avoid a duplicate message.
+    notify_slack(":x: *Nightly promotion* failed: #{e.message}", cc_release_managers: true) unless result_posted
+    raise
+  end
 end
 
 #################################################
@@ -122,21 +190,25 @@ end
 #
 # @param app_groups [Array<Hash>] One `{ name:, identifier:, groups:, changelog: }` per app, where `changelog` is the
 #   app's "What to Test" text.
-def distribute_build_to_apps(build_code:, app_version:, app_groups:)
+# @param expire_other_in_review_builds [Boolean] When true, expire any other in-review build in the same marketing
+#   version before submitting so a human-chosen build takes priority over an unattended warm-up build.
+def distribute_build_to_apps(build_code:, app_version:, app_groups:, expire_other_in_review_builds: false)
   app_groups.to_h do |app|
     result =
       begin
-        promote_existing_build_to_groups(app: app, app_version: app_version, build_code: build_code)
+        promote_existing_build_to_groups(
+          app: app,
+          app_version: app_version,
+          build_code: build_code,
+          expire_other_in_review_builds: expire_other_in_review_builds
+        )
         { ok: true }
       rescue StandardError => e
         if beta_review_in_progress_error?(e)
           # Apple allows only one build per train (marketing version) in beta review at a
-          # time, and we deliberately don't expire the in-flight submission to jump the
-          # queue (see `reject_build_waiting_for_review` in `promote_existing_build_to_groups`).
-          # So a build blocked by one already in review isn't a failure: record a non-fatal
-          # skip rather than turning the job red. Nothing retries it, so someone re-triggers
-          # the promotion by hand once the review clears. The result header names any skipped
-          # app so a green run isn't mistaken for a full one.
+          # time. When `expire_other_in_review_builds` is false (the unattended nightly lane)
+          # or another build entered review concurrently, record a non-fatal skip rather than
+          # turning the job red.
           UI.important("Skipping #{app[:name]} (#{build_code}): #{e.message}")
           { ok: true, skipped: true, reason: e.message }
         else
@@ -179,12 +251,21 @@ def public_beta_app_groups
   ]
 end
 
+def nightly_beta_apps
+  [
+    { name: 'WordPress', identifier: WORDPRESS_BUNDLE_IDENTIFIER, groups: NIGHTLY_BETA_GROUPS },
+    { name: 'Jetpack', identifier: JETPACK_BUNDLE_IDENTIFIER, groups: NIGHTLY_BETA_GROUPS }
+  ]
+end
+
 # `distribute_only: true` locates the existing build (by marketing version + build
 # code) and adds it to the named external groups for beta review — no new binary.
-def promote_existing_build_to_groups(app:, app_version:, build_code:)
+def promote_existing_build_to_groups(app:, app_version:, build_code:, expire_other_in_review_builds: false)
   # Verify groups first: pilot silently skips any group name it can't match (reporting
-  # success while distributing to zero testers), so we fail loudly instead.
+  # success while distributing to zero testers), so we fail loudly before expiring or submitting.
   verify_beta_groups_exist!(app_identifier: app[:identifier], group_names: app[:groups])
+
+  expire_competing_in_review_builds(app: app, app_version: app_version, build_code: build_code) if expire_other_in_review_builds
 
   upload_to_testflight(
     api_key: app_store_connect_api_key,
@@ -200,10 +281,50 @@ def promote_existing_build_to_groups(app:, app_version:, build_code:)
     changelog: app.fetch(:changelog),
     # Fail (rather than hang forever) if the build never resolves — see PROMOTION_PROCESSING_TIMEOUT_SECONDS.
     wait_processing_timeout_duration: PROMOTION_PROCESSING_TIMEOUT_SECONDS,
-    # If another build for this version is already in review, let this unattended
-    # promotion fail instead of expiring the existing submission.
+    # Always false: pilot's own flag expires the first in-review build without excluding `build_code` itself,
+    # which would expire the build being promoted on a retry or same-build pick. Competing builds are expired
+    # above when `expire_other_in_review_builds` is true.
     reject_build_waiting_for_review: false
   )
+end
+
+# True when `app_version` already has a non-expired build in or past Beta App Review for `app_identifier`.
+def app_has_beta_review_submission?(app_identifier:, app_version:)
+  builds = app_store_connect_beta_review_builds(
+    app_identifier: app_identifier,
+    app_version: app_version,
+    states: PromotionCandidates::BETA_REVIEW_COVERED_STATES
+  )
+  PromotionCandidates.beta_review_covered?(builds)
+end
+
+# Expires any other in-review build of `app_version` so the hand-picked `build_code` can enter Beta App Review.
+def expire_competing_in_review_builds(app:, app_version:, build_code:)
+  builds = app_store_connect_beta_review_builds(
+    app_identifier: app[:identifier],
+    app_version: app_version,
+    states: PromotionCandidates::BETA_REVIEW_IN_PROGRESS_STATES
+  )
+  PromotionCandidates.competing_in_review_builds(builds, build_code: build_code).each do |competing|
+    UI.important("Expiring competing in-review #{app[:name]} build #{competing.version} (version #{app_version}) before promoting #{build_code}")
+    competing.expire!
+  end
+end
+
+# Non-expired builds of `app_version` whose Beta App Review submission is in one of `states`.
+def app_store_connect_beta_review_builds(app_identifier:, app_version:, states:)
+  Spaceship::ConnectAPI.get_builds(
+    filter: {
+      app: app_store_connect_app(app_identifier).id,
+      'preReleaseVersion.version' => app_version,
+      'expired' => false,
+      'betaAppReviewSubmission.betaReviewState' => states.join(',')
+    },
+    includes: 'betaAppReviewSubmission',
+    limit: 50
+  ).to_models
+rescue StandardError => e
+  UI.user_error!("Unable to check Beta App Review builds for #{app_identifier} (#{app_version}): #{e.message}")
 end
 
 # Confirms every named group exists for the app before we hand it to pilot, which
@@ -290,15 +411,15 @@ rescue StandardError => e
 end
 
 # Recent trunk builds keyed by build number, for adding the commit subject and CI result to candidates. Best-effort.
-def buildkite_builds_by_number
+def buildkite_builds_by_number(context: 'Weekly public beta promotion')
   buildkite_recent_trunk_builds.each_with_object({}) do |build, index|
     number = build['number']
     index[number.to_s] = build unless number.nil?
   end
 rescue StandardError => e
-  message = "Could not fetch Buildkite builds (#{e.message}). The candidates are listed without their commit or CI result."
+  message = "Could not fetch Buildkite builds (#{e.message}). Continuing without commit or CI details."
   UI.important(message)
-  notify_slack(":warning: *Weekly public beta promotion*: #{message}")
+  notify_slack(":warning: *#{context}*: #{message}")
   {}
 end
 
@@ -473,10 +594,14 @@ end
 
 # Posts the per-app outcome of a promotion — submitted, skipped (nothing new to submit), or failed.
 #
-# @param tier [String] See promotion_outcome_summary. Only `public beta` today; kept as a parameter so other
-#   kinds of promotion can reuse these messages.
-def post_promotion_result_to_slack(build_code:, app_version:, results:, tier: 'public beta')
+# @param tier [String] See promotion_outcome_summary, e.g. `public beta` or `nightly`.
+# @param cc_on_skip [Boolean] Whether a skipped app should mention release managers.
+def post_promotion_result_to_slack(build_code:, app_version:, results:, tier: 'public beta', cc_on_skip: true)
   status_lines = results.map { |app, result| promotion_status_line(app: app, result: result, tier: tier) }
+  needs_attention = results.values.any? do |result|
+    state = promotion_state(result)
+    state == :failed || (cc_on_skip && state == :skipped)
+  end
 
   notify_slack(
     <<~MSG,
@@ -484,8 +609,7 @@ def post_promotion_result_to_slack(build_code:, app_version:, results:, tier: 'p
 
       #{status_lines.join("\n")}
     MSG
-    # A skipped app is not retried automatically, so it needs someone as much as a failure does.
-    cc_release_managers: results.values.any? { |result| promotion_state(result) != :promoted }
+    cc_release_managers: needs_attention
   )
 end
 

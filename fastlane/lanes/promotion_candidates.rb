@@ -23,6 +23,11 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # Written verbatim into the generated steps so `buildkite-agent pipeline upload` interpolates it.
   CI_TOOLKIT_PLUGIN_REF = '$CI_TOOLKIT_PLUGIN'
 
+  # BetaAppReviewSubmission states that are actively blocking other submissions in the same version.
+  BETA_REVIEW_IN_PROGRESS_STATES = %w[WAITING_FOR_REVIEW IN_REVIEW].freeze
+  # BetaAppReviewSubmission states meaning this version already has an active or completed Beta App Review.
+  BETA_REVIEW_COVERED_STATES = (BETA_REVIEW_IN_PROGRESS_STATES + ['APPROVED']).freeze
+
   UNKNOWN_CI_RESULT = 'CI result unknown'
   UNKNOWN_CI_EMOJI = ':grey_question:'
   CI_STATE_EMOJI = {
@@ -83,7 +88,7 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
   # @param buildkite_builds_by_number [Hash{String=>Hash}] Buildkite API build objects, by build number.
   def candidate(build, buildkite_builds_by_number:)
     build_code = build.version
-    buildkite_build = buildkite_builds_by_number[build_code.to_s.split('.').last]
+    buildkite_build = matching_buildkite_build(build, buildkite_builds_by_number)
 
     {
       build_code: build_code,
@@ -93,6 +98,47 @@ module PromotionCandidates # rubocop:disable Metrics/ModuleLength -- selection a
       # nil when no Buildkite trunk build matched.
       ci_state: buildkite_build&.dig('state')
     }
+  end
+
+  # Picks one build of the highest marketing version to warm up Apple's first-of-version Beta App Review.
+  # Prefers the newest build whose trunk CI passed; falls back to the newest build when none passed or Buildkite
+  # state is unavailable.
+  #
+  # @param builds [Array<#version, #uploaded_date, #pre_release_version>] App Store Connect builds.
+  # @param buildkite_builds_by_number [Hash{String=>Hash}] Buildkite API build objects, by build number.
+  def nightly_warmup_build(builds, buildkite_builds_by_number: {})
+    latest_line = candidate_builds(builds, limit: builds.length)
+    return nil if latest_line.empty?
+
+    latest_line.find { |build| matching_buildkite_build(build, buildkite_builds_by_number)&.dig('state') == 'passed' } ||
+      latest_line.first
+  end
+
+  # True when at least one build already has an active or approved Beta App Review submission.
+  #
+  # @param builds [Array<#beta_app_review_submission>] Non-expired builds in the target marketing version.
+  def beta_review_covered?(builds)
+    builds.any? { |build| BETA_REVIEW_COVERED_STATES.include?(build.beta_app_review_submission&.beta_review_state) }
+  end
+
+  # In-review builds in the same marketing version other than `build_code`.
+  #
+  # Pilot's own `reject_build_waiting_for_review` expires the first in-review build without checking whether it is the
+  # build being promoted (it assumes a freshly uploaded IPA). With `distribute_only: true`, expiring `build_code` itself
+  # would break re-runs after a partial failure and picks of a build nightly already submitted.
+  #
+  # @param builds [Array<#version, #beta_app_review_submission>] Non-expired builds in the target marketing version.
+  # @param build_code [String] The build code being promoted, which must never be expired.
+  def competing_in_review_builds(builds, build_code:)
+    builds.select do |build|
+      next false if build.version == build_code
+
+      BETA_REVIEW_IN_PROGRESS_STATES.include?(build.beta_app_review_submission&.beta_review_state)
+    end
+  end
+
+  def matching_buildkite_build(build, buildkite_builds_by_number)
+    buildkite_builds_by_number[build.version.to_s.split('.').last]
   end
 
   # @param state [String, nil] A Buildkite build state, such as `passed`.
