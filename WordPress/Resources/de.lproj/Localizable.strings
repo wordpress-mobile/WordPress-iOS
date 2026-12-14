@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-10 00:19:50+0000 */
+/* Translation-Revision-Date: 2026-12-13 21:52:54+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: de */
@@ -4888,7 +4888,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Sorry. The content could not be loaded." = "Tut uns leid. Der Inhalt konnte nicht geladen werden.";
 
 /* A short error message leting the user know the requested search could not be performed. */
-"Sorry. Your search results could not be loaded." = "Entschuldigung. Deine Suchergebnisse konnten nicht geladen werden.";
+"Sorry. Your search results could not be loaded." = "Deine Suchergebnisse konnten leider nicht geladen werden.";
 
 /* Discussion Settings Title
    Settings: Comments Sort Order */
@@ -5223,7 +5223,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The file %1$@ contains a malicious code pattern" = "Die Datei %1$@ enthält ein bösartiges Codemuster";
 
 /* Message shown when an image failed to load while trying to add it to the Media library. */
-"The image could not be added to the Media Library." = "Das Bild konnte nicht zur Mediathek hinzugefügt werden.";
+"The image could not be added to the Media Library." = "Das Bild konnte der Mediathek nicht hinzugefügt werden.";
 
 /* Footer Text displayed in Blog Language Settings View */
 "The language in which this site is primarily written." = "Die Sprache, in der diese Website vornehmlich geschrieben wird.";
@@ -5241,7 +5241,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The login request has expired. Log in to WordPress.com to try again." = "Die Anmeldung ist abgelaufen. Melde dich bei WordPress.com an und versuche es noch einmal.";
 
 /* Message shown when an image or video failed to load while trying to add it to the Media library. */
-"The media could not be added to the Media Library." = "Die Mediendatei konnte nicht zur Mediathek hinzugefügt werden.";
+"The media could not be added to the Media Library." = "Das Medium konnte der Mediathek nicht hinzugefügt werden.";
 
 /* Text above the selection of the number of posts to show per blog page */
 "The number of posts to show per page." = "Die Anzahl der Beiträge, die pro Seite angezeigt werden.";
@@ -5283,7 +5283,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "The user you are trying to remove is the owner of this site. Please contact support for assistance." = "Der Benutzer, den du zu entfernen versuchst, ist der Betreiber dieser Website. Bitte kontaktiere den Support, um Unterstützung zu erhalten.";
 
 /* Message shown when a video failed to load while trying to add it to the Media library. */
-"The video could not be added to the Media Library." = "Das Video konnte nicht zur Mediathek hinzugefügt werden.";
+"The video could not be added to the Media Library." = "Das Video konnte der Mediathek nicht hinzugefügt werden.";
 
 /* Title of alert when theme activation succeeds */
 "Theme Activated" = "Theme aktiviert";
@@ -5784,7 +5784,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "Update Site Icon" = "Website-Icon aktualisieren";
 
 /* A notice message that's shown after the user updates their profile information. */
-"Updates might take some time to sync with your Gravatar profile." = "Es kann einige Zeit dauern, bis die Updates mit deinem Gravatar-Profil synchronisiert sind.";
+"Updates might take some time to sync with your Gravatar profile." = "Es kann eine Weile dauern, bis die Änderungen mit deinem Gravatar-Profil synchronisiert sind.";
 
 /* Accessibility hint for the Comments button in Stats Overview. */
 "Updates the bar chart to show comments." = "Aktualisiert das Balkendiagramm zur Anzeige von Kommentaren.";
@@ -6045,7 +6045,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "We will send you an email if security threats are found. In the meantime feel free to continue to use your site as normal, you can check back on progress at any time." = "Wir senden dir eine E-Mail, falls Sicherheitsbedrohungen gefunden werden. In der Zwischenzeit kannst du deine Website ganz normal verwenden und jederzeit nachsehen, wie weit der Scan schon ist.";
 
 /* This is the string we display when asking the user to approve push notifications */
-"We'll notify you when you get followers, comments, and likes." = "Wir werden dich benachrichtigen, wenn du Follower, Kommentare und Likes erhältst.";
+"We'll notify you when you get followers, comments, and likes." = "Wir benachrichtigen dich, wenn du Follower, Kommentare und Likes erhältst.";
 
 /* Description for the Jetpack Backup Status message. %1$@ is a placeholder for the selected date. */
 "We're creating a downloadable backup of your site from %1$@." = "Wir erstellen ein herunterladbares Backup deiner Website vom %1$@.";
@@ -6519,7 +6519,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "activityLogs.filter.startDate" = "Startdatum";
 
 /* Notice shown to free plan users about limited activity log events */
-"activityLogs.freePlan.notice" = "Da du einen Kostenlos-Tarif hast, siehst du in deinem Aktivitätsprotokoll nur eingeschränkte Ereignisse.";
+"activityLogs.freePlan.notice" = "Da du einen Kostenlos-Tarif hast, siehst du in deinem Aktivitätsprotokoll nur begrenzte Ereignisse.";
 
 /* Title for activity logs screen
    Title for the activity logs screen */
@@ -6559,7 +6559,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "addSite.selfHosted.loadingSiteInfoFailure" = "Die Details der WordPress-Website konnten nicht geladen werden";
 
 /* Error message when user signs in with an unexpected usern. The first argument is the expected username */
-"addSite.selfHosted.mismatchUser" = "Bitte melde dich mit dem angemeldeten Benutzer an. Benutzername: %@";
+"addSite.selfHosted.mismatchUser" = "Bitte melde dich mit dem bereits angemeldeten Benutzerkonto an. Benutzername: %@";
 
 /* Error message shown when failing to save a self-hosted site to user's device */
 "addSite.selfHosted.savingSiteFailure" = "Die WordPress-Website kann nicht gespeichert werden. Versuche es später noch einmal.";
@@ -7481,7 +7481,7 @@ Example: Reply to Pamela Nguyen */
 "comments.approve.error.title" = "Fehler bei der Freigabe des Kommentars";
 
 /* Error title */
-"comments.failedToLike" = "Kommentar konnte nicht mit einem „Like“ markiert werden";
+"comments.failedToLike" = "Kommentar konnte nicht mit einem Like markiert werden";
 
 /* Accessibility label for the Review button */
 "comments.review.accessibility" = "Ausstehende Kommentare überprüfen";
@@ -7913,7 +7913,7 @@ Example: Reply to Pamela Nguyen */
 "debugMenu.readerHit" = "Füge hier eine individuelle CSS-URL hinzu, die im Reader geladen werden soll. Wenn du Calypso lokal ausführst, kann das in etwa so aussehen: http:\/\/192.168.15.23:3000\/calypso\/reader-mobile.css";
 
 /* Debug menu confirmation shown after clearing the flag that suppresses the Reader select interests prompt */
-"debugMenu.readerInterestsPromptReset" = "Prompt für Reader-Interessen zurückgesetzt";
+"debugMenu.readerInterestsPromptReset" = "Abfrage für Reader-Interessen zurückgesetzt";
 
 /* Remote Config Debug Menu section title */
 "debugMenu.remoteConfig.currentValue" = "Aktueller Wert";
@@ -7935,7 +7935,7 @@ Example: Reply to Pamela Nguyen */
 "debugMenu.remoteConfig.title" = "Remote-Konfiguration";
 
 /* Debug menu action that clears the flag so the Reader select interests prompt can appear again */
-"debugMenu.resetReaderInterestsPrompt" = "Prompt für Reader-Interessen zurücksetzen";
+"debugMenu.resetReaderInterestsPrompt" = "Abfrage für Reader-Interessen zurücksetzen";
 
 /* Debug Menu action for TipKit */
 "debugMenu.resetTipKitData" = "Daten zurücksetzen";
@@ -8150,6 +8150,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Mehr anzeigen";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "OK";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Lade den Editor neu, um mit der Bearbeitung fortzufahren.";
 
@@ -8221,6 +8224,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Number of words in the editor. %1$d is the count. Plural category: zero. */
 "editor.textCounter.wordCount|==|plural.zero" = "%1$d Wörter";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Tippen, um Fehlerdetails anzuzeigen";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Der Editor konnte leider nicht geladen werden. Bitte versuche es erneut.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Fehler beim Laden des Editors";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Netzwerkverbindung unterbrochen, Offline-Modus aktiv";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Offline-Modus";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Das Laden der Plugins ist fehlgeschlagen, daher wird die Standardkonfiguration des Editors verwendet.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Die Bearbeitung von VideoPress-Einstellungen wird in der App noch nicht unterstützt. Um Änderungen vorzunehmen, bearbeite den Beitrag im Web.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "z. B. 1122334455";
@@ -8358,7 +8382,7 @@ Example: Reply to Pamela Nguyen */
 "growAudienceCell.readerDiscover.completed.tip" = "Du bist mit anderen Blogs verknüpft";
 
 /* A detailed message to users about growing the audience for their site through reader discover. */
-"growAudienceCell.readerDiscover.details" = "Tritt mit anderen Bloggern in Kontakt, indem du ihre Beiträge abonnierst, mit einem „Like“ markierst oder sie kommentierst.";
+"growAudienceCell.readerDiscover.details" = "Tritt mit anderen Bloggern in Kontakt, indem du ihre Beiträge abonnierst, mit einem Like markierst oder sie kommentierst.";
 
 /* Title for button that will open up the social media Sharing screen. */
 "growAudienceCell.social.actionButton" = "Teilen von Beiträgen aktivieren";
@@ -8673,10 +8697,10 @@ Example: Reply to Pamela Nguyen */
 "jetpack.prologue.prompt.writeBlog" = "Einen Blog schreiben";
 
 /* Description for post access level that allows everyone to view the post */
-"jetpackPostAccessLevel.everybody.description" = "Jeder kann diesen Beitrag anzeigen";
+"jetpackPostAccessLevel.everybody.description" = "Alle können diesen Beitrag anzeigen";
 
 /* Title for post access level that allows everyone to view the post */
-"jetpackPostAccessLevel.everybody.title" = "Jeder";
+"jetpackPostAccessLevel.everybody.title" = "Alle";
 
 /* Description for post access level that allows only paid subscribers to view the post */
 "jetpackPostAccessLevel.paidSubscribers.description" = "Nur zahlende Abonnenten können diesen Beitrag anzeigen";
@@ -9607,13 +9631,13 @@ Example: Reply to Pamela Nguyen */
 "media.syncFailed" = "Medien konnten nicht synchronisiert werden";
 
 /* Error shown when a selected photo or video can't be loaded from the device for upload. */
-"mediaExporter.error.cannotLoadItem" = "Dieses Element konnte nicht zur Mediathek hinzugefügt werden. Es ist möglicherweise zu groß für den Import. Bitte versuche es erneut oder ändere die Größe der Medien.";
+"mediaExporter.error.cannotLoadItem" = "Dieses Element konnte der Mediathek nicht hinzugefügt werden. Es ist möglicherweise zu groß für den Import. Bitte versuche es erneut oder ändere die Größe der Medien.";
 
 /* Error shown when a selected photo or video can't be imported because iOS Lockdown Mode is enabled. */
-"mediaExporter.error.lockdownMode" = "Dieses Element kann nicht zur Mediathek hinzugefügt werden, solange der Blockierungsmodus aktiviert ist.";
+"mediaExporter.error.lockdownMode" = "Dieses Element kann der Mediathek nicht hinzugefügt werden, solange der Blockierungsmodus aktiviert ist.";
 
 /* An error message the app shows if media import fails */
-"mediaExporter.error.unknown" = "Dieses Element konnte nicht der Mediathek hinzugefügt werden";
+"mediaExporter.error.unknown" = "Dieses Element konnte der Mediathek nicht hinzugefügt werden";
 
 /* An error message the app shows if media import fails */
 "mediaExporter.error.unsupportedContentType" = "Nicht unterstützter Inhaltstyp";
@@ -10405,28 +10429,28 @@ Example: Reply to Pamela Nguyen */
 "notificationCommentDetailViewController.commentDetails.privateBlogErrorMessage" = "Du hast keine Berechtigung, diesen privaten Blog anzuzeigen.";
 
 /* The user has previously tapped 'Like' on this comment */
-"notifications.accessibility-comment-like-button-on" = "Du hast diesen Kommentar mit einem „Like“ markiert";
+"notifications.accessibility-comment-like-button-on" = "Du hast diesen Kommentar mit einem Like markiert";
 
 /* The user has not previously tapped 'Like' on this post or comment */
-"notifications.accessibility-like-button-off" = "Nicht mit einem „Like“ markiert";
+"notifications.accessibility-like-button-off" = "Nicht gelikt";
 
 /* The user has previously tapped 'Like' on this post */
-"notifications.accessibility-post-like-button-on" = "Du hast diesen Beitrag mit einem „Like“ markiert";
+"notifications.accessibility-post-like-button-on" = "Du hast diesen Beitrag mit einem Like markiert";
 
 /* A label for screenreader users */
-"notifications.accessibility-tap-to-like-this-comment" = "Doppeltippen, um diesen Kommentar mit einem „Like“ zu markieren";
+"notifications.accessibility-tap-to-like-this-comment" = "Doppeltippen, um diesen Kommentar mit einem Like zu markieren";
 
 /* A label for screenreader users */
-"notifications.accessibility-tap-to-like-this-post" = "Doppeltippen, um diesen Beitrag mit einem „Like“ zu markieren";
+"notifications.accessibility-tap-to-like-this-post" = "Doppeltippen, um diesen Beitrag mit einem Like zu markieren";
 
 /* A label for screenreader users */
 "notifications.accessibility-tap-to-share-this-post" = "Doppeltippen, um diesen Beitrag zu teilen";
 
 /* A label for screenreader users */
-"notifications.accessibility-tap-to-unlike-this-comment" = "Doppeltippen, um das „Like“ von diesem Kommentar zu entfernen";
+"notifications.accessibility-tap-to-unlike-this-comment" = "Doppeltippen, um das Like von diesem Kommentar zu entfernen";
 
 /* A label for screenreader users */
-"notifications.accessibility-tap-to-unlike-this-post" = "Doppeltippen, um das „Like“ von diesem Beitrag zu entfernen";
+"notifications.accessibility-tap-to-unlike-this-post" = "Doppeltippen, um das Like von diesem Beitrag zu entfernen";
 
 /* VoiceOver accessibility hint, informing the user the button can be used to subscribe to a blog. */
 "notifications.action.subscribe.hint" = "Den Blog abonnieren.";
@@ -10480,7 +10504,7 @@ Example: Reply to Pamela Nguyen */
 "notifications.primer.firstAlert.allowButton" = "Benachrichtigungen erlauben";
 
 /* Body text of the first alert preparing users to grant permission for us to send them push notifications. */
-"notifications.primer.firstAlert.body" = "Wir werden dich benachrichtigen, wenn du neue Follower, Kommentare und Likes erhältst. Möchtest du Push-Benachrichtigungen erlauben?";
+"notifications.primer.firstAlert.body" = "Wir benachrichtigen dich, wenn du neue Follower, Kommentare und Likes erhältst. Möchtest du Push-Benachrichtigungen erlauben?";
 
 /* Title of the first alert preparing users to grant permission for us to send them push notifications. */
 "notifications.primer.firstAlert.title" = "Auf dem Laufenden bleiben";
@@ -10696,7 +10720,7 @@ Example: Reply to Pamela Nguyen */
 "pluginDetails.update.title" = "Update verfügbar";
 
 /* Message shown when a plugin update is available. The placeholder is the new version number */
-"pluginDetails.update.versionAvailable" = "Version %@ ist verfügbar. Bitte führe eine Aktualisierung über dein WordPress-Website-Dashboard durch.";
+"pluginDetails.update.versionAvailable" = "Die Version %@ ist verfügbar. Bitte führe eine Aktualisierung über das Dashboard deiner WordPress-Website durch.";
 
 /* Button label to view plugin on WordPress.org */
 "pluginDetails.viewOnWordPressOrg.button" = "Auf WordPress.org ansehen";
@@ -11278,7 +11302,7 @@ Example: Reply to Pamela Nguyen */
 "postStatus.private.title" = "Privat";
 
 /* Post status details */
-"postStatus.published.details" = "Sichtbar für jeden";
+"postStatus.published.details" = "Für alle sichtbar";
 
 /* Post status title used in different contexts */
 "postStatus.published.title" = "Veröffentlicht";
@@ -11317,13 +11341,13 @@ Example: Reply to Pamela Nguyen */
 "postVisibility.private.title" = "Privat";
 
 /* Details for a 'Password Protected' privacy setting */
-"postVisibility.protected.details" = "Sichtbar für jeden, erfordert aber ein Passwort";
+"postVisibility.protected.details" = "Für alle sichtbar, erfordert aber ein Passwort";
 
 /* Title for a 'Password Protected' privacy setting */
 "postVisibility.protected.title" = "Passwortgeschützt";
 
 /* Details for a 'Public' (default) privacy setting */
-"postVisibility.public.details" = "Sichtbar für jeden";
+"postVisibility.public.details" = "Für alle sichtbar";
 
 /* Title for a 'Public' (default) privacy setting */
 "postVisibility.public.title" = "Öffentlich";
@@ -11579,7 +11603,7 @@ Note: Since the display space is limited, a short or concise translation is pref
 
 /* Accessibility hint for the Like button state. The button shows that the user has not liked the post,
 but tapping on this button will add a Like to the post. */
-"reader.detail.toolbar.like.button.a11y.hint" = "Markiert diesen Beitrag mit einem „Like“.";
+"reader.detail.toolbar.like.button.a11y.hint" = "Markiert diesen Beitrag mit einem Like.";
 
 /* Title for the Like button in the Reader Detail toolbar.
 This is shown when the user has already liked the post.
@@ -11588,7 +11612,7 @@ Note: Since the display space is limited, a short or concise translation is pref
 
 /* Accessibility hint for the Liked button state. The button shows that the user has liked the post,
 but tapping on this button will remove their like from the post. */
-"reader.detail.toolbar.liked.button.a11y.hint" = "Entfernt das „Like“ für diesen Beitrag.";
+"reader.detail.toolbar.liked.button.a11y.hint" = "Entfernt das Like für diesen Beitrag.";
 
 /* Accessibility hint for the 'Save Post' button. */
 "reader.detail.toolbar.save.button.a11y.hint" = "Speichert diesen Beitrag für später.";
@@ -11742,7 +11766,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "reader.post.buttonRemoveLike.accessibilityLabel" = "Like entfernen";
 
 /* Accessibility hint for the site header */
-"reader.post.buttonSite.accessibilityHint" = "Öffnet die Websitedetails";
+"reader.post.buttonSite.accessibilityHint" = "Öffnet die Website-Details";
 
 /* Accessibility hint for the author row in the reader post header. Tapping it shows the author's profile. */
 "reader.post.header.author.a11yHint" = "Zeigt das Profil des Autors an";
@@ -12394,7 +12418,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "sidebar.notifications" = "Benachrichtigungen";
 
 /* Template site address for the search bar. */
-"site.cration.domain.site.address" = "https:\/\/yoursitename.com";
+"site.cration.domain.site.address" = "https:\/\/deinewebsite.com";
 
 /* The error message to show in the 'Site Creation > Assembly Step' when the domain checkout fails for unknown reasons. */
 "site.creation.assembly.step.domain.checkout.error.subtitle" = "Deine Website wurde erfolgreich erstellt. Wir haben jedoch ein Problem festgestellt, als wir deine individuelle Domain für den Bezahlvorgang vorbereitet haben. Bitte versuche es erneut oder kontaktiere den Support, um Hilfe zu erhalten.";
@@ -12736,7 +12760,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "siteVisibility.private.title" = "Privat";
 
 /* Hint for users when public privacy setting is set */
-"siteVisibility.public.hint" = "Deine Website ist für jeden sichtbar und kann durch Suchmaschinen indexiert werden.";
+"siteVisibility.public.hint" = "Deine Website ist für alle sichtbar und kann durch Suchmaschinen indexiert werden.";
 
 /* Text for privacy settings: Public */
 "siteVisibility.public.title" = "Öffentlich";

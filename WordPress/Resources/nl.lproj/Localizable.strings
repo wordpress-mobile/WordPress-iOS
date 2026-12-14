@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-10 07:48:37+0000 */
+/* Translation-Revision-Date: 2026-12-13 20:30:08+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: nl */
@@ -8150,6 +8150,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Meer weergeven";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "OK";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Laad de editor opnieuw om verder te bewerken.";
 
@@ -8221,6 +8224,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Number of words in the editor. %1$d is the count. Plural category: zero. */
 "editor.textCounter.wordCount|==|plural.zero" = "%1$d woorden";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Tik hier om de fout details te bekijken";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Het laden van de editor is mislukt. Probeer het nog eens.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Fout bij het laden van de editor";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Netwerk koppeling verbroken, offline werken";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Werk offline";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Het laden van plugins is mislukt; de standaardconfiguratie van de editor wordt gebruikt.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Bewerken van VideoPress instellingen wordt nog niet ondersteund in de app. Als je iets wilt wijzigen, bewerk het bericht dan op de site.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "bijv. 1122334455";

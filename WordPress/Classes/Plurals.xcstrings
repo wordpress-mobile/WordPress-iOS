@@ -790,25 +790,25 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "needs_review",
-                  "value": "%1$d slovo"
+                  "state": "translated",
+                  "value": "%1$d se změní na"
                 }
               },
               "few": {
                 "stringUnit": {
-                  "state": "needs_review",
-                  "value": "%1$d slova"
+                  "state": "translated",
+                  "value": "%1$d slov"
                 }
               },
               "many": {
                 "stringUnit": {
-                  "state": "needs_review",
-                  "value": "%1$d slova"
+                  "state": "translated",
+                  "value": "%1$d slov"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "needs_review",
+                  "state": "translated",
                   "value": "%1$d slov"
                 }
               }
