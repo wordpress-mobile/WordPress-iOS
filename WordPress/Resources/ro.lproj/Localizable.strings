@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-10 06:34:55+0000 */
+/* Translation-Revision-Date: 2026-12-13 08:00:42+0000 */
 /* Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n == 0 || n % 100 >= 2 && n % 100 <= 19) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ro */
@@ -8980,7 +8980,7 @@ Example: Reply to Pamela Nguyen */
 "jetpackStats.button.moveCard" = "Mută cartușul";
 
 /* Button to move card down */
-"jetpackStats.button.moveDown" = "Mută mai jos";
+"jetpackStats.button.moveDown" = "Mută în jos";
 
 /* Button to move card to the bottom */
 "jetpackStats.button.moveToBottom" = "Mută în partea de jos";

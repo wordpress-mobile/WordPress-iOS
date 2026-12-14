@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-11 02:13:27+0000 */
+/* Translation-Revision-Date: 2026-12-13 21:17:21+0000 */
 /* Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ru */
@@ -8150,6 +8150,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Развернуть";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "OK";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Перезагрузите редактор, чтобы продолжить редактирование.";
 
@@ -8221,6 +8224,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Number of words in the editor. %1$d is the count. Plural category: zero. */
 "editor.textCounter.wordCount|==|plural.zero" = "%1$d слов";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Нажмите, чтобы просмотреть детали ошибки";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Извините, загрузка редактора не удалась. Попробуйте снова.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Ошибка загрузки редактора";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Сеть потеряна, работаю офлайн";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Работаю офлайн";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Загрузка плагинов не удалась, используется конфигурация редактора по умолчанию.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Редактирование настроек VideoPress пока не поддерживается в приложении. Чтобы внести изменения, отредактируйте запись в веб-версии.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "например: 1122334455";
