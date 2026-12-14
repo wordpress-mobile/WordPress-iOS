@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-10-20 11:39:49+0000 */
+/* Translation-Revision-Date: 2026-12-13 20:42:54+0000 */
 /* Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: cs_CZ */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Zpět";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Připomenutí blogu dostanete <strong>jednou<\/strong> týdně na %1$@ na %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "V aplikaci budete dostávat upozornění";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6539,11 +6537,23 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Přidat komentář";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Váš server blokuje přihlášení pomocí aplikačních hesel. Obraťte se na svého poskytovatele hostingu a požádejte o pomoc.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Přihlášení bylo zrušeno";
 
 /* A message to inform users to type the site address in the text field. */
 "addSite.selfHosted.enterSiteAddress" = "Zadejte adresu webu WordPress, který chcete připojit.";
+
+/* Button to proceed with signing in to a self-hosted site over an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.continue" = "Pokračovat i tak";
+
+/* Message of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection. %1$@ is the site's host name. */
+"addSite.selfHosted.insecureConnectionAlert.message" = "%1$@ využívá protokol HTTP, který není šifrovaný. Vaše uživatelské jméno, heslo a data z webu by mohly být viditelné pro ostatní uživatele v síti. Chcete pokračovat?";
+
+/* Title of an alert warning the user that the self-hosted site uses an unencrypted HTTP connection */
+"addSite.selfHosted.insecureConnectionAlert.title" = "Tato stránka nepoužívá zabezpečené připojení";
 
 /* Error message shown when failing to load details from a self-hosted WordPress site */
 "addSite.selfHosted.loadingSiteInfoFailure" = "Podrobnosti webu WordPress nelze načíst";
@@ -6565,6 +6575,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Nelze určit koncový bod XML-RPC daného webu";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Tato aplikace vyžaduje, aby uživatelům bylo alespoň 13 let. Váš účet Apple uvádí věk nižší než 13 let, proto jste byli odhlášeni a vaše weby byly z tohoto zařízení odstraněny.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Tato aplikace vyžaduje, aby uživatelům bylo alespoň 13 let. Váš účet Apple uvádí věk nižší než 13 let, proto se nemůžete přihlásit.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Není splněna věková podmínka";
 
 /* Age between dates equaling one hour. */
 "an hour" = "hodina";
@@ -6635,9 +6654,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Datum vytvoření";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Toto aplikační heslo je aktuálně používáno aplikací.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Naposledy použito";
 
@@ -6662,6 +6678,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Aplikační hesla";
 
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Zrušit";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Toto heslo aplikace je v současné době používáno aplikací a nelze jej zde zrušit.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Nepodařilo se zrušit heslo aplikace";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "Zrušit „%1$@“? Aplikace, které používají toto heslo, ztratí přístup k vašemu webu.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "Webová stránka nepotvrdila, že bylo heslo k aplikaci zrušeno. Zkuste to prosím znovu.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Zrušit heslo k aplikaci";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "Aplikace nemohla ověřit, které heslo k aplikaci právě používá. Zkuste to znovu, než heslo zrušíte.";
+
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Nelze najít URL aktuálního webu";
 
@@ -6670,6 +6707,12 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the username does not match the signed-in user. The first argument is the currently signed in user's user login name */
 "applicationPasswordMigration.error.usernameMismatch" = "Musíte se přihlásit jako uživatel \\\"%@\"";
+
+/* Error message when a site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"applicationPasswordRepository.error.authorizationHeaderBlocked" = "Váš server blokuje přihlášení pomocí aplikačních hesel. Obraťte se na svého poskytovatele hostingu a požádejte o pomoc.";
+
+/* Error message when application password creation is skipped because the site uses an insecure HTTP connection */
+"applicationPasswordRepository.error.insecureConnection" = "Tato stránka využívá nešifrované připojení (HTTP).";
 
 /* Error message when the site's REST API is not accessible for application password creation */
 "applicationPasswordRepository.error.restApiInaccessible" = "Nelze přistupovat k REST API webu";
@@ -6990,9 +7033,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Chyba při načítání záznamů";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Exportovat jako soubor";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Podrobné protokolování";
 
@@ -7041,9 +7081,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Nový chat s botem";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Nový tiket podpory";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Žádné konverzace";
 
@@ -7052,21 +7089,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Žádné záznamy nenalezeny";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Uložit jako soubor ke sdílení nebo archivaci";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Odeslat záznamy přímo týmu podpory";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Sdílet";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Sdílet protokol aktivit";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Sdílení s podporou!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Zahajte novou konverzaci pomocí tlačítka výše";
@@ -7121,6 +7143,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Odeslat";
+
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Rozhovor";
 
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Přeneseno do oddělení podpory pro lidi";
@@ -7275,6 +7300,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Odpovědět %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Uložení změn";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "Odeslání odpovědi";
 
@@ -7284,8 +7312,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "Smazat koncept";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Zrušit změny";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "Pokračovat v úpravách";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Uložit";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "Uložit koncept";
@@ -7298,6 +7332,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "K tomuto příspěvku již nelze přidávat komentáře.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Nepodařilo se uložit změny.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "Odeslání odpovědi se nezdařilo.";
@@ -7313,6 +7350,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "Napsat odpověď…";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Upravit komentář";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "Odpovědět";
@@ -7352,6 +7392,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "Trvale smazat";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Upravit";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "Více";
@@ -7440,6 +7483,45 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "Označení komentáře jako líbí se mi se nezdařilo";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Zkontrolovat čekající komentáře";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "Recenze";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "Recenze dokončena";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "%1$d komentářů čeká na schválení.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "%1$d komentář byl podroben moderaci.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "V této relaci nebyly moderovány žádné komentáře.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d z %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Loď";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "%1$d bylo přeskočeno.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "%1$d komentářů bylo přeskočeno.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "%1$d komentář byl přeskočen.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "Čeká na posouzení";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Chyba při mazání komentáře";
 
@@ -7490,6 +7572,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "Silný";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Žádné výsledky";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Prohledat komentáře";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Uživatelské jméno nebo heslo uložené v aplikaci může být zastaralé. Zadejte prosím znovu heslo v nastavení a zkuste to znovu.";
@@ -7688,6 +7776,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Personialize home screen button title */
 "dasboard.personalizeHomeButton" = "Přizpůsobit svou domovskou obrazovku";
+
+/* Button on the Dashboard design card that opens the list of designs. */
+"dashboard.designCard.action" = "Vyberte si vzor";
+
+/* Notice shown after a design chosen from the Dashboard design card is applied to the site. */
+"dashboard.designCard.applied" = "Použitý design";
+
+/* Notice shown when applying a design chosen from the Dashboard design card fails. */
+"dashboard.designCard.applyFailed" = "Návrh se nepodařilo použít";
+
+/* Body of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.body" = "Vyberte si vzhled svého webu. Můžete ho kdykoli změnit.";
+
+/* Title of the Dashboard card that offers a design to a newly created site. */
+"dashboard.designCard.title" = "Vyberte si vzor";
 
 /* Button to dismiss the extensive logging alert */
 "dashboard.extensiveLogging.alert.dismiss" = "Zavřít";
@@ -8047,6 +8150,18 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Zobrazit více";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "Dobře";
+
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Pro pokračování v úpravách znovu načtěte editor.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Obnovit editor";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Editor přestal fungovat";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Chyba editoru";
 
@@ -8055,6 +8170,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Vložení média se nezdařilo";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Vybrané médium se nepodařilo načíst. Možná nebylo do tohoto zařízení staženo v plném rozsahu.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Zachycená média se nepodařilo zpracovat.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Některá média nebylo možné vložit";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "%1$d položek se nepodařilo načíst a byly přeskočeny. Je možné, že nejsou do tohoto zařízení zcela staženy.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "1 položku se nepodařilo načíst, a proto byla přeskočena. Je možné, že není do tohoto zařízení zcela stažena.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Vše";
@@ -8077,23 +8207,44 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Nezařazeno";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld slov";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d slov";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld slov";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d slov";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld se změní na";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d se změní na";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld slov";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d slov";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld slov";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d slov";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld slov";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d slov";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Klepnutím zobrazíte podrobnosti o chybě";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Omlouváme se, načtení editoru se nezdařilo. Zkuste to prosím znovu.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Chyba načtení editoru";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Došlo ke ztrátě připojení k síti, pracuji v režimu offline";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Práce v režimu offline";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Načtení pluginů se nezdařilo, použije se výchozí konfigurace editoru.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Úprava nastavení VideoPress zatím není v aplikaci podporována. Chcete-li provést změny, upravte příspěvek na webu.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "eg. 1122334455";
@@ -9530,7 +9681,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Natočit video";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Přidat";
 
 /* Button name in the more menu */
@@ -9547,6 +9698,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Vybrat";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Zrušit";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Hotovo";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "Dobře";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Sdílet";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Zrušit";
@@ -9568,6 +9731,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Smazáno!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Odstranit";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Opravdu chcete tuto položku trvale smazat?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Jiný text";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Alternativní text";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Jiný text";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Popisek obrázku";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Popisek";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Popisek";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Popis obrázku";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Popis";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Popis";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Název obrázku";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Název";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Název";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "Identita %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Rozměry";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Název souboru";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Velikost souboru";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Typ souboru";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "Typ MIME";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Nahráno";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "Webová adresa";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Zvuk";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Dokument";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Náhled obrázku";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Náhled videa";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Zrušit sdílení";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "URL zdroje je neplatná.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Nelze odstranit multimediální soubor";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Nelze uložit změny";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Nelze sdílet multimediální soubory";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Pro tento filtr nejsou k dispozici žádná média";
@@ -9592,6 +9848,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Obrázky";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filtr";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Videa";
@@ -9640,6 +9899,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Žádná média neodpovídají vašemu hledání";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Není vybráno";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Vybrané";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Odstranění";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Odstranit vybrané položky";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Opravdu chcete tyto položky trvale smazat?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Některé položky se nepodařilo odstranit. Zkuste to prosím znovu.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Vybrat";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Příprava položek ke sdílení";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "Vybrané položky nelze sdílet.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Vybrat položky";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d vybraných obrázků";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d Vybraný obrázek";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d vybraných položek";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d položka vybrána";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Vybrané položky nelze sdílet.";
@@ -9746,6 +10047,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Nepodařilo se získat přístup k vybranému souboru.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Nepodařilo se navázat spojení s vaším webem. Zkontrolujte, zda jste na něm stále přihlášeni.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Nedařilo se určit typ souboru.";
 
@@ -9767,11 +10071,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Pokračujte v nahrávání";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Všechny nahrané soubory";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Zrušit veškeré nahrávání";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Všechny nahrané soubory";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Zrušit nahrávání";
@@ -9779,23 +10080,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Všechna probíhající nahrávání budou zrušena. Tuto akci nelze vrátit zpět.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Zrušit všechny neúspěšné";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Zrušit všechna nahrávání";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Odeberte všechny neúspěšné";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Zkusit znovu všechny neúspěšné pokusy";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Zrušit nahrávání";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Zavřít";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Žádné nahrané soubory";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Zavřít";
+"mediaLibrary.uploads.remove" = "Odebrat";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Zkusit znovu";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Nahrané soubory";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Obrázkové hřiště";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Bezplatná fotobanka";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Externí média";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Bezplatná fotobanka";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Image Playground";
@@ -9898,6 +10220,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Aplikace Jetpack má veškerou funkcionalitu aplikace WordPress a nyní exkluzivní přístup ke statistikám, čtečce, oznámením a dalšímu.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Aplikace Jetpack nabízí všechny funkce aplikace WordPress a nyní také exkluzivní přístup ke statistikám, oznámením a dalším funkcím.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Přechod je zdarma a trvá jen chvíli.";
@@ -10474,6 +10799,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Vizuální editor";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "Pokračovat";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Odejít";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Pokud stránku nyní opustíte, všechny probíhající operace, jako je například nahrávání médií, se zastaví a nebudou na vaši stránku přidány.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Pokud stránku nyní opustíte, všechny probíhající operace, jako je například nahrávání médií, se zastaví a nebudou do vašeho příspěvku přidány.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Vaše stránka ještě není hotová";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Váš příspěvek ještě není připraven";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "V editoru právě probíhá nějaká operace, například nahrávání souboru. Pokud budete pokračovat, může se stát, že tento prvek na vaší stránce bude chybět nebo nebude fungovat správně.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "V editoru právě probíhá nějaká operace, například nahrávání souboru. Pokud budete pokračovat, může se stát, že se tento obsah ve vašem příspěvku neobjeví nebo nebude fungovat správně.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Zobrazit";
 
@@ -10584,6 +10933,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Opravdu chcete trvale smazat \\\"%@\"?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Tento příspěvek již není na tomto zařízení k dispozici. Obnovte seznam a zkuste to znovu.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "Aplikace nahrává dříve provedené změny na server. Zkuste to prosím později.";
@@ -11392,6 +11744,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Oznámení";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Záložka";
 
@@ -11566,14 +11921,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Nedávné";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "Dosáhli jste limitu 1 000 uložených příspěvků. Chcete-li uložit další, odstraňte některé z nich.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Uložte si tento příspěvek a vraťte se k němu, kdykoli budete chtít. Uložené příspěvky se synchronizují napříč všemi vašimi zařízeními, na kterých jste přihlášeni ke stejnému účtu WordPress.com.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Uložit příspěvky na později";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Uloženo";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Klepnutím na ikonu záložky u příspěvku jej uložíte do svého seznamu.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Žádné uložené příspěvky";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Nepodařilo se načíst vaše uložené příspěvky";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Vybraný soubor není platným exportem uložených příspěvků.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d příspěvků je uloženo pouze na tomto zařízení. Váš účet umožňuje uložit až 1 000 příspěvků. Odstraňte některé z nich, abyste pro ně uvolnili místo.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "Příspěvek %1$d je uložen pouze na tomto zařízení. Ve vašem účtu lze uložit až 1 000 příspěvků. Odstraňte některé z nich, abyste pro něj uvolnili místo.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Byl dosažen limit uložených příspěvků";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d komentářů";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d komentář";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "Uloženo %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Nastavení uložených příspěvků";
@@ -11608,11 +11996,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d importováno, %2$d přeskočeno, %3$d se nezdařilo.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Ukládání příspěvků do vašeho účtu…";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Uložené příspěvky";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Přihlaste se na WordPress.com, abyste mohli importovat nebo exportovat uložené příspěvky.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Uložené příspěvky";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Odebrat";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Nepodařilo se odstranit příspěvek z vašich uložených příspěvků.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Vymazat historii";
@@ -11743,6 +12143,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "Přestat sledovat %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "O nás";
 
 /* Field title */
 "reader.userProfile.site" = "Web";
@@ -12113,6 +12516,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Vybrat doménu";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Začněte zdarma a kdykoli si pořiďte vlastní doménové jméno.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Začít zdarma";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "Začněte zdarma s %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Přidat";
 
@@ -12124,6 +12536,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Navigation title for the custom taxonomies screen */
 "siteCustomTaxonomies.navigationTitle" = "Taxonomie";
+
+/* Title for the button that applies the previewed design to an existing site. */
+"siteDesignPreview.applyButton" = "Přihlásit se";
 
 /* Accessibility label for audio items in the media collection view. The parameter is the creation date of the audio. */
 "siteMedia.accessibilityLabelAudio" = "Zvuk, %@";
@@ -12467,6 +12882,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Odběratelé";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "Lajky u posledního příspěvku %1$@: %2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Celkem odběratelů WordPress.com: %@";
 
@@ -12722,6 +13140,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Jsou uloženy záznamy až za sedm dní.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "Právě chatujete s umělou inteligencí z podpory %1$@.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Povolit";
 
@@ -12812,11 +13233,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Přepis bota Jetpack Mobile";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Zjistěte, co se v aplikaci děje „pod kapotou“.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Protokoly aplikací";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Diagnostika";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "Získejte odpovědi od našeho týmu podpory, kdykoli budete potřebovat";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
 "support.root.getHelp.title" = "Získat pomoc";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "S čím vám můžeme pomoci?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Dokumentace a návody, které vám pomohou začít.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Centrum nápovědy";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Načítání profilu podpory";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Profil podpory";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Přihlaste se na WordPress.com, abyste mohli využít chat s podporou.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "Přihlaste se na WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Nástroje pro diagnostiku problémů";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Zpráva o stavu systému";
+
+/* Title of the support screen. */
+"support.root.title" = "Podpora";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Položte otázku v komunitním fóru a získejte pomoc od naší skupiny dobrovolníků.";
@@ -12831,7 +13291,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.contactEmail.title" = "E-mail";
 
 /* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Kontaktovat podporu";
+"support.row.contactUs.title" = "Kontaktujte podporu";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Ladění";
@@ -12905,6 +13365,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Štítky";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Přihlaste se znovu na WordPress.com, abyste mohli aktualizovat tento web.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Aktivace";
@@ -13243,6 +13706,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Weby vašeho účtu nelze načíst. Zkuste to prosím později.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Přihlaste se prosím pomocí účtu WordPress.com, který jste používali dříve.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Přihlaste se prosím pomocí e-mailové adresy %@";
 
@@ -13255,17 +13721,17 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button title for signing in with a different WordPress.com account */
 "wpComLogin.loginDenied.useDifferentAccount" = "Použít jiný účet";
 
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. */
+"wpcom.signInGate.message" = "Vaše přihlašovací údaje pro WordPress.com již nejsou platné. Chcete-li pokračovat, přihlaste se znovu.";
+
+/* Message on the screen shown when the user's WordPress.com sign-in is no longer valid. %1$@ is the email address of the account to sign in with. */
+"wpcom.signInGate.messageWithEmail" = "Vaše přihlašovací údaje pro WordPress.com již nejsou platné. Chcete-li pokračovat, přihlaste se pomocí %1$@.";
+
 /* Button title to log out the current WordPress.com account */
 "wpcom.token.alert.button.logout" = "Odhlásit se";
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Přihlásit se";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Přihlásit se k WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Pro přístup ke svému účtu se musíte přihlásit k WordPress.com.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Přidat přílohy";

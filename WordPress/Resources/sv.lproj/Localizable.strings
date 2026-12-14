@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-11-11 13:56:07+0000 */
+/* Translation-Revision-Date: 2026-12-10 10:54:44+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: sv_SE */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Ångra";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Du kommer att få en påminnelse om att blogga <strong>en gång<\/strong> i veckan på %1$@ kl. %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Du får aviseringar i appen";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6539,6 +6537,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Lägg till kommentar";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Din server blockerar inloggning med applösenord. Kontakta ditt webbhotell för hjälp.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Inloggningen har avbrutits";
 
@@ -6565,6 +6566,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Det gick inte att fastställa webbplatsens XML-RPC-ändpunkt";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Den här appen kräver att användare är 13 år eller äldre. Ditt Apple-konto rapporterar en ålder under 13 år, så du har blivit utloggad och dina webbplatser har tagits bort från den här enheten.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Den här appen kräver att användare är 13 år eller äldre. Ditt Apple-konto rapporterar en ålder under 13 år, så du kan inte logga in.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Ålderskravet är inte uppfyllt";
 
 /* Age between dates equaling one hour. */
 "an hour" = "en timme";
@@ -6635,9 +6645,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Skapat datum";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Detta applikationslösenord används för närvarande av appen.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Senast använd";
 
@@ -6661,6 +6668,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Applikationslösenord";
+
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Återkalla";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Applikationslösenordet används för närvarande av appen och kan inte återkallas här.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Det gick inte att återkalla applikationslösenordet";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "Återkalla ”%1$@”? Appar som använder det här lösenordet förlorar åtkomst till din webbplats.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "Webbplatsen bekräftade inte att lösenordet för applikationen hade återkallats. Försök igen.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Återkalla alla applikationslösenord";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "Appen kunde inte verifiera vilket applikationslösenord den använder. Försök igen innan du återkallar ett lösenord.";
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Det gick inte att hitta den aktuella webbplatsens URL";
@@ -6990,9 +7018,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Fel vid inläsning av loggar";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Exportera som fil";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Omfattande loggning";
 
@@ -7041,9 +7066,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Ny robotchatt";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Nytt supportärende";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Inga konversationer";
 
@@ -7052,21 +7074,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Inga loggar hittades";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Spara som en fil för att dela eller lagra";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Skicka loggar direkt till supportteamet";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Dela";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Dela aktivitetslogg";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Delar med support!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Starta en ny konversation med hjälp av knappen ovan";
@@ -7121,6 +7128,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Skicka";
+
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Konversation";
 
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Överförd till mänsklig support";
@@ -7275,6 +7285,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Svar till %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Spara ändringarna";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "Skickar svar";
 
@@ -7284,8 +7297,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "Ta bort utkast";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Ignorera ändringarna";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "Fortsätt redigera";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Spara";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "Spara utkast";
@@ -7298,6 +7317,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "Kommentarer är nu stängda för det här inlägget.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Misslyckades att spara ändringar.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "Kunde inte skicka svar.";
@@ -7313,6 +7335,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "Lämna ett svar...";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Redigera kommentar";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "Svara";
@@ -7352,6 +7377,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "Ta bort permanent";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Redigera";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "Mer";
@@ -7440,6 +7468,45 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "Misslyckades att gilla kommentar";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Granska väntande kommentarer";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "Granska";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "Granskning slutförd";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "%1$d kommentarer har modererats.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "%1$d kommentar har modererats.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "Inga kommentarer modererades i denna session.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d av %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Hoppa över";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "%1$d hoppades över.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "%1$d kommentarer hoppades över.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "%1$d kommentar hoppades över.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "Inväntar granskning";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Det gick inte att ta bort kommentaren";
 
@@ -7490,6 +7557,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "Papperskorg";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Inga resultat";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Sök kommentarer";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Användarnamnet eller lösenordet som är lagrat i appen kan vara inaktuellt. Ange ditt lösenord i inställningarna och försök igen.";
@@ -8047,6 +8120,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Visa fler";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Ladda om redigeraren för att fortsätta redigera.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Ladda om redigeraren";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Redigeraren slutade fungera";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Redigerarfel";
 
@@ -8055,6 +8137,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Misslyckades att infoga media";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Det gick inte att ladda in det valda mediet. Det kanske inte är helt nedladdat till denna enhet.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Det gick inte att bearbeta det hämtade mediet.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Vissa media kunde inte infogas";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "%1$d objekt kunde inte laddas in och hoppades över. De kanske inte är helt nedladdade till denna enhet.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "1 objekt kunde inte laddas och hoppades över. Det kanske inte är helt nedladdat till denna enhet.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Alla";
@@ -8077,23 +8174,23 @@ Example: Reply to Pamela Nguyen */
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Okategoriserat";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: few. */
+"editor.textCounter.wordCount|==|plural.few" = "%1$d ord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: many. */
+"editor.textCounter.wordCount|==|plural.many" = "%1$d ord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: one. */
+"editor.textCounter.wordCount|==|plural.one" = "%1$d ord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: other. */
+"editor.textCounter.wordCount|==|plural.other" = "%1$d ord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: two. */
+"editor.textCounter.wordCount|==|plural.two" = "%1$d ord";
 
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld ord";
+/* Number of words in the editor. %1$d is the count. Plural category: zero. */
+"editor.textCounter.wordCount|==|plural.zero" = "%1$d ord";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "till exempel 1122334455";
@@ -9530,7 +9627,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Spela in video";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Lägg till";
 
 /* Button name in the more menu */
@@ -9547,6 +9644,18 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Välj";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Avbryt";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Klar";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "OK";
+
+/* Accessibility label for the share button */
+"mediaLibrary.common.share" = "Dela";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Avbryt";
@@ -9568,6 +9677,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Borttaget!";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Ta bort";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Är du säker på att du vill ta bort detta objekt permanent?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Alternativ text";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Alternativ text";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Alternativ text";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Bildtext";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Bildtext";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Bildtext";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Bildbeskrivning";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Beskrivning";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Beskrivning";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Bildrubrik";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Rubrik";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Rubrik";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Dimensioner";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Filnamn";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Filstorlek";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Filtyp";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME-typ";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Uppladdat";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Ljud";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Dokument";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Förhandsgranskning av bild";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Förhandsgranskning av videoklipp";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Avbryt delning";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "Käll-URL:en är ogiltig.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Det gick inte att ta bort media";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Det gick inte att spara ändringar";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Det gick inte att dela media";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Ingen media för detta filter";
@@ -9592,6 +9794,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Bilder";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filtrera";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Videoklipp";
@@ -9640,6 +9845,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Ingen media matchar din sökning";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Har inte valts";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Har valts";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Tar bort";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Ta bort valda objekt";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Är du säker på att du vill ta bort dessa objekt permanent?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Vissa objekt kunde inte tas bort. Försök igen.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Välj";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Förbereder objekt att dela";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "De valda objekten kan inte delas.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Välj objekt";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d bilder valda";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d bild vald";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d objekt valt";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d objekt valda";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Det gick inte att dela de valda objekten.";
@@ -9746,6 +9993,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Kunde inte komma åt den valda filen.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Vi kunde inte ansluta till din webbplats. Kontrollera att du fortfarande är inloggad på den.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Kunde inte fastställa filtypen.";
 
@@ -9767,11 +10017,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Fortsätt ladda upp";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Alla uppladdade";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Avbryt all uppladdning";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Alla uppladdade";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Avbryt uppladdningar";
@@ -9779,23 +10026,44 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Alla pågående uppladdningar kommer att avbrytas. Det här kan inte ångras.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Stäng alla misslyckade";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "Avbryt alla uppladdningar";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "Det gick inte att ta bort alla";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Försök igen misslyckades";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Avbryt uppladdning";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Stäng";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Inga uppladdningar";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Avfärda";
+"mediaLibrary.uploads.remove" = "Ta bort";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Försök igen";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Uppladdningar";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Playground för bilder";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Gratis fotobibliotek";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Extern media";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Gratis fotobibliotek";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Playground för bilder";
@@ -9898,6 +10166,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Jetpack-appen har alla WordPress-appens funktionalitet och nu exklusiv åtkomst till statistik, Läsare, aviseringar och mer.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Jetpack-appen har alla WordPress-appens funktioner och nu även exklusiv tillgång till statistik, läsare, aviseringar med mera.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Bytet är gratis och tar bara en minut.";
@@ -10474,6 +10745,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Visuell redigerare";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "Fortsätt";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Lämna";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Om du lämnar nu stoppas allt som fortfarande pågår, som en medieuppladdning, och kommer inte att läggas till på din sida.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Om du lämnar nu stoppas allt som fortfarande pågår, som en medieuppladdning, och kommer inte att läggas till i ditt inlägg.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Din sida är inte klar än";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Ditt inlägg är inte klart än";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "Något i redigeraren, som en mediauppladdning, pågår fortfarande. Om du fortsätter kan det hända att den saknas eller inte fungerar på din sida.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "Något i redigeraren, som en mediauppladdning, pågår fortfarande. Om du fortsätter kan det hända att den saknas eller inte fungerar i ditt inlägg.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Visa";
 
@@ -10584,6 +10879,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Är du säker på att du vill ta bort ”%@” permanent?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Detta inlägg är inte längre tillgängligt på den här enheten. Uppdatera listan och försök igen.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "Appen laddar upp tidigare gjorda ändringar till servern. Försök igen senare.";
@@ -11392,6 +11690,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Aviseringar";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Bokmärk";
 
@@ -11566,14 +11867,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Senaste";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "Du har nått gränsen på 1 000 sparade inlägg. Ta bort en del för att spara mer.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Spara detta inlägg och kom tillbaka för att läsa det när du vill. Synkronisering av sparade inlägg på dina enheter inloggade på samma konto på WordPress.com.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Spara inlägg till senare";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Sparat";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Tryck på bokmärkesikonen på ett inlägg för att spara det i din lista.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Inga sparade inlägg";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Kunde inte ladda in dina sparade inlägg";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "Den valda filen är inte en giltig export av sparade inlägg.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d inlägg sparas endast på denna enhet. Ditt konto kan lagra upp till 1 000 sparade inlägg. Ta bort några för att göra plats för dem.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "%1$d inlägg sparas endast på denna enhet. Ditt konto kan lagra upp till 1 000 sparade inlägg. Ta bort några för att göra plats för det.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Gränsen för sparade inlägg har uppnåtts";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d kommentarer";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d kommentar";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "%1$@ har sparats";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Inställningar för sparade inlägg";
@@ -11608,11 +11942,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d importerad, %2$d hoppades över, %3$d misslyckades.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Sparar inlägg på ditt konto …";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Sparade inlägg";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Logga in på WordPress.com för att importera eller exportera sparade inlägg.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Sparade inlägg";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Ta bort";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Kunde inte ta bort inlägget från dina sparade inlägg.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Rensa historik";
@@ -11743,6 +12089,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "Sluta följa %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "Om";
 
 /* Field title */
 "reader.userProfile.site" = "Webbplats";
@@ -12113,6 +12462,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Välj domän";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Börja gratis och uppgradera till ett anpassat domännamn när som helst.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Börja gratis";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "Börja gratis med %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Lägg till";
 
@@ -12467,6 +12825,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Prenumeranter";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "Gilla-markeringar på det senaste inlägget %1$@: %2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Totalt antal WordPress.com-prenumeranter: %@";
 
@@ -12722,6 +13083,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Upp till sju dagar med loggar sparas.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "Du chattar med en AI från supporten för %1$@.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Aktivera";
 
@@ -12812,11 +13176,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Jetpack Mobile Bot-kopia";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Ta reda på vad appen gör bakom kulisserna.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Programloggar";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Diagnostik";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "Få svar från vårt supportteam när som helst";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
 "support.root.getHelp.title" = "Få hjälp";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "Hur kan vi hjälpa till?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Dokumentation och handledningar som hjälper dig att komma igång.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Hjälpcenter";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Laddar in supportprofil";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Supportprofil";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Logga in på WordPress.com för att komma åt supportchatten.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "Logga in på WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Verktyg för att diagnostisera problem";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Systemstatusrapport";
+
+/* Title of the support screen. */
+"support.root.title" = "Hjälp";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Ställ en fråga i communityforumet och få hjälp av vår grupp med volontärer.";
@@ -12905,6 +13308,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Etiketter";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Logga in på WordPress.com igen för att uppdatera denna webbplats.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Aktiverar";
@@ -13243,6 +13649,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Det går inte att läsa in ditt kontos webbplatser. Försök igen senare.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Logga in med det WordPress.com-konto som du använde tidigare.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Logga in med e-postadress %@";
 
@@ -13260,12 +13669,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Logga in";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Logga in på WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Du måste logga in på WordPress.com för att komma åt ditt konto.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Lägg till bilagor";

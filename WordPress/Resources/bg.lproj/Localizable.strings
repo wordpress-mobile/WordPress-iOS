@@ -5696,8 +5696,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Отмяна";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6348,8 +6347,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Ще получите напомняне да блогнете <strong>веднъж<\/strong> седмично, %1$@ в %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Ще получавате известия в приложението";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6598,9 +6596,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Дата на създаване";
-
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Паролата на приложението се ползва в момента.";
 
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Последно използванe";
@@ -6912,9 +6907,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Грешка при зареждане на дневниците";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Експорт като файл";
-
 /* Toggle label to include application logs in the support request */
 "com.jetpack.support.includeApplicationLogs" = "Включване на дневници от програмата";
 
@@ -6948,9 +6940,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Нов разговор с бот";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Нов билет за поддръжка";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Няма разговори";
 
@@ -6959,21 +6948,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Не са открити дневници";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Запазване като файл за споделяне или запазване";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Изпращане на дневниците директно към поддръжката";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Споделяне";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Споделяне на дневника на дейностите";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Споделяне с техническата поддръжка!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Започнете нов разговор с бутона по-горе";
@@ -11471,9 +11445,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Support email label. */
 "support.row.contactEmail.title" = "Имейл";
 
-/* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Връзка с поддръжката";
-
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Дебъг";
 
@@ -11796,12 +11767,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Вход";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Вход в WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Трябва да влезете в WordPress.com, за да достъпите профила си.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Прикачване на файл";

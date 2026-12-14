@@ -16,10 +16,6 @@ struct LoggingURLRedactorTests {
         let debugMagicTokenURL = URL(string: "wpdebug://magic-login?foo=bar&token=foo")!
         let debugRedactedURL = URL(string: "wpdebug://magic-login?foo=bar&token=redacted")!
         #expect(debugRedactedURL == LoggingURLRedactor.redactedURL(debugMagicTokenURL))
-
-        let alphaMagicTokenURL = URL(string: "wpalpha://magic-login?foo=bar&token=foo")!
-        let alphaRedactedURL = URL(string: "wpalpha://magic-login?foo=bar&token=redacted")!
-        #expect(alphaRedactedURL == LoggingURLRedactor.redactedURL(alphaMagicTokenURL))
     }
 
     @Test func testThatSafeURLsAreNotRedacted() {
