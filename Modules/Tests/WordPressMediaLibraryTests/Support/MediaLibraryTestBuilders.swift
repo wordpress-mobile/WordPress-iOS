@@ -9,10 +9,10 @@ import WordPressAPIInternal
 /// `MediaGridItemKindTests` asserts.
 enum MediaItemBuilder {
     static func failedNoData(id: Int64) -> MediaListItem {
-        MediaListItem(id: id, state: .error(message: "boom"), media: nil)
+        .placeholder(id: id, state: .error(message: "boom"))
     }
 
     static func missing(id: Int64) -> MediaListItem {
-        MediaListItem(id: id, state: .loading, media: nil)
+        .placeholder(id: id)
     }
 }
