@@ -68,8 +68,9 @@ final class MediaLibraryViewModel: ObservableObject {
     }
 
     @Published private(set) var items: [MediaGridItem] = []
-    /// Stored, derived from `items` + `kind`. Recomputed only in `reload()` and
-    /// `setKind(_:)` so the grid never re-filters during `body` evaluation.
+    /// Stored, derived from `items` + `kind`. Recomputed only in
+    /// `applyLoadedItems(_:)` and `setKind(_:)` so the grid never re-filters
+    /// during `body` evaluation.
     @Published private(set) var displayItems: [MediaGridItem] = []
     @Published private(set) var kind: MediaKind?
     @Published private(set) var error: Error?
@@ -163,13 +164,61 @@ final class MediaLibraryViewModel: ObservableObject {
         let items: [DownloadableMediaItem]
     }
 
-    /// Serializes loads: `load()` waits for an in-flight (possibly cancelled
-    /// and still-unwinding) load to finish before starting, because each
-    /// instance owns one list.
-    private var isLoading = false
+    /// Identifies which request initiated a load, so future error-handling
+    /// (such as posting a notice only for a failed pull to refresh) can tell
+    /// user-initiated refreshes apart from automatic loads.
+    enum LoadTrigger: Equatable {
+        case loadIfNeeded
+        case refresh
+    }
+
+    @MainActor
+    private final class ActiveLoad {
+        let id: Int
+        let trigger: LoadTrigger
+        var isStopped = false
+
+        init(id: Int, trigger: LoadTrigger) {
+            self.id = id
+            self.trigger = trigger
+        }
+    }
+
+    @MainActor
+    private final class WeakViewModelBox {
+        weak var value: MediaLibraryViewModel?
+
+        init(_ value: MediaLibraryViewModel) {
+            self.value = value
+        }
+    }
+
+    private static var nextLogInstanceID = 0
+
+    /// The view model owns at most one running load at a time so view-task
+    /// cancellation (SwiftUI's pull-to-refresh action, pushing a detail
+    /// screen, switching tabs) cannot cut a load short. A replacement waits
+    /// for the stopped load's in-flight page request to end before starting
+    /// page 1, so page requests on one list never overlap.
+    private var activeLoad: ActiveLoad?
+    /// Trigger for a single replacement waiting on the current stopped load to
+    /// finish its in-flight call. Multiple replacements arriving while it
+    /// unwinds coalesce into one load.
+    private var pendingReplacementTrigger: LoadTrigger?
+    /// Set by `stop()` when the grid is gone for good. Prevents any further
+    /// loads from starting.
+    private var isStopped = false
+    private var nextLoadID = 0
+    private var loadWaiters: [CheckedContinuation<Void, Never>] = []
+    /// Identifies this view model in log lines, such as `library#3` or
+    /// `search#4`. Never contains the search text.
+    private let logID: String
     private let pageShiftMonitor: MediaPageShiftMonitor
     /// The monitor's generation when the latest load started.
     private var loadedPageShiftGeneration = 0
+
+    /// The request that started the currently running load, if any.
+    var activeLoadTrigger: LoadTrigger? { activeLoad?.trigger }
 
     /// Pure type-filter, extracted so it can be unit-tested directly with
     /// fixture items. Unknown-kind items (`kind == nil`) match no specific
@@ -214,6 +263,8 @@ final class MediaLibraryViewModel: ObservableObject {
         noticePresenter: any MediaNoticePresenting,
         capabilities: MediaLibraryCapabilities
     ) {
+        Self.nextLogInstanceID += 1
+        self.logID = "\(search == nil ? "library" : "search")#\(Self.nextLogInstanceID)"
         self.tracker = tracker
         self.backend = backend
         self.list = backend.makeList(search: search)
@@ -560,66 +611,256 @@ final class MediaLibraryViewModel: ObservableObject {
 
     // MARK: Load (eager)
 
+    /// Starts a fresh load from page 1, replacing any running load.
+    ///
+    /// Rules when a request arrives:
+    /// - After `stop()`: does nothing and returns immediately.
+    /// - No load running: starts a load.
+    /// - A load is running: stops it (its in-flight page request finishes
+    ///   without changing view state) and starts one replacement from page 1
+    ///   once that call ends.
+    ///
+    /// Waits until the view model has no running load (including across any
+    /// replacement). Cancelling the caller's task does not stop the load or
+    /// end the wait early, so SwiftUI's pull-to-refresh spinner stays visible
+    /// until the full load finishes.
+    func refresh() async {
+        guard !isStopped else { return }
+        requestRefresh()
+        await waitForLoadToFinish()
+    }
+
+    /// Starts or joins a load according to the current load and page-shift
+    /// state (see `MediaPageShiftMonitor`).
+    ///
+    /// Rules when a request arrives:
+    /// - After `stop()`: does nothing and returns immediately.
+    /// - No load running: starts a load if the last load did not complete or a
+    ///   delete has shifted pages since the last load started; otherwise does
+    ///   nothing.
+    /// - A load is running: joins it without sending a new page-1 request,
+    ///   unless a delete has shifted pages since it started, in which case it
+    ///   replaces the running load.
+    ///
+    /// A view's task cancelling (such as pushing a detail screen or switching
+    /// tabs) does not stop the view-model-owned load; returning to the grid
+    /// joins the still-running load or skips work if it already completed.
+    func loadIfNeeded() async {
+        guard requestLoadIfNeeded() else { return }
+        await waitForLoadToFinish()
+    }
+
+    /// Alias for `refresh()`, kept so existing view-model tests pass without
+    /// change. Views must call `refresh()` or `loadIfNeeded()` directly.
     func load() async {
-        // A cancelled predecessor may still be unwinding (its defer hasn't
-        // reset `isLoading` yet) when a replacement load starts; wait for it
-        // instead of dropping this call, so a task restart can't strand the
-        // library half-loaded with `isLoadComplete` stuck false.
-        while isLoading {
-            if Task.isCancelled { return }
-            try? await Task.sleep(for: .milliseconds(20))
+        await refresh()
+    }
+
+    /// Ends the view model's load lifetime when its grid is gone for good (the
+    /// Media screen is popped, a search query is replaced, or search ends).
+    ///
+    /// Stops any running load after its in-flight page request, drops any
+    /// queued replacement, resumes all waiting requests immediately, and makes
+    /// future load requests no-ops.
+    func stop() {
+        guard !isStopped else { return }
+        isStopped = true
+        pendingReplacementTrigger = nil
+        if let activeLoad {
+            activeLoad.isStopped = true
+            Loggers.mediaLibrary.debug(
+                "[\(self.logID)] load #\(activeLoad.id) stopped by end-of-life"
+            )
+        } else {
+            Loggers.mediaLibrary.debug(
+                "[\(self.logID)] stopped by end-of-life (idle)"
+            )
         }
-        isLoading = true
+        resumeLoadWaiters()
+    }
+
+    private func requestRefresh() {
+        guard let activeLoad else {
+            startLoad(trigger: .refresh)
+            return
+        }
+        if !activeLoad.isStopped {
+            activeLoad.isStopped = true
+            Loggers.mediaLibrary.debug(
+                "[\(self.logID)] load #\(activeLoad.id) replaced by refresh"
+            )
+        }
+        pendingReplacementTrigger = .refresh
+    }
+
+    @discardableResult
+    private func requestLoadIfNeeded() -> Bool {
+        guard !isStopped else { return false }
+        let hasPageShift = loadedPageShiftGeneration != pageShiftMonitor.generation
+        if let activeLoad {
+            if hasPageShift, !activeLoad.isStopped {
+                activeLoad.isStopped = true
+                // The replacement keeps the running load's trigger, so a
+                // replaced pull to refresh stays a `.refresh`.
+                pendingReplacementTrigger = activeLoad.trigger
+                Loggers.mediaLibrary.debug(
+                    "[\(self.logID)] load #\(activeLoad.id) replaced by page shift"
+                )
+            }
+            return true
+        }
+        guard !isLoadComplete || hasPageShift else { return false }
+        startLoad(trigger: .loadIfNeeded)
+        return true
+    }
+
+    private func startLoad(trigger: LoadTrigger) {
+        nextLoadID += 1
+        let load = ActiveLoad(id: nextLoadID, trigger: trigger)
+        activeLoad = load
         pageShiftMonitor.loadStarted()
         loadedPageShiftGeneration = pageShiftMonitor.generation
-        defer {
-            isLoading = false
-            pageShiftMonitor.loadEnded()
-        }
-
         error = nil
         isLoadComplete = false
 
-        await reload()
+        Loggers.mediaLibrary.debug(
+            "[\(self.logID)] load #\(load.id) started (\(trigger))"
+        )
+
+        let list = self.list
+        let monitor = self.pageShiftMonitor
+        let logID = self.logID
+        let owner = WeakViewModelBox(self)
+
+        // The task never holds a strong reference to `self` across an `await`
+        // so the view model can deallocate after `stop()` while an in-flight
+        // page call finishes; `monitor` is captured directly so its bracket
+        // always closes once when that call ends.
+        Task { @MainActor in
+            defer {
+                monitor.loadEnded()
+                owner.value?.loadDidFinish(load)
+            }
+            await Self.runLoad(load, owner: owner, list: list, logID: logID)
+        }
+    }
+
+    private static func runLoad(
+        _ load: ActiveLoad,
+        owner: WeakViewModelBox,
+        list: any MediaList,
+        logID: String
+    ) async {
+        guard !load.isStopped, owner.value != nil, await showStoredItems(for: load, owner: owner, list: list) else {
+            logStoppedLoadEnded(load, logID: logID)
+            return
+        }
+
         do {
+            Loggers.mediaLibrary.debug("[\(logID)] load #\(load.id) requesting page 1")
             var result = try await list.refresh()
-            await reload()
+            guard !load.isStopped, await showStoredItems(for: load, owner: owner, list: list) else {
+                logStoppedLoadEnded(load, logID: logID)
+                return
+            }
+
+            var page = 1
             while list.hasMorePages() != .no {
-                if Task.isCancelled { return }
+                guard !load.isStopped, owner.value != nil else {
+                    logStoppedLoadEnded(load, logID: logID)
+                    return
+                }
                 let previousTotal = result.totalItems
+                page += 1
+                Loggers.mediaLibrary.debug("[\(logID)] load #\(load.id) requesting page \(page)")
                 result = try await list.loadNextPage()
-                await reload()
+                guard !load.isStopped, await showStoredItems(for: load, owner: owner, list: list) else {
+                    logStoppedLoadEnded(load, logID: logID)
+                    return
+                }
                 if result.hasMorePages == .no || result.totalItems <= previousTotal {
                     break
                 }
             }
-            if !Task.isCancelled {
-                isLoadComplete = true
-                // Now that every page is loaded, drop any selection that points
-                // at an item the server no longer returns (e.g. deleted from
-                // another device). reload()'s own reconcile is a no-op until this
-                // flag flips, so the final pass has to happen here.
-                reconcileSelection()
+
+            guard !load.isStopped else {
+                logStoppedLoadEnded(load, logID: logID)
+                return
             }
+            owner.value?.completeLoad(load)
         } catch {
-            if !(error is CancellationError), !Task.isCancelled {
-                Loggers.mediaLibrary.error("Media library load failed: \(error)")
-                self.error = error
+            guard !load.isStopped else {
+                logStoppedLoadEnded(load, logID: logID)
+                return
             }
+            owner.value?.failLoad(load, error: error)
         }
     }
 
-    func refresh() async {
-        await load()
+    /// Shows the stored list, unless the load stopped while reading it.
+    /// Returns whether the load goes on: false when it is stopped or the view
+    /// model is gone.
+    private static func showStoredItems(
+        for load: ActiveLoad,
+        owner: WeakViewModelBox,
+        list: any MediaList
+    ) async -> Bool {
+        if let items = await fetchStoredItems(from: list), !load.isStopped {
+            owner.value?.applyLoadedItems(items)
+        }
+        return !load.isStopped && owner.value != nil
     }
 
-    /// Loads unless an earlier load finished and no bulk delete has shifted
-    /// its pages since (see `MediaPageShiftMonitor`). Pushing a detail screen
-    /// hides this grid and cancels its tasks, so the view calls this on every
-    /// appearance; an unfinished or failed load resumes on return.
-    func loadIfNeeded() async {
-        guard !isLoadComplete || loadedPageShiftGeneration != pageShiftMonitor.generation else { return }
-        await load()
+    private static func logStoppedLoadEnded(_ load: ActiveLoad, logID: String) {
+        Loggers.mediaLibrary.debug("[\(logID)] load #\(load.id) ended (stopped)")
+    }
+
+    private func completeLoad(_ load: ActiveLoad) {
+        isLoadComplete = true
+        // Now that every page is loaded, drop any selection that points
+        // at an item the server no longer returns (e.g. deleted from
+        // another device). `applyLoadedItems(_:)`'s own reconcile is a no-op
+        // until this flag flips, so the final pass has to happen here.
+        reconcileSelection()
+        Loggers.mediaLibrary.debug(
+            "[\(self.logID)] load #\(load.id) ended (complete, items: \(self.items.count))"
+        )
+    }
+
+    private func failLoad(_ load: ActiveLoad, error: Error) {
+        if !(error is CancellationError) {
+            Loggers.mediaLibrary.error("Media library load failed: \(error)")
+            self.error = error
+        }
+        Loggers.mediaLibrary.debug(
+            "[\(self.logID)] load #\(load.id) ended (failed)"
+        )
+    }
+
+    private func loadDidFinish(_ load: ActiveLoad) {
+        guard activeLoad?.id == load.id else { return }
+        activeLoad = nil
+        if !isStopped, let replacementTrigger = pendingReplacementTrigger {
+            pendingReplacementTrigger = nil
+            startLoad(trigger: replacementTrigger)
+        } else {
+            resumeLoadWaiters()
+        }
+    }
+
+    private func waitForLoadToFinish() async {
+        guard activeLoad != nil else { return }
+        await withCheckedContinuation { continuation in
+            loadWaiters.append(continuation)
+        }
+    }
+
+    private func resumeLoadWaiters() {
+        let waiters = loadWaiters
+        loadWaiters.removeAll()
+        for waiter in waiters {
+            waiter.resume()
+        }
     }
 
     // MARK: Data-change observer
@@ -643,7 +884,10 @@ final class MediaLibraryViewModel: ObservableObject {
 
     private func reloadAfterPageShifts() async {
         for await _ in pageShiftMonitor.$generation.dropFirst().values {
-            await loadIfNeeded()
+            guard !Task.isCancelled else { break }
+            // Do not wait for the load: return to listening right away so a
+            // second delete during the replacement triggers another replace.
+            requestLoadIfNeeded()
         }
     }
 
@@ -652,29 +896,38 @@ final class MediaLibraryViewModel: ObservableObject {
     /// Reads the current snapshot from the list into `items` and recomputes
     /// the derived `displayItems`. Read errors are logged only.
     private func reload() async {
+        guard let listItems = await Self.fetchStoredItems(from: list) else { return }
+        guard !Task.isCancelled else { return }
+        applyLoadedItems(listItems)
+    }
+
+    private static func fetchStoredItems(from list: any MediaList) async -> [MediaListItem]? {
         do {
-            let listItems = try await list.loadItems()
-            guard !Task.isCancelled else { return }
-            // Rebuild the resolved-media side store from this batch so
-            // `makeDetailVM(for:)` can hand the detail screen a resolved
-            // value without re-fetching.
-            var resolved: [Int64: MediaItem] = [:]
-            for item in listItems {
-                if let media = item.media { resolved[item.id] = media }
-            }
-            self.resolvedMediaByID = resolved
-            // Not animated: inserting or removing a tile shifts every tile
-            // after it to a new row and column, and the animated reflow made
-            // tiles slide diagonally across each other when items were added
-            // or removed.
-            items = listItems.map(MediaGridItem.init(item:))
-            displayItems = Self.applyingKindFilter(items, kind: kind)
-            reconcileSelection()
+            return try await list.loadItems()
         } catch {
             if !(error is CancellationError) {
                 Loggers.mediaLibrary.error("Failed to load items: \(error)")
             }
+            return nil
         }
+    }
+
+    private func applyLoadedItems(_ listItems: [MediaListItem]) {
+        // Rebuild the resolved-media side store from this batch so
+        // `makeDetailVM(for:)` can hand the detail screen a resolved
+        // value without re-fetching.
+        var resolved: [Int64: MediaItem] = [:]
+        for item in listItems {
+            if let media = item.media { resolved[item.id] = media }
+        }
+        self.resolvedMediaByID = resolved
+        // Not animated: inserting or removing a tile shifts every tile
+        // after it to a new row and column, and the animated reflow made
+        // tiles slide diagonally across each other when items were added
+        // or removed.
+        items = listItems.map(MediaGridItem.init(item:))
+        displayItems = Self.applyingKindFilter(items, kind: kind)
+        reconcileSelection()
     }
 
     /// Drops any selected id (and its share snapshot) that the loaded item set

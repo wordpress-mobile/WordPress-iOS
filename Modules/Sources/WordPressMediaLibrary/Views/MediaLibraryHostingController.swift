@@ -71,10 +71,12 @@ public struct MediaLibraryScreen: View {
         }
 
         deinit {
-            // Ends selection mode, which also cancels an in-flight bulk share
-            // and releases its payload. The view model's own deinit is too
-            // late: the bulk share task keeps it alive until the download ends.
+            // Stops any running load and ends selection mode (which also
+            // cancels an in-flight bulk share and releases its payload). The
+            // view model's own deinit is too late: waiting requests and the
+            // bulk share task keep it alive until they finish.
             Task { @MainActor [viewModel] in
+                viewModel.stop()
                 viewModel.exitSelectionMode()
             }
         }
