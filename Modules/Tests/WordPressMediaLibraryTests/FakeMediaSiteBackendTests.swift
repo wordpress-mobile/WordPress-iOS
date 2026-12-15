@@ -201,4 +201,31 @@ struct FakeMediaSiteBackendTests {
         #expect(page2 == MediaPageResult(totalItems: 3, hasMorePages: .no))
         #expect(try await searchList.loadItems().map(\.id) == [1, 3, 5])
     }
+
+    @Test func tracksRequestCountsPerPageAndOverlappingPageRequests() async throws {
+        let items = (1...3).map { MediaListItem.loaded(.imageFixture(id: Int64($0))) }
+        let backend = FakeMediaSiteBackend(serverItems: items, pageSize: 1)
+        let list = try #require(backend.makeList(search: nil) as? FakeMediaList)
+
+        _ = try await list.refresh()
+        _ = try await list.loadNextPage()
+        #expect(list.requestCount(forPage: 1) == 1)
+        #expect(list.requestCount(forPage: 2) == 1)
+        #expect(list.requestCount(forPage: 3) == 0)
+        #expect(!list.didOverlapPageRequests)
+
+        list.heldPages = [3]
+        let page3Task = Task { try await list.loadNextPage() }
+        try await list.waitForHeldLoadNextPage()
+
+        // Start an overlapping refresh while page 3 is still in flight.
+        _ = try await list.refresh()
+        #expect(list.didOverlapPageRequests)
+        #expect(list.requestCount(forPage: 1) == 2)
+        #expect(list.requestCount(forPage: 3) == 1)
+
+        list.releaseLoadNextPage()
+        _ = try? await page3Task.value
+        #expect(list.activePageRequestCount == 0)
+    }
 }
