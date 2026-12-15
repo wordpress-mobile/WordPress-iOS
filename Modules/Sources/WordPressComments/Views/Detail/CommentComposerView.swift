@@ -166,7 +166,7 @@ struct CommentComposerView: View {
 #Preview("Reply") {
     let coordinator = CommentsModerationCoordinator(service: PreviewCommentsService())
     let viewModel = CommentComposerViewModel(
-        mode: .reply(parent: .preview(status: .pending)),
+        mode: .reply(parent: .preview(status: .pending), approveParent: true),
         coordinator: coordinator,
         draftStore: PreviewCommentDraftStore()
     )
