@@ -17,6 +17,32 @@ struct MediaGridItemKindTests {
         #expect(item.kind == nil)
     }
 
+    @Test func videoPressWithDetailsUsesResizedPosterAndRoundedDuration() {
+        let media = makeMedia(
+            id: 9,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 2024,
+                height: 3840,
+                videopress: VideoPressDetails(
+                    duration: 32_759,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .video)
+        #expect(
+            item.imageSource
+                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+        )
+        #expect(item.durationString == "0:33")
+        #expect(item.aspectRatio == nil)
+        #expect(item.accessibilityLabel.hasPrefix("Video"))
+    }
+
     @Test func videoPressWithoutDetailsUsesStillFrameAndNoBadge() {
         let sourceUrl = "https://example.com/wp-content/uploads/clip.mp4"
         let media = makeMedia(id: 10, mimeType: "video/videopress", sourceUrl: sourceUrl)
@@ -157,13 +183,163 @@ struct MediaGridItemKindTests {
         #expect(item.accessibilityLabel == "Document, brochure.pdf")
     }
 
+    @Test func videoPressWithEmptyPosterFallsBackToStillFrameAndKeepsDuration() {
+        let sourceUrl = "https://videos.files.wordpress.com/abc/clip.mp4"
+        let media = makeMedia(
+            id: 19,
+            mimeType: "video/videopress",
+            sourceUrl: sourceUrl,
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(duration: 4000, poster: "")
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .video)
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.durationString == "0:04")
+    }
+
+    @Test func videoPressDurationRoundingAndZeroSuppression() {
+        let cases: [(UInt64, String?)] = [
+            (4000, "0:04"),
+            (32_759, "0:33"),
+            (500, "0:01"),
+            (499, nil),
+            (0, nil)
+        ]
+
+        for (index, entry) in cases.enumerated() {
+            let media = makeMedia(
+                id: Int64(20 + index),
+                mimeType: "video/videopress",
+                sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+                videoPressDetails: VideoPressMediaDetails(
+                    width: 1280,
+                    height: 720,
+                    videopress: VideoPressDetails(
+                        duration: entry.0,
+                        poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                    )
+                )
+            )
+            let item = MediaGridItem(item: .loaded(media))
+            #expect(item.durationString == entry.1)
+        }
+    }
+
+    @Test func videoPressMaxUInt64DurationClampsWithoutTrapping() {
+        let media = makeMedia(
+            id: 30,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: .max,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.durationString == "1193046:28:15")
+        #expect(item.durationString == MediaGridDuration.string(forSeconds: .max))
+    }
+
+    @Test func videoPressPosterValidationHandlesSchemesAndMissingHost() {
+        let sourceUrl = "https://videos.files.wordpress.com/abc/clip.mp4"
+
+        let noHost = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 31,
+                    mimeType: "video/videopress",
+                    sourceUrl: sourceUrl,
+                    videoPressDetails: VideoPressMediaDetails(
+                        width: 1280,
+                        height: 720,
+                        videopress: VideoPressDetails(duration: 4000, poster: "https://")
+                    )
+                )
+            )
+        )
+        #expect(noHost.imageSource == .stillFrame(URL(string: sourceUrl)!))
+
+        let ftpScheme = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 32,
+                    mimeType: "video/videopress",
+                    sourceUrl: sourceUrl,
+                    videoPressDetails: VideoPressMediaDetails(
+                        width: 1280,
+                        height: 720,
+                        videopress: VideoPressDetails(duration: 4000, poster: "ftp://example.com/poster.jpg")
+                    )
+                )
+            )
+        )
+        #expect(ftpScheme.imageSource == .stillFrame(URL(string: sourceUrl)!))
+
+        let uppercaseHTTPS = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 33,
+                    mimeType: "video/videopress",
+                    sourceUrl: sourceUrl,
+                    videoPressDetails: VideoPressMediaDetails(
+                        width: 1280,
+                        height: 720,
+                        videopress: VideoPressDetails(
+                            duration: 4000,
+                            poster: "HTTPS://videos.files.wordpress.com/abc/poster.jpg"
+                        )
+                    )
+                )
+            )
+        )
+        #expect(
+            uppercaseHTTPS.imageSource
+                == .image(URL(string: "HTTPS://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+        )
+    }
+
+    @Test func videoPressDetailsWinOverVideoPayloadInGridItem() {
+        let media = makeMedia(
+            id: 34,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+            detailsPayload: .video(Self.sampleVideoDetails(length: 99)),
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 4000,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(
+            item.imageSource
+                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+        )
+        #expect(item.durationString == "0:04")
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(
         id: Int64,
         mimeType: String,
         sourceUrl: String,
-        detailsPayload: MediaDetailsPayload? = nil
+        detailsPayload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
     ) -> MediaItem {
         MediaItem(
             id: id,
@@ -175,7 +351,8 @@ struct MediaGridItemKindTests {
             rawCaption: "",
             rawDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
-            detailsPayload: detailsPayload
+            detailsPayload: detailsPayload,
+            videoPressDetails: videoPressDetails
         )
     }
 

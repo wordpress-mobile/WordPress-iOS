@@ -161,11 +161,11 @@ struct MediaDetailView: View {
             }
             LabeledContent(Strings.detailMetadataFileName, value: fileName)
             LabeledContent(Strings.detailMetadataFileType, value: fileType)
-            if let size = fileSizeString {
+            if let size = viewModel.display.fileSizeString {
                 LabeledContent(Strings.detailMetadataFileSize, value: size)
                     .accessibilityIdentifier("media-detail-file-size")
             }
-            if let dims = dimensionsString {
+            if let dims = viewModel.display.dimensionsString {
                 LabeledContent(Strings.detailMetadataDimensions, value: dims)
                     .accessibilityIdentifier("media-detail-dimensions")
             }
@@ -223,32 +223,6 @@ struct MediaDetailView: View {
             return mimeExt.uppercased()
         }
         return "—"
-    }
-
-    private var fileSizeString: String? {
-        guard let payload = viewModel.display.detailsPayload else {
-            return nil
-        }
-        let bytes: UInt64 = {
-            switch payload {
-            case .image(let d): return d.fileSize
-            case .video(let d): return d.fileSize
-            case .audio(let d): return d.fileSize
-            case .document(let d): return d.fileSize
-            }
-        }()
-        return ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
-    }
-
-    private var dimensionsString: String? {
-        guard let payload = viewModel.display.detailsPayload else {
-            return nil
-        }
-        switch payload {
-        case .image(let d): return "\(d.width) × \(d.height)"
-        case .video(let d): return "\(d.width) × \(d.height)"
-        case .audio, .document: return nil
-        }
     }
 
     private var uploadedString: String {

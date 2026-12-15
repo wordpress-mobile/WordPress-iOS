@@ -218,7 +218,8 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
             rawCaption: field == .caption ? value : item.rawCaption,
             rawDescription: field == .description ? value : item.rawDescription,
             dateGmt: item.dateGmt,
-            detailsPayload: item.detailsPayload
+            detailsPayload: item.detailsPayload,
+            videoPressDetails: item.videoPressDetails
         )
     }
 }

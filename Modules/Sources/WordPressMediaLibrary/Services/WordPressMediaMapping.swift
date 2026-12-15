@@ -48,7 +48,11 @@ enum WordPressMediaMapping {
     }
 
     static func mapMedia(_ media: MediaWithEditContext) -> MediaItem {
-        MediaItem(
+        let videoPressDetails =
+            media.mimeType == "video/videopress"
+            ? media.mediaDetails.parseVideopress(mimeType: media.mimeType)
+            : nil
+        return MediaItem(
             id: media.id,
             rawTitle: media.title.raw,
             slug: media.slug,
@@ -58,7 +62,8 @@ enum WordPressMediaMapping {
             rawCaption: media.caption.raw,
             rawDescription: media.description.raw,
             dateGmt: media.dateGmt,
-            detailsPayload: media.mediaDetails.parseAsMimeType(mimeType: media.mimeType)
+            detailsPayload: media.mediaDetails.parseAsMimeType(mimeType: media.mimeType),
+            videoPressDetails: videoPressDetails
         )
     }
 

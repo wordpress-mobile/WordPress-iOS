@@ -55,7 +55,9 @@ struct MediaGridItem: Identifiable, Equatable {
         self.imageSource = MediaImageSource.make(
             kind: kind,
             sourceUrl: media.sourceUrl,
-            payload: payload
+            payload: payload,
+            videoPressDetails: media.videoPressDetails,
+            posterWidth: MediaPosterURL.tileWidth
         )
 
         switch kind {
@@ -68,7 +70,11 @@ struct MediaGridItem: Identifiable, Equatable {
             self.durationString = nil
         case .video:
             self.aspectRatio = nil
-            if case .video(let videoDetails) = payload {
+            if let videoPressDetails = media.videoPressDetails {
+                self.durationString = MediaGridDuration.string(
+                    forMilliseconds: videoPressDetails.videopress.duration
+                )
+            } else if case .video(let videoDetails) = payload {
                 self.durationString = MediaGridDuration.string(forSeconds: videoDetails.length)
             } else {
                 self.durationString = nil

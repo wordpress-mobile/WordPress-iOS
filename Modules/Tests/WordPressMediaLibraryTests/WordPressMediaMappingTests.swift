@@ -126,6 +126,58 @@ struct WordPressMediaMappingTests {
         )
     }
 
+    @Test func mapMediaCarriesVideoPressDetailsForVideoPressMimeType() {
+        let details = VideoPressMediaDetails(
+            width: 2024,
+            height: 3840,
+            videopress: VideoPressDetails(
+                duration: 32_759,
+                poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+            )
+        )
+        let source = MediaWithEditContext.fixture(
+            id: 403,
+            mimeType: "video/videopress",
+            videoPressDetails: details
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.videoPressDetails == details)
+    }
+
+    @Test func mapMediaLeavesVideoPressDetailsNilWhenParseReturnsNil() {
+        let source = MediaWithEditContext.fixture(
+            id: 404,
+            mimeType: "video/videopress",
+            videoPressDetails: nil
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.videoPressDetails == nil)
+    }
+
+    @Test func mapMediaIgnoresVideoPressDetailsForNonVideoPressMimeType() {
+        let details = VideoPressMediaDetails(
+            width: 1280,
+            height: 720,
+            videopress: VideoPressDetails(
+                duration: 4000,
+                poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+            )
+        )
+        let source = MediaWithEditContext.fixture(
+            id: 405,
+            mimeType: "video/mp4",
+            videoPressDetails: details
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.videoPressDetails == nil)
+    }
+
     // MARK: - Update parameters mapping (4 editable fields)
 
     @Test func makeUpdateParamsSetsOnlyTitle() {

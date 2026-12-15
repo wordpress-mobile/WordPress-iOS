@@ -16,11 +16,14 @@ enum MediaImageSource: Equatable, Sendable {
         return nil
     }
 
-    /// The one rule for an item's preview image.
+    /// The one rule for an item's preview image, shared by the grid tile and
+    /// the detail header. `posterWidth` sizes a VideoPress poster.
     static func make(
         kind: MediaKind,
         sourceUrl: String,
-        payload: MediaDetailsPayload?
+        payload: MediaDetailsPayload?,
+        videoPressDetails: VideoPressMediaDetails?,
+        posterWidth: Int
     ) -> MediaImageSource {
         switch kind {
         case .image:
@@ -32,6 +35,14 @@ enum MediaImageSource: Equatable, Sendable {
             }
             return url.map(MediaImageSource.image) ?? .none
         case .video:
+            if let videoPressDetails,
+                let posterURL = MediaPosterURL.url(
+                    from: videoPressDetails.videopress.poster,
+                    width: posterWidth
+                )
+            {
+                return .image(posterURL)
+            }
             return URL(string: sourceUrl).map(MediaImageSource.stillFrame) ?? .none
         case .audio, .document:
             return .none

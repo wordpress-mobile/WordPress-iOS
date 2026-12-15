@@ -54,7 +54,15 @@ struct MediaLibraryViewModelFilterTests {
             rawCaption: "",
             rawDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
-            detailsPayload: nil
+            detailsPayload: nil,
+            videoPressDetails: VideoPressMediaDetails(
+                width: 2024,
+                height: 3840,
+                videopress: VideoPressDetails(
+                    duration: 32_759,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
         )
         let mp4WithAudioPayload = MediaItem(
             id: 102,
