@@ -1,7 +1,7 @@
 import Combine
 import Foundation
 
-/// Detects bulk deletes that overlap a media grid's paged load.
+/// Detects deletes that overlap a media grid's paged load.
 ///
 /// Grids load every page by offset. Deleting items while a load requests
 /// later pages shifts the server's list, so the load skips the items that

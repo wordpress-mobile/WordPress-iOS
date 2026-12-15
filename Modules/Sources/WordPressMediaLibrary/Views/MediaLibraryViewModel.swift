@@ -720,6 +720,7 @@ final class MediaLibraryViewModel: ObservableObject {
         return MediaDetailViewModel(
             media: media,
             backend: backend,
+            pageShiftMonitor: pageShiftMonitor,
             tracker: tracker,
             webPageFactory: webPageFactory,
             shareService: shareService,
