@@ -19,6 +19,15 @@ extension WPTab {
 }
 
 extension WPTabBarController {
+    @objc var initialAppTab: WPTab {
+        UIDevice.isPad() && UserDefaults.standard.isReaderSelected && !shouldUseStaticReader ? .reader : .mySites
+    }
+
+    @objc func rememberSelectedAppTab() {
+        guard UIDevice.isPad(), selectedTab != nil else { return }
+        UserDefaults.standard.isReaderSelected = selectedAppTab == .reader
+    }
+
     @objc var selectedAppTab: WPTab {
         WPTab(tab: selectedTab) ?? .mySites
     }
@@ -34,13 +43,13 @@ extension WPTabBarController {
     @objc(updateTabsSelecting:) func updateTabs(selecting selection: WPTab) {
         let controllers = [
             mySitesCoordinator.rootViewController,
-            readerNavigationController,
-            notificationsNavigationController,
+            readerRootViewController,
+            notificationsRootViewController,
             meNavigationController
         ]
         let updatedTabs = zip(WPTab.allCases, controllers)
             .map { appTab, controller in
-                // Account changes can replace one tab while the others keep their navigation state.
+                // Keep the existing tab when updating its presentation.
                 if let existing = tab(forAppTab: appTab), existing.viewController === controller {
                     return existing
                 }
