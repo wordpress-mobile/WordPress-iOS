@@ -121,7 +121,8 @@ struct MediaDetailView: View {
     private static func editableRowAccessibilityIdentifier(for field: MediaEditableField) -> String? {
         switch field {
         case .title: return "media-detail-title"
-        case .caption, .description, .altText: return nil
+        case .caption: return "media-detail-caption"
+        case .description, .altText: return nil
         }
     }
 
