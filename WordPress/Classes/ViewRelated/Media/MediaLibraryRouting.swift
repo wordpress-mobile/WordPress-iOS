@@ -27,6 +27,7 @@ enum MediaLibraryRouting {
             shareService: MediaDetailShareServiceAdapter(blog: blog),
             noticePresenter: MediaNoticePresenterAdapter(),
             mediaHost: MediaLibraryMediaHostAdapter(blog: blog),
+            videoPressURLSource: VideoPressURLSourceAdapter(blog: blog),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )
@@ -47,6 +48,7 @@ enum MediaLibraryRouting {
             shareService: MediaDetailShareServiceAdapter(blog: blog),
             noticePresenter: MediaNoticePresenterAdapter(),
             mediaHost: MediaLibraryMediaHostAdapter(blog: blog),
+            videoPressURLSource: VideoPressURLSourceAdapter(blog: blog),
             capabilities: capabilities(for: blog),
             externalPickerOptions: externalPickerOptions(for: blog)
         )

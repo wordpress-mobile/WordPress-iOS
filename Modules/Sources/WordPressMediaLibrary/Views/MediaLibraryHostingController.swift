@@ -17,6 +17,7 @@ public enum MediaLibraryHostingController {
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
         mediaHost: any MediaLibraryMediaHost,
+        videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) -> UIViewController {
@@ -28,6 +29,7 @@ public enum MediaLibraryHostingController {
             shareService: shareService,
             noticePresenter: noticePresenter,
             mediaHost: mediaHost,
+            videoPressURLSource: videoPressURLSource,
             capabilities: capabilities,
             externalPickerOptions: externalPickerOptions
         )
@@ -54,6 +56,7 @@ public struct MediaLibraryScreen: View {
     let shareService: any MediaDetailShareService
     let noticePresenter: any MediaNoticePresenting
     let mediaHost: any MediaLibraryMediaHost
+    let videoPressURLSource: any VideoPressURLSource
     let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
 
@@ -93,6 +96,7 @@ public struct MediaLibraryScreen: View {
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
         mediaHost: any MediaLibraryMediaHost,
+        videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities,
         externalPickerOptions: [ExternalMediaPickerOption] = []
     ) {
@@ -103,6 +107,7 @@ public struct MediaLibraryScreen: View {
         self.shareService = shareService
         self.noticePresenter = noticePresenter
         self.mediaHost = mediaHost
+        self.videoPressURLSource = videoPressURLSource
         self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
     }
@@ -140,6 +145,7 @@ public struct MediaLibraryScreen: View {
                         shareService: shareService,
                         noticePresenter: noticePresenter,
                         mediaHost: mediaHost,
+                        videoPressURLSource: videoPressURLSource,
                         capabilities: capabilities
                     ),
                     backend: backend

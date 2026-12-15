@@ -4,6 +4,7 @@ import AsyncImageKit
 struct MediaPreviewHeader: View {
     let display: MediaDetailDisplayModel
     let mediaHost: any MediaHostProtocol
+    let videoPressURLSource: any VideoPressURLSource
 
     var body: some View {
         ZStack {
@@ -42,6 +43,15 @@ struct MediaPreviewHeader: View {
                     CachedAsyncImage(videoUrl: url, host: credentials.resolveHost(mediaHost)) { image in
                         image.resizable().scaledToFit()
                     } placeholder: {
+                        typeIcon
+                    }
+                case .tokenGatedVideo(let guid):
+                    TokenGatedVideoImageView(
+                        guid: guid,
+                        posterWidth: MediaPosterURL.headerWidth,
+                        contentMode: .fit,
+                        urlSource: videoPressURLSource
+                    ) {
                         typeIcon
                     }
                 case .none:

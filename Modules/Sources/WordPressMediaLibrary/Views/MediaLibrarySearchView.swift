@@ -16,6 +16,7 @@ struct MediaLibrarySearchView: View {
     let shareService: any MediaDetailShareService
     let noticePresenter: any MediaNoticePresenting
     let mediaHost: any MediaLibraryMediaHost
+    let videoPressURLSource: any VideoPressURLSource
     let capabilities: MediaLibraryCapabilities
     /// Hands the detail view model to the screen, which pushes it from
     /// outside the search results: a query change replaces them.
@@ -38,6 +39,7 @@ struct MediaLibrarySearchView: View {
                     shareService: shareService,
                     noticePresenter: noticePresenter,
                     mediaHost: mediaHost,
+                    videoPressURLSource: videoPressURLSource,
                     capabilities: capabilities,
                     openDetail: openDetail
                 )
@@ -96,6 +98,7 @@ private struct MediaSearchResultsView: View {
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
         mediaHost: any MediaLibraryMediaHost,
+        videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities,
         openDetail: @escaping (MediaDetailViewModel) -> Void
     ) {
@@ -114,6 +117,7 @@ private struct MediaSearchResultsView: View {
                     shareService: shareService,
                     noticePresenter: noticePresenter,
                     mediaHost: mediaHost,
+                    videoPressURLSource: videoPressURLSource,
                     capabilities: capabilities
                 )
             )
@@ -148,7 +152,12 @@ private struct MediaSearchResultsContentView: View {
                 Button {
                     open(item)
                 } label: {
-                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode, mediaHost: viewModel.mediaHost)
+                    MediaGridCell(
+                        item: item,
+                        isAspectRatioMode: isAspectRatioMode,
+                        mediaHost: viewModel.mediaHost,
+                        videoPressURLSource: viewModel.videoPressURLSource
+                    )
                 }
                 .buttonStyle(.plain)
                 .accessibilityRepresentation {
@@ -158,7 +167,12 @@ private struct MediaSearchResultsContentView: View {
                     .accessibilityIdentifier(tileID)
                 }
             } else {
-                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode, mediaHost: viewModel.mediaHost)
+                MediaGridCell(
+                    item: item,
+                    isAspectRatioMode: isAspectRatioMode,
+                    mediaHost: viewModel.mediaHost,
+                    videoPressURLSource: viewModel.videoPressURLSource
+                )
             }
         }
         .refreshable { await viewModel.refresh() }

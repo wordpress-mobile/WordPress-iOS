@@ -5,6 +5,7 @@ struct MediaGridCell: View {
     let item: MediaGridItem
     let isAspectRatioMode: Bool
     let mediaHost: any MediaHostProtocol
+    let videoPressURLSource: any VideoPressURLSource
 
     static func accessibilityIdentifier(for id: Int64) -> String {
         "media-tile-\(id)"
@@ -80,6 +81,16 @@ struct MediaGridCell: View {
                 // `SiteMediaCollectionCell`, which applies the ratio to videos).
                 image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
             } placeholder: {
+                videoPlaceholder
+            }
+            .clipped()
+        case .tokenGatedVideo(let guid):
+            TokenGatedVideoImageView(
+                guid: guid,
+                posterWidth: MediaPosterURL.tileWidth,
+                contentMode: isAspectRatioMode ? .fit : .fill,
+                urlSource: videoPressURLSource
+            ) {
                 videoPlaceholder
             }
             .clipped()

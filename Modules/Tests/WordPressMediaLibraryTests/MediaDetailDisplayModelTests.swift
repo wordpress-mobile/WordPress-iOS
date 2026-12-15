@@ -286,13 +286,61 @@ struct MediaDetailDisplayModelTests {
         )
     }
 
+    @Test func tokenGatedVideoPressHeaderUsesGuid() {
+        let media = makeMedia(
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 12_000,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: true)
+        )
+
+        let model = MediaDetailDisplayModel(media: media)
+
+        #expect(model.headerImageSource == .tokenGatedVideo(guid: "AbCd1234"))
+    }
+
+    @Test func videoPressWithFalseFlagUsesHeaderPosterWithNoHost() {
+        let media = makeMedia(
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 12_000,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: false)
+        )
+
+        let model = MediaDetailDisplayModel(media: media)
+
+        #expect(
+            model.headerImageSource
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/AbCd1234/poster.jpg?w=1280")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
+        )
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(
         mimeType: String,
         sourceUrl: String,
         detailsPayload: MediaDetailsPayload? = nil,
-        videoPressDetails: VideoPressMediaDetails? = nil
+        videoPressDetails: VideoPressMediaDetails? = nil,
+        jetpackVideoPress: JetpackVideoPress? = nil
     ) -> MediaItem {
         MediaItem(
             id: 42,
@@ -305,7 +353,8 @@ struct MediaDetailDisplayModelTests {
             renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: detailsPayload,
-            videoPressDetails: videoPressDetails
+            videoPressDetails: videoPressDetails,
+            jetpackVideoPress: jetpackVideoPress
         )
     }
 

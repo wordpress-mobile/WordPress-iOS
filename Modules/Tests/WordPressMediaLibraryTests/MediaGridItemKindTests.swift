@@ -587,6 +587,103 @@ struct MediaGridItemKindTests {
         )
     }
 
+    // MARK: - Token-gated videos
+
+    @Test func tokenGatedVideoPressUsesGuidAndKeepsDetailsDurationBadge() {
+        let media = makeMedia(
+            id: 47,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 15_400,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: true)
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .video)
+        #expect(item.imageSource == .tokenGatedVideo(guid: "AbCd1234"))
+        #expect(item.durationString == "0:15")
+    }
+
+    @Test func tokenGatedSimpleSiteMp4UsesGuidAndKeepsPayloadDurationBadge() {
+        let media = makeMedia(
+            id: 48,
+            mimeType: "video/mp4",
+            sourceUrl: "https://private.wordpress.com/wp-content/uploads/car.mp4",
+            detailsPayload: .video(Self.sampleVideoDetails(length: 72)),
+            jetpackVideoPress: JetpackVideoPress(guid: "hIG8aJCD", needsPlaybackToken: true)
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .video)
+        #expect(item.imageSource == .tokenGatedVideo(guid: "hIG8aJCD"))
+        #expect(item.durationString == "1:12")
+    }
+
+    @Test func videoPressWithFalseFlagUsesDetailsPosterWithNoHost() {
+        let media = makeMedia(
+            id: 49,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 10_000,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: false)
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(
+            item.imageSource
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/AbCd1234/poster.jpg?w=300")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
+        )
+    }
+
+    @Test func plainMp4WithTrueFlagAndNoGuidUsesStillFrameThroughHost() {
+        let sourceUrl = "https://atomicarts0.com/wp-content/uploads/plain.mp4"
+        let media = makeMedia(
+            id: 50,
+            mimeType: "video/mp4",
+            sourceUrl: sourceUrl,
+            jetpackVideoPress: JetpackVideoPress(guid: nil, needsPlaybackToken: true)
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
+    }
+
+    @Test func videoPressWithUnusablePosterAndFalseFlagFallsBackToStillFrameThroughHost() {
+        let sourceUrl = "https://videos.files.wordpress.com/AbCd1234/clip.mp4"
+        let media = makeMedia(
+            id: 51,
+            mimeType: "video/videopress",
+            sourceUrl: sourceUrl,
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(duration: 4000, poster: "ftp://example.com/poster.jpg")
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: false)
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(
@@ -596,7 +693,8 @@ struct MediaGridItemKindTests {
         renderedTitle: String? = nil,
         slug: String? = nil,
         detailsPayload: MediaDetailsPayload? = nil,
-        videoPressDetails: VideoPressMediaDetails? = nil
+        videoPressDetails: VideoPressMediaDetails? = nil,
+        jetpackVideoPress: JetpackVideoPress? = nil
     ) -> MediaItem {
         MediaItem(
             id: id,
@@ -609,7 +707,8 @@ struct MediaGridItemKindTests {
             renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: detailsPayload,
-            videoPressDetails: videoPressDetails
+            videoPressDetails: videoPressDetails,
+            jetpackVideoPress: jetpackVideoPress
         )
     }
 

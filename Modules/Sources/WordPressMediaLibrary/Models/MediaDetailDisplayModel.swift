@@ -53,6 +53,7 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
             sourceUrl: media.sourceUrl,
             payload: media.detailsPayload,
             videoPressDetails: media.videoPressDetails,
+            jetpackVideoPress: media.jetpackVideoPress,
             posterWidth: MediaPosterURL.headerWidth,
             requiresOriginalImageFiles: requiresOriginalImageFiles,
             originalImageDecodeSize: MediaImageSource.headerOriginalDecodeSize

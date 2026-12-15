@@ -74,6 +74,7 @@ struct MediaGridItem: Identifiable, Equatable {
             sourceUrl: media.sourceUrl,
             payload: payload,
             videoPressDetails: media.videoPressDetails,
+            jetpackVideoPress: media.jetpackVideoPress,
             posterWidth: MediaPosterURL.tileWidth,
             requiresOriginalImageFiles: requiresOriginalImageFiles,
             originalImageDecodeSize: MediaImageSource.tileOriginalDecodeSize

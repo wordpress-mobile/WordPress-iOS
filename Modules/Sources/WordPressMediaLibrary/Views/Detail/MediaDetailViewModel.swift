@@ -42,6 +42,7 @@ final class MediaDetailViewModel: ObservableObject {
 
     let capabilities: MediaLibraryCapabilities
     let mediaHost: any MediaLibraryMediaHost
+    let videoPressURLSource: any VideoPressURLSource
 
     private let backend: any MediaSiteBackend
     private let pageShiftMonitor: MediaPageShiftMonitor
@@ -104,6 +105,7 @@ final class MediaDetailViewModel: ObservableObject {
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
         mediaHost: any MediaLibraryMediaHost,
+        videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities
     ) {
         self.display = MediaDetailDisplayModel(
@@ -117,6 +119,7 @@ final class MediaDetailViewModel: ObservableObject {
         self.tracker = tracker
         self.webPageFactory = webPageFactory
         self.mediaHost = mediaHost
+        self.videoPressURLSource = videoPressURLSource
         self.capabilities = capabilities
     }
 
@@ -206,58 +209,10 @@ final class MediaDetailViewModel: ObservableObject {
                 // opens another person's media item. Log only the error kind
                 // and status so a response body can never leak item text.
                 Loggers.mediaLibrary.info(
-                    "Failed to fetch raw text for media \(mediaID): \(Self.rawTextFetchErrorSummary(error))"
+                    "Failed to fetch raw text for media \(mediaID): \(MediaErrorLogging.sanitizedSummary(error))"
                 )
                 self?.handleRawTextFetchFailure(error)
             }
-        }
-    }
-
-    static func rawTextFetchErrorSummary(_ error: Error) -> String {
-        if let apiError = error as? WpApiError {
-            switch apiError {
-            case .InvalidHttpStatusCode(let statusCode, _, _):
-                return "InvalidHttpStatusCode(statusCode: \(statusCode))"
-            case .RequestExecutionFailed(let statusCode, _, let reason, _, _):
-                let reasonName = requestExecutionErrorReasonName(reason)
-                if let statusCode {
-                    return "RequestExecutionFailed(statusCode: \(statusCode), reason: \(reasonName))"
-                }
-                return "RequestExecutionFailed(reason: \(reasonName))"
-            case .MediaFileNotFound:
-                return "MediaFileNotFound"
-            case .MediaFileUnreadable:
-                return "MediaFileUnreadable"
-            case .ResponseParsingError:
-                return "ResponseParsingError"
-            case .SiteUrlParsingError:
-                return "SiteUrlParsingError"
-            case .UnknownError(let statusCode, _, _, _):
-                return "UnknownError(statusCode: \(statusCode))"
-            case .WpError(let errorCode, _, let statusCode, _, _, _):
-                return "WpError(errorCode: \(errorCode), statusCode: \(statusCode))"
-            }
-        }
-        let nsError = error as NSError
-        return "\(type(of: error))(domain: \(nsError.domain), code: \(nsError.code))"
-    }
-
-    private static func requestExecutionErrorReasonName(_ reason: RequestExecutionErrorReason) -> String {
-        switch reason {
-        case .invalidSslError: return "invalidSslError"
-        case .nonExistentSiteError: return "nonExistentSiteError"
-        case .httpAuthenticationRequiredError: return "httpAuthenticationRequiredError"
-        case .httpAuthenticationRejectedError: return "httpAuthenticationRejectedError"
-        case .httpForbiddenError: return "httpForbiddenError"
-        case .httpTimeoutError: return "httpTimeoutError"
-        case .misconfiguredHttpAuthenticationError: return "misconfiguredHttpAuthenticationError"
-        case .misconfiguredRateLimitError: return "misconfiguredRateLimitError"
-        case .deviceIsOfflineError: return "deviceIsOfflineError"
-        case .cancellationError: return "cancellationError"
-        case .connectionError: return "connectionError"
-        case .httpError: return "httpError"
-        case .genericError: return "genericError"
-        case .cloudflareError: return "cloudflareError"
         }
     }
 
