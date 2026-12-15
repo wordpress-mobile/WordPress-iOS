@@ -151,24 +151,28 @@ final class PostTitleResolver: ObservableObject {
     }
 
     private static func networkFetcher(client: WordPressClient) -> Fetcher {
-        { ids in
-            func fetch(_ ids: [Int64], from endpoint: PostEndpointType) async throws -> [Int64: String] {
-                let response = try await client.api.posts.filterListWithViewContext(
-                    postEndpointType: endpoint,
-                    params: PostListParams(perPage: UInt32(ids.count), include: ids),
-                    fields: [.id, .title]
-                )
-                var titles: [Int64: String] = [:]
-                for post in response.data {
-                    guard let id = post.id, let title = normalizedTitle(post.title?.rendered) else {
-                        continue
-                    }
+        networkFetcher { endpoint, params in
+            let response = try await client.api.posts.filterListWithViewContext(
+                postEndpointType: endpoint,
+                params: params,
+                fields: [.id, .title]
+            )
+            var titles: [Int64: String] = [:]
+            for post in response.data {
+                if let id = post.id, let title = normalizedTitle(post.title?.rendered) {
                     titles[id] = title
                 }
-                return titles
             }
+            return titles
+        }
+    }
 
-            var titles = try await fetch(ids, from: .posts)
+    typealias TitleRequest = @Sendable (PostEndpointType, PostListParams) async throws -> [Int64: String]
+
+    static func networkFetcher(request: @escaping TitleRequest) -> Fetcher {
+        let lookup = TitleLookup(request: request)
+        return { ids in
+            var titles = try await lookup.fetch(ids, from: .posts)
             let remainder = ids.filter { titles[$0] == nil }
             guard !remainder.isEmpty else {
                 return FetchResult(titles: titles)
@@ -179,12 +183,34 @@ final class PostTitleResolver: ObservableObject {
             // report only the remainder as retryable, so a transient failure
             // never discards good titles or permanently hides those IDs.
             do {
-                let pageTitles = try await fetch(remainder, from: .pages)
+                let pageTitles = try await lookup.fetch(remainder, from: .pages)
                 titles.merge(pageTitles) { _, new in new }
                 return FetchResult(titles: titles)
             } catch {
                 return FetchResult(titles: titles, retryable: Set(remainder))
             }
+        }
+    }
+
+    private actor TitleLookup {
+        private let request: TitleRequest
+        // An Author can query unpublished posts even when pages reject the same filter.
+        private var defaultStatusOnly: Set<PostEndpointType> = []
+
+        init(request: @escaping TitleRequest) {
+            self.request = request
+        }
+
+        func fetch(_ ids: [Int64], from endpoint: PostEndpointType) async throws -> [Int64: String] {
+            let perPage = UInt32(ids.count)
+            if !defaultStatusOnly.contains(endpoint) {
+                do {
+                    return try await request(endpoint, PostListParams(perPage: perPage, include: ids, status: [.any]))
+                } catch WpApiError.WpError(.InvalidParam, _, 400, _, _, _) {
+                    defaultStatusOnly.insert(endpoint)
+                }
+            }
+            return try await request(endpoint, PostListParams(perPage: perPage, include: ids))
         }
     }
 }
