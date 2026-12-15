@@ -5,6 +5,10 @@ struct MediaGridCell: View {
     let item: MediaGridItem
     let isAspectRatioMode: Bool
 
+    static func accessibilityIdentifier(for id: Int64) -> String {
+        "media-tile-\(id)"
+    }
+
     var body: some View {
         // GeometryReader inside .aspectRatio(1, .fit) gives the cell a
         // square frame and a known size. Without this, `.resizable()` +

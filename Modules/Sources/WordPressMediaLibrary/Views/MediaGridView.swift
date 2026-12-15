@@ -22,6 +22,7 @@ struct MediaGridView<Cell: View>: View {
                 .padding(.top, spacing)
                 .animation(.default, value: isAspectRatioMode)
             }
+            .accessibilityIdentifier("media-grid")
         }
     }
 

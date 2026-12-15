@@ -139,6 +139,7 @@ private struct MediaSearchResultsContentView: View {
 
     var body: some View {
         MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode) { item in
+            let tileID = MediaGridCell.accessibilityIdentifier(for: item.id)
             if viewModel.canOpenDetail(for: item) {
                 Button {
                     if let detailVM = viewModel.makeDetailVM(for: item) {
@@ -148,8 +149,10 @@ private struct MediaSearchResultsContentView: View {
                     MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier(tileID)
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                    .accessibilityIdentifier(tileID)
             }
         }
         .refreshable { await viewModel.refresh() }

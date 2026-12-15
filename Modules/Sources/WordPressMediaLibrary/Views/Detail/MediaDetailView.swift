@@ -23,6 +23,7 @@ struct MediaDetailView: View {
 
             metadataSection
         }
+        .accessibilityIdentifier("media-detail")
         .background(fieldEditorLink)
         .navigationTitle(viewModel.displayValue(for: .title))
         .navigationBarTitleDisplayMode(.inline)
@@ -100,6 +101,7 @@ struct MediaDetailView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(field.localizedTitle)
             .accessibilityValue(viewModel.displayValue(for: field))
+            .accessibilityIdentifier("media-detail-title", isEnabled: field == .title)
         } else {
             LabeledContent(field.localizedTitle, value: viewModel.displayValue(for: field))
                 .foregroundStyle(.secondary)
@@ -161,9 +163,11 @@ struct MediaDetailView: View {
             LabeledContent(Strings.detailMetadataFileType, value: fileType)
             if let size = fileSizeString {
                 LabeledContent(Strings.detailMetadataFileSize, value: size)
+                    .accessibilityIdentifier("media-detail-file-size")
             }
             if let dims = dimensionsString {
                 LabeledContent(Strings.detailMetadataDimensions, value: dims)
+                    .accessibilityIdentifier("media-detail-dimensions")
             }
             LabeledContent(Strings.detailMetadataUploaded, value: uploadedString)
             LabeledContent(Strings.detailMetadataMimeType, value: viewModel.display.mimeType.nonEmptyOr("—"))
