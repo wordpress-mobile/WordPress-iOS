@@ -5847,17 +5847,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "Use";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Use block editor";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Use icon button";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Use theme styles";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "Use third-party blocks (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label

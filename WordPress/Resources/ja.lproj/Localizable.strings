@@ -5844,17 +5844,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "使用";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "ブロックエディターを使用";
-
 /* No comment provided by engineer. */
 "Use icon button" = "アイコンボタンを使用";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "テーマスタイルを使用";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "サードパーティのブロックを使用 (ベータ)";
 
 /* A placeholder for the twitter username
    Account Settings Username label

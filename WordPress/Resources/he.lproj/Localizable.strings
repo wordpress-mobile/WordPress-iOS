@@ -5844,17 +5844,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "שימוש";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "להשתמש בעורך הבלוקים";
-
 /* No comment provided by engineer. */
 "Use icon button" = "הכפתור 'להשתמש בסמל'";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "להשתמש בסגנונות של התבנית";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "שימוש בבלוקים של צד שלישי (בטא)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
