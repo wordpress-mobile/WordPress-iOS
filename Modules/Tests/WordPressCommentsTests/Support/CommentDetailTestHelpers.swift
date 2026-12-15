@@ -10,7 +10,8 @@ func makeResolver() -> PostTitleResolver {
 @MainActor
 func makeDetailContext(
     service: FakeCommentsService = FakeCommentsService(),
-    capabilities: FakeCommentsCapabilities = FakeCommentsCapabilities()
+    capabilities: FakeCommentsCapabilities = FakeCommentsCapabilities(),
+    openURL: @escaping @MainActor (URL) -> Void = { _ in }
 ) -> CommentDetailContext {
     CommentDetailContext(
         service: service,
@@ -20,7 +21,8 @@ func makeDetailContext(
         titleResolver: makeResolver(),
         tracker: nil,
         noticePresenter: FakeNoticePresenter(),
-        makeContentRenderer: { FakeContentRenderer() }
+        makeContentRenderer: { FakeContentRenderer() },
+        openURL: openURL
     )
 }
 

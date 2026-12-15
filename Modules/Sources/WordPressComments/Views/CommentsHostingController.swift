@@ -5,10 +5,22 @@ import WordPressCore
 /// UIKit entry point for the dashboard and iPad detail column.
 public enum CommentsHostingController {
     @MainActor
-    public static func make(rootView: some View) -> UIViewController {
-        let host = CommentsRootHostingController(rootView: rootView)
+    public static func make(rootView: some View, openURL: @escaping @MainActor (URL) -> Void) -> UIViewController {
+        let host = CommentsRootHostingController(rootView: rootView.openCommentLinks(using: openURL))
         host.navigationItem.largeTitleDisplayMode = .never
         return host
+    }
+}
+
+extension View {
+    func openCommentLinks(using openURL: @escaping @MainActor (URL) -> Void) -> some View {
+        environment(
+            \.openURL,
+            OpenURLAction { url in
+                openURL(url)
+                return .handled
+            }
+        )
     }
 }
 
@@ -39,7 +51,8 @@ public struct CommentsView: View {
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
         tracker: any CommentsTracker,
         noticePresenter: any NoticePresenting,
-        draftStore: any CommentDraftStoring
+        draftStore: any CommentDraftStoring,
+        openURL: @escaping @MainActor (URL) -> Void
     ) {
         _context = StateObject(
             wrappedValue: CommentsContext(
@@ -47,7 +60,8 @@ public struct CommentsView: View {
                 makeContentRenderer: makeContentRenderer,
                 tracker: tracker,
                 noticePresenter: noticePresenter,
-                draftStore: draftStore
+                draftStore: draftStore,
+                openURL: openURL
             )
         )
     }
@@ -58,6 +72,7 @@ public struct CommentsView: View {
             listViewModels: context.listViewModels,
             context: context.detailContext
         )
+        .openCommentLinks(using: context.detailContext.openURL)
     }
 }
 
@@ -73,7 +88,8 @@ private final class CommentsContext: ObservableObject {
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
         tracker: any CommentsTracker,
         noticePresenter: any NoticePresenting,
-        draftStore: any CommentDraftStoring
+        draftStore: any CommentDraftStoring,
+        openURL: @escaping @MainActor (URL) -> Void
     ) {
         let service = CommentsService(client: client)
         let titleResolver = PostTitleResolver(fetcher: PostTitleResolver.liveFetcher(client: client))
@@ -87,7 +103,8 @@ private final class CommentsContext: ObservableObject {
             titleResolver: titleResolver,
             tracker: tracker,
             noticePresenter: noticePresenter,
-            makeContentRenderer: makeContentRenderer
+            makeContentRenderer: makeContentRenderer,
+            openURL: openURL
         )
 
         listViewModels = CommentsTabView.makeViewModels(

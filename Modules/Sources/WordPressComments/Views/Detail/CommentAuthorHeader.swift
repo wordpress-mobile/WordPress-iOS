@@ -10,6 +10,7 @@ struct CommentAuthorHeader: View {
     /// and IP the info sheet shows.
     let detail: CommentDetail?
 
+    @Environment(\.openURL) private var openURL
     @State private var isInfoPresented = false
 
     var body: some View {
@@ -20,7 +21,9 @@ struct CommentAuthorHeader: View {
         }
         .buttonStyle(.plain)
         .sheet(isPresented: $isInfoPresented) {
+            // The sheet can fall back to the system URL action when presented from a pushed detail.
             CommentAuthorInfoSheet(header: header, detail: detail)
+                .environment(\.openURL, openURL)
         }
     }
 
