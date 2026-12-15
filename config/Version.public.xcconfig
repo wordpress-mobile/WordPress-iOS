@@ -1,2 +1,6 @@
+// Local builds and the release-branch lanes use these versions.
+// The builds that CI uploads to TestFlight from trunk ignore them: CI reads the version from
+// App Store Connect and makes the build code from the Buildkite build number.
+// TODO: Decide what to do with this file once the release-branch lanes, which still read it, are removed.
 VERSION_LONG = 27.6.0.36754
 VERSION_SHORT = 27.6
