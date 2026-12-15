@@ -159,7 +159,12 @@ class AppSettingsViewController: UITableViewController {
             MediaSettings().maxImageSizeSetting = value
             ShareExtensionService().storeMaximumMediaDimension(value)
 
-            self.debounce(#selector(self.trackImageSizeChanged), afterDelay: 0.5)
+            NSObject.cancelPreviousPerformRequests(
+                withTarget: self,
+                selector: #selector(self.trackImageSizeChanged),
+                object: nil
+            )
+            self.perform(#selector(self.trackImageSizeChanged), with: nil, afterDelay: 0.5)
         }
     }
 

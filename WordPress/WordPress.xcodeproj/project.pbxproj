@@ -834,7 +834,6 @@
 			);
 			publicHeaders = (
 				"Categories/Media+Extensions.h",
-				"Categories/NSObject+Helpers.h",
 				"Categories/UIApplication+Helpers.h",
 				"Categories/UIView+Subviews.h",
 				Services/AccountService.h,
