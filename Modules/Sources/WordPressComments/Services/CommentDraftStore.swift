@@ -26,6 +26,10 @@ public final class UserDefaultsCommentDraftStore: CommentDraftStoring {
         self.init(namespace: Self.namespace(siteURL: siteURL, username: username), defaults: defaults)
     }
 
+    public convenience init(siteURL: URL, wpComUser: String, defaults: UserDefaults = .standard) {
+        self.init(siteURL: siteURL, username: "wpcom:\(wpComUser)", defaults: defaults)
+    }
+
     /// Keys drafts per (site, user): same person different site, or same
     /// site different account, must never see each other's drafts. Only the
     /// case-insensitive URL parts (scheme, host) are normalized; the path is

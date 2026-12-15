@@ -103,7 +103,7 @@ final class DashboardQuickActionsCardCell: UICollectionViewCell, Reusable, UITab
             trackQuickActionsEvent(.openedPages, blog: blog)
             PageListViewController.showForBlog(blog, from: parentViewController)
         case .comments:
-            if let v2 = CommentsRouting.makeViewController(for: blog) {
+            if let v2 = CommentsRouting.makeViewController(for: blog, presenter: parentViewController) {
                 let properties: [String: Any] = [
                     WPAppAnalyticsKeyTapSource: "quick_actions",
                     WPAppAnalyticsKeyTabSource: "dashboard",

@@ -30,7 +30,6 @@ extension BlogDetailsTableViewModel {
             pendingDefaultSubsection = nil
             // Rebuild right away so that no row keeps the previous site's custom post types.
             customPostTypes = []
-            updateCommentsView()
             configureTableViewData()
             restartCustomPostTypesObservation()
         }
@@ -46,7 +45,6 @@ extension BlogDetailsTableViewModel {
     }
 
     var customPostTypes: [PostTypeDetailsWithEditContext] = []
-    private(set) var commentsView: CommentsView?
 
     private let usesWordPressLayout: Bool
     private let makeCustomPostTypeService: (Blog) -> CustomPostTypeService.SiteMenuService?
@@ -146,14 +144,8 @@ extension BlogDetailsTableViewModel {
             newSections.append(buildRemoveSiteSection())
         }
 
-        updateCommentsView()
         sections = newSections
         showPendingDefaultSubsection()
-    }
-
-    /// Resolving the Comments client reads the keychain, so cache the destination instead of building it per render.
-    private func updateCommentsView() {
-        commentsView = isSplitViewDisplayed ? nil : CommentsRouting.makeView(for: blog)
     }
 
     var isSplitViewDisplayed: Bool {
@@ -175,17 +167,15 @@ extension BlogDetailsTableViewModel {
         selectedRowID = nil
     }
 
-    func commentsDestination(for row: Row) -> CommentsView? {
-        row.kind == .comments ? commentsView : nil
+    func makeCommentsView() -> AnyView? {
+        guard !isSplitViewDisplayed, let viewController,
+            let destination = CommentsRouting.makeView(for: blog, presenter: viewController)
+        else { return nil }
+        viewController.trackCommentsV2Opened(from: .row)
+        return destination
     }
 
-    func trackCommentsOpened() {
-        viewController?.trackCommentsV2Opened(from: .row)
-    }
-
-    /// Built on tap, not cached like `commentsView`: building it vends the
-    /// site's uploader with the current upload policy (e.g. Remove Location),
-    /// which a cached destination would freeze at menu build time.
+    /// Build on tap to use the current upload policy.
     func makeMediaLibraryView() -> MediaLibraryScreen? {
         guard !isSplitViewDisplayed else { return nil }
         // `.link` matches the source the row action reports.
