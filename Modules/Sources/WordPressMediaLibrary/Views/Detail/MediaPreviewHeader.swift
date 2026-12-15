@@ -41,10 +41,9 @@ struct MediaPreviewHeader: View {
     }
 
     private var thumbnailURL: URL? {
-        guard
-            let payload = display.mediaDetails.parseAsMimeType(mimeType: display.mimeType),
-            case .image(let imageDetails) = payload
-        else { return URL(string: display.sourceUrl) }
+        guard case .image(let imageDetails) = display.detailsPayload else {
+            return URL(string: display.sourceUrl)
+        }
         return MediaThumbnailURL.pick(from: imageDetails, sourceUrl: display.sourceUrl)
     }
 

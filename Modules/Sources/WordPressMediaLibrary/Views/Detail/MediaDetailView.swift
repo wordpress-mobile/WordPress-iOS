@@ -222,7 +222,7 @@ struct MediaDetailView: View {
     }
 
     private var fileSizeString: String? {
-        guard let payload = viewModel.display.mediaDetails.parseAsMimeType(mimeType: viewModel.display.mimeType) else {
+        guard let payload = viewModel.display.detailsPayload else {
             return nil
         }
         let bytes: UInt64 = {
@@ -237,7 +237,7 @@ struct MediaDetailView: View {
     }
 
     private var dimensionsString: String? {
-        guard let payload = viewModel.display.mediaDetails.parseAsMimeType(mimeType: viewModel.display.mimeType) else {
+        guard let payload = viewModel.display.detailsPayload else {
             return nil
         }
         switch payload {

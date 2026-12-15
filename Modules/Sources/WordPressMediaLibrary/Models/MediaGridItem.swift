@@ -18,29 +18,32 @@ struct MediaGridItem: Identifiable, Equatable {
         case loaded(isUpToDate: Bool)
         case loading
         case error(message: String)
+
+        init(_ state: MediaListItem.State) {
+            switch state {
+            case .loaded(let isUpToDate):
+                self = .loaded(isUpToDate: isUpToDate)
+            case .loading:
+                self = .loading
+            case .error(let message):
+                self = .error(message: message)
+            }
+        }
     }
 
-    init(item: MediaMetadataCollectionItem) {
-        switch item.state {
-        case .fresh(let entity):
-            self.init(media: entity.data, id: item.id, state: .loaded(isUpToDate: true))
-        case .stale(let entity):
-            self.init(media: entity.data, id: item.id, state: .loaded(isUpToDate: false))
-        case .fetchingWithData(let entity):
-            self.init(media: entity.data, id: item.id, state: .loading)
-        case .failedWithData(let message, let entity):
-            self.init(media: entity.data, id: item.id, state: .error(message: message))
-        case .fetching, .missing:
-            self.init(placeholderID: item.id, state: .loading)
-        case .failed(let message):
-            self.init(placeholderID: item.id, state: .error(message: message))
+    init(item: MediaListItem) {
+        let state = State(item.state)
+        if let media = item.media {
+            self.init(media: media, id: item.id, state: state)
+        } else {
+            self.init(placeholderID: item.id, state: state)
         }
     }
 
     /// Designated initializer for data-bearing states. Initializes every
     /// stored property exactly once. Reached only via `init(item:)`.
-    private init(media: MediaWithEditContext, id: Int64, state: State) {
-        let payload = media.mediaDetails.parseAsMimeType(mimeType: media.mimeType)
+    private init(media: MediaItem, id: Int64, state: State) {
+        let payload = media.detailsPayload
         let kind = payload.flatMap(MediaKind.init(payload:)) ?? .document
 
         self.id = id
@@ -94,8 +97,8 @@ struct MediaGridItem: Identifiable, Equatable {
         }
     }
 
-    private static func makeTitle(media: MediaWithEditContext) -> String {
-        let raw = (media.title.raw ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    private static func makeTitle(media: MediaItem) -> String {
+        let raw = (media.rawTitle ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if !raw.isEmpty { return raw }
         let slug = media.slug.trimmingCharacters(in: .whitespacesAndNewlines)
         if !slug.isEmpty { return slug }
@@ -105,12 +108,10 @@ struct MediaGridItem: Identifiable, Equatable {
         return Strings.untitled
     }
 
-    private static func makeAccessibilityLabel(media: MediaWithEditContext, kind: MediaKind) -> String {
-        // `WpGmtDateTime` is a typealias for `Date` in the wordpress-rs Swift
-        // binding, so `media.dateGmt` is already a proper Date — no string
-        // parsing needed. The DateFormatter applies the user's locale + time
-        // zone, so a UTC dateGmt renders as local time, matching the V1 cell
-        // view-model's behavior.
+    private static func makeAccessibilityLabel(media: MediaItem, kind: MediaKind) -> String {
+        // The DateFormatter applies the user's locale + time zone, so a UTC
+        // `dateGmt` renders as local time, matching the V1 cell view-model's
+        // behavior.
         let date = MediaGridItem.accessibilityDateFormatter.string(from: media.dateGmt)
         switch kind {
         case .image:

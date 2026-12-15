@@ -11,8 +11,7 @@ import WordPressCore
 /// search field, and switches between the library grid and the search results.
 struct MediaLibraryView: View {
     @ObservedObject var viewModel: MediaLibraryViewModel
-    let service: WpService
-    let client: WordPressClient
+    let backend: any MediaSiteBackend
     let tracker: any MediaTracker
     var externalPickerOptions: [ExternalMediaPickerOption] = []
 
@@ -70,8 +69,7 @@ struct MediaLibraryView: View {
                 }
             } else {
                 MediaLibrarySearchView(
-                    service: service,
-                    client: client,
+                    backend: backend,
                     tracker: tracker,
                     searchText: $searchText,
                     isAspectRatioMode: isAspectRatioMode,

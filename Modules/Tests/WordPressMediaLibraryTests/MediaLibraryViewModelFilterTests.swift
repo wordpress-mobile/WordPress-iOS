@@ -4,11 +4,6 @@ import Testing
 
 @MainActor
 struct MediaLibraryViewModelFilterTests {
-    // The pure type-filter is the only view-model logic testable without a real
-    // `WpService` / `WordPressClient`. The load, observe, empty-state, and error
-    // paths run through the app, not unit tests, because the view model builds
-    // its collection directly from the service (no injection seam).
-
     private let mixed: [MediaGridItem] = [
         MediaGridItem(testID: 1, kind: .image),
         MediaGridItem(testID: 2, kind: .video),

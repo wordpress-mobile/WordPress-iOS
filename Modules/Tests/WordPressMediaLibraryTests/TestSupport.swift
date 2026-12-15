@@ -196,15 +196,26 @@ extension MediaWithEditContext {
     }
 }
 
-/// Top-level alias matching the call shape used by selection / share tests.
+/// Builds a `MediaItem` for share filename tests.
 func makeMediaFixture(
     id: Int64 = 9999,
     titleRaw: String? = nil,
     slug: String = "",
     sourceUrl: String = "",
     mimeType: String = ""
-) -> MediaWithEditContext {
-    .fixture(id: id, titleRaw: titleRaw, slug: slug, sourceUrl: sourceUrl, mimeType: mimeType)
+) -> MediaItem {
+    MediaItem(
+        id: id,
+        rawTitle: titleRaw,
+        slug: slug,
+        sourceUrl: sourceUrl,
+        mimeType: mimeType,
+        altText: "",
+        rawCaption: "",
+        rawDescription: "",
+        dateGmt: Date(timeIntervalSince1970: 0),
+        detailsPayload: nil
+    )
 }
 
 // MARK: - MediaUploadPolicy helper
