@@ -98,6 +98,12 @@ enum Strings {
             "Notice shown when a moderation action failed; the comment keeps its pre-action status and the user can retry"
     )
 
+    static let moderationNotPermitted = NSLocalizedString(
+        "commentDetail.moderation.notPermitted",
+        value: "You don't have permission to do that.",
+        comment: "Notice when the site refuses a moderation action because the user lacks permission for this comment"
+    )
+
     static let trashNotSupported = NSLocalizedString(
         "commentDetail.moderation.trashNotSupported",
         value: "This site has Trash turned off.",
