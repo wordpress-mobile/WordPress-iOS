@@ -8,11 +8,11 @@ final class CommentDetailContext {
     /// value resolves once while the list loads and later screens read it
     /// synchronously.
     let siteModerator: CommentsCapabilityResolver
-    private let coordinator: CommentsModerationCoordinator
+    let coordinator: CommentsModerationCoordinator
     private let draftStore: any CommentDraftStoring
     let titleResolver: PostTitleResolver
     private let tracker: (any CommentsTracker)?
-    private let noticePresenter: any NoticePresenting
+    let noticePresenter: any NoticePresenting
     private let makeContentRenderer: @MainActor () -> any CommentContentRendering
 
     init(

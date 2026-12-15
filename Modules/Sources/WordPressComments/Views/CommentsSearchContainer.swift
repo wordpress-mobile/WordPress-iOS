@@ -21,6 +21,7 @@ struct CommentsSearchContainer: View {
                 CommentsSearchView(
                     viewModel: search,
                     titleResolver: context.titleResolver,
+                    context: context,
                     openComment: { selectedResult = $0 }
                 )
             }

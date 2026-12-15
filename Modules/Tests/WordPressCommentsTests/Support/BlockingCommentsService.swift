@@ -56,8 +56,18 @@ final class BlockingCommentsService: CommentsServiceProtocol {
         return try await withCheckedThrowingContinuation { fetchContinuations.append($0) }
     }
 
+    var blocksStatusRead = false
+    private(set) var statusReads: [Int64] = []
+    private var statusContinuations: [CheckedContinuation<CommentListItem.Status, Error>] = []
+
+    func resolveStatusRead(callIndex: Int, with status: CommentListItem.Status) {
+        statusContinuations[callIndex].resume(returning: status)
+    }
+
     func fetchStatus(id: Int64) async throws -> CommentListItem.Status {
-        throw FakeServiceError()
+        guard blocksStatusRead else { throw FakeServiceError() }
+        statusReads.append(id)
+        return try await withCheckedThrowingContinuation { statusContinuations.append($0) }
     }
 
     func setStatus(id: Int64, _ status: CommentListItem.Status) async throws -> CommentDetail {
@@ -109,6 +119,10 @@ final class BlockingCommentsService: CommentsServiceProtocol {
         createReplyContinuations[callIndex].resume(returning: detail)
     }
 
+    func failCreateReply(callIndex: Int, with error: Error) {
+        createReplyContinuations[callIndex].resume(throwing: error)
+    }
+
     func updateContent(id: Int64, content: String) async throws -> CommentDetail {
         updateContentInvocations.append((id, content))
         if let updateContentResult { return try updateContentResult.get() }
@@ -117,5 +131,9 @@ final class BlockingCommentsService: CommentsServiceProtocol {
 
     func resolveUpdateContent(callIndex: Int, with detail: CommentDetail) {
         updateContentContinuations[callIndex].resume(returning: detail)
+    }
+
+    func failUpdateContent(callIndex: Int, with error: Error) {
+        updateContentContinuations[callIndex].resume(throwing: error)
     }
 }

@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import SwiftUI
 
 /// One instance per filter tab, alive for the screen's lifetime, so switching
 /// tabs never refetches or loses scroll content (the legacy screen's failure
@@ -34,6 +35,12 @@ final class CommentsListViewModel: ObservableObject {
     @Published private(set) var state: FirstPageState = .idle
     @Published private(set) var isLoadingMore = false
     @Published private(set) var loadMoreFailed = false
+
+    let rowModeration = CommentRowModeration()
+
+    func permission(for item: CommentListItem) -> CommentModerationPermission {
+        rowModeration.permission(for: item, isSiteModerator: isSiteModerator)
+    }
 
     private let service: any CommentsServiceProtocol
     private let seedItems: (@MainActor () -> [CommentListItem])?
@@ -85,7 +92,7 @@ final class CommentsListViewModel: ObservableObject {
     }
 
     private func isReviewable(_ item: CommentListItem) -> Bool {
-        item.status == .pending && item.moderationPermission(isSiteModerator: isSiteModerator) == .held
+        item.status == .pending && permission(for: item) == .held
     }
 
     init(
@@ -189,7 +196,7 @@ final class CommentsListViewModel: ObservableObject {
 
     private func removeItem(id: Int64) {
         if seenIDs.remove(id) != nil {
-            items.removeAll { $0.id == id }
+            withAnimation { items.removeAll { $0.id == id } }
         }
         // Invalidate even when the row was absent: a page still in flight
         // captured the pre-removal generation and could still deliver the
@@ -330,6 +337,7 @@ final class CommentsListViewModel: ObservableObject {
     private func replace(with page: CommentsPage) {
         generation &+= 1
         seenIDs = Set(page.items.map(\.id))
+        rowModeration.didLoad(page.items)
         items = page.items
         nextPage = page.nextPage
         loadMoreFailed = false
@@ -340,6 +348,7 @@ final class CommentsListViewModel: ObservableObject {
         // Offset paging can re-serve rows when the result set shifts between
         // requests; duplicate IDs would also break SwiftUI's ForEach diffing.
         let fresh = page.items.filter { !seenIDs.contains($0.id) }
+        rowModeration.didLoad(fresh)
         seenIDs.formUnion(fresh.map(\.id))
         items.append(contentsOf: fresh)
         nextPage = page.nextPage
