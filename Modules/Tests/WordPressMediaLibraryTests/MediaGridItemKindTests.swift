@@ -346,24 +346,118 @@ struct MediaGridItemKindTests {
         #expect(item.accessibilityLabel == "Media failed to load")
     }
 
+    @Test func audioAndPdfTilesShowPlainTextOfRenderedTitle() {
+        let renderedTitle = "Tom &#038; &#8220;Jerry&#8221; <b>x</b>"
+        let audio = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 37,
+                    mimeType: "audio/mpeg",
+                    sourceUrl: "https://example.com/wp-content/uploads/track.mp3",
+                    renderedTitle: renderedTitle
+                )
+            )
+        )
+        let pdf = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 38,
+                    mimeType: "application/pdf",
+                    sourceUrl: "https://example.com/wp-content/uploads/doc.pdf",
+                    renderedTitle: renderedTitle
+                )
+            )
+        )
+
+        #expect(audio.displayTitle == "Tom & “Jerry” x")
+        #expect(pdf.displayTitle == "Tom & “Jerry” x")
+    }
+
+    @Test func pdfWithEmptyRenderedTitleFallsBackToSlug() {
+        let pdf = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 39,
+                    mimeType: "application/pdf",
+                    sourceUrl: "https://example.com/wp-content/uploads/doc.pdf",
+                    renderedTitle: "",
+                    slug: "quarterly-report"
+                )
+            )
+        )
+
+        #expect(pdf.displayTitle == "quarterly-report")
+    }
+
+    @Test func mp4WithNegativeCreatedTimestampShowsVideoKindAndDurationBadge() {
+        let media = makeMedia(
+            id: 40,
+            mimeType: "video/mp4",
+            sourceUrl: "https://example.com/wp-content/uploads/no-creation-time.mp4",
+            detailsPayload: .video(
+                VideoMediaDetails(
+                    fileSize: 2048,
+                    length: 8,
+                    width: 1280,
+                    height: 720,
+                    fileFormat: "mp4",
+                    dataFormat: "quicktime",
+                    createdTimestamp: -2_082_844_800
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .video)
+        #expect(item.durationString == "0:08")
+    }
+
+    @Test func imageAndVideoTilesLeaveDisplayTitleEmpty() {
+        let image = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 41,
+                    mimeType: "image/jpeg",
+                    sourceUrl: "https://example.com/wp-content/uploads/photo.jpg",
+                    renderedTitle: "Tom &#038; Jerry"
+                )
+            )
+        )
+        let video = MediaGridItem(
+            item: .loaded(
+                makeMedia(
+                    id: 42,
+                    mimeType: "video/mp4",
+                    sourceUrl: "https://example.com/wp-content/uploads/clip.mp4",
+                    renderedTitle: "Tom &#038; Jerry"
+                )
+            )
+        )
+
+        #expect(image.displayTitle.isEmpty)
+        #expect(video.displayTitle.isEmpty)
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(
         id: Int64,
         mimeType: String,
         sourceUrl: String,
+        renderedTitle: String? = nil,
+        slug: String? = nil,
         detailsPayload: MediaDetailsPayload? = nil,
         videoPressDetails: VideoPressMediaDetails? = nil
     ) -> MediaItem {
         MediaItem(
             id: id,
-            rawTitle: "Item \(id)",
-            slug: "item-\(id)",
+            renderedTitle: renderedTitle ?? "Item \(id)",
+            slug: slug ?? "item-\(id)",
             sourceUrl: sourceUrl,
             mimeType: mimeType,
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: detailsPayload,
             videoPressDetails: videoPressDetails

@@ -46,13 +46,13 @@ struct MediaLibraryViewModelFilterTests {
         )
         let videoPress = MediaItem(
             id: 101,
-            rawTitle: "VideoPress Clip",
+            renderedTitle: "VideoPress Clip",
             slug: "videopress-clip",
             sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
             mimeType: "video/videopress",
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: nil,
             videoPressDetails: VideoPressMediaDetails(
@@ -66,49 +66,49 @@ struct MediaLibraryViewModelFilterTests {
         )
         let mp4WithAudioPayload = MediaItem(
             id: 102,
-            rawTitle: "No Creation Time MP4",
+            renderedTitle: "No Creation Time MP4",
             slug: "no-creation-time-mp4",
             sourceUrl: "https://example.com/media/no-creation-time.mp4",
             mimeType: "video/mp4",
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_001),
             detailsPayload: .audio(audioDetails)
         )
         let mp3 = MediaItem(
             id: 103,
-            rawTitle: "Audio Track",
+            renderedTitle: "Audio Track",
             slug: "audio-track",
             sourceUrl: "https://example.com/media/track.mp3",
             mimeType: "audio/mpeg",
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_002),
             detailsPayload: .audio(audioDetails)
         )
         let pdf = MediaItem(
             id: 104,
-            rawTitle: "Brochure",
+            renderedTitle: "Brochure",
             slug: "brochure",
             sourceUrl: "https://example.com/media/brochure.pdf",
             mimeType: "application/pdf",
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_003),
             detailsPayload: .document(DocumentMediaDetails(fileSize: 2048))
         )
         let oldImage = MediaItem(
             id: 105,
-            rawTitle: "Old Photo",
+            renderedTitle: "Old Photo",
             slug: "old-photo",
             sourceUrl: "https://example.com/media/old-photo.jpg",
             mimeType: "image/jpeg",
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_004),
             detailsPayload: nil
         )

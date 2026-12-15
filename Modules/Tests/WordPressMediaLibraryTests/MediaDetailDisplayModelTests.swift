@@ -213,13 +213,13 @@ struct MediaDetailDisplayModelTests {
     ) -> MediaItem {
         MediaItem(
             id: 42,
-            rawTitle: "Sample",
+            renderedTitle: "Sample",
             slug: "sample",
             sourceUrl: sourceUrl,
             mimeType: mimeType,
             altText: "",
-            rawCaption: "",
-            rawDescription: "",
+            renderedCaption: "",
+            renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: detailsPayload,
             videoPressDetails: videoPressDetails

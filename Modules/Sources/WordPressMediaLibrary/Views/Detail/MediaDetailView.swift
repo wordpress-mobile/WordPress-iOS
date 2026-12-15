@@ -5,7 +5,6 @@ import WordPressAPI
 struct MediaDetailView: View {
     @StateObject var viewModel: MediaDetailViewModel
     @State private var isConfirmingDelete = false
-    @State private var editingField: MediaEditableField?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -28,6 +27,7 @@ struct MediaDetailView: View {
         .navigationTitle(viewModel.displayValue(for: .title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { detailToolbar }
+        .errorAlert(Strings.detailUnableToEditTitle, message: $viewModel.editErrorMessage)
         .errorAlert(Strings.detailUnableToDeleteTitle, message: $viewModel.deleteErrorMessage)
         .errorAlert(Strings.detailUnableToShareTitle, message: $viewModel.shareErrorMessage)
         .alert(Strings.detailDeleteConfirmation, isPresented: $isConfirmingDelete) {
@@ -78,49 +78,68 @@ struct MediaDetailView: View {
     }
 
     @ViewBuilder private func editableRow(for field: MediaEditableField) -> some View {
+        let value = viewModel.displayValue(for: field)
         if viewModel.isEditable(field) {
             // A button with its own chevron instead of a NavigationLink: the
             // editor's commit starts a save, which makes this row read-only
             // while the editor is still open, and removing a link pops its
             // destination. `fieldEditorLink`, outside the rows, pushes instead.
             Button {
-                editingField = field
+                viewModel.requestEdit(for: field)
             } label: {
                 HStack(spacing: 8) {
                     // Full width so a value that wraps below the title (e.g. a
                     // long alt text) doesn't pull the chevron in from the
                     // trailing edge.
-                    LabeledContent(field.localizedTitle, value: viewModel.displayValue(for: field))
+                    LabeledContent(field.localizedTitle, value: value)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                    if viewModel.waitingEditField == field {
+                        ProgressView()
+                            .controlSize(.small)
+                            .accessibilityHidden(true)
+                    } else {
+                        Image(systemName: "chevron.forward")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(field.localizedTitle)
-            .accessibilityValue(viewModel.displayValue(for: field))
-            .accessibilityIdentifier("media-detail-title", isEnabled: field == .title)
+            .accessibilityValue(value)
+            .accessibilityIdentifier(
+                Self.editableRowAccessibilityIdentifier(for: field) ?? "",
+                isEnabled: Self.editableRowAccessibilityIdentifier(for: field) != nil
+            )
         } else {
-            LabeledContent(field.localizedTitle, value: viewModel.displayValue(for: field))
+            LabeledContent(field.localizedTitle, value: value)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    private static func editableRowAccessibilityIdentifier(for field: MediaEditableField) -> String? {
+        switch field {
+        case .title: return "media-detail-title"
+        case .caption, .description, .altText: return nil
         }
     }
 
     private var fieldEditorLink: some View {
         NavigationLink(
             isActive: Binding(
-                get: { editingField != nil },
+                get: { viewModel.activeEditingField != nil },
                 set: { isActive in
-                    if !isActive { editingField = nil }
+                    if !isActive { viewModel.dismissFieldEditor() }
                 }
             )
         ) {
-            if let editingField {
+            if let editingField = viewModel.activeEditingField,
+                let initialValue = viewModel.editorValue(for: editingField)
+            {
                 MediaFieldEditorView(
                     field: editingField,
-                    value: viewModel.displayValue(for: editingField),
+                    value: initialValue,
                     onCommit: { [weak viewModel] newValue in
                         viewModel?.commitField(editingField, value: newValue)
                     }
@@ -184,6 +203,7 @@ struct MediaDetailView: View {
         if viewModel.capabilities.supportsDeletion {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    viewModel.prepareDeleteConfirmation()
                     isConfirmingDelete = true
                 } label: {
                     Image(systemName: "trash").accessibilityLabel(Strings.detailDeleteAction)
