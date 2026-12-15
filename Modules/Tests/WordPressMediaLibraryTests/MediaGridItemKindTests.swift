@@ -438,6 +438,36 @@ struct MediaGridItemKindTests {
         #expect(video.displayTitle.isEmpty)
     }
 
+    @Test func jpegWithImagePayloadAndAbsentFileSizeUsesSizedImageAndAspectRatio() {
+        let mediumUrl = "https://example.com/wp-content/uploads/pre-wp6-300x200.jpg"
+        let media = makeMedia(
+            id: 43,
+            mimeType: "image/jpeg",
+            sourceUrl: "https://example.com/wp-content/uploads/pre-wp6.jpg",
+            detailsPayload: .image(
+                ImageMediaDetails(
+                    fileSize: nil,
+                    width: 1600,
+                    height: 1200,
+                    file: "2020/04/pre-wp6.jpg",
+                    sizes: [
+                        "medium": ScaledImageDetails(
+                            file: "pre-wp6-300x200.jpg",
+                            width: 300,
+                            height: 200,
+                            sourceUrl: mediumUrl
+                        )
+                    ]
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media))
+
+        #expect(item.kind == .image)
+        #expect(item.imageSource == .image(URL(string: mediumUrl)!))
+        #expect(item.aspectRatio == CGFloat(1600) / CGFloat(1200))
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(

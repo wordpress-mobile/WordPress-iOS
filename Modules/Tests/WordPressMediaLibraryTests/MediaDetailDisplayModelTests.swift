@@ -203,6 +203,37 @@ struct MediaDetailDisplayModelTests {
         )
     }
 
+    @Test func imageWithAbsentFileSizeShowsDimensionsAndHidesFileSize() {
+        let mediumUrl = "https://example.com/uploads/pre-wp6-300x200.jpg"
+        let media = makeMedia(
+            mimeType: "image/jpeg",
+            sourceUrl: "https://example.com/uploads/pre-wp6.jpg",
+            detailsPayload: .image(
+                ImageMediaDetails(
+                    fileSize: nil,
+                    width: 1600,
+                    height: 1200,
+                    file: "2020/04/pre-wp6.jpg",
+                    sizes: [
+                        "medium": ScaledImageDetails(
+                            file: "pre-wp6-300x200.jpg",
+                            width: 300,
+                            height: 200,
+                            sourceUrl: mediumUrl
+                        )
+                    ]
+                )
+            )
+        )
+
+        let model = MediaDetailDisplayModel(media: media)
+
+        #expect(model.kind == .image)
+        #expect(model.dimensionsString == "1600 × 1200")
+        #expect(model.fileSizeString == nil)
+        #expect(model.headerImageSource == .image(URL(string: mediumUrl)!))
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(

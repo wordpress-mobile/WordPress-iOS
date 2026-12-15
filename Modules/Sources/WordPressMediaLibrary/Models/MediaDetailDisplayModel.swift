@@ -169,8 +169,8 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
         guard let payload else {
             return nil
         }
-        // Bound as optional so the File Size row automatically hides when
-        // `ImageMediaDetails.fileSize` becomes `UInt64?` in the next wordpress-rs bump.
+        // Pre-WordPress 6.0 images omit `filesize` from `media_details`; hide
+        // the File Size row rather than showing "0 bytes" when absent.
         let bytes: UInt64? = {
             switch payload {
             case .image(let details): return details.fileSize
