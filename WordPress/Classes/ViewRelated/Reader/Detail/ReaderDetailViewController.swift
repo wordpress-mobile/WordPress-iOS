@@ -401,14 +401,22 @@ class ReaderDetailViewController: UIViewController, ReaderDetailView {
     /// Scroll the content to a given #hash
     ///
     func scroll(to hash: String) {
-        webView.evaluateJavaScript("document.getElementById('\(hash)').offsetTop", completionHandler: { [weak self] height, _ in
-            guard let self, let height = height as? CGFloat else {
-                return
-            }
+        // Pass the fragment as a bound argument instead of interpolating it into the
+        // script. Interpolation let a crafted post-URL fragment run as JavaScript in
+        // the authenticated wordpress.com origin.
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let offset = try? await self.webView.callAsyncJavaScript(
+                "return document.getElementById(hash)?.offsetTop ?? null",
+                arguments: ["hash": hash],
+                in: nil,
+                contentWorld: .page
+            )
+            guard let height = offset as? CGFloat else { return }
 
             let y = height + self.webView.frame.origin.y - self.scrollView.adjustedContentInset.top
             self.scrollView.setContentOffset(CGPoint(x: 0, y: y), animated: true)
-        })
+        }
     }
 
     func updateHeader() {
