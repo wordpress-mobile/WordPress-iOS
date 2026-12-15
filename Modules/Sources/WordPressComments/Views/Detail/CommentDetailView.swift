@@ -44,6 +44,8 @@ struct CommentDetailView: View {
             retry: { Task { await viewModel.retry() } }
         )
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomToolbar }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("comment-detail")
         // Search can retain a keyboard inset after rotation. Detail has no text input.
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .toolbar { trailingToolbarItems }
@@ -94,6 +96,7 @@ struct CommentDetailView: View {
                     viewModel.replyTapped()
                 }
                 .disabled(!viewModel.canReply)
+                .accessibilityIdentifier("comment-detail-reply-button")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

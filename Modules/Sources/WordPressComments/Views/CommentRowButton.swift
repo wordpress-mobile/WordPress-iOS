@@ -30,5 +30,6 @@ struct CommentRowButton: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("comment-row-\(item.id)")
     }
 }

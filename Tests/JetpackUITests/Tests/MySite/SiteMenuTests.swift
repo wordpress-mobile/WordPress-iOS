@@ -4,6 +4,7 @@ import XCTest
 ///
 /// These tests only read, so they share one sign-in.
 final class SiteMenuTests: JetpackUITestCase {
+    override class var extraLaunchArguments: [String] { ["-ff-override-Comments v2", "NO"] }
     override class var resetsAppBeforeEachTest: Bool { false }
 
     private func siteMenu() throws -> SiteMenuScreen {
