@@ -254,13 +254,18 @@ struct MediaLibraryView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isPreparingBulkShare)
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
-                .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
-                .accessibilityIdentifier(tileID)
+                .accessibilityRepresentation {
+                    Button(item.accessibilityLabel) {
+                        viewModel.toggleSelection(for: item)
+                    }
+                    .disabled(viewModel.isPreparingBulkShare)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
+                    .accessibilityIdentifier(tileID)
+                }
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                     .opacity(0.4)
-                    .accessibilityIdentifier(tileID)
             }
         } else {
             if viewModel.canOpenDetail(for: item) {
@@ -270,10 +275,14 @@ struct MediaLibraryView: View {
                     MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier(tileID)
+                .accessibilityRepresentation {
+                    Button(item.accessibilityLabel) {
+                        openDetail(for: item)
+                    }
+                    .accessibilityIdentifier(tileID)
+                }
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
-                    .accessibilityIdentifier(tileID)
             }
         }
     }
@@ -508,9 +517,11 @@ struct MediaLibraryView: View {
                 Image(systemName: "checkmark")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(.white)
+                    .accessibilityHidden(true)
             }
         }
         .padding(6)
+        .accessibilityHidden(true)
     }
 
     private func errorView(_ error: Error) -> some View {

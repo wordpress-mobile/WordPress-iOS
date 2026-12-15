@@ -332,6 +332,20 @@ struct MediaGridItemKindTests {
         #expect(item.durationString == "0:04")
     }
 
+    @Test func loadingPlaceholderCarriesLoadingAccessibilityLabel() {
+        let item = MediaGridItem(item: MediaListItem(id: 35, state: .loading, media: nil))
+
+        #expect(item.kind == nil)
+        #expect(item.accessibilityLabel == "Loading media")
+    }
+
+    @Test func failedPlaceholderCarriesFailedAccessibilityLabel() {
+        let item = MediaGridItem(item: MediaListItem(id: 36, state: .error(message: "500"), media: nil))
+
+        #expect(item.kind == nil)
+        #expect(item.accessibilityLabel == "Media failed to load")
+    }
+
     // MARK: - Helpers
 
     private func makeMedia(

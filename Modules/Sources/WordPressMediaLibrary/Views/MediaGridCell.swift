@@ -26,13 +26,18 @@ struct MediaGridCell: View {
                 stateOverlay
             }
             .frame(width: side, height: side)
+            .accessibilityHidden(true)
         }
         .aspectRatio(1, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: isAspectRatioMode ? 4 : 0))
         // Clipping hides overflow but does not constrain the thumbnail's hit area.
         .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.accessibilityLabel)
+        .accessibilityRepresentation {
+            Color.clear
+                .accessibilityElement()
+                .accessibilityLabel(item.accessibilityLabel)
+                .accessibilityIdentifier(Self.accessibilityIdentifier(for: item.id))
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -83,6 +88,7 @@ struct MediaGridCell: View {
         Image(systemName: "play.rectangle.fill")
             .font(.title)
             .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
     }
 
     /// Aspect-ratio mode letterboxes the image inside the square cell using
@@ -125,6 +131,7 @@ struct MediaGridCell: View {
                 .background(.black.opacity(0.5), in: Capsule())
                 .padding(.trailing, 4)
                 .padding(.bottom, 4)
+                .accessibilityHidden(true)
         }
     }
 
@@ -137,6 +144,7 @@ struct MediaGridCell: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color(uiColor: .secondarySystemBackground))
+                .accessibilityHidden(true)
         case .loaded(isUpToDate: true):
             EmptyView()
         }
@@ -153,5 +161,6 @@ struct MediaGridCell: View {
                 .padding(.horizontal, 4)
         }
         .foregroundStyle(.secondary)
+        .accessibilityHidden(true)
     }
 }
