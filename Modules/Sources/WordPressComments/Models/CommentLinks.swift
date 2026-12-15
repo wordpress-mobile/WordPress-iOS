@@ -16,23 +16,62 @@ struct CommentLinks: Equatable, Sendable {
         let allowedMethods: [String]?
     }
 
-    private let relations: [String: [Link]]
+    private let relations: [String: JsonValue]
 
     init(additionalFields: WpAdditionalFields) {
         self.init(json: additionalFields.objectValueForKey(key: "_links"))
     }
 
     init(json: [String: JsonValue]?) {
-        relations = (json ?? [:])
-            .compactMapValues { value in
-                guard case .array(let entries) = value else { return nil }
-                return entries.compactMap(Link.init(json:))
-            }
+        relations = json ?? [:]
     }
 
     /// The links for `relation` (for example `self` or `up`), in server order.
     func links(_ relation: String) -> [Link] {
-        relations[relation] ?? []
+        guard case .array(let entries) = relations[relation] else { return [] }
+        return entries.compactMap(Link.init(json:))
+    }
+
+    /// Core and the WordPress.com proxy put the REST base immediately before the post ID.
+    func postRoute(for postID: Int64) -> PostEndpointType? {
+        guard postID > 0, case .array(let entries) = relations["up"],
+            let first = entries.first,
+            let href = Link(json: first)?.href,
+            let url = URLComponents(string: href),
+            ["http", "https"].contains(url.scheme?.lowercased()),
+            url.host?.isEmpty == false
+        else { return nil }
+
+        let id = Substring(String(postID))
+        if let route = Self.pathRoute(url.percentEncodedPath, id: id) {
+            return route
+        }
+
+        // With plain permalinks, core puts the direct route in one query item.
+        let items = url.queryItems?.filter { $0.name == "rest_route" }
+        guard items?.count == 1, let value = items?.first?.value else { return nil }
+        let parts = value.split(separator: "/", omittingEmptySubsequences: false)
+        guard parts.count == 5, parts.prefix(3) == ["", "wp", "v2"], parts.last == id else { return nil }
+        return Self.endpoint(for: String(parts[3]))
+    }
+
+    private static func pathRoute(_ encodedPath: String, id: Substring) -> PostEndpointType? {
+        let path = encodedPath.split(separator: "/", omittingEmptySubsequences: false)
+        guard path.last == id, let base = path.dropLast().last?.removingPercentEncoding else { return nil }
+        let namespace = path.dropLast(2)
+        let direct = namespace.suffix(2) == ["wp", "v2"]
+        let proxied = namespace.dropLast().suffix(3) == ["wp", "v2", "sites"] && namespace.last?.isEmpty == false
+        guard direct || proxied else { return nil }
+        return endpoint(for: base)
+    }
+
+    private static func endpoint(for base: String) -> PostEndpointType? {
+        guard !base.isEmpty, !base.contains("/"), base != ".", base != ".." else { return nil }
+        switch base {
+        case "posts": return .posts
+        case "pages": return .pages
+        default: return .custom(base)
+        }
     }
 
     /// The comment moderation permission from the `self` link's target hints.

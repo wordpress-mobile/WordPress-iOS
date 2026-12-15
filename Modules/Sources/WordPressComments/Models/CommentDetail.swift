@@ -12,7 +12,8 @@ struct CommentDetail: Equatable, Sendable {
     let authorURL: URL?
     let authorEmail: String? // edit context only
     let authorIP: String? // edit context only
-    let postID: Int64
+    let post: CommentPost
+    var postID: Int64 { post.id }
     let parentID: Int64? // nil when the wire value is 0 (top-level)
     var contentHTML: String
     var contentRaw: String? // edit context only
@@ -37,6 +38,7 @@ struct CommentDetail: Equatable, Sendable {
     }
 
     init(comment: CommentWithViewContext) {
+        let links = CommentLinks(additionalFields: comment.additionalFields)
         self.init(
             id: comment.id,
             authorName: comment.authorName,
@@ -44,7 +46,7 @@ struct CommentDetail: Equatable, Sendable {
             authorURL: comment.authorUrl,
             authorEmail: nil,
             authorIP: nil,
-            postID: comment.post,
+            post: CommentPost(id: comment.post, route: links.postRoute(for: comment.post)),
             parentID: comment.parent,
             contentHTML: comment.content.rendered,
             contentRaw: nil,
@@ -52,11 +54,12 @@ struct CommentDetail: Equatable, Sendable {
             date: comment.dateGmt,
             status: CommentListItem.Status(comment.status),
             hasEditContext: false,
-            targetHintsPermission: CommentLinks(additionalFields: comment.additionalFields).moderationPermission
+            targetHintsPermission: links.moderationPermission
         )
     }
 
     init(comment: CommentWithEditContext) {
+        let links = CommentLinks(additionalFields: comment.additionalFields)
         self.init(
             id: comment.id,
             authorName: comment.authorName,
@@ -64,7 +67,7 @@ struct CommentDetail: Equatable, Sendable {
             authorURL: comment.authorUrl,
             authorEmail: comment.authorEmail,
             authorIP: comment.authorIp,
-            postID: comment.post,
+            post: CommentPost(id: comment.post, route: links.postRoute(for: comment.post)),
             parentID: comment.parent,
             contentHTML: comment.content.rendered,
             contentRaw: comment.content.raw,
@@ -72,7 +75,7 @@ struct CommentDetail: Equatable, Sendable {
             date: comment.dateGmt,
             status: CommentListItem.Status(comment.status),
             hasEditContext: true,
-            targetHintsPermission: CommentLinks(additionalFields: comment.additionalFields).moderationPermission
+            targetHintsPermission: links.moderationPermission
         )
     }
 
@@ -83,7 +86,7 @@ struct CommentDetail: Equatable, Sendable {
         authorURL: String,
         authorEmail: String?,
         authorIP: String?,
-        postID: Int64,
+        post: CommentPost,
         parentID: Int64,
         contentHTML: String,
         contentRaw: String?,
@@ -101,7 +104,7 @@ struct CommentDetail: Equatable, Sendable {
         self.authorURL = authorURL.nonEmptyString().flatMap { URL(string: $0) }
         self.authorEmail = authorEmail.flatMap { $0.nonEmptyString() }
         self.authorIP = authorIP.flatMap { $0.nonEmptyString() }
-        self.postID = postID
+        self.post = post
         self.parentID = parentID == 0 ? nil : parentID
         self.contentHTML = contentHTML
         self.contentRaw = contentRaw
@@ -135,7 +138,7 @@ extension CommentDetail {
             authorURL: "https://example.com",
             authorEmail: hasEditContext ? "priya@example.com" : "",
             authorIP: hasEditContext ? "203.0.113.4" : "",
-            postID: 10,
+            post: CommentPost(id: 10, route: nil),
             parentID: parentID,
             contentHTML: contentHTML,
             contentRaw: contentRaw,
