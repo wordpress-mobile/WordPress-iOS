@@ -219,6 +219,10 @@ final class MediaLibraryViewModel: ObservableObject {
 
     /// The request that started the currently running load, if any.
     var activeLoadTrigger: LoadTrigger? { activeLoad?.trigger }
+    /// Whether a replacement load is queued behind the current stopped load.
+    var hasPendingReplacement: Bool { pendingReplacementTrigger != nil }
+    /// Number of callers currently suspended waiting for the running load.
+    var loadWaiterCount: Int { loadWaiters.count }
 
     /// Pure type-filter, extracted so it can be unit-tested directly with
     /// fixture items. Unknown-kind items (`kind == nil`) match no specific
@@ -866,28 +870,21 @@ final class MediaLibraryViewModel: ObservableObject {
     // MARK: Data-change observer
 
     func observe() async {
+        guard !Task.isCancelled else { return }
+        // Subscribe synchronously before the first suspension point so page
+        // shifts stop a running load inside `endDeletes` rather than after an
+        // async executor hop, and cannot be missed while `reload()` runs.
+        let pageShiftSubscription = pageShiftMonitor.onPageShift { [weak self] in
+            self?.requestLoadIfNeeded()
+        }
+        defer { pageShiftSubscription.cancel() }
         // Changes made while the grid was hidden (e.g. a delete on a pushed
         // detail screen) arrived while nothing observed them.
         await reload()
-        await withDiscardingTaskGroup { group in
-            group.addTask { await self.reloadOnCacheUpdates() }
-            group.addTask { await self.reloadAfterPageShifts() }
-        }
-    }
-
-    private func reloadOnCacheUpdates() async {
+        guard !Task.isCancelled else { return }
         for await _ in list.changes() {
             guard !Task.isCancelled else { break }
             await reload()
-        }
-    }
-
-    private func reloadAfterPageShifts() async {
-        for await _ in pageShiftMonitor.$generation.dropFirst().values {
-            guard !Task.isCancelled else { break }
-            // Do not wait for the load: return to listening right away so a
-            // second delete during the replacement triggers another replace.
-            requestLoadIfNeeded()
         }
     }
 

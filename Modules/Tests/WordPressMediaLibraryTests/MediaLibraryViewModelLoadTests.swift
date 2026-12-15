@@ -319,7 +319,7 @@ struct MediaLibraryViewModelLoadTests {
         defer { cancellable.cancel() }
 
         let secondLoad = Task { await fixture.viewModel.loadIfNeeded() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.loadWaiterCount == 2 }
 
         #expect(fixture.list.requestCount(forPage: 1) == 1)
 
@@ -346,7 +346,7 @@ struct MediaLibraryViewModelLoadTests {
         let expectedIDs = fixture.backend.serverItems.map(\.id)
 
         let refreshTask = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.hasPendingReplacement }
 
         #expect(fixture.list.requestCount(forPage: 1) == 1)
 
@@ -383,7 +383,7 @@ struct MediaLibraryViewModelLoadTests {
         let expectedIDs = fixture.backend.serverItems.map(\.id)
 
         let refreshTask = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.hasPendingReplacement }
 
         fixture.list.releaseLoadNextPage()
         await firstLoad.value
@@ -430,13 +430,13 @@ struct MediaLibraryViewModelLoadTests {
         let observeTask = Task { await fixture.viewModel.observe() }
         defer { observeTask.cancel() }
         try await waitUntil { fixture.list.activeChangeStreamCount == 1 }
-        await Task.yield()
 
         fixture.list.heldPages = [2]
         let loadTask = Task { await fixture.viewModel.loadIfNeeded() }
         try await fixture.list.waitForHeldLoadNextPage()
 
         await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
 
         fixture.list.releaseLoadNextPage()
         await loadTask.value
@@ -529,7 +529,9 @@ struct MediaLibraryViewModelLoadTests {
         try await fixture.list.waitForHeldLoadNextPage()
 
         let replacementRequest = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil {
+            fixture.viewModel.hasPendingReplacement && fixture.viewModel.loadWaiterCount == 2
+        }
 
         fixture.viewModel.stop()
         fixture.list.releaseLoadNextPage()
@@ -566,7 +568,7 @@ struct MediaLibraryViewModelLoadTests {
         try await fixture.list.waitForHeldLoadNextPage()
 
         let replacement = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.hasPendingReplacement }
 
         fixture.list.releaseLoadNextPage()
         await firstLoad.value
@@ -592,18 +594,19 @@ struct MediaLibraryViewModelLoadTests {
         let observeTask = Task { await fixture.viewModel.observe() }
         defer { observeTask.cancel() }
         try await waitUntil { fixture.list.activeChangeStreamCount == 1 }
-        await Task.yield()
 
         fixture.list.heldPages = [2]
         let loadTask = Task { await fixture.viewModel.loadIfNeeded() }
         try await fixture.list.waitForHeldLoadNextPage()
 
         await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
 
         fixture.list.releaseHeldLoadNextPage(callIndex: 1)
         try await waitUntil { fixture.list.heldLoadNextPageCallIndices.contains(2) }
 
         await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
 
         fixture.list.releaseLoadNextPage()
         await loadTask.value
@@ -628,7 +631,7 @@ struct MediaLibraryViewModelLoadTests {
         await detailVM.delete()
 
         let returnLoadTask = Task { await fixture.viewModel.loadIfNeeded() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.hasPendingReplacement }
 
         fixture.list.releaseLoadNextPage()
         await loadTask.value
@@ -686,7 +689,6 @@ struct MediaLibraryViewModelLoadTests {
         let observeTask = Task { await fixture.viewModel.observe() }
         defer { observeTask.cancel() }
         try await waitUntil { fixture.list.activeChangeStreamCount == 1 }
-        await Task.yield()
 
         fixture.list.heldPages = [2]
         var refreshReturned = false
@@ -697,6 +699,7 @@ struct MediaLibraryViewModelLoadTests {
         try await fixture.list.waitForHeldLoadNextPage()
 
         await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
 
         if cancelCaller {
             refreshTask.cancel()
@@ -728,7 +731,9 @@ struct MediaLibraryViewModelLoadTests {
 
         let refreshOne = Task { await fixture.viewModel.refresh() }
         let refreshTwo = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil {
+            fixture.viewModel.hasPendingReplacement && fixture.viewModel.loadWaiterCount == 3
+        }
 
         fixture.list.releaseLoadNextPage()
         await firstLoad.value
@@ -795,7 +800,7 @@ struct MediaLibraryViewModelLoadTests {
         #expect(fixture.viewModel.activeLoadTrigger == .loadIfNeeded)
 
         let replacement = Task { await fixture.viewModel.refresh() }
-        await Task.yield()
+        try await waitUntil { fixture.viewModel.hasPendingReplacement }
 
         fixture.list.releaseHeldLoadNextPage(callIndex: 1)
         try await waitUntil { fixture.list.heldLoadNextPageCallIndices.contains(2) }
@@ -812,7 +817,6 @@ struct MediaLibraryViewModelLoadTests {
         let observeTask = Task { await fixture.viewModel.observe() }
         defer { observeTask.cancel() }
         try await waitUntil { fixture.list.activeChangeStreamCount == 1 }
-        await Task.yield()
 
         fixture.list.heldPages = [2]
         let refreshTask = Task { await fixture.viewModel.refresh() }
@@ -820,6 +824,7 @@ struct MediaLibraryViewModelLoadTests {
         #expect(fixture.viewModel.activeLoadTrigger == .refresh)
 
         await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
 
         fixture.list.releaseHeldLoadNextPage(callIndex: 1)
         try await waitUntil { fixture.list.heldLoadNextPageCallIndices.contains(2) }
@@ -828,6 +833,40 @@ struct MediaLibraryViewModelLoadTests {
         fixture.list.releaseLoadNextPage()
         await refreshTask.value
         #expect(fixture.viewModel.activeLoadTrigger == nil)
+
+        observeTask.cancel()
+        await observeTask.value
+    }
+
+    @Test func pageShiftDuringObserveInitialReloadReplacesRunningLoad() async throws {
+        let fixture = makeThreePageFixture()
+        fixture.list.heldPages = [2]
+        let loadTask = Task { await fixture.viewModel.loadIfNeeded() }
+        try await fixture.list.waitForHeldLoadNextPage()
+
+        fixture.list.holdLoadItems = true
+        let observeTask = Task { await fixture.viewModel.observe() }
+        defer {
+            fixture.list.releaseLoadItems()
+            observeTask.cancel()
+        }
+        try await fixture.list.waitForHeldLoadItems()
+        // Allow bulk delete's own reload() to proceed while observe()'s initial
+        // loadItems() stays held before list.changes() is created.
+        fixture.list.holdLoadItems = false
+        #expect(fixture.list.activeChangeStreamCount == 0)
+
+        await bulkDeleteFirstItem(of: fixture.viewModel)
+        #expect(fixture.viewModel.hasPendingReplacement)
+
+        fixture.list.releaseLoadItems()
+        fixture.list.releaseLoadNextPage()
+        await loadTask.value
+
+        #expect(fixture.viewModel.items.map(\.id) == Array(Int64(2)...Int64(250)))
+        #expect(fixture.viewModel.isLoadComplete)
+        #expect(fixture.list.requestCount(forPage: 1) == 2)
+        #expect(!fixture.list.didOverlapPageRequests)
 
         observeTask.cancel()
         await observeTask.value

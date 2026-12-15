@@ -249,9 +249,10 @@ final class FakeMediaList: MediaList {
     var loadNextPageErrorsByCall: [Int: Error] = [:]
     var loadItemsErrorsByCall: [Int: Error] = [:]
 
-    /// Gate flags for holding page calls open until released.
+    /// Gate flags for holding list calls open until released.
     var holdRefresh = false
     var holdLoadNextPage = false
+    var holdLoadItems = false
     /// 1-based page numbers to hold open on `refresh()` (page 1) or
     /// `loadNextPage()` (page 2+).
     var heldPages: Set<Int> = []
@@ -269,6 +270,7 @@ final class FakeMediaList: MediaList {
 
     private let refreshGate = CallGate<Int>()
     private let loadNextPageGate = CallGate<Int>()
+    private let loadItemsGate = CallGate<Int>()
     private var changeStreams: [UUID: AsyncStream<Void>.Continuation] = [:]
 
     var activeChangeStreamCount: Int { changeStreams.count }
@@ -379,6 +381,10 @@ final class FakeMediaList: MediaList {
         loadItemsCallCount += 1
         let callIndex = loadItemsCallCount
 
+        if holdLoadItems {
+            try await loadItemsGate.wait(for: callIndex)
+        }
+
         if let error = loadItemsErrorsByCall[callIndex] {
             throw error
         }
@@ -432,6 +438,17 @@ final class FakeMediaList: MediaList {
         holdLoadNextPage = false
         heldPages = heldPages.filter { $0 <= 1 }
         loadNextPageGate.releaseAll()
+    }
+
+    func waitForHeldLoadItems(timeout: Duration = .seconds(5)) async throws {
+        try await waitUntil(timeout: timeout) {
+            self.loadItemsGate.isHeld
+        }
+    }
+
+    func releaseLoadItems() {
+        holdLoadItems = false
+        loadItemsGate.releaseAll()
     }
 
     // MARK: Backend mutation hooks
