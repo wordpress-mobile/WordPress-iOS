@@ -3,18 +3,24 @@ import AsyncImageKit
 
 struct MediaPreviewHeader: View {
     let display: MediaDetailDisplayModel
+    let mediaHost: any MediaHostProtocol
 
     var body: some View {
         ZStack {
             switch display.kind {
             case .image:
-                CachedAsyncImage(url: display.headerImageSource.imageURL) { phase in
-                    switch phase {
-                    case .success(let image): image.resizable().scaledToFit()
-                    case .empty: ProgressView()
-                    case .failure: typeIcon
-                    @unknown default: typeIcon
+                if case .image(let url, let credentials, let decodeSize) = display.headerImageSource {
+                    let request = credentials.imageRequest(for: url, decodeSize: decodeSize, siteHost: mediaHost)
+                    CachedAsyncImage(request: request) { phase in
+                        switch phase {
+                        case .success(let image): image.resizable().scaledToFit()
+                        case .empty: ProgressView()
+                        case .failure: typeIcon
+                        @unknown default: typeIcon
+                        }
                     }
+                } else {
+                    typeIcon
                 }
             case .video:
                 // TODO: Play the video when the preview is tapped. Planned as a
@@ -23,14 +29,17 @@ struct MediaPreviewHeader: View {
                 // `AVPlayerViewController`, using a tokenized VideoPress URL for
                 // private sites (`Media.videoAsset`).
                 switch display.headerImageSource {
-                case .image(let url):
-                    CachedAsyncImage(url: url) { image in
-                        image.resizable().scaledToFit()
-                    } placeholder: {
-                        typeIcon
+                case .image(let url, let credentials, let decodeSize):
+                    let request = credentials.imageRequest(for: url, decodeSize: decodeSize, siteHost: mediaHost)
+                    CachedAsyncImage(request: request) { phase in
+                        if let image = phase.image {
+                            image.resizable().scaledToFit()
+                        } else {
+                            typeIcon
+                        }
                     }
-                case .stillFrame(let url):
-                    CachedAsyncImage(videoUrl: url) { image in
+                case .stillFrame(let url, let credentials):
+                    CachedAsyncImage(videoUrl: url, host: credentials.resolveHost(mediaHost)) { image in
                         image.resizable().scaledToFit()
                     } placeholder: {
                         typeIcon

@@ -31,18 +31,28 @@ struct MediaGridItem: Identifiable, Equatable {
         }
     }
 
-    init(item: MediaListItem) {
+    init(item: MediaListItem, requiresOriginalImageFiles: Bool = false) {
         let state = State(item.state)
         if let media = item.media {
-            self.init(media: media, id: item.id, state: state)
+            self.init(
+                media: media,
+                id: item.id,
+                state: state,
+                requiresOriginalImageFiles: requiresOriginalImageFiles
+            )
         } else {
             self.init(placeholderID: item.id, state: state)
         }
     }
 
     /// Designated initializer for data-bearing states. Initializes every
-    /// stored property exactly once. Reached only via `init(item:)`.
-    private init(media: MediaItem, id: Int64, state: State) {
+    /// stored property exactly once. Reached only via `init(item:requiresOriginalImageFiles:)`.
+    private init(
+        media: MediaItem,
+        id: Int64,
+        state: State,
+        requiresOriginalImageFiles: Bool
+    ) {
         let kind = MediaKind.from(mimeType: media.mimeType)
         let payload = media.detailsPayload
 
@@ -64,7 +74,9 @@ struct MediaGridItem: Identifiable, Equatable {
             sourceUrl: media.sourceUrl,
             payload: payload,
             videoPressDetails: media.videoPressDetails,
-            posterWidth: MediaPosterURL.tileWidth
+            posterWidth: MediaPosterURL.tileWidth,
+            requiresOriginalImageFiles: requiresOriginalImageFiles,
+            originalImageDecodeSize: MediaImageSource.tileOriginalDecodeSize
         )
 
         switch kind {

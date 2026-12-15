@@ -1,8 +1,27 @@
+import AsyncImageKit
+import AVFoundation
 import Foundation
 import UIKit
 import WordPressAPI
 import WordPressAPIInternal
 @testable import WordPressMediaLibrary
+
+@MainActor
+final class StubMediaLibraryMediaHost: MediaLibraryMediaHost {
+    let requiresOriginalImageFiles: Bool
+
+    init(requiresOriginalImageFiles: Bool = false) {
+        self.requiresOriginalImageFiles = requiresOriginalImageFiles
+    }
+
+    func authenticatedRequest(for url: URL) async throws -> URLRequest {
+        URLRequest(url: url)
+    }
+
+    func authenticatedAsset(for url: URL) async throws -> AVURLAsset {
+        AVURLAsset(url: url)
+    }
+}
 
 @MainActor
 final class RecordingMediaTracker: MediaTracker {
@@ -199,6 +218,7 @@ struct MediaLibraryTestFixture {
     let shareService: StubMediaDetailShareService
     let noticePresenter: RecordingMediaNoticePresenter
     let webPageFactory: StubMediaDetailWebPageFactory
+    let mediaHost: StubMediaLibraryMediaHost
     let viewModel: MediaLibraryViewModel
 
     init(
@@ -206,6 +226,7 @@ struct MediaLibraryTestFixture {
         pageSize: Int = 100,
         search: String? = nil,
         pageShiftMonitor: MediaPageShiftMonitor? = nil,
+        mediaHost: StubMediaLibraryMediaHost = StubMediaLibraryMediaHost(),
         capabilities: MediaLibraryCapabilities = .allEnabled
     ) {
         let backend = FakeMediaSiteBackend(serverItems: serverItems, pageSize: pageSize)
@@ -222,6 +243,7 @@ struct MediaLibraryTestFixture {
             webPageFactory: webPageFactory,
             shareService: shareService,
             noticePresenter: noticePresenter,
+            mediaHost: mediaHost,
             capabilities: capabilities
         )
         self.backend = backend
@@ -231,6 +253,7 @@ struct MediaLibraryTestFixture {
         self.shareService = shareService
         self.noticePresenter = noticePresenter
         self.webPageFactory = webPageFactory
+        self.mediaHost = mediaHost
         self.viewModel = viewModel
     }
 }
@@ -242,11 +265,13 @@ struct MediaDetailTestFixture {
     let shareService: StubMediaDetailShareService
     let noticePresenter: RecordingMediaNoticePresenter
     let webPageFactory: StubMediaDetailWebPageFactory
+    let mediaHost: StubMediaLibraryMediaHost
     let viewModel: MediaDetailViewModel
 
     init(
         media: MediaItem,
         rawText: MediaRawText? = nil,
+        mediaHost: StubMediaLibraryMediaHost = StubMediaLibraryMediaHost(),
         capabilities: MediaLibraryCapabilities = .allEnabled
     ) {
         let rawTextByID = rawText.map { [media.id: $0] } ?? [:]
@@ -263,6 +288,7 @@ struct MediaDetailTestFixture {
             webPageFactory: webPageFactory,
             shareService: shareService,
             noticePresenter: noticePresenter,
+            mediaHost: mediaHost,
             capabilities: capabilities
         )
         self.backend = backend
@@ -270,6 +296,7 @@ struct MediaDetailTestFixture {
         self.shareService = shareService
         self.noticePresenter = noticePresenter
         self.webPageFactory = webPageFactory
+        self.mediaHost = mediaHost
         self.viewModel = viewModel
     }
 }

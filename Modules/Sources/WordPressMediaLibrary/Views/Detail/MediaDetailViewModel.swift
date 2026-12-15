@@ -41,6 +41,7 @@ final class MediaDetailViewModel: ObservableObject {
     @Published var presentedWebPage: WebPage?
 
     let capabilities: MediaLibraryCapabilities
+    let mediaHost: any MediaLibraryMediaHost
 
     private let backend: any MediaSiteBackend
     private let pageShiftMonitor: MediaPageShiftMonitor
@@ -102,15 +103,20 @@ final class MediaDetailViewModel: ObservableObject {
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
+        mediaHost: any MediaLibraryMediaHost,
         capabilities: MediaLibraryCapabilities
     ) {
-        self.display = MediaDetailDisplayModel(media: media)
+        self.display = MediaDetailDisplayModel(
+            media: media,
+            requiresOriginalImageFiles: mediaHost.requiresOriginalImageFiles
+        )
         self.backend = backend
         self.pageShiftMonitor = pageShiftMonitor
         self.noticePresenter = noticePresenter
         self.shareService = shareService
         self.tracker = tracker
         self.webPageFactory = webPageFactory
+        self.mediaHost = mediaHost
         self.capabilities = capabilities
     }
 

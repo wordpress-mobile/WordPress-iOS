@@ -15,6 +15,7 @@ struct MediaLibrarySearchView: View {
     let webPageFactory: any MediaDetailWebPageFactory
     let shareService: any MediaDetailShareService
     let noticePresenter: any MediaNoticePresenting
+    let mediaHost: any MediaLibraryMediaHost
     let capabilities: MediaLibraryCapabilities
     /// Hands the detail view model to the screen, which pushes it from
     /// outside the search results: a query change replaces them.
@@ -36,6 +37,7 @@ struct MediaLibrarySearchView: View {
                     webPageFactory: webPageFactory,
                     shareService: shareService,
                     noticePresenter: noticePresenter,
+                    mediaHost: mediaHost,
                     capabilities: capabilities,
                     openDetail: openDetail
                 )
@@ -93,6 +95,7 @@ private struct MediaSearchResultsView: View {
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
+        mediaHost: any MediaLibraryMediaHost,
         capabilities: MediaLibraryCapabilities,
         openDetail: @escaping (MediaDetailViewModel) -> Void
     ) {
@@ -110,6 +113,7 @@ private struct MediaSearchResultsView: View {
                     webPageFactory: webPageFactory,
                     shareService: shareService,
                     noticePresenter: noticePresenter,
+                    mediaHost: mediaHost,
                     capabilities: capabilities
                 )
             )
@@ -144,7 +148,7 @@ private struct MediaSearchResultsContentView: View {
                 Button {
                     open(item)
                 } label: {
-                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode, mediaHost: viewModel.mediaHost)
                 }
                 .buttonStyle(.plain)
                 .accessibilityRepresentation {
@@ -154,7 +158,7 @@ private struct MediaSearchResultsContentView: View {
                     .accessibilityIdentifier(tileID)
                 }
             } else {
-                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode, mediaHost: viewModel.mediaHost)
             }
         }
         .refreshable { await viewModel.refresh() }

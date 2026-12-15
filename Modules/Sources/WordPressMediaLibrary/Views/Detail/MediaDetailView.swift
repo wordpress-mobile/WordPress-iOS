@@ -12,7 +12,7 @@ struct MediaDetailView: View {
             Section {
                 EmptyView()
             } header: {
-                MediaPreviewHeader(display: viewModel.display)
+                MediaPreviewHeader(display: viewModel.display, mediaHost: viewModel.mediaHost)
                     .frame(maxWidth: .infinity)
                     .listRowInsets(EdgeInsets())
                     .textCase(nil)

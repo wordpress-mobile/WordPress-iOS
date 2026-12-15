@@ -21,7 +21,7 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
     let dimensionsString: String?
     let fileSizeString: String?
 
-    init(media: MediaItem) {
+    init(media: MediaItem, requiresOriginalImageFiles: Bool = false) {
         let kind = MediaKind.from(mimeType: media.mimeType)
         let titlePlainText = MediaPlainText.from(media.renderedTitle)
         let descriptionPlainText = MediaPlainText.from(media.renderedDescription)
@@ -53,7 +53,9 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
             sourceUrl: media.sourceUrl,
             payload: media.detailsPayload,
             videoPressDetails: media.videoPressDetails,
-            posterWidth: MediaPosterURL.headerWidth
+            posterWidth: MediaPosterURL.headerWidth,
+            requiresOriginalImageFiles: requiresOriginalImageFiles,
+            originalImageDecodeSize: MediaImageSource.headerOriginalDecodeSize
         )
         self.dimensionsString = Self.makeDimensionsString(
             kind: kind,
@@ -122,7 +124,8 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
         }
         let ellipsisSuffix = "[…]"
         guard normalizedCaption.hasSuffix(ellipsisSuffix) else { return false }
-        let prefix = normalizedCaption
+        let prefix =
+            normalizedCaption
             .dropLast(ellipsisSuffix.count)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         guard !prefix.isEmpty else { return false }

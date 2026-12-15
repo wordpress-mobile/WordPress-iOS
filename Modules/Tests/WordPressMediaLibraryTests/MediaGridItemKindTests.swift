@@ -1,3 +1,4 @@
+import AsyncImageKit
 import CoreGraphics
 import Foundation
 import Testing
@@ -36,7 +37,11 @@ struct MediaGridItemKindTests {
         #expect(item.kind == .video)
         #expect(
             item.imageSource
-                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
         )
         #expect(item.durationString == "0:33")
         #expect(item.aspectRatio == nil)
@@ -49,7 +54,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .video)
-        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(item.durationString == nil)
         #expect(item.aspectRatio == nil)
         #expect(item.accessibilityLabel.hasPrefix("Video"))
@@ -66,7 +71,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .video)
-        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(item.durationString == nil)
         #expect(item.aspectRatio == nil)
     }
@@ -77,7 +82,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .video)
-        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(item.durationString == nil)
         #expect(item.aspectRatio == nil)
     }
@@ -93,7 +98,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .video)
-        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(item.durationString == "1:35")
         #expect(item.aspectRatio == nil)
     }
@@ -124,7 +129,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .image)
-        #expect(item.imageSource == .image(URL(string: mediumUrl)!))
+        #expect(item.imageSource == .image(URL(string: mediumUrl)!, credentials: .siteHost, decodeSize: nil))
         #expect(item.aspectRatio == CGFloat(1200) / CGFloat(800))
         #expect(item.durationString == nil)
     }
@@ -135,7 +140,14 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .image)
-        #expect(item.imageSource == .image(URL(string: sourceUrl)!))
+        #expect(
+            item.imageSource
+                == .image(
+                    URL(string: sourceUrl)!,
+                    credentials: .siteHost,
+                    decodeSize: ImageSize(width: 300, height: 300)
+                )
+        )
         #expect(item.aspectRatio == nil)
         #expect(item.durationString == nil)
         #expect(item.accessibilityLabel.hasPrefix("Image"))
@@ -198,7 +210,7 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .video)
-        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(item.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(item.durationString == "0:04")
     }
 
@@ -267,7 +279,7 @@ struct MediaGridItemKindTests {
                 )
             )
         )
-        #expect(noHost.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(noHost.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
 
         let ftpScheme = MediaGridItem(
             item: .loaded(
@@ -283,7 +295,7 @@ struct MediaGridItemKindTests {
                 )
             )
         )
-        #expect(ftpScheme.imageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(ftpScheme.imageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
 
         let uppercaseHTTPS = MediaGridItem(
             item: .loaded(
@@ -304,7 +316,11 @@ struct MediaGridItemKindTests {
         )
         #expect(
             uppercaseHTTPS.imageSource
-                == .image(URL(string: "HTTPS://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+                == .image(
+                    URL(string: "HTTPS://videos.files.wordpress.com/abc/poster.jpg?w=300")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
         )
     }
 
@@ -327,7 +343,11 @@ struct MediaGridItemKindTests {
 
         #expect(
             item.imageSource
-                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!)
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
         )
         #expect(item.durationString == "0:04")
     }
@@ -464,8 +484,107 @@ struct MediaGridItemKindTests {
         let item = MediaGridItem(item: .loaded(media))
 
         #expect(item.kind == .image)
-        #expect(item.imageSource == .image(URL(string: mediumUrl)!))
+        #expect(item.imageSource == .image(URL(string: mediumUrl)!, credentials: .siteHost, decodeSize: nil))
         #expect(item.aspectRatio == CGFloat(1600) / CGFloat(1200))
+    }
+
+    // MARK: - Original-file image loading and credentials
+
+    @Test func jpegWithSizesUsesOriginalWithTileDecodeSizeWhenHostRequiresOriginals() {
+        let sourceUrl = "https://example.com/wp-content/uploads/photo.jpg"
+        let mediumUrl = "https://example.com/wp-content/uploads/photo-300x200.jpg"
+        let media = makeMedia(
+            id: 44,
+            mimeType: "image/jpeg",
+            sourceUrl: sourceUrl,
+            detailsPayload: .image(
+                ImageMediaDetails(
+                    fileSize: 50_000,
+                    width: 1200,
+                    height: 800,
+                    file: "photo.jpg",
+                    sizes: [
+                        "medium": ScaledImageDetails(
+                            file: "photo-300x200.jpg",
+                            width: 300,
+                            height: 200,
+                            sourceUrl: mediumUrl
+                        )
+                    ]
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media), requiresOriginalImageFiles: true)
+
+        #expect(
+            item.imageSource
+                == .image(
+                    URL(string: sourceUrl)!,
+                    credentials: .siteHost,
+                    decodeSize: ImageSize(width: 300, height: 300)
+                )
+        )
+    }
+
+    @Test func jpegWithUnusableSizesUsesOriginalWithTileDecodeSize() {
+        let sourceUrl = "https://example.com/wp-content/uploads/small.jpg"
+        let media = makeMedia(
+            id: 45,
+            mimeType: "image/jpeg",
+            sourceUrl: sourceUrl,
+            detailsPayload: .image(
+                ImageMediaDetails(
+                    fileSize: 5000,
+                    width: 200,
+                    height: 150,
+                    file: "small.jpg",
+                    sizes: [
+                        "custom": ScaledImageDetails(
+                            file: "small-custom.jpg",
+                            width: 100,
+                            height: 75,
+                            sourceUrl: "https://example.com/wp-content/uploads/small-custom.jpg"
+                        )
+                    ]
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media), requiresOriginalImageFiles: false)
+
+        #expect(
+            item.imageSource
+                == .image(
+                    URL(string: sourceUrl)!,
+                    credentials: .siteHost,
+                    decodeSize: ImageSize(width: 300, height: 300)
+                )
+        )
+    }
+
+    @Test func videoPressPosterIgnoresHostRequiresOriginalsAndUsesNoHostOrDecodeSize() {
+        let media = makeMedia(
+            id: 46,
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 10_000,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
+        )
+        let item = MediaGridItem(item: .loaded(media), requiresOriginalImageFiles: true)
+
+        #expect(
+            item.imageSource
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=300")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
+        )
     }
 
     // MARK: - Helpers
