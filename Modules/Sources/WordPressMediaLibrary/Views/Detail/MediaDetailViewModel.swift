@@ -40,6 +40,7 @@ final class MediaDetailViewModel: ObservableObject {
     let capabilities: MediaLibraryCapabilities
 
     private let backend: any MediaSiteBackend
+    private let pageShiftMonitor: MediaPageShiftMonitor
     private let noticePresenter: any MediaNoticePresenting
     private let shareService: any MediaDetailShareService
     private let tracker: any MediaTracker
@@ -84,6 +85,7 @@ final class MediaDetailViewModel: ObservableObject {
     init(
         media: MediaItem,
         backend: any MediaSiteBackend,
+        pageShiftMonitor: MediaPageShiftMonitor,
         tracker: any MediaTracker,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
@@ -92,6 +94,7 @@ final class MediaDetailViewModel: ObservableObject {
     ) {
         self.display = MediaDetailDisplayModel(media: media)
         self.backend = backend
+        self.pageShiftMonitor = pageShiftMonitor
         self.noticePresenter = noticePresenter
         self.shareService = shareService
         self.tracker = tracker
@@ -322,8 +325,14 @@ final class MediaDetailViewModel: ObservableObject {
     func delete() async {
         guard !isAnyOperationInFlight else { return }
         isDeleting = true
+        let deleteBatch = pageShiftMonitor.beginDeletes()
+        var didSucceed = false
+        defer {
+            pageShiftMonitor.endDeletes(deleteBatch, anySucceeded: didSucceed)
+        }
         do {
             try await backend.deleteMedia(id: display.id)
+            didSucceed = true
             tracker.track(.mediaLibraryDeletedItems(count: 1))
             // `shouldPop` joins the in-flight gates, so flipping it before
             // resetting `isDeleting` keeps every affordance disabled through

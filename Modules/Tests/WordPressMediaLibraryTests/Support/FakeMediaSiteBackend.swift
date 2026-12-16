@@ -249,19 +249,36 @@ final class FakeMediaList: MediaList {
     var loadNextPageErrorsByCall: [Int: Error] = [:]
     var loadItemsErrorsByCall: [Int: Error] = [:]
 
-    /// Gate flags for holding page calls open until released.
+    /// Gate flags for holding list calls open until released.
     var holdRefresh = false
     var holdLoadNextPage = false
+    var holdLoadItems = false
+    /// 1-based page numbers to hold open on `refresh()` (page 1) or
+    /// `loadNextPage()` (page 2+).
+    var heldPages: Set<Int> = []
 
     private(set) var refreshCallCount = 0
     private(set) var loadNextPageCallCount = 0
     private(set) var loadItemsCallCount = 0
+    /// Number of page requests sent per 1-based page number.
+    private(set) var pageRequestCounts: [Int: Int] = [:]
+    /// Number of currently in-flight page requests (`refresh` or `loadNextPage`).
+    private(set) var activePageRequestCount = 0
+    /// True if two page requests (`refresh` or `loadNextPage`) on this list
+    /// were ever in flight at the same time.
+    private(set) var didOverlapPageRequests = false
 
     private let refreshGate = CallGate<Int>()
     private let loadNextPageGate = CallGate<Int>()
+    private let loadItemsGate = CallGate<Int>()
     private var changeStreams: [UUID: AsyncStream<Void>.Continuation] = [:]
 
     var activeChangeStreamCount: Int { changeStreams.count }
+    var heldLoadNextPageCallIndices: [Int] { loadNextPageGate.heldKeys }
+
+    func requestCount(forPage page: Int) -> Int {
+        pageRequestCounts[page, default: 0]
+    }
 
     init(backend: FakeMediaSiteBackend, search: String?) {
         self.backend = backend
@@ -274,14 +291,26 @@ final class FakeMediaList: MediaList {
         storedItems = items
     }
 
+    /// Counts a page request and records whether it overlaps another one. The
+    /// caller decrements `activePageRequestCount` when its request ends.
+    private func beginPageRequest(page: Int) {
+        pageRequestCounts[page, default: 0] += 1
+        activePageRequestCount += 1
+        if activePageRequestCount > 1 {
+            didOverlapPageRequests = true
+        }
+    }
+
     func refresh() async throws -> MediaPageResult {
         refreshCallCount += 1
         let callIndex = refreshCallCount
+        beginPageRequest(page: 1)
+        defer { activePageRequestCount -= 1 }
         // Rule 8: matches `MetadataService::begin_refresh`, which bumps the
         // list version before the fetch (even if the refresh later fails).
         refreshEpoch += 1
 
-        if holdRefresh {
+        if holdRefresh || heldPages.contains(1) {
             try await refreshGate.wait(for: callIndex)
         }
 
@@ -312,8 +341,10 @@ final class FakeMediaList: MediaList {
         let callIndex = loadNextPageCallCount
         let startingEpoch = refreshEpoch
         let nextPage = loadedPage + 1
+        beginPageRequest(page: nextPage)
+        defer { activePageRequestCount -= 1 }
 
-        if holdLoadNextPage {
+        if holdLoadNextPage || heldPages.contains(nextPage) {
             try await loadNextPageGate.wait(for: callIndex)
         }
 
@@ -350,6 +381,10 @@ final class FakeMediaList: MediaList {
         loadItemsCallCount += 1
         let callIndex = loadItemsCallCount
 
+        if holdLoadItems {
+            try await loadItemsGate.wait(for: callIndex)
+        }
+
         if let error = loadItemsErrorsByCall[callIndex] {
             throw error
         }
@@ -385,6 +420,7 @@ final class FakeMediaList: MediaList {
 
     func releaseRefresh() {
         holdRefresh = false
+        heldPages.remove(1)
         refreshGate.releaseAll()
     }
 
@@ -394,9 +430,25 @@ final class FakeMediaList: MediaList {
         }
     }
 
+    func releaseHeldLoadNextPage(callIndex: Int) {
+        loadNextPageGate.release(key: callIndex)
+    }
+
     func releaseLoadNextPage() {
         holdLoadNextPage = false
+        heldPages = heldPages.filter { $0 <= 1 }
         loadNextPageGate.releaseAll()
+    }
+
+    func waitForHeldLoadItems(timeout: Duration = .seconds(5)) async throws {
+        try await waitUntil(timeout: timeout) {
+            self.loadItemsGate.isHeld
+        }
+    }
+
+    func releaseLoadItems() {
+        holdLoadItems = false
+        loadItemsGate.releaseAll()
     }
 
     // MARK: Backend mutation hooks

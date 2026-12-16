@@ -194,6 +194,7 @@ struct MediaDetailTestFixture {
         let viewModel = MediaDetailViewModel(
             media: media,
             backend: backend,
+            pageShiftMonitor: MediaPageShiftMonitor(),
             tracker: tracker,
             webPageFactory: webPageFactory,
             shareService: shareService,

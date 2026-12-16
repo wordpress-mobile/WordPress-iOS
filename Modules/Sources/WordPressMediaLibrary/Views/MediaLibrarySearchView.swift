@@ -5,8 +5,8 @@ import WordPressCore
 
 /// Search wrapper. Debounces the query, then builds a search-filtered
 /// `MediaLibraryViewModel` for the committed query. Each committed query gets a
-/// fresh instance (via `.id(query)`), so the previous instance and its load
-/// task are torn down and the latest query wins.
+/// fresh owner (via `.id(query)`); when the query changes or search ends, the
+/// previous owner's deinit stops that query's view model and its running load.
 struct MediaLibrarySearchView: View {
     let backend: any MediaSiteBackend
     let tracker: any MediaTracker
@@ -57,18 +57,33 @@ struct MediaLibrarySearchView: View {
     }
 }
 
-/// Owns the search view model for a single committed query. A fresh instance is
-/// created per query (the parent keys it with `.id(query)`), so `@StateObject`
-/// builds the view model exactly once per query and `load()` fires on appear.
+/// Stops a committed query's view model when the query is replaced or search
+/// ends, even while a pull to refresh still holds the view model.
+/// `@StateObject` creates it lazily once per `.id(query)`, so parent updates
+/// do not build copies whose deinit would stop the load early.
+private final class SearchViewModelOwner: ObservableObject {
+    let viewModel: MediaLibraryViewModel
+
+    init(viewModel: MediaLibraryViewModel) {
+        self.viewModel = viewModel
+    }
+
+    deinit {
+        Task { @MainActor [viewModel] in
+            viewModel.stop()
+        }
+    }
+}
+
+/// Holds the owner for a single committed query and passes only its view
+/// model to the content view, so `.refreshable` and `.task` closures that
+/// still wait on a load do not keep the owner alive.
 private struct MediaSearchResultsView: View {
     let query: String
     let tracker: any MediaTracker
     let isAspectRatioMode: Bool
     let openDetail: (MediaDetailViewModel) -> Void
-    @StateObject private var viewModel: MediaLibraryViewModel
-    /// The results' tasks restart each time a pushed detail screen pops, so
-    /// the search event needs its own once-per-query flag.
-    @State private var didTrackSearch = false
+    @StateObject private var owner: SearchViewModelOwner
 
     init(
         query: String,
@@ -85,19 +100,42 @@ private struct MediaSearchResultsView: View {
         self.tracker = tracker
         self.isAspectRatioMode = isAspectRatioMode
         self.openDetail = openDetail
-        _viewModel = StateObject(
-            wrappedValue: MediaLibraryViewModel(
-                backend: backend,
-                pageShiftMonitor: .shared,
-                tracker: tracker,
-                search: query,
-                webPageFactory: webPageFactory,
-                shareService: shareService,
-                noticePresenter: noticePresenter,
-                capabilities: capabilities
+        _owner = StateObject(
+            wrappedValue: SearchViewModelOwner(
+                viewModel: MediaLibraryViewModel(
+                    backend: backend,
+                    pageShiftMonitor: .shared,
+                    tracker: tracker,
+                    search: query,
+                    webPageFactory: webPageFactory,
+                    shareService: shareService,
+                    noticePresenter: noticePresenter,
+                    capabilities: capabilities
+                )
             )
         )
     }
+
+    var body: some View {
+        MediaSearchResultsContentView(
+            query: query,
+            tracker: tracker,
+            isAspectRatioMode: isAspectRatioMode,
+            openDetail: openDetail,
+            viewModel: owner.viewModel
+        )
+    }
+}
+
+private struct MediaSearchResultsContentView: View {
+    let query: String
+    let tracker: any MediaTracker
+    let isAspectRatioMode: Bool
+    let openDetail: (MediaDetailViewModel) -> Void
+    @ObservedObject var viewModel: MediaLibraryViewModel
+    /// The results' tasks restart each time a pushed detail screen pops, so
+    /// the search event needs its own once-per-query flag.
+    @State private var didTrackSearch = false
 
     var body: some View {
         MediaGridView(items: viewModel.displayItems, isAspectRatioMode: isAspectRatioMode) { item in
