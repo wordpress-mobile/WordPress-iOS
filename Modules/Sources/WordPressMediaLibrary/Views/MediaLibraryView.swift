@@ -230,9 +230,11 @@ struct MediaLibraryView: View {
     /// don't push or select a half-baked detail screen.
     @ViewBuilder private func cellContent(for item: MediaGridItem) -> some View {
         let isPendingDelete = viewModel.pendingDeleteIDs.contains(item.id)
+        let tileID = MediaGridCell.accessibilityIdentifier(for: item.id)
 
         if isPendingDelete {
             MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                .accessibilityIdentifier(tileID)
                 .overlay { ProgressView().tint(.white).shadow(radius: 2) }
                 .opacity(0.4)
                 .allowsHitTesting(false)
@@ -254,9 +256,11 @@ struct MediaLibraryView: View {
                 .disabled(viewModel.isPreparingBulkShare)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
+                .accessibilityIdentifier(tileID)
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                     .opacity(0.4)
+                    .accessibilityIdentifier(tileID)
             }
         } else {
             if viewModel.canOpenDetail(for: item) {
@@ -266,8 +270,10 @@ struct MediaLibraryView: View {
                     MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier(tileID)
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                    .accessibilityIdentifier(tileID)
             }
         }
     }
