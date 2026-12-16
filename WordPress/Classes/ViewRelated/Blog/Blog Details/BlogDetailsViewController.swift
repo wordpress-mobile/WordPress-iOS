@@ -2,6 +2,7 @@ import Combine
 import UIKit
 import SwiftUI
 import WordPressData
+import WordPressMediaLibrary
 import WordPressShared
 import WordPressUI
 import Gridicons
@@ -32,14 +33,33 @@ public class BlogDetailsViewController: UIViewController {
         await self?.refreshMenu()
     }
 
+    typealias MakeMediaLibraryViewController =
+        @MainActor (
+            Blog,
+            [String: Any],
+            MediaLibraryInitialAction?
+        ) -> UIViewController?
+
+    let makeMediaLibraryViewController: MakeMediaLibraryViewController
+
     private var hostingController: UIHostingController<BlogDetailsView>?
 
     private lazy var blogService = BlogService(coreDataStack: ContextManager.shared)
     private var hasLoggedDomainCreditPromptShownEvent = false
     private var accountAvatarSubscription: AnyCancellable?
 
-    init(blog: Blog) {
+    init(
+        blog: Blog,
+        makeMediaLibraryViewController: @escaping MakeMediaLibraryViewController = { blog, properties, initialAction in
+            MediaLibraryRouting.makeViewController(
+                for: blog,
+                baseAnalyticsProperties: properties,
+                initialAction: initialAction
+            )
+        }
+    ) {
         self.blog = blog
+        self.makeMediaLibraryViewController = makeMediaLibraryViewController
         super.init(nibName: nil, bundle: nil)
     }
 

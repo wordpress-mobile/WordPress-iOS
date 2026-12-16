@@ -136,12 +136,12 @@ extension BlogDetailsViewController {
     }
 
     public func showMediaLibrary(from source: BlogDetailsNavigationSource, showPicker: Bool) {
-        if !showPicker,
-            let v2 = MediaLibraryRouting.makeViewController(
-                for: blog,
-                baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
-            )
-        {
+        let initialAction: MediaLibraryInitialAction? = showPicker ? .openPhotosPicker : nil
+        if let v2 = makeMediaLibraryViewController(
+            blog,
+            mediaLibraryV2AnalyticsProperties(from: source),
+            initialAction
+        ) {
             presentationDelegate?.presentBlogDetailsViewController(v2)
             return
         }

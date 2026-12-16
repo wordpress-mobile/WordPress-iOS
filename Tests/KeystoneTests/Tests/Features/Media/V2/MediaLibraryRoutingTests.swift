@@ -3,6 +3,7 @@ import Foundation
 import Testing
 import UIKit
 import WordPressData
+import WordPressMediaLibrary
 import WordPressShared
 @testable import WordPress
 
@@ -256,6 +257,52 @@ struct MediaLibraryRoutingTests {
                     for: blog,
                     baseAnalyticsProperties: [:],
                     presentingViewController: presenter,
+                    isMediaLibraryV2Enabled: false,
+                    keychain: keychain
+                ) == nil
+            )
+        }
+    }
+
+    @Test func makeViewController_withOpenPhotosPicker_flagOn_neverReturnsNilForAnySiteType() {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let blogs = [
+            makeSimpleBlog(in: context),
+            makeSelfHostedBlogWithApplicationPassword(in: context, keychain: keychain),
+            makeXmlRpcOnlyBlog(in: context),
+            makeTokenlessAccountBlog(in: context)
+        ]
+
+        for blog in blogs {
+            #expect(
+                MediaLibraryRouting.makeViewController(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    initialAction: .openPhotosPicker,
+                    isMediaLibraryV2Enabled: true,
+                    keychain: keychain
+                ) != nil
+            )
+        }
+    }
+
+    @Test func makeViewController_withOpenPhotosPicker_flagOff_returnsNilForAllSiteTypes() {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let blogs = [
+            makeSimpleBlog(in: context),
+            makeSelfHostedBlogWithApplicationPassword(in: context, keychain: keychain),
+            makeXmlRpcOnlyBlog(in: context),
+            makeTokenlessAccountBlog(in: context)
+        ]
+
+        for blog in blogs {
+            #expect(
+                MediaLibraryRouting.makeViewController(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    initialAction: .openPhotosPicker,
                     isMediaLibraryV2Enabled: false,
                     keychain: keychain
                 ) == nil
