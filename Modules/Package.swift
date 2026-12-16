@@ -66,7 +66,7 @@ let package = Package(
         .package(url: "https://github.com/wordpress-mobile/GutenbergKit", from: "0.22.0"),
         .package(
             url: "https://github.com/automattic/wordpress-rs",
-            branch: "pr-build/1868"
+            branch: "trunk-build"
         ),
         .package(
             url: "https://github.com/Automattic/color-studio",

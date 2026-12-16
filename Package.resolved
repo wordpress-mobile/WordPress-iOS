@@ -318,8 +318,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/automattic/wordpress-rs",
       "state" : {
-        "branch" : "pr-build/1868",
-        "revision" : "99869b0f8aafa9bb9f0da3c77d0ea13aff0ac749"
+        "branch" : "trunk-build",
+        "revision" : "da47493b0d2f96a913d1971724251f6a81fcc88c"
       }
     },
     {
