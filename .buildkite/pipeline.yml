@@ -18,7 +18,7 @@ steps:
     command: |
       set -euo pipefail
       command -v scan_shipped_secrets
-      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up.sh --artifacts DerivedData/SourcePackages
       .buildkite/commands/shared-set-up-distribution.sh
       source .buildkite/commands/install-a8c-secrets.sh
       bundle exec fastlane ios scan_signed_candidate app:wordpress
@@ -31,7 +31,7 @@ steps:
     command: |
       set -euo pipefail
       command -v scan_shipped_secrets
-      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up.sh --artifacts DerivedData/SourcePackages
       .buildkite/commands/shared-set-up-distribution.sh
       source .buildkite/commands/install-a8c-secrets.sh
       bundle exec fastlane ios scan_signed_candidate app:jetpack

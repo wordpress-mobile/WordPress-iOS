@@ -42,7 +42,7 @@ platform :ios do
       scheme = APP_STORE_CONNECT_BUILD_NAME_JETPACK
       update_certs_and_profiles_jetpack_app_store(readonly: true)
     else
-      UI.user_error!("Unsupported scan target")
+      UI.user_error!('Unsupported scan target')
     end
 
     build_app(
@@ -58,12 +58,18 @@ platform :ios do
     scan_shipped_build(baseline)
   end
 
-  # Scan the archive's installable products and the matching IPA.
-  def scan_shipped_build(baseline)
+  def signed_candidate_archive
     archive = lane_context.fetch(SharedValues::XCODEBUILD_ARCHIVE)
-    ipa = lane_context.fetch(SharedValues::IPA_OUTPUT_PATH)
     apps = Dir.glob('Products/Applications/*.app', base: archive)
     UI.user_error!('Expected one archived app') unless apps.one? && File.directory?(File.join(archive, apps.first))
+
+    archive
+  end
+
+  # Scan the archive's installable products and the matching IPA.
+  def scan_shipped_build(baseline)
+    archive = signed_candidate_archive
+    ipa = lane_context.fetch(SharedValues::IPA_OUTPUT_PATH)
 
     Dir.mktmpdir('shipped-secrets') do |dir|
       archive_zip = File.join(dir, 'archive.zip')
