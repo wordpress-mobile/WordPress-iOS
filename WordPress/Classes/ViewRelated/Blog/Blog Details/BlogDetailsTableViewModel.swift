@@ -183,10 +183,11 @@ extension BlogDetailsTableViewModel {
         viewController?.trackCommentsV2Opened(from: .row)
     }
 
-    /// Built on tap, not cached like `commentsView`: building it vends the
-    /// site's uploader with the current upload policy (e.g. Remove Location),
-    /// which a cached destination would freeze at menu build time.
-    func makeMediaLibraryView() -> MediaLibraryScreen? {
+    /// Built on tap, not cached like `commentsView`: opening it evaluates the
+    /// current credentials and vends the site's uploader with the current
+    /// upload policy (e.g. Remove Location), which a cached destination would
+    /// freeze at menu build time.
+    func makeMediaLibraryView() -> MediaLibraryRouting.DestinationView? {
         guard !isSplitViewDisplayed else { return nil }
         // `.link` matches the source the row action reports.
         return viewController?.makeMediaLibraryV2View(from: .link)

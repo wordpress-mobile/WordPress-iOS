@@ -1,6 +1,7 @@
 import CoreData
 import Foundation
 import Testing
+import UIKit
 import WordPressData
 import WordPressShared
 @testable import WordPress
@@ -196,6 +197,116 @@ struct MediaLibraryRoutingTests {
             )
             #expect(route == .legacy)
         }
+    }
+
+    @Test func entryPoints_flagOn_neverReturnNilForAnySiteType() {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let presenter = UIViewController()
+        let blogs = [
+            makeSimpleBlog(in: context),
+            makeSelfHostedBlogWithApplicationPassword(in: context, keychain: keychain),
+            makeXmlRpcOnlyBlog(in: context),
+            makeTokenlessAccountBlog(in: context)
+        ]
+
+        for blog in blogs {
+            #expect(
+                MediaLibraryRouting.makeViewController(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    isMediaLibraryV2Enabled: true,
+                    keychain: keychain
+                ) != nil
+            )
+            #expect(
+                MediaLibraryRouting.makeView(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    presentingViewController: presenter,
+                    isMediaLibraryV2Enabled: true,
+                    keychain: keychain
+                ) != nil
+            )
+        }
+    }
+
+    @Test func entryPoints_flagOff_returnNilForAllSiteTypes() {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let presenter = UIViewController()
+        let blogs = [
+            makeSimpleBlog(in: context),
+            makeSelfHostedBlogWithApplicationPassword(in: context, keychain: keychain),
+            makeXmlRpcOnlyBlog(in: context),
+            makeTokenlessAccountBlog(in: context)
+        ]
+
+        for blog in blogs {
+            #expect(
+                MediaLibraryRouting.makeViewController(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    isMediaLibraryV2Enabled: false,
+                    keychain: keychain
+                ) == nil
+            )
+            #expect(
+                MediaLibraryRouting.makeView(
+                    for: blog,
+                    baseAnalyticsProperties: [:],
+                    presentingViewController: presenter,
+                    isMediaLibraryV2Enabled: false,
+                    keychain: keychain
+                ) == nil
+            )
+        }
+    }
+
+    @Test func makeViewController_disablesLargeTitleDisplayMode() throws {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let blog = makeSimpleBlog(in: context)
+
+        let viewController = try #require(
+            MediaLibraryRouting.makeViewController(
+                for: blog,
+                baseAnalyticsProperties: [:],
+                isMediaLibraryV2Enabled: true,
+                keychain: keychain
+            )
+        )
+
+        #expect(viewController.navigationItem.largeTitleDisplayMode == .never)
+    }
+
+    @Test func presentingViewController_prefersNavigationControllerAndFallsBackToSelf() {
+        let standalone = UIViewController()
+        #expect(MediaLibraryRouting.presentingViewController(for: standalone) === standalone)
+
+        let child = UIViewController()
+        let navigationController = UINavigationController(rootViewController: child)
+        #expect(MediaLibraryRouting.presentingViewController(for: child) === navigationController)
+    }
+
+    @Test func makeViewController_releasesWhenDropped() {
+        let context = ContextManager.forTesting().mainContext
+        let keychain = TestKeychain()
+        let blog = makeXmlRpcOnlyBlog(in: context)
+
+        weak var weakController: UIViewController?
+        do {
+            let controller = MediaLibraryRouting.makeViewController(
+                for: blog,
+                baseAnalyticsProperties: [:],
+                isMediaLibraryV2Enabled: true,
+                keychain: keychain
+            )
+            #expect(controller != nil)
+            weakController = controller
+        }
+
+        #expect(weakController == nil)
     }
 
     private func makeSimpleBlog(in context: NSManagedObjectContext) -> Blog {

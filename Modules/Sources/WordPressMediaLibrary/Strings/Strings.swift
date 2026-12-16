@@ -1,7 +1,7 @@
 import Foundation
 
-enum Strings {
-    static let title = NSLocalizedString(
+public enum Strings {
+    public static let title = NSLocalizedString(
         "mediaLibrary.screen.title",
         value: "Media",
         comment: "Title for the Media Library V2 screen"
