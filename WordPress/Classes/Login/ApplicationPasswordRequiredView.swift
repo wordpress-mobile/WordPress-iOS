@@ -9,9 +9,11 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
     private let blog: Blog
     private let localizedFeatureName: String
     private let source: String
+    @Environment(\.openURL) private var openURL
     @State private var site: WordPressSite?
     @State private var showLoading: Bool = true
     @State private var isLoaded: Bool = false
+    @State private var unavailableAlert: ApplicationPasswordsUnavailableAlert?
     @StateObject private var migrationState = ApplicationPasswordMigrationState()
     private let builder: (WordPressClient) -> Content
 
@@ -44,11 +46,41 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                     startMigration()
                 }
                 .onAppear {
+                    migrationState.isOnScreen = true
                     WPAnalytics.track(
                         .applicationPasswordMigrationPrompted,
                         properties: ["source": source],
                         blog: blog
                     )
+                }
+                .onDisappear {
+                    migrationState.isOnScreen = false
+                }
+                .background {
+                    HostingViewControllerReader { viewController in
+                        migrationState.hostingViewController = viewController
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+                .alert(
+                    unavailableAlert?.title ?? "",
+                    isPresented: Binding(
+                        get: { unavailableAlert != nil },
+                        set: { isPresented in
+                            if !isPresented {
+                                unavailableAlert = nil
+                            }
+                        }
+                    ),
+                    presenting: unavailableAlert
+                ) { alert in
+                    Button(ApplicationPasswordsUnavailableAlert.learnMoreButtonTitle) {
+                        openURL(alert.learnMoreURL)
+                    }
+                    Button(SharedStrings.Button.ok, role: .cancel) {}
+                } message: { alert in
+                    Text(alert.message)
                 }
             }
         }
@@ -104,12 +136,12 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
 
         Task {
             defer { state.isSigningIn = false }
-            await migrate()
+            await migrate(migrationState: state)
         }
     }
 
     @MainActor
-    private func migrate() async {
+    private func migrate(migrationState: ApplicationPasswordMigrationState) async {
         guard let presenter = presentingViewController else { return }
 
         guard let url = try? blog.getUrlString() else {
@@ -144,7 +176,15 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 ] as [String: Any],
                 blog: blog
             )
-            Notice(error: error).post()
+            if let alert = ApplicationPasswordsUnavailableAlert.content(for: error) {
+                if migrationState.canPresentAlert {
+                    unavailableAlert = alert
+                } else {
+                    Notice(title: alert.title, message: alert.message).post()
+                }
+            } else {
+                Notice(error: error).post()
+            }
         }
     }
 
@@ -187,6 +227,62 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
 }
 
 @MainActor
-private final class ApplicationPasswordMigrationState: ObservableObject {
+final class ApplicationPasswordMigrationState: ObservableObject {
     var isSigningIn = false
+    var isOnScreen = false
+    weak var hostingViewController: UIViewController?
+
+    /// Returns `true` only when the prompt is on screen and no ancestor in its
+    /// container hierarchy is presenting another view controller (such as an
+    /// iPad sidebar form sheet), so SwiftUI's alert presentation will not be
+    /// refused by UIKit.
+    var canPresentAlert: Bool {
+        guard isOnScreen else { return false }
+        guard let hostingViewController else { return true }
+        return Self.canPresentAlert(from: hostingViewController)
+    }
+
+    private static func canPresentAlert(from viewController: UIViewController) -> Bool {
+        var current: UIViewController? = viewController
+        while let controller = current {
+            if controller.presentedViewController != nil {
+                return false
+            }
+            current = controller.parent
+        }
+        return true
+    }
+}
+
+/// Resolves the prompt's nearest containing `UIViewController` without adding
+/// visible UI or affecting hit testing or accessibility.
+private struct HostingViewControllerReader: UIViewControllerRepresentable {
+    let onResolve: @MainActor (UIViewController?) -> Void
+
+    func makeUIViewController(context: Context) -> ReaderViewController {
+        let controller = ReaderViewController()
+        controller.onParentChange = onResolve
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: ReaderViewController, context: Context) {
+        uiViewController.onParentChange = onResolve
+        onResolve(uiViewController.parent)
+    }
+
+    final class ReaderViewController: UIViewController {
+        var onParentChange: (@MainActor (UIViewController?) -> Void)?
+
+        override func loadView() {
+            let view = UIView()
+            view.backgroundColor = .clear
+            view.isUserInteractionEnabled = false
+            self.view = view
+        }
+
+        override func didMove(toParent parent: UIViewController?) {
+            super.didMove(toParent: parent)
+            onParentChange?(parent)
+        }
+    }
 }

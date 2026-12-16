@@ -1,6 +1,7 @@
 import Foundation
 import os
 import Testing
+import UIKit
 import WordPressAPI
 import WordPressAPIInternal
 
@@ -455,6 +456,97 @@ struct ApplicationPasswordsUnavailableAlertTests {
 
         Issue.record("Expected discovery to fail for \(siteURL)")
         throw UnexpectedDiscoverySuccessError()
+    }
+}
+
+@Suite("Application password migration alert presentation")
+@MainActor
+struct ApplicationPasswordMigrationStateTests {
+    @Test("Off-screen prompt cannot present an alert")
+    func offScreenCannotPresent() {
+        let state = ApplicationPasswordMigrationState()
+        state.isOnScreen = false
+        #expect(!state.canPresentAlert)
+    }
+
+    @Test("On-screen prompt with no modal covering its hierarchy can present an alert")
+    func unobstructedHierarchyCanPresent() {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 800, height: 600))
+        let host = UIViewController()
+        let navigation = UINavigationController(rootViewController: host)
+        window.rootViewController = navigation
+        window.isHidden = false
+        defer {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+
+        let state = ApplicationPasswordMigrationState()
+        state.isOnScreen = true
+        state.hostingViewController = host
+
+        #expect(state.canPresentAlert)
+    }
+
+    @Test("On-screen prompt covered by a sheet presented on an ancestor cannot present an alert")
+    func sheetOnAncestorBlocksAlertPresentation() throws {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 800, height: 600))
+        let container = UIViewController()
+        let detail = UIViewController()
+        let detailNav = UINavigationController(rootViewController: detail)
+        container.addChild(detailNav)
+        container.view.addSubview(detailNav.view)
+        detailNav.didMove(toParent: container)
+        window.rootViewController = container
+        window.isHidden = false
+        window.layoutIfNeeded()
+        defer {
+            container.dismiss(animated: false)
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+
+        let sheet = UIViewController()
+        sheet.modalPresentationStyle = .formSheet
+        container.present(sheet, animated: false)
+
+        try #require(detail.parent === detailNav)
+        try #require(detailNav.parent === container)
+        try #require(container.presentedViewController === sheet)
+
+        let state = ApplicationPasswordMigrationState()
+        state.isOnScreen = true
+        state.hostingViewController = detail
+
+        #expect(!state.canPresentAlert)
+    }
+
+    @Test("Prompt inside a modally presented container can present an alert when nothing covers it")
+    func modallyPresentedPromptCanPresent() throws {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 400, height: 800))
+        let presenter = UIViewController()
+        window.rootViewController = presenter
+        window.isHidden = false
+        window.layoutIfNeeded()
+        defer {
+            presenter.dismiss(animated: false)
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+
+        let promptHost = UIViewController()
+        let modalNav = UINavigationController(rootViewController: promptHost)
+        modalNav.modalPresentationStyle = .fullScreen
+        presenter.present(modalNav, animated: false)
+
+        try #require(presenter.presentedViewController === modalNav)
+        try #require(promptHost.parent === modalNav)
+
+        let state = ApplicationPasswordMigrationState()
+        state.isOnScreen = true
+        state.hostingViewController = promptHost
+
+        #expect(state.canPresentAlert)
     }
 }
 
