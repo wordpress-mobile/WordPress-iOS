@@ -1,0 +1,88 @@
+import Foundation
+import WordPressAPI
+import WordPressAPIInternal
+
+/// Pure conversions between wordpress-rs media types and module-owned values.
+/// Kept outside `WordPressMediaSiteBackend` so every mapping case can be
+/// unit-tested directly without constructing a `WordPressClient` or `WpService`.
+enum WordPressMediaMapping {
+    static func mapItem(_ item: MediaMetadataCollectionItem) -> MediaListItem {
+        switch item.state {
+        case .fresh(let entity):
+            return MediaListItem(
+                id: item.id,
+                state: .loaded(isUpToDate: true),
+                media: mapMedia(entity.data)
+            )
+        case .stale(let entity):
+            return MediaListItem(
+                id: item.id,
+                state: .loaded(isUpToDate: false),
+                media: mapMedia(entity.data)
+            )
+        case .fetchingWithData(let entity):
+            return MediaListItem(
+                id: item.id,
+                state: .loading,
+                media: mapMedia(entity.data)
+            )
+        case .failedWithData(let message, let entity):
+            return MediaListItem(
+                id: item.id,
+                state: .error(message: message),
+                media: mapMedia(entity.data)
+            )
+        case .fetching, .missing:
+            return MediaListItem(
+                id: item.id,
+                state: .loading,
+                media: nil
+            )
+        case .failed(let message):
+            return MediaListItem(
+                id: item.id,
+                state: .error(message: message),
+                media: nil
+            )
+        }
+    }
+
+    static func mapMedia(_ media: MediaWithEditContext) -> MediaItem {
+        MediaItem(
+            id: media.id,
+            rawTitle: media.title.raw,
+            slug: media.slug,
+            sourceUrl: media.sourceUrl,
+            mimeType: media.mimeType,
+            altText: media.altText,
+            rawCaption: media.caption.raw,
+            rawDescription: media.description.raw,
+            dateGmt: media.dateGmt,
+            detailsPayload: media.mediaDetails.parseAsMimeType(mimeType: media.mimeType)
+        )
+    }
+
+    static func mapMorePages(_ hasMorePages: Bool?) -> MediaMorePages {
+        switch hasMorePages {
+        case .some(true): return .yes
+        case .some(false): return .no
+        case .none: return .unknown
+        }
+    }
+
+    static func mapPageResult(_ result: SyncResult) -> MediaPageResult {
+        MediaPageResult(
+            totalItems: Int(clamping: result.totalItems),
+            hasMorePages: mapMorePages(result.hasMorePages)
+        )
+    }
+
+    static func makeUpdateParams(field: MediaEditableField, value: String) -> MediaUpdateParams {
+        switch field {
+        case .title: return MediaUpdateParams(title: value)
+        case .caption: return MediaUpdateParams(caption: value)
+        case .description: return MediaUpdateParams(description: value)
+        case .altText: return MediaUpdateParams(altText: value)
+        }
+    }
+}

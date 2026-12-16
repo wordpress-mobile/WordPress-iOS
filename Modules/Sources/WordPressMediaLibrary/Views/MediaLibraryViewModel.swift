@@ -26,26 +26,24 @@ public struct MediaLibraryCapabilities: Equatable, Sendable {
 }
 
 /// Backs a single media grid: the library (no query) or one search query.
-/// Owns exactly one collection. The library instance also drives the
-/// client-side `kind` filter; the search instance leaves `kind` nil, so its
-/// `displayItems` equals `items`.
+/// Owns exactly one list. The library instance also drives the client-side
+/// `kind` filter; the search instance leaves `kind` nil, so its `displayItems`
+/// equals `items`.
 @MainActor
 final class MediaLibraryViewModel: ObservableObject {
-    typealias Collection = any MediaMetadataCollectionWithEditContextProtocol
-
     private let tracker: any MediaTracker
-    private let client: WordPressClient
-    private let collection: Collection
+    private let backend: any MediaSiteBackend
+    private let list: any MediaList
     let uploader: MediaUploader?
     let webPageFactory: any MediaDetailWebPageFactory
     let shareService: any MediaDetailShareService
     let noticePresenter: any MediaNoticePresenting
     let detailCapabilities: MediaLibraryCapabilities
 
-    /// Caches the most-recent `MediaWithEditContext` per item id so
-    /// `makeDetailVM(for:)` can hand the detail screen a fully-resolved
-    /// payload without re-fetching. Rebuilt on every `loadItems` snapshot.
-    private var resolvedMediaByID: [Int64: MediaWithEditContext] = [:]
+    /// Caches the most-recent `MediaItem` per item id so `makeDetailVM(for:)`
+    /// can hand the detail screen a resolved value without re-fetching.
+    /// Rebuilt on every `loadItems` snapshot.
+    private var resolvedMediaByID: [Int64: MediaItem] = [:]
 
     @Published private(set) var bannerSummary: BannerSummary?
     @Published private(set) var uploadsScreenItems: [UploadRowItem] = []
@@ -137,7 +135,7 @@ final class MediaLibraryViewModel: ObservableObject {
     /// spans pages remains shareable after a page-1 refresh. Not
     /// `@Published`; the view never reads it directly. Bulk-share-item
     /// construction reads it.
-    private var selectedMediaSnapshots: [Int64: MediaWithEditContext] = [:]
+    private var selectedMediaSnapshots: [Int64: MediaItem] = [:]
 
     /// V1 parity title: five variants for empty / image-singular / image-plural
     /// / item-singular / item-plural. Reads `selectedMediaSnapshots` for the
@@ -167,16 +165,15 @@ final class MediaLibraryViewModel: ObservableObject {
 
     /// Serializes loads: `load()` waits for an in-flight (possibly cancelled
     /// and still-unwinding) load to finish before starting, because each
-    /// instance owns one collection.
+    /// instance owns one list.
     private var isLoading = false
-    private let pageShiftMonitor = MediaPageShiftMonitor.shared
+    private let pageShiftMonitor: MediaPageShiftMonitor
     /// The monitor's generation when the latest load started.
     private var loadedPageShiftGeneration = 0
 
     /// Pure type-filter, extracted so it can be unit-tested directly with
-    /// fixture items (a real collection can't yield known-kind items in tests).
-    /// Unknown-kind items (`kind == nil`) match no specific type, so they
-    /// appear only under "All".
+    /// fixture items. Unknown-kind items (`kind == nil`) match no specific
+    /// type, so they appear only under "All".
     static func applyingKindFilter(_ items: [MediaGridItem], kind: MediaKind?) -> [MediaGridItem] {
         guard let kind else { return items }
         return items.filter { $0.kind == kind }
@@ -199,15 +196,16 @@ final class MediaLibraryViewModel: ObservableObject {
 
     // MARK: Init
 
-    /// Builds the collection from the wordpress-rs service: the library when
-    /// `search` is nil, a search collection otherwise. `client` is retained so
-    /// `observe()` can subscribe to the local cache's update stream. The
-    /// `uploader` is wired only for the library instance; search instances
-    /// leave it nil and never surface the upload banner or queue. The detail
-    /// wiring is passed for both, so search results can push detail too.
+    /// Builds the list from `backend`: the library when `search` is nil, a
+    /// search list otherwise. `pageShiftMonitor` has no default so production
+    /// call sites pass `.shared` explicitly and unit tests pass a fresh
+    /// monitor without sharing process-wide state. The `uploader` is wired
+    /// only for the library instance; search instances leave it nil and never
+    /// surface the upload banner or queue. The detail wiring is passed for
+    /// both, so search results can push detail too.
     init(
-        service: WpService,
-        client: WordPressClient,
+        backend: any MediaSiteBackend,
+        pageShiftMonitor: MediaPageShiftMonitor,
         tracker: any MediaTracker,
         search: String? = nil,
         uploader: MediaUploader? = nil,
@@ -217,12 +215,9 @@ final class MediaLibraryViewModel: ObservableObject {
         capabilities: MediaLibraryCapabilities
     ) {
         self.tracker = tracker
-        self.client = client
-        self.collection = service.media()
-            .createMediaMetadataCollectionWithEditContext(
-                filter: MediaListFilter(search: search, mediaType: nil),
-                perPage: 100
-            )
+        self.backend = backend
+        self.list = backend.makeList(search: search)
+        self.pageShiftMonitor = pageShiftMonitor
         self.uploader = uploader
         self.webPageFactory = webPageFactory
         self.shareService = shareService
@@ -403,16 +398,6 @@ final class MediaLibraryViewModel: ObservableObject {
         pendingDeleteIDs.formUnion(ids)
         exitSelectionMode()
 
-        let service: WpService
-        do {
-            service = try await client.service
-        } catch {
-            Loggers.mediaLibrary.error("Bulk delete: client resolve failed: \(error)")
-            pendingDeleteIDs.subtract(ids)
-            bulkDeleteErrorMessage = Strings.selectionDeleteFailedMessage
-            return
-        }
-
         let deleteBatch = pageShiftMonitor.beginDeletes()
         let successCount = await withTaskGroup(of: Bool.self) { group in
             let maxConcurrent = 3
@@ -420,7 +405,7 @@ final class MediaLibraryViewModel: ObservableObject {
 
             func submit(_ id: Int64) {
                 group.addTask { [weak self] in
-                    await self?.performDelete(id: id, service: service) ?? false
+                    await self?.performDelete(id: id) ?? false
                 }
             }
             for _ in 0..<maxConcurrent {
@@ -447,14 +432,14 @@ final class MediaLibraryViewModel: ObservableObject {
     /// One delete attempt. Returns `true` on success. `defer` clears the
     /// pending marker on both paths synchronously. `MediaLibraryViewModel`
     /// is `@MainActor`, so direct mutation is safe; no nested Task is needed.
-    private func performDelete(id: Int64, service: WpService) async -> Bool {
+    private func performDelete(id: Int64) async -> Bool {
         defer { pendingDeleteIDs.remove(id) }
         do {
-            _ = try await service.media().deleteMediaPermanently(mediaId: MediaId(id))
-            // The delete has already removed the item from the cache. Read it
-            // now, before the marker clears, so the tile leaves the grid
-            // while still dimmed; otherwise it showed undimmed until the
-            // database observer's batched reload removed it.
+            try await backend.deleteMedia(id: id)
+            // The delete has already removed the item from the list's store.
+            // Read it now, before the marker clears, so the tile leaves the
+            // grid while still dimmed; otherwise it showed undimmed until the
+            // observer's batched reload removed it.
             await reload()
             return true
         } catch {
@@ -597,14 +582,14 @@ final class MediaLibraryViewModel: ObservableObject {
 
         await reload()
         do {
-            var result = try await collection.refresh()
+            var result = try await list.refresh()
             await reload()
-            while collection.hasMorePages() != false {
+            while list.hasMorePages() != .no {
                 if Task.isCancelled { return }
                 let previousTotal = result.totalItems
-                result = try await collection.loadNextPage()
+                result = try await list.loadNextPage()
                 await reload()
-                if result.hasMorePages == false || result.totalItems <= previousTotal {
+                if result.hasMorePages == .no || result.totalItems <= previousTotal {
                     break
                 }
             }
@@ -650,14 +635,8 @@ final class MediaLibraryViewModel: ObservableObject {
     }
 
     private func reloadOnCacheUpdates() async {
-        let collection = self.collection
-        let batches = await client.cache.databaseUpdatesPublisher()
-            .filter { @Sendable [weak collection] in
-                collection?.isRelevantUpdate(hook: $0) == true
-            }
-            .collect(.byTime(DispatchQueue.main, .milliseconds(50)))
-            .values
-        for await _ in batches {
+        for await _ in list.changes() {
+            guard !Task.isCancelled else { break }
             await reload()
         }
     }
@@ -670,25 +649,25 @@ final class MediaLibraryViewModel: ObservableObject {
 
     // MARK: Read helper
 
-    /// Reads the current snapshot from the collection into `items` and
-    /// recomputes the derived `displayItems`. SQLite-read errors are logged only.
+    /// Reads the current snapshot from the list into `items` and recomputes
+    /// the derived `displayItems`. Read errors are logged only.
     private func reload() async {
         do {
-            let metadataItems = try await collection.loadItems()
+            let listItems = try await list.loadItems()
             guard !Task.isCancelled else { return }
             // Rebuild the resolved-media side store from this batch so
-            // `makeDetailVM(for:)` can hand the detail screen a fully-
-            // hydrated payload without re-fetching.
-            var resolved: [Int64: MediaWithEditContext] = [:]
-            for item in metadataItems {
-                if let media = item.resolvedMedia { resolved[item.id] = media }
+            // `makeDetailVM(for:)` can hand the detail screen a resolved
+            // value without re-fetching.
+            var resolved: [Int64: MediaItem] = [:]
+            for item in listItems {
+                if let media = item.media { resolved[item.id] = media }
             }
             self.resolvedMediaByID = resolved
             // Not animated: inserting or removing a tile shifts every tile
             // after it to a new row and column, and the animated reflow made
             // tiles slide diagonally across each other when items were added
             // or removed.
-            items = metadataItems.map(MediaGridItem.init(item:))
+            items = listItems.map(MediaGridItem.init(item:))
             displayItems = Self.applyingKindFilter(items, kind: kind)
             reconcileSelection()
         } catch {
@@ -740,7 +719,7 @@ final class MediaLibraryViewModel: ObservableObject {
         guard let media = resolvedMediaByID[item.id] else { return nil }
         return MediaDetailViewModel(
             media: media,
-            client: client,
+            backend: backend,
             tracker: tracker,
             webPageFactory: webPageFactory,
             shareService: shareService,

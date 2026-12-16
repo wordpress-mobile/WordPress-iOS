@@ -8,8 +8,7 @@ import WordPressCore
 /// fresh instance (via `.id(query)`), so the previous instance and its load
 /// task are torn down and the latest query wins.
 struct MediaLibrarySearchView: View {
-    let service: WpService
-    let client: WordPressClient
+    let backend: any MediaSiteBackend
     let tracker: any MediaTracker
     @Binding var searchText: String
     let isAspectRatioMode: Bool
@@ -31,8 +30,7 @@ struct MediaLibrarySearchView: View {
             } else {
                 MediaSearchResultsView(
                     query: query,
-                    service: service,
-                    client: client,
+                    backend: backend,
                     tracker: tracker,
                     isAspectRatioMode: isAspectRatioMode,
                     webPageFactory: webPageFactory,
@@ -74,8 +72,7 @@ private struct MediaSearchResultsView: View {
 
     init(
         query: String,
-        service: WpService,
-        client: WordPressClient,
+        backend: any MediaSiteBackend,
         tracker: any MediaTracker,
         isAspectRatioMode: Bool,
         webPageFactory: any MediaDetailWebPageFactory,
@@ -90,8 +87,8 @@ private struct MediaSearchResultsView: View {
         self.openDetail = openDetail
         _viewModel = StateObject(
             wrappedValue: MediaLibraryViewModel(
-                service: service,
-                client: client,
+                backend: backend,
+                pageShiftMonitor: .shared,
                 tracker: tracker,
                 search: query,
                 webPageFactory: webPageFactory,

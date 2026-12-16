@@ -4,9 +4,9 @@ import WordPressAPI
 /// Filename derivation for the Share action. The primitive `suggested(...)`
 /// form is the canonical implementation; both the single-item detail VM
 /// (which has a `MediaDetailDisplayModel` snapshot) and the bulk-share
-/// path (which has a `MediaWithEditContext`) call through to it via
-/// matching primitive fields. The `suggested(for media:)` overload is a
-/// convenience for the bulk path.
+/// path (which has a `MediaItem`) call through to it via matching primitive
+/// fields. The `suggested(for media:)` overload is a convenience for the
+/// bulk path.
 enum MediaShareFilename {
     /// Picks a human-meaningful filename in this priority order: trimmed
     /// title, trimmed slug, URL last-path-component, then "media-<id>".
@@ -35,9 +35,9 @@ enum MediaShareFilename {
         !candidate.isEmpty && candidate != "." && candidate != ".."
     }
 
-    /// Convenience for callers that already hold a full `MediaWithEditContext`
+    /// Convenience for callers that already hold a `MediaItem`
     /// (the bulk-share path in `MediaLibraryViewModel.startBulkShare()`).
-    static func suggested(for media: MediaWithEditContext) -> String {
-        suggested(title: media.title.raw, slug: media.slug, sourceUrl: media.sourceUrl, id: media.id)
+    static func suggested(for media: MediaItem) -> String {
+        suggested(title: media.rawTitle, slug: media.slug, sourceUrl: media.sourceUrl, id: media.id)
     }
 }
