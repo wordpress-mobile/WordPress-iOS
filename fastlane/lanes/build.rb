@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'tmpdir'
+
 # The names for WordPress and Jetpack are currently set but unused.
 # They will be once we'll the split build step from the upload step in CI.
 APP_STORE_CONNECT_BUILD_NAME_WORDPRESS = 'WordPress'
@@ -27,6 +29,46 @@ HTTP_FIXTURES_XCARGS = "SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) UI_TES
 # Lanes related to Building and Testing the code
 #
 platform :ios do
+  # Trial only. Use release signing and export options, then stop after the scan.
+  lane :scan_signed_candidate do |app:|
+    case app
+    when 'wordpress'
+      scheme = APP_STORE_CONNECT_BUILD_NAME_WORDPRESS
+      update_certs_and_profiles_wordpress_app_store(readonly: true)
+    when 'jetpack'
+      scheme = APP_STORE_CONNECT_BUILD_NAME_JETPACK
+      update_certs_and_profiles_jetpack_app_store(readonly: true)
+    else
+      UI.user_error!("Unsupported scan target")
+    end
+
+    build_app(
+      scheme: scheme,
+      workspace: WORKSPACE_PATH,
+      clean: true,
+      output_directory: BUILD_PRODUCTS_PATH,
+      output_name: scheme,
+      derived_data_path: DERIVED_DATA_PATH,
+      export_team_id: EXTERNAL_TEAM_ID,
+      export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store' }
+    )
+    scan_shipped_build(app)
+  end
+
+  # Scan the archive's installable products and the matching IPA.
+  def scan_shipped_build(app)
+    archive = lane_context.fetch(SharedValues::XCODEBUILD_ARCHIVE)
+    ipa = lane_context.fetch(SharedValues::IPA_OUTPUT_PATH)
+    baseline = File.join(PROJECT_ROOT_FOLDER, 'Scripts', 'secret-scan', "#{app}.yml")
+    Dir.mktmpdir('shipped-secrets') do |dir|
+      archive_zip = File.join(dir, 'archive.zip')
+      Dir.chdir(File.dirname(archive)) do
+        sh('/usr/bin/zip', '-0qry', archive_zip, File.join(File.basename(archive), 'Products'))
+      end
+      sh('scan_shipped_secrets', '--baseline', baseline, archive_zip, ipa)
+    end
+  end
+
   # Runs tests locally without CI prerequisites (env files, signing, etc.)
   #
   # @option [String] scheme The scheme to test (default: WordPress)

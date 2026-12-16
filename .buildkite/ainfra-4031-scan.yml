@@ -1,0 +1,29 @@
+# Standalone signed candidate builds for AINFRA-4031. No publishing or artifact uploads.
+agents:
+  queue: mac
+
+env:
+  IMAGE_ID: $IMAGE_ID
+
+steps:
+  - label: ":lock: Scan signed WordPress archive and IPA"
+    key: "scan-wordpress"
+    command: |
+      set -euo pipefail
+      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up-distribution.sh
+      source .buildkite/commands/install-a8c-secrets.sh
+      bundle exec fastlane ios scan_signed_candidate app:wordpress
+    plugins:
+      - automattic/a8c-ci-toolkit#8.3.0
+
+  - label: ":lock: Scan signed Jetpack archive and IPA"
+    key: "scan-jetpack"
+    command: |
+      set -euo pipefail
+      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up-distribution.sh
+      source .buildkite/commands/install-a8c-secrets.sh
+      bundle exec fastlane ios scan_signed_candidate app:jetpack
+    plugins:
+      - automattic/a8c-ci-toolkit#8.3.0
