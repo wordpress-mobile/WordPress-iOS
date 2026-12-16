@@ -5,7 +5,8 @@ import WordPressUI
 struct BlogDetailsView: View {
     @State private var isShowingComments = false
     @State private var isShowingMediaLibrary = false
-    @State private var mediaLibraryView: MediaLibraryScreen?
+    @State private var mediaLibraryView: MediaLibraryRouting.DestinationView?
+    @State private var mediaLibraryNavigationID = UUID()
     @ObservedObject var viewModel: BlogDetailsTableViewModel
     var headerViewController: UIViewController?
     var headerEmbedID = UUID()
@@ -68,6 +69,7 @@ struct BlogDetailsView: View {
     private var mediaLibraryLink: some View {
         NavigationLink(isActive: $isShowingMediaLibrary) {
             mediaLibraryView
+                .id(mediaLibraryNavigationID)
         } label: {
             EmptyView()
         }
@@ -114,6 +116,7 @@ struct BlogDetailsView: View {
     private func open(_ row: BlogDetailsTableViewModel.Row) {
         if row.kind == .media, let destination = viewModel.makeMediaLibraryView() {
             mediaLibraryView = destination
+            mediaLibraryNavigationID = UUID()
             isShowingMediaLibrary = true
         } else {
             viewModel.select(row)

@@ -97,9 +97,26 @@ struct BlogDetailsTableViewModelTests {
     @Test(arguments: [false, true])
     func opensMediaInTheDetailColumnOnlyInSidebarMode(isSidebarModeEnabled: Bool) {
         let contextManager = ContextManager.forTesting()
-        // An account makes the blog a WordPress.com site, so routing can
-        // build the screen and only the sidebar guard returns nil.
         let blog = BlogBuilder(contextManager.mainContext).withAnAccount().build()
+        let controller = BlogDetailsViewController(blog: blog)
+        controller.isSidebarModeEnabled = isSidebarModeEnabled
+        let model = BlogDetailsTableViewModel(
+            blog: blog,
+            viewController: controller,
+            makeCustomPostTypeService: { _ in nil }
+        )
+
+        #expect((model.makeMediaLibraryView() == nil) == isSidebarModeEnabled)
+    }
+
+    @Test(arguments: [false, true])
+    func opensMediaGateForXmlRpcOnlySiteOutsideSidebarMode(isSidebarModeEnabled: Bool) {
+        let contextManager = ContextManager.forTesting()
+        let blog = BlogBuilder(contextManager.mainContext, dotComID: nil)
+            .isNotHostedAtWPcom()
+            .with(url: "https://xmlrpc-only.example.com")
+            .with(username: "admin")
+            .build()
         let controller = BlogDetailsViewController(blog: blog)
         controller.isSidebarModeEnabled = isSidebarModeEnabled
         let model = BlogDetailsTableViewModel(
