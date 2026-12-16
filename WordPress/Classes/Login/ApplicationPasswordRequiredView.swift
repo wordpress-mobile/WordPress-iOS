@@ -172,3 +172,24 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
         }
     }
 }
+
+extension ApplicationPasswordRequiredView where Content == ApplicationTokenListView {
+    static func applicationPasswords(
+        for blog: Blog,
+        presentingViewController: UIViewController
+    ) -> Self {
+        let feature = NSLocalizedString(
+            "applicationPasswordRequired.feature.applicationPasswords",
+            value: "Application Passwords Management",
+            comment: "Feature name for managing application passwords in the app"
+        )
+        return Self(
+            blog: blog,
+            localizedFeatureName: feature,
+            source: "application_passwords",
+            presentingViewController: presentingViewController
+        ) {
+            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0, blog: blog))
+        }
+    }
+}

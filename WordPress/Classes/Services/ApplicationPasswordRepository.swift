@@ -30,13 +30,21 @@ import WordPressCore
 /// continuing to work as it is. The `createPasswordIfNeeded` function ensures the `Blog.getApplicationToken` returns the valid one.
 
 actor ApplicationPasswordRepository {
+    typealias PasswordCreatedHandler = @Sendable (TaggedManagedObjectID<Blog>) -> Void
+
     static let shared: ApplicationPasswordRepository = .init(
         coreDataStack: ContextManager.shared,
-        keychain: AppKeychain()
+        keychain: AppKeychain(),
+        onPasswordCreated: { blogID in
+            Task { @MainActor in
+                ApplicationPasswordCreatedNoticePresenter.shared.present(for: blogID)
+            }
+        }
     )
 
     private let coreDataStack: CoreDataStack
     private let storage: ApplicationPasswordStorage
+    private let onPasswordCreated: PasswordCreatedHandler
     private var inflightTasks: [TaggedManagedObjectID<Blog>: Task<ApplicationPassword, Error>] = [:]
 
     /// Sites whose server did not pass the Authorization header to WordPress for a newly created password.
@@ -46,14 +54,24 @@ actor ApplicationPasswordRepository {
 
     static func forTesting(
         coreDataStack: CoreDataStack,
-        keychain: KeychainAccessible
+        keychain: KeychainAccessible,
+        onPasswordCreated: @escaping PasswordCreatedHandler = { _ in }
     ) -> ApplicationPasswordRepository {
-        ApplicationPasswordRepository(coreDataStack: coreDataStack, keychain: keychain)
+        ApplicationPasswordRepository(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            onPasswordCreated: onPasswordCreated
+        )
     }
 
-    private init(coreDataStack: CoreDataStack, keychain: KeychainAccessible) {
+    private init(
+        coreDataStack: CoreDataStack,
+        keychain: KeychainAccessible,
+        onPasswordCreated: @escaping PasswordCreatedHandler
+    ) {
         self.coreDataStack = coreDataStack
         self.storage = .init(keychain: keychain)
+        self.onPasswordCreated = onPasswordCreated
     }
 
     /// The application password was stored via `Blog.setApplicationToken`, not in the `ApplicationPasswordStorage`.
@@ -354,6 +372,8 @@ private extension ApplicationPasswordRepository {
         try await assign(password, apiRootURL: apiRootURL, to: blogId)
 
         Loggers.app.info("Application password is created for user \(siteUsername) to access REST API at \(apiRootURL)")
+
+        onPasswordCreated(blogId)
 
         Task { @MainActor in
             NotificationCenter.default.post(name: SelfHostedSiteAuthenticator.applicationPasswordUpdated, object: nil)
