@@ -31,6 +31,9 @@ HTTP_FIXTURES_XCARGS = "SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) UI_TES
 platform :ios do
   # Trial only. Use release signing and export options, then stop after the scan.
   lane :scan_signed_candidate do |app:|
+    baseline = File.join(PROJECT_ROOT_FOLDER, 'Scripts', 'secret-scan', "#{app}.yml")
+    UI.user_error!("Missing baseline for #{app}") unless File.file?(baseline)
+
     case app
     when 'wordpress'
       scheme = APP_STORE_CONNECT_BUILD_NAME_WORDPRESS
@@ -50,16 +53,18 @@ platform :ios do
       output_name: scheme,
       derived_data_path: DERIVED_DATA_PATH,
       export_team_id: EXTERNAL_TEAM_ID,
-      export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store' }
+      export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store', destination: 'export' }
     )
-    scan_shipped_build(app)
+    scan_shipped_build(baseline)
   end
 
   # Scan the archive's installable products and the matching IPA.
-  def scan_shipped_build(app)
+  def scan_shipped_build(baseline)
     archive = lane_context.fetch(SharedValues::XCODEBUILD_ARCHIVE)
     ipa = lane_context.fetch(SharedValues::IPA_OUTPUT_PATH)
-    baseline = File.join(PROJECT_ROOT_FOLDER, 'Scripts', 'secret-scan', "#{app}.yml")
+    apps = Dir.glob('Products/Applications/*.app', base: archive)
+    UI.user_error!('Expected one archived app') unless apps.one? && File.directory?(File.join(archive, apps.first))
+
     Dir.mktmpdir('shipped-secrets') do |dir|
       archive_zip = File.join(dir, 'archive.zip')
       Dir.chdir(File.dirname(archive)) do

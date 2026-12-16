@@ -11,6 +11,33 @@ env:
 
 # This is the default pipeline – it will build and test the app
 steps:
+  # AINFRA-4031 trial on this draft only. Stop after scanning, with no uploads.
+  - label: ":lock: Scan signed WordPress archive and IPA"
+    key: "scan-wordpress"
+    if: "build.branch == 'iangmaia/ainfra-4031-scan-signed-candidates' && build.pull_request.id != null"
+    command: |
+      set -euo pipefail
+      command -v scan_shipped_secrets
+      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up-distribution.sh
+      source .buildkite/commands/install-a8c-secrets.sh
+      bundle exec fastlane ios scan_signed_candidate app:wordpress
+    plugins:
+      - automattic/a8c-ci-toolkit#8.3.0
+
+  - label: ":lock: Scan signed Jetpack archive and IPA"
+    key: "scan-jetpack"
+    if: "build.branch == 'iangmaia/ainfra-4031-scan-signed-candidates' && build.pull_request.id != null"
+    command: |
+      set -euo pipefail
+      command -v scan_shipped_secrets
+      .buildkite/commands/shared-set-up.sh
+      .buildkite/commands/shared-set-up-distribution.sh
+      source .buildkite/commands/install-a8c-secrets.sh
+      bundle exec fastlane ios scan_signed_candidate app:jetpack
+    plugins:
+      - automattic/a8c-ci-toolkit#8.3.0
+
   #################
   # Continuous Delivery: build & upload each app to TestFlight (internal testers) from trunk
   #################
