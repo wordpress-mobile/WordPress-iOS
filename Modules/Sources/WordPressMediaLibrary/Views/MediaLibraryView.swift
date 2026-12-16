@@ -131,7 +131,9 @@ struct MediaLibraryView: View {
                         .disabled(!viewModel.canEnterSelectionMode)
                 }
                 filterMenu
-                addMenu
+                if viewModel.canAddMedia {
+                    addMenu
+                }
             }
         }
         // The selection bar is a safe-area inset, not a

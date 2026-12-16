@@ -139,11 +139,13 @@ enum MediaLibraryRouting {
         )
     }
 
-    private static func capabilities(for blog: Blog) -> MediaLibraryCapabilities {
+    /// Internal helper so tests can assert the blog-to-capabilities mapping without UI introspection.
+    static func capabilities(for blog: Blog) -> MediaLibraryCapabilities {
         MediaLibraryCapabilities(
             supportsAltEditing: blog.supports(.mediaAltEditing),
             supportsMetadataEditing: blog.supports(.mediaMetadataEditing),
-            supportsDeletion: blog.supports(.mediaDeletion)
+            supportsDeletion: blog.supports(.mediaDeletion),
+            supportsUpload: blog.userCanUploadMedia
         )
     }
 
