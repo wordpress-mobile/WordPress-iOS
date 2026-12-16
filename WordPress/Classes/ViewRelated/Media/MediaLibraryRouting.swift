@@ -3,6 +3,7 @@ import UIKit
 import WordPressCore
 import WordPressData
 import WordPressMediaLibrary
+import WordPressShared
 
 /// Single source of truth for routing into the V2 Media Library. The SwiftUI
 /// blog menu uses `makeView`; the UIKit entry points
@@ -12,6 +13,31 @@ import WordPressMediaLibrary
 /// caller's V1 fall-through is a one-liner.
 @MainActor
 enum MediaLibraryRouting {
+    enum Route: Equatable {
+        case legacy
+        case library
+        case applicationPassword
+        case failure
+    }
+
+    static func route(
+        for blog: Blog,
+        isMediaLibraryV2Enabled: Bool = FeatureFlag.mediaLibraryV2.enabled,
+        keychain: any KeychainAccessible = AppKeychain()
+    ) -> Route {
+        guard isMediaLibraryV2Enabled else {
+            return .legacy
+        }
+        switch WordPressCoreRestApiAccess.resolve(for: blog, keychain: keychain) {
+        case .available:
+            return .library
+        case .applicationPasswordRequired:
+            return .applicationPassword
+        case .failed:
+            return .failure
+        }
+    }
+
     static func makeViewController(
         for blog: Blog,
         baseAnalyticsProperties: [String: Any]
