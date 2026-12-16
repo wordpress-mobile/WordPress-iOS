@@ -26,13 +26,18 @@ struct MediaGridCell: View {
                 stateOverlay
             }
             .frame(width: side, height: side)
+            .accessibilityHidden(true)
         }
         .aspectRatio(1, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: isAspectRatioMode ? 4 : 0))
         // Clipping hides overflow but does not constrain the thumbnail's hit area.
         .contentShape(Rectangle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.accessibilityLabel)
+        .accessibilityRepresentation {
+            Color.clear
+                .accessibilityElement()
+                .accessibilityLabel(item.accessibilityLabel)
+                .accessibilityIdentifier(Self.accessibilityIdentifier(for: item.id))
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -53,28 +58,37 @@ struct MediaGridCell: View {
         }
     }
 
-    /// Video thumbnail via AsyncImageKit's `CachedAsyncImage(videoUrl:)`,
-    /// which extracts a frame from the video file at `thumbnailURL` (the
-    /// video's `sourceUrl`). The duration badge sits on top via the
-    /// `durationOverlay` modifier. Falls back to a centered play-rectangle
-    /// icon when the URL is missing.
+    /// Video tile content driven by `item.imageSource`: a poster image, an
+    /// extracted still frame, or the centered play-rectangle placeholder icon.
+    /// The duration badge sits on top via `durationOverlay`.
     @ViewBuilder private var videoContent: some View {
-        if let url = item.thumbnailURL {
+        switch item.imageSource {
+        case .image(let url):
+            CachedAsyncImage(url: url) { image in
+                image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
+            } placeholder: {
+                videoPlaceholder
+            }
+            .clipped()
+        case .stillFrame(let url):
             CachedAsyncImage(videoUrl: url) { image in
                 // Letterboxed in aspect-ratio mode, like images (and V1's
                 // `SiteMediaCollectionCell`, which applies the ratio to videos).
                 image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
             } placeholder: {
-                Image(systemName: "play.rectangle.fill")
-                    .font(.title)
-                    .foregroundStyle(.secondary)
+                videoPlaceholder
             }
             .clipped()
-        } else {
-            Image(systemName: "play.rectangle.fill")
-                .font(.title)
-                .foregroundStyle(.secondary)
+        case .none:
+            videoPlaceholder
         }
+    }
+
+    private var videoPlaceholder: some View {
+        Image(systemName: "play.rectangle.fill")
+            .font(.title)
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
     }
 
     /// Aspect-ratio mode letterboxes the image inside the square cell using
@@ -89,14 +103,15 @@ struct MediaGridCell: View {
     /// caused a much worse rendering bug. See `SiteMediaCollectionCell` for
     /// the V1 reference.
     @ViewBuilder private var imageContent: some View {
+        let imageURL = item.imageSource.imageURL
         if isAspectRatioMode {
-            CachedAsyncImage(url: item.thumbnailURL) { image in
+            CachedAsyncImage(url: imageURL) { image in
                 image.resizable().aspectRatio(contentMode: .fit)
             } placeholder: {
                 Color(uiColor: .secondarySystemBackground)
             }
         } else {
-            CachedAsyncImage(url: item.thumbnailURL) { image in
+            CachedAsyncImage(url: imageURL) { image in
                 image.resizable().aspectRatio(contentMode: .fill)
             } placeholder: {
                 Color(uiColor: .secondarySystemBackground)
@@ -116,6 +131,7 @@ struct MediaGridCell: View {
                 .background(.black.opacity(0.5), in: Capsule())
                 .padding(.trailing, 4)
                 .padding(.bottom, 4)
+                .accessibilityHidden(true)
         }
     }
 
@@ -128,6 +144,7 @@ struct MediaGridCell: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Color(uiColor: .secondarySystemBackground))
+                .accessibilityHidden(true)
         case .loaded(isUpToDate: true):
             EmptyView()
         }
@@ -144,5 +161,6 @@ struct MediaGridCell: View {
                 .padding(.horizontal, 4)
         }
         .foregroundStyle(.secondary)
+        .accessibilityHidden(true)
     }
 }

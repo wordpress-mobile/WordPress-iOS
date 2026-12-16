@@ -8,7 +8,7 @@ struct MediaPreviewHeader: View {
         ZStack {
             switch display.kind {
             case .image:
-                CachedAsyncImage(url: thumbnailURL) { phase in
+                CachedAsyncImage(url: display.headerImageSource.imageURL) { phase in
                     switch phase {
                     case .success(let image): image.resizable().scaledToFit()
                     case .empty: ProgressView()
@@ -18,17 +18,24 @@ struct MediaPreviewHeader: View {
                 }
             case .video:
                 // TODO: Play the video when the preview is tapped. Planned as a
-                // separate feature; until then this shows only a still frame.
+                // separate feature; until then this shows only a poster or still frame.
                 // V1 reference: `MediaItemViewController` presents an
                 // `AVPlayerViewController`, using a tokenized VideoPress URL for
                 // private sites (`Media.videoAsset`).
-                if let url = URL(string: display.sourceUrl) {
+                switch display.headerImageSource {
+                case .image(let url):
+                    CachedAsyncImage(url: url) { image in
+                        image.resizable().scaledToFit()
+                    } placeholder: {
+                        typeIcon
+                    }
+                case .stillFrame(let url):
                     CachedAsyncImage(videoUrl: url) { image in
                         image.resizable().scaledToFit()
                     } placeholder: {
                         typeIcon
                     }
-                } else {
+                case .none:
                     typeIcon
                 }
             case .audio, .document:
@@ -38,13 +45,6 @@ struct MediaPreviewHeader: View {
         .frame(maxWidth: .infinity, minHeight: 200, maxHeight: 320)
         .background(Color(.secondarySystemBackground))
         .accessibilityLabel(accessibilityLabel)
-    }
-
-    private var thumbnailURL: URL? {
-        guard case .image(let imageDetails) = display.detailsPayload else {
-            return URL(string: display.sourceUrl)
-        }
-        return MediaThumbnailURL.pick(from: imageDetails, sourceUrl: display.sourceUrl)
     }
 
     private var typeIcon: some View {

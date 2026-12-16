@@ -19,4 +19,18 @@ enum MediaGridDuration {
         }
         return String(format: "%d:%02d", minutes, secs)
     }
+
+    /// Rounds a VideoPress duration in milliseconds to the nearest second
+    /// (half up) and formats it with `string(forSeconds:)`. Returns `nil` when
+    /// the rounded duration is 0, and clamps values exceeding `UInt32.max`
+    /// seconds without overflowing.
+    static func string(forMilliseconds milliseconds: UInt64) -> String? {
+        let wholeSeconds = milliseconds / 1000
+        let remainder = milliseconds % 1000
+        let roundedSeconds = remainder >= 500 ? wholeSeconds + 1 : wholeSeconds
+        guard roundedSeconds > 0 else {
+            return nil
+        }
+        return string(forSeconds: UInt32(clamping: roundedSeconds))
+    }
 }

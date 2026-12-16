@@ -153,19 +153,29 @@ func waitUntil(
 
 private final class TestMediaDetails: MediaDetails {
     private let payload: MediaDetailsPayload?
+    private let videoPressDetails: VideoPressMediaDetails?
 
-    init(payload: MediaDetailsPayload? = nil) {
+    init(
+        payload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
+    ) {
         self.payload = payload
+        self.videoPressDetails = videoPressDetails
         super.init(noHandle: .init())
     }
 
     required init(unsafeFromHandle handle: UInt64) {
         self.payload = nil
+        self.videoPressDetails = nil
         super.init(unsafeFromHandle: handle)
     }
 
     override func parseAsMimeType(mimeType: String) -> MediaDetailsPayload? {
         payload
+    }
+
+    override func parseVideopress(mimeType: String) -> VideoPressMediaDetails? {
+        videoPressDetails
     }
 }
 
@@ -183,7 +193,8 @@ extension MediaWithEditContext {
         descriptionRaw: String = "",
         descriptionRendered: String = "",
         dateGmt: Date = Date(timeIntervalSince1970: 0),
-        detailsPayload: MediaDetailsPayload? = nil
+        detailsPayload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
     ) -> MediaWithEditContext {
         MediaWithEditContext(
             id: id,
@@ -209,7 +220,7 @@ extension MediaWithEditContext {
             description: MediaDescriptionWithEditContext(raw: descriptionRaw, rendered: descriptionRendered),
             mediaType: .file,
             mimeType: mimeType,
-            mediaDetails: TestMediaDetails(payload: detailsPayload),
+            mediaDetails: TestMediaDetails(payload: detailsPayload, videoPressDetails: videoPressDetails),
             postId: nil,
             sourceUrl: sourceUrl,
             missingImageSizes: []

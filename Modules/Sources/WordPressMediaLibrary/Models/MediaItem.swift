@@ -3,8 +3,8 @@ import WordPressAPI
 import WordPressAPIInternal
 
 /// Module-owned snapshot of one media item. Carries only plain Swift values
-/// and the parsed `MediaDetailsPayload` value enum; no Rust-backed object
-/// crosses the seam.
+/// and parsed details records (`MediaDetailsPayload` and
+/// `VideoPressMediaDetails`); no Rust-backed object crosses the seam.
 ///
 /// `rawTitle`, `rawCaption`, and `rawDescription` hold raw edit-context text.
 /// Keeping "raw" in their names ensures a future view-context list change
@@ -20,6 +20,33 @@ struct MediaItem: Equatable, Sendable {
     let rawDescription: String
     let dateGmt: Date
     let detailsPayload: MediaDetailsPayload?
+    let videoPressDetails: VideoPressMediaDetails?
+
+    init(
+        id: Int64,
+        rawTitle: String?,
+        slug: String,
+        sourceUrl: String,
+        mimeType: String,
+        altText: String,
+        rawCaption: String,
+        rawDescription: String,
+        dateGmt: Date,
+        detailsPayload: MediaDetailsPayload?,
+        videoPressDetails: VideoPressMediaDetails? = nil
+    ) {
+        self.id = id
+        self.rawTitle = rawTitle
+        self.slug = slug
+        self.sourceUrl = sourceUrl
+        self.mimeType = mimeType
+        self.altText = altText
+        self.rawCaption = rawCaption
+        self.rawDescription = rawDescription
+        self.dateGmt = dateGmt
+        self.detailsPayload = detailsPayload
+        self.videoPressDetails = videoPressDetails
+    }
 }
 
 /// One entry in a media list: its identity, sync state, and resolved media

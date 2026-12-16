@@ -13,12 +13,15 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
     var altText: String
     let mimeType: String
     let sourceUrl: String
-    let detailsPayload: MediaDetailsPayload?
     let dateGmt: Date
     let slug: String
     let kind: MediaKind
+    let headerImageSource: MediaImageSource
+    let dimensionsString: String?
+    let fileSizeString: String?
 
     init(media: MediaItem) {
+        let kind = MediaKind.from(mimeType: media.mimeType)
         self.id = media.id
         self.title = media.rawTitle
         self.caption = media.rawCaption
@@ -26,10 +29,22 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
         self.altText = media.altText
         self.mimeType = media.mimeType
         self.sourceUrl = media.sourceUrl
-        self.detailsPayload = media.detailsPayload
         self.dateGmt = media.dateGmt
         self.slug = media.slug
-        self.kind = .from(mimeType: media.mimeType)
+        self.kind = kind
+        self.headerImageSource = MediaImageSource.make(
+            kind: kind,
+            sourceUrl: media.sourceUrl,
+            payload: media.detailsPayload,
+            videoPressDetails: media.videoPressDetails,
+            posterWidth: MediaPosterURL.headerWidth
+        )
+        self.dimensionsString = Self.makeDimensionsString(
+            kind: kind,
+            payload: media.detailsPayload,
+            videoPressDetails: media.videoPressDetails
+        )
+        self.fileSizeString = Self.makeFileSizeString(payload: media.detailsPayload)
     }
 
     /// Adopts the server's value for one field after a successful save. The
@@ -42,5 +57,55 @@ struct MediaDetailDisplayModel: Equatable, Sendable {
         case .description: self.description = server.rawDescription
         case .altText: self.altText = server.altText
         }
+    }
+
+    private static func makeDimensionsString(
+        kind: MediaKind,
+        payload: MediaDetailsPayload?,
+        videoPressDetails: VideoPressMediaDetails?
+    ) -> String? {
+        let dimensions: (width: UInt32, height: UInt32)?
+        switch kind {
+        case .image:
+            if case .image(let imageDetails) = payload {
+                dimensions = (imageDetails.width, imageDetails.height)
+            } else {
+                dimensions = nil
+            }
+        case .video:
+            if let videoPressDetails {
+                dimensions = (videoPressDetails.width, videoPressDetails.height)
+            } else if case .video(let videoDetails) = payload {
+                dimensions = (videoDetails.width, videoDetails.height)
+            } else {
+                dimensions = nil
+            }
+        case .audio, .document:
+            dimensions = nil
+        }
+        guard let dimensions, dimensions.width > 0, dimensions.height > 0 else {
+            return nil
+        }
+        return "\(dimensions.width) × \(dimensions.height)"
+    }
+
+    private static func makeFileSizeString(payload: MediaDetailsPayload?) -> String? {
+        guard let payload else {
+            return nil
+        }
+        // Bound as optional so the File Size row automatically hides when
+        // `ImageMediaDetails.fileSize` becomes `UInt64?` in the next wordpress-rs bump.
+        let bytes: UInt64? = {
+            switch payload {
+            case .image(let details): return details.fileSize
+            case .video(let details): return details.fileSize
+            case .audio(let details): return details.fileSize
+            case .document(let details): return details.fileSize
+            }
+        }()
+        guard let bytes else {
+            return nil
+        }
+        return ByteCountFormatter.string(fromByteCount: Int64(clamping: bytes), countStyle: .file)
     }
 }

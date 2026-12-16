@@ -142,17 +142,19 @@ private struct MediaSearchResultsContentView: View {
             let tileID = MediaGridCell.accessibilityIdentifier(for: item.id)
             if viewModel.canOpenDetail(for: item) {
                 Button {
-                    if let detailVM = viewModel.makeDetailVM(for: item) {
-                        openDetail(detailVM)
-                    }
+                    open(item)
                 } label: {
                     MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier(tileID)
+                .accessibilityRepresentation {
+                    Button(item.accessibilityLabel) {
+                        open(item)
+                    }
+                    .accessibilityIdentifier(tileID)
+                }
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
-                    .accessibilityIdentifier(tileID)
             }
         }
         .refreshable { await viewModel.refresh() }
@@ -165,6 +167,12 @@ private struct MediaSearchResultsContentView: View {
         }
         .task { await viewModel.observe() }
         .overlay { overlay }
+    }
+
+    private func open(_ item: MediaGridItem) {
+        if let detailVM = viewModel.makeDetailVM(for: item) {
+            openDetail(detailVM)
+        }
     }
 
     @ViewBuilder private var overlay: some View {

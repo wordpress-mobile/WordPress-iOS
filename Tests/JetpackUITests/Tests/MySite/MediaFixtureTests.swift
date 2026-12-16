@@ -5,6 +5,10 @@ import XCTest
 /// Exercises the production path from the site menu through `WordPressMediaSiteBackend` and
 /// wordpress-rs parsing to the grid and detail screens across two pages of media. Only reads, so
 /// it shares one sign-in.
+///
+/// Tile labels reflect only that each item loaded and what its MIME type is; they do not prove
+/// that `media_details` parsed into a payload. The image's Dimensions row and the PDF's File Size
+/// row verify those two payloads. The audio payload is not checked in CI.
 final class MediaFixtureTests: JetpackUITestCase {
     override class var backend: Backend { .fixtures }
     override class var resetsAppBeforeEachTest: Bool { false }
