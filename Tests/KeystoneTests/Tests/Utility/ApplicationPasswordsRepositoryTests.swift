@@ -929,11 +929,189 @@ class ApplicationPasswordsRepositoryTests {
         let password = await password(of: blog)
         #expect(password == "abcd efgh")
     }
+
+    // MARK: - Password Created Callback
+
+    @Test("Password-created callback fires once for a Jetpack-connected site")
+    func passwordCreatedCallbackFiresOnceOnJetpackSite() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "abcd efgh")
+        stubCurrentApplicationPassword(host: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(createdBlogs.withLock { $0 } == [blog])
+    }
+
+    @Test("Password-created callback fires once for a self-hosted site")
+    func passwordCreatedCallbackFiresOnceOnSelfHostedSite() async throws {
+        defer { removeStubs() }
+
+        let uuid = UUID().uuidString.lowercased()
+        let host = "\(uuid).example.com"
+        let blog = try await createSelfHostedSite(host: host)
+
+        stubApiDiscovery(siteHost: host)
+        stubSelfHostedSiteWpV2GetUser()
+        stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid)
+        stubCurrentApplicationPassword(host: host)
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(createdBlogs.withLock { $0 } == [blog])
+    }
+
+    @Test("Password-created callback fires once when concurrent callers share one creation")
+    func passwordCreatedCallbackFiresOnceForConcurrentCalls() async throws {
+        defer { removeStubs() }
+
+        let host = "concurrent-callback.example.com"
+        let blog = try await createSelfHostedSite(host: host)
+
+        let monitor = Monitor(delay: 0.1)
+        stubApiDiscovery(siteHost: host)
+        stubSelfHostedSiteWpV2GetUser()
+        stubSelfHostedSiteCreateApplicationPassword(host: host, password: "1234 5678", monitor: monitor)
+        stubCurrentApplicationPassword(host: host)
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+
+        await withThrowingTaskGroup(of: Void.self) { group in
+            for index in 1...5 {
+                group.addTask {
+                    try await Task.sleep(for: .milliseconds(10))
+
+                    do {
+                        try await repository.createPasswordIfNeeded(for: blog)
+                    } catch {
+                        Issue.record("Task \(index) receives an unexpected error: \(error)")
+                    }
+                }
+            }
+        }
+
+        #expect(monitor.numberOfRequests == 1)
+        #expect(createdBlogs.withLock { $0 } == [blog])
+    }
+
+    @Test("Password-created callback does not fire when a stored password is valid")
+    func passwordCreatedCallbackDoesNotFireWhenStoredPasswordIsValid() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite(existingApplicationPassword: "existing token")
+
+        stubCurrentApplicationPassword(host: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(createdBlogs.withLock { $0 }.isEmpty)
+    }
+
+    @Test("Password-created callback does not fire when creation fails")
+    func passwordCreatedCallbackDoesNotFireWhenCreationFails() async throws {
+        defer { removeStubs() }
+
+        let host = "creation-failure.example.com"
+        let blog = try await createSelfHostedSite(host: host)
+
+        stubApiDiscovery(siteHost: host)
+        stub(condition: isHost(host) && isPath("/wp-login.php")) { _ in
+            HTTPStubsResponse(data: "<html>Logged in</html>".data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost(host) && isPath("/wp-admin/admin-ajax.php")
+                && containsQueryParams(["action": "rest-nonce"])
+        ) { _ in
+            HTTPStubsResponse(data: "<html>not allowed</html>".data(using: .utf8)!, statusCode: 400, headers: nil)
+        }
+        stub(condition: isHost(host) && isPath("/wp-admin/post-new.php")) { _ in
+            HTTPStubsResponse(data: "<html>not allowed</html>".data(using: .utf8)!, statusCode: 400, headers: nil)
+        }
+        stub(condition: isHost(host) && isPath("/wp-json/wp/v2/users/me")) { _ in
+            Self.notLoggedInResponse()
+        }
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+
+        await #expect(throws: ApplicationPasswordRepositoryError.restApiInaccessible) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(createdBlogs.withLock { $0 }.isEmpty)
+    }
+
+    @Test("Password-created callback does not fire when the Authorization header is blocked")
+    func passwordCreatedCallbackDoesNotFireWhenAuthorizationHeaderIsBlocked() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(createdBlogs.withLock { $0 }.isEmpty)
+    }
+
+    @Test("Password-created callback fires when verification of the new password is inconclusive")
+    func passwordCreatedCallbackFiresWhenVerificationIsInconclusive() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "abcd efgh")
+        stubWPComWpV2GetUser(siteId: 456)
+        stub(condition: isHost("atomic.com") && isPath("/wp-json/wp/v2/users/me/application-passwords/introspect")) {
+            _ in
+            HTTPStubsResponse(data: Data(), statusCode: 500, headers: nil)
+        }
+
+        let (repository, createdBlogs) = makeRecordingRepository()
+        try await repository.createPasswordIfNeeded(for: blog)
+
+        #expect(await password(of: blog) == "abcd efgh")
+        #expect(createdBlogs.withLock { $0 } == [blog])
+    }
 }
 
 // MARK: - Helpers
 
 private extension ApplicationPasswordsRepositoryTests {
+    /// A repository that records the site of each password-created callback.
+    func makeRecordingRepository() -> (
+        repository: ApplicationPasswordRepository,
+        createdBlogs: OSAllocatedUnfairLock<[TaggedManagedObjectID<Blog>]>
+    ) {
+        let createdBlogs = OSAllocatedUnfairLock(initialState: [TaggedManagedObjectID<Blog>]())
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            onPasswordCreated: { blogID in
+                createdBlogs.withLock { $0.append(blogID) }
+            }
+        )
+        return (repository, createdBlogs)
+    }
+
     func signInWPComAccount() async throws {
         let user = RemoteUser()
         user.userID = 1

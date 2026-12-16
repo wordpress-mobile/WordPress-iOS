@@ -1,5 +1,6 @@
 27.7
 -----
+* [*] Application Passwords: Show a notice when the app creates an application password, with a button to view the site's application passwords
 
 
 27.6
