@@ -2,50 +2,69 @@ import Foundation
 import WordPressAPI
 import WordPressAPIInternal
 
-/// Module-owned snapshot of one media item. Carries only plain Swift values
-/// and parsed details records (`MediaDetailsPayload` and
-/// `VideoPressMediaDetails`); no Rust-backed object crosses the seam.
+/// Module-owned snapshot of one media item from a view-context list. Carries
+/// only plain Swift values and parsed details records (`MediaDetailsPayload`
+/// and `VideoPressMediaDetails`); no Rust-backed object crosses the seam.
 ///
-/// `rawTitle`, `rawCaption`, and `rawDescription` hold raw edit-context text.
-/// Keeping "raw" in their names ensures a future view-context list change
-/// cannot silently populate editor inputs with rendered HTML.
+/// `renderedTitle`, `renderedCaption`, and `renderedDescription` hold rendered
+/// HTML from the server, which can include invented markup or fallback text.
+/// Keeping "rendered" in their names prevents callers from passing them to an
+/// editor or showing them unprocessed by mistake.
 struct MediaItem: Equatable, Sendable {
     let id: Int64
-    let rawTitle: String?
+    let renderedTitle: String
     let slug: String
     let sourceUrl: String
     let mimeType: String
     let altText: String
-    let rawCaption: String
-    let rawDescription: String
+    let renderedCaption: String
+    let renderedDescription: String
     let dateGmt: Date
     let detailsPayload: MediaDetailsPayload?
     let videoPressDetails: VideoPressMediaDetails?
 
     init(
         id: Int64,
-        rawTitle: String?,
+        renderedTitle: String,
         slug: String,
         sourceUrl: String,
         mimeType: String,
         altText: String,
-        rawCaption: String,
-        rawDescription: String,
+        renderedCaption: String,
+        renderedDescription: String,
         dateGmt: Date,
         detailsPayload: MediaDetailsPayload?,
         videoPressDetails: VideoPressMediaDetails? = nil
     ) {
         self.id = id
-        self.rawTitle = rawTitle
+        self.renderedTitle = renderedTitle
         self.slug = slug
         self.sourceUrl = sourceUrl
         self.mimeType = mimeType
         self.altText = altText
-        self.rawCaption = rawCaption
-        self.rawDescription = rawDescription
+        self.renderedCaption = renderedCaption
+        self.renderedDescription = renderedDescription
         self.dateGmt = dateGmt
         self.detailsPayload = detailsPayload
         self.videoPressDetails = videoPressDetails
+    }
+}
+
+/// Editable text fields of one media item, fetched in edit context or returned
+/// by a metadata save. Never constructed from a `MediaItem`'s rendered text.
+struct MediaRawText: Equatable, Sendable {
+    var rawTitle: String?
+    var rawCaption: String
+    var rawDescription: String
+    var altText: String
+
+    func value(for field: MediaEditableField) -> String {
+        switch field {
+        case .title: return rawTitle ?? ""
+        case .caption: return rawCaption
+        case .description: return rawDescription
+        case .altText: return altText
+        }
     }
 }
 

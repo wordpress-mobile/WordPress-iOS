@@ -48,7 +48,14 @@ struct MediaGridItem: Identifiable, Equatable {
 
         self.id = id
         self.kind = kind
-        self.displayTitle = MediaGridItem.makeTitle(media: media)
+        // Only audio and document tiles render a title; skip HTML/entity
+        // conversion on images and videos so large loads stay fast.
+        switch kind {
+        case .audio, .document:
+            self.displayTitle = MediaGridItem.makeTitle(media: media)
+        case .image, .video:
+            self.displayTitle = ""
+        }
         self.state = state
         self.accessibilityLabel = MediaGridItem.makeAccessibilityLabel(media: media, kind: kind)
 
@@ -108,8 +115,8 @@ struct MediaGridItem: Identifiable, Equatable {
     }
 
     private static func makeTitle(media: MediaItem) -> String {
-        let raw = (media.rawTitle ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        if !raw.isEmpty { return raw }
+        let plainTitle = MediaPlainText.from(media.renderedTitle)
+        if !plainTitle.isEmpty { return plainTitle }
         let slug = media.slug.trimmingCharacters(in: .whitespacesAndNewlines)
         if !slug.isEmpty { return slug }
         if let filename = filename(from: media.sourceUrl), !filename.isEmpty {

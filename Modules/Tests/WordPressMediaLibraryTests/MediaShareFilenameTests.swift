@@ -42,14 +42,27 @@ struct MediaShareFilenameTests {
     }
 
     // Convenience overload, forwards to the primitive helper from a `MediaItem`.
+    @Test func forMedia_decodesRenderedTitleToPlainText() {
+        let media = makeMediaFixture(
+            renderedTitle: "Tom &#038; Jerry",
+            slug: "ignored",
+            sourceUrl: "https://example.com/image.jpg"
+        )
+        #expect(MediaShareFilename.suggested(for: media) == "Tom & Jerry")
+    }
+
     @Test func forMedia_forwardsToTitle() {
-        let media = makeMediaFixture(titleRaw: "Vacation", slug: "ignored", sourceUrl: "https://example.com/image.jpg")
+        let media = makeMediaFixture(
+            renderedTitle: "Vacation",
+            slug: "ignored",
+            sourceUrl: "https://example.com/image.jpg"
+        )
         #expect(MediaShareFilename.suggested(for: media) == "Vacation")
     }
 
     @Test func forMedia_forwardsToSlugFallback() {
         let media = makeMediaFixture(
-            titleRaw: "   ",
+            renderedTitle: "   ",
             slug: "  vacation-photo  ",
             sourceUrl: "https://example.com/image.jpg"
         )
@@ -57,12 +70,16 @@ struct MediaShareFilenameTests {
     }
 
     @Test func forMedia_forwardsToSourceUrlFallback() {
-        let media = makeMediaFixture(titleRaw: nil, slug: "", sourceUrl: "https://example.com/2024/05/IMG_1234.jpg")
+        let media = makeMediaFixture(
+            renderedTitle: "",
+            slug: "",
+            sourceUrl: "https://example.com/2024/05/IMG_1234.jpg"
+        )
         #expect(MediaShareFilename.suggested(for: media) == "IMG_1234.jpg")
     }
 
     @Test func forMedia_forwardsToMediaIdFallback() {
-        let media = makeMediaFixture(id: 42, titleRaw: nil, slug: "", sourceUrl: "")
+        let media = makeMediaFixture(id: 42, renderedTitle: "", slug: "", sourceUrl: "")
         #expect(MediaShareFilename.suggested(for: media) == "media-42")
     }
 

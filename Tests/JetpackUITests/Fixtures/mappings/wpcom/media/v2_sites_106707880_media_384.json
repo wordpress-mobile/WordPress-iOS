@@ -1,0 +1,139 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/media/384"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "id": 384,
+      "date": "2019-05-28T16:51:24",
+      "date_gmt": "2019-05-28T16:51:24",
+      "guid": {
+        "raw": "http://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg",
+        "rendered": "http://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg"
+      },
+      "modified": "2019-05-28T16:51:24",
+      "modified_gmt": "2019-05-28T16:51:24",
+      "slug": "destination-landmark-las-vegas-165799-2",
+      "status": "inherit",
+      "type": "attachment",
+      "link": "https://infocusphotographers.com/destination-landmark-las-vegas-165799-2/",
+      "title": {
+        "raw": "destination-landmark-las-vegas-165799",
+        "rendered": "destination-landmark-las-vegas-165799"
+      },
+      "author": 742098,
+      "comment_status": "open",
+      "ping_status": "closed",
+      "template": "",
+      "meta": {
+        "_coblocks_attr": "",
+        "_coblocks_dimensions": "",
+        "_coblocks_responsive_height": "",
+        "_coblocks_accordion_ie_support": "",
+        "advanced_seo_description": "",
+        "amp_status": "",
+        "spay_email": ""
+      },
+      "jetpack_shortlink": "https://wp.me/a7dJAQ-6c",
+      "jetpack_sharing_enabled": true,
+      "jetpack_likes_enabled": true,
+      "description": {
+        "raw": "",
+        "rendered": "<p class=\"attachment\"><a href='https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg'><img width=\"300\" height=\"200\" src=\"https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=300&#038;h=200\" class=\"attachment-medium size-medium\" alt=\"\" srcset=\"https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=300 300w, https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=600 600w, https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=150 150w\" sizes=\"(max-width: 300px) 100vw, 300px\" data-attachment-id=\"384\" data-permalink=\"https://infocusphotographers.com/destination-landmark-las-vegas-165799-2/\" data-orig-file=\"https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg\" data-orig-size=\"4608,3072\" data-comments-opened=\"1\" data-image-meta=\"{&quot;aperture&quot;:&quot;0&quot;,&quot;credit&quot;:&quot;&quot;,&quot;camera&quot;:&quot;&quot;,&quot;caption&quot;:&quot;&quot;,&quot;created_timestamp&quot;:&quot;0&quot;,&quot;copyright&quot;:&quot;&quot;,&quot;focal_length&quot;:&quot;0&quot;,&quot;iso&quot;:&quot;0&quot;,&quot;shutter_speed&quot;:&quot;0&quot;,&quot;title&quot;:&quot;&quot;,&quot;orientation&quot;:&quot;0&quot;}\" data-image-title=\"destination-landmark-las-vegas-165799\" data-image-description=\"\" data-medium-file=\"https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=300\" data-large-file=\"https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=1024\" /></a></p>\n"
+      },
+      "caption": {
+        "raw": "",
+        "rendered": ""
+      },
+      "alt_text": "",
+      "media_type": "image",
+      "mime_type": "image/jpeg",
+      "media_details": {
+        "width": 4608,
+        "height": 3072,
+        "file": "2019/05/destination-landmark-las-vegas-165799.jpg",
+        "sizes": {
+          "thumbnail": {
+            "file": "destination-landmark-las-vegas-165799.jpg?w=150",
+            "width": 150,
+            "height": 100,
+            "mime_type": "image/jpeg",
+            "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=150"
+          },
+          "medium": {
+            "file": "destination-landmark-las-vegas-165799.jpg?w=300",
+            "width": 300,
+            "height": 200,
+            "mime_type": "image/jpeg",
+            "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=300"
+          },
+          "large": {
+            "file": "destination-landmark-las-vegas-165799.jpg?w=1024",
+            "width": 1024,
+            "height": 683,
+            "mime_type": "image/jpeg",
+            "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg?w=1024"
+          },
+          "full": {
+            "file": "destination-landmark-las-vegas-165799.jpg",
+            "width": 1024,
+            "height": 683,
+            "mime_type": "image/jpeg",
+            "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg"
+          }
+        },
+        "image_meta": {
+          "aperture": "0",
+          "credit": "",
+          "camera": "",
+          "caption": "",
+          "created_timestamp": "0",
+          "copyright": "",
+          "focal_length": "0",
+          "iso": "0",
+          "shutter_speed": "0",
+          "title": "",
+          "orientation": "0",
+          "keywords": []
+        },
+        "filesize": 2172736
+      },
+      "post": null,
+      "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/destination-landmark-las-vegas-165799.jpg",
+      "_links": {
+        "self": [
+          {
+            "href": "{{request.requestLine.baseUrl}}/wp/v2/sites/106707880/media/384"
+          }
+        ],
+        "collection": [
+          {
+            "href": "{{request.requestLine.baseUrl}}/wp/v2/sites/106707880/media"
+          }
+        ],
+        "about": [
+          {
+            "href": "{{request.requestLine.baseUrl}}/wp/v2/sites/106707880/types/attachment"
+          }
+        ],
+        "author": [
+          {
+            "embeddable": true,
+            "href": "{{request.requestLine.baseUrl}}/wp/v2/sites/106707880/users/742098"
+          }
+        ],
+        "replies": [
+          {
+            "embeddable": true,
+            "href": "{{request.requestLine.baseUrl}}/wp/v2/sites/106707880/comments?post=384"
+          }
+        ]
+      },
+      "permalink_template": "https://infocusphotographers.com/?attachment_id=384",
+      "generated_slug": "destination-landmark-las-vegas-165799-2",
+      "missing_image_sizes": []
+    }
+  }
+}

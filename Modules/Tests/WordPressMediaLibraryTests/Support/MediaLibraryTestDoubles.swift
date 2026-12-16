@@ -54,23 +54,23 @@ extension MediaLibraryCapabilities {
 extension MediaItem {
     static func imageFixture(
         id: Int64,
-        rawTitle: String? = nil,
+        renderedTitle: String? = nil,
         slug: String = "",
         sourceUrl: String? = nil,
         altText: String = "",
-        rawCaption: String = "",
-        rawDescription: String = "",
+        renderedCaption: String = "",
+        renderedDescription: String = "",
         dateGmt: Date = Date(timeIntervalSince1970: 1_700_000_000)
     ) -> MediaItem {
         MediaItem(
             id: id,
-            rawTitle: rawTitle ?? "Image \(id)",
+            renderedTitle: renderedTitle ?? "Image \(id)",
             slug: slug.isEmpty ? "image-\(id)" : slug,
             sourceUrl: sourceUrl ?? "https://example.com/media/image-\(id).jpg",
             mimeType: "image/jpeg",
             altText: altText,
-            rawCaption: rawCaption,
-            rawDescription: rawDescription,
+            renderedCaption: renderedCaption,
+            renderedDescription: renderedDescription,
             dateGmt: dateGmt,
             detailsPayload: .image(
                 ImageMediaDetails(
@@ -86,22 +86,22 @@ extension MediaItem {
 
     static func videoFixture(
         id: Int64,
-        rawTitle: String? = nil,
+        renderedTitle: String? = nil,
         slug: String = "",
         sourceUrl: String? = nil,
-        rawCaption: String = "",
-        rawDescription: String = "",
+        renderedCaption: String = "",
+        renderedDescription: String = "",
         dateGmt: Date = Date(timeIntervalSince1970: 1_700_000_000)
     ) -> MediaItem {
         MediaItem(
             id: id,
-            rawTitle: rawTitle ?? "Video \(id)",
+            renderedTitle: renderedTitle ?? "Video \(id)",
             slug: slug.isEmpty ? "video-\(id)" : slug,
             sourceUrl: sourceUrl ?? "https://example.com/media/video-\(id).mp4",
             mimeType: "video/mp4",
             altText: "",
-            rawCaption: rawCaption,
-            rawDescription: rawDescription,
+            renderedCaption: renderedCaption,
+            renderedDescription: renderedDescription,
             dateGmt: dateGmt,
             detailsPayload: .video(
                 VideoMediaDetails(
@@ -114,6 +114,68 @@ extension MediaItem {
                     createdTimestamp: nil
                 )
             )
+        )
+    }
+
+    static func audioFixture(
+        id: Int64,
+        renderedTitle: String? = nil,
+        slug: String = "",
+        sourceUrl: String? = nil,
+        renderedCaption: String = "",
+        renderedDescription: String = "",
+        dateGmt: Date = Date(timeIntervalSince1970: 1_700_000_000)
+    ) -> MediaItem {
+        MediaItem(
+            id: id,
+            renderedTitle: renderedTitle ?? "Audio \(id)",
+            slug: slug.isEmpty ? "audio-\(id)" : slug,
+            sourceUrl: sourceUrl ?? "https://example.com/media/audio-\(id).mp3",
+            mimeType: "audio/mpeg",
+            altText: "",
+            renderedCaption: renderedCaption,
+            renderedDescription: renderedDescription,
+            dateGmt: dateGmt,
+            detailsPayload: nil
+        )
+    }
+
+    static func pdfFixture(
+        id: Int64,
+        renderedTitle: String? = nil,
+        slug: String = "",
+        sourceUrl: String? = nil,
+        renderedCaption: String = "",
+        renderedDescription: String = "",
+        dateGmt: Date = Date(timeIntervalSince1970: 1_700_000_000)
+    ) -> MediaItem {
+        MediaItem(
+            id: id,
+            renderedTitle: renderedTitle ?? "Document \(id)",
+            slug: slug.isEmpty ? "document-\(id)" : slug,
+            sourceUrl: sourceUrl ?? "https://example.com/media/document-\(id).pdf",
+            mimeType: "application/pdf",
+            altText: "",
+            renderedCaption: renderedCaption,
+            renderedDescription: renderedDescription,
+            dateGmt: dateGmt,
+            detailsPayload: .document(DocumentMediaDetails(fileSize: 2048))
+        )
+    }
+}
+
+extension MediaRawText {
+    static func fixture(
+        rawTitle: String? = "Raw Title",
+        rawCaption: String = "",
+        rawDescription: String = "",
+        altText: String = ""
+    ) -> MediaRawText {
+        MediaRawText(
+            rawTitle: rawTitle,
+            rawCaption: rawCaption,
+            rawDescription: rawDescription,
+            altText: altText
         )
     }
 }
@@ -184,9 +246,11 @@ struct MediaDetailTestFixture {
 
     init(
         media: MediaItem,
+        rawText: MediaRawText? = nil,
         capabilities: MediaLibraryCapabilities = .allEnabled
     ) {
-        let backend = FakeMediaSiteBackend(serverItems: [.loaded(media)])
+        let rawTextByID = rawText.map { [media.id: $0] } ?? [:]
+        let backend = FakeMediaSiteBackend(serverItems: [.loaded(media)], rawTextByID: rawTextByID)
         let tracker = RecordingMediaTracker()
         let shareService = StubMediaDetailShareService()
         let noticePresenter = RecordingMediaNoticePresenter()
