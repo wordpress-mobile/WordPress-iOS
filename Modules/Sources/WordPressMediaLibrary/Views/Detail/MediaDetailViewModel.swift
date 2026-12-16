@@ -39,7 +39,8 @@ final class MediaDetailViewModel: ObservableObject {
 
     let capabilities: MediaLibraryCapabilities
 
-    private let client: WordPressClient
+    private let backend: any MediaSiteBackend
+    private let pageShiftMonitor: MediaPageShiftMonitor
     private let noticePresenter: any MediaNoticePresenting
     private let shareService: any MediaDetailShareService
     private let tracker: any MediaTracker
@@ -82,8 +83,9 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     init(
-        media: MediaWithEditContext,
-        client: WordPressClient,
+        media: MediaItem,
+        backend: any MediaSiteBackend,
+        pageShiftMonitor: MediaPageShiftMonitor,
         tracker: any MediaTracker,
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
@@ -91,7 +93,8 @@ final class MediaDetailViewModel: ObservableObject {
         capabilities: MediaLibraryCapabilities
     ) {
         self.display = MediaDetailDisplayModel(media: media)
-        self.client = client
+        self.backend = backend
+        self.pageShiftMonitor = pageShiftMonitor
         self.noticePresenter = noticePresenter
         self.shareService = shareService
         self.tracker = tracker
@@ -148,11 +151,9 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     private func performSave(field: MediaEditableField, value: String) async {
-        let params = Self.makeUpdateParams(field: field, value: value)
-        let outcome: Result<MediaWithEditContext, Error>
+        let outcome: Result<MediaItem, Error>
         do {
-            let service = try await client.service
-            let server = try await service.media().updateMedia(mediaId: MediaId(display.id), params: params)
+            let server = try await backend.updateMedia(id: display.id, field: field, value: value)
             outcome = .success(server)
         } catch {
             outcome = .failure(error)
@@ -161,16 +162,14 @@ final class MediaDetailViewModel: ObservableObject {
         applyOutcome(field: field, outcome: outcome)
     }
 
-    private func applyOutcome(field: MediaEditableField, outcome: Result<MediaWithEditContext, Error>) {
+    private func applyOutcome(field: MediaEditableField, outcome: Result<MediaItem, Error>) {
         inFlightSaveTask[field] = nil
         inFlightSaveFields.remove(field)
 
         switch outcome {
         case .success(let server):
-            // The cache-aware `updateMedia` call upserts the server response
-            // into the wordpress-rs cache and fires `notify_collections`, so
-            // any live `MediaMetadataCollection` (e.g. the grid VM's)
-            // refreshes its membership without us nudging it.
+            // The backend's update persists the response and notifies any
+            // live media list so the library grid refreshes automatically.
             display.apply(field, fromServer: server)
             tracker.track(.mediaLibraryEditedItemMetadata)
             pendingValues[field] = nil
@@ -326,9 +325,14 @@ final class MediaDetailViewModel: ObservableObject {
     func delete() async {
         guard !isAnyOperationInFlight else { return }
         isDeleting = true
+        let deleteBatch = pageShiftMonitor.beginDeletes()
+        var didSucceed = false
+        defer {
+            pageShiftMonitor.endDeletes(deleteBatch, anySucceeded: didSucceed)
+        }
         do {
-            let service = try await client.service
-            _ = try await service.media().deleteMediaPermanently(mediaId: MediaId(display.id))
+            try await backend.deleteMedia(id: display.id)
+            didSucceed = true
             tracker.track(.mediaLibraryDeletedItems(count: 1))
             // `shouldPop` joins the in-flight gates, so flipping it before
             // resetting `isDeleting` keeps every affordance disabled through
@@ -353,14 +357,5 @@ final class MediaDetailViewModel: ObservableObject {
 
     func makeWebPageController(for page: WebPage) -> UIViewController {
         webPageFactory.makeWebPage(for: page.url, mediaTitle: page.title)
-    }
-
-    private static func makeUpdateParams(field: MediaEditableField, value: String) -> MediaUpdateParams {
-        switch field {
-        case .title: return MediaUpdateParams(title: value)
-        case .caption: return MediaUpdateParams(caption: value)
-        case .description: return MediaUpdateParams(description: value)
-        case .altText: return MediaUpdateParams(altText: value)
-        }
     }
 }

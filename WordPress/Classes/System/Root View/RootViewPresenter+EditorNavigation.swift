@@ -45,12 +45,21 @@ extension RootViewPresenter {
             analytics: .editorCreatedPage(source: "create_button")
         )
     ) {
-        guard rootViewController.presentedViewController == nil else {
-            rootViewController.dismiss(animated: true) { [weak self] in
-                self?.showNewPageEditor(blog: blog, context: context)
+        if rootViewController.presentedViewController != nil {
+            // Dismiss non-animated and continue in a non-recursive helper: UIKit invokes
+            // `dismiss` completion synchronously without clearing `presentedViewController`
+            // if it cannot perform a dismissal, so re-entering `showNewPageEditor` recurses
+            // until the stack overflows.
+            rootViewController.dismiss(animated: false) { [weak self] in
+                self?.presentNewPageEditor(blog: blog, context: context)
             }
             return
         }
+        presentNewPageEditor(blog: blog, context: context)
+    }
+
+    private func presentNewPageEditor(blog: Blog?, context: NewPostEditorContext) {
+        guard rootViewController.presentedViewController == nil else { return }
         guard let blog = blog ?? currentOrLastBlog() else { return }
         guard context.content == nil else {
             MainActor.assumeIsolated {

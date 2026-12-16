@@ -11007,6 +11007,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to view the plugin on WordPress.org website */
 "sitePluginsList.itemAction.viewOnWordPressOrg" = "View on WordPress.org";
 
+/* Option to enable the block editor for new posts */
+"siteSettings.editor.useBlockEditor" = "Use Block Editor";
+
+/* Option to enable theme styles in the block editor */
+"siteSettings.editor.useThemeStyles" = "Use Theme Styles";
+
+/* Option to load blocks provided by plugins installed on the site */
+"siteSettings.editor.useThirdPartyBlocks" = "Use Third-Party Blocks (Beta)";
+
 /* Title for screen to select the privacy options for a blog */
 "siteSettings.privacy.title" = "Privacy";
 
@@ -12753,17 +12762,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Use the current image */
 "Use" = "Use";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Use block editor";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Use icon button";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Use theme styles";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "Use third-party blocks (beta)";
 
 /* Sites's User Profile. Displayed when the name is empty! */
 "user.details.title.user" = "Site's User";

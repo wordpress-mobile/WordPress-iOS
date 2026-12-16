@@ -128,16 +128,28 @@ extension PluginWpOrgDirectorySlug: @retroactive ExpressibleByStringLiteral {
     }
 }
 
-private final class AutoUpdateAuthenticationProvider: @unchecked Sendable, WpDynamicAuthenticationProvider {
+final class AutoUpdateAuthenticationProvider: @unchecked Sendable, WpDynamicAuthenticationProvider {
     private let lock = NSLock()
     private let site: WordPressSite
     private let coreDataStack: CoreDataStack
+    private let keychain: KeychainAccessible?
+    private let createPasswordIfNeeded: @Sendable (TaggedManagedObjectID<Blog>) async throws -> Void
     private var authentication: WpAuthentication
     private var cancellable: AnyCancellable?
 
-    init(site: WordPressSite, coreDataStack: CoreDataStack) {
+    init(
+        site: WordPressSite,
+        coreDataStack: CoreDataStack,
+        keychain: KeychainAccessible? = nil,
+        notificationCenter: NotificationCenter = .default,
+        createPasswordIfNeeded: @escaping @Sendable (TaggedManagedObjectID<Blog>) async throws -> Void = {
+            try await ApplicationPasswordRepository.shared.createPasswordIfNeeded(for: $0)
+        }
+    ) {
         self.site = site
         self.coreDataStack = coreDataStack
+        self.keychain = keychain
+        self.createPasswordIfNeeded = createPasswordIfNeeded
         self.authentication =
             switch site.transport {
             case let .direct(credentials):
@@ -146,7 +158,8 @@ private final class AutoUpdateAuthenticationProvider: @unchecked Sendable, WpDyn
                 .bearer(token: oAuthToken)
             }
 
-        self.cancellable = NotificationCenter.default
+        self.cancellable =
+            notificationCenter
             .publisher(for: SelfHostedSiteAuthenticator.applicationPasswordUpdated)
             .sink { [weak self] _ in
                 self?.update()
@@ -157,7 +170,9 @@ private final class AutoUpdateAuthenticationProvider: @unchecked Sendable, WpDyn
     func update() -> WpAuthentication {
         // This line does not require `self.lock`. Putting it behind the `self.lock` may lead to dead lock, because
         // `coreDataStack.performQuery` also aquire locks.
-        let authentication = coreDataStack.performQuery(site.authentication(in:))
+        let authentication = coreDataStack.performQuery { [site, keychain] context in
+            site.authentication(in: context, using: keychain)
+        }
 
         self.lock.lock()
         defer {
@@ -178,17 +193,19 @@ private final class AutoUpdateAuthenticationProvider: @unchecked Sendable, WpDyn
     }
 
     func refresh() async -> Bool {
+        // Capture the credential before refreshing: the `applicationPasswordUpdated` notification
+        // or a concurrent `refresh()` can update `self.authentication` before this call resumes.
+        let current = auth()
         let blogId = site.blogId
 
         do {
             Loggers.app.info("Create a new application password")
-            try await ApplicationPasswordRepository.shared.createPasswordIfNeeded(for: blogId)
+            try await createPasswordIfNeeded(blogId)
         } catch {
             Loggers.app.info("Failed to create a new application password: \(error)")
             return false
         }
 
-        let current = auth()
         let newAuth = update()
         return newAuth != .none && newAuth != current
     }
@@ -242,14 +259,17 @@ class AppNotifier: @unchecked Sendable, WpAppNotifier {
 }
 
 private extension WordPressSite {
-    func authentication(in context: NSManagedObjectContext) -> WpAuthentication {
+    func authentication(
+        in context: NSManagedObjectContext,
+        using keychain: KeychainAccessible? = nil
+    ) -> WpAuthentication {
         // The transport (and thus the credential kind) is fixed when the
         // client is created, so refreshed credentials must match it.
         switch self.transport {
         case .direct:
             guard let blog = try? context.existingObject(with: blogId),
                 let username = try? blog.getUsername(),
-                let password = try? blog.getApplicationToken()
+                let password = try? blog.getApplicationToken(using: keychain)
             else {
                 return WpAuthentication.none
             }

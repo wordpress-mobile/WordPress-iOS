@@ -201,7 +201,7 @@ NSErrorDomain const PostTagServiceErrorDomain = @"PostTagServiceErrorDomain";
         return nil;
     }
     if (blog.xmlrpcApi) {
-        return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.password];
+        return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.xmlrpcPassword];
     }
     return nil;
 }

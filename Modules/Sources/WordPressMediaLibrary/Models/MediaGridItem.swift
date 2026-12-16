@@ -8,7 +8,7 @@ struct MediaGridItem: Identifiable, Equatable {
     let id: Int64
     let kind: MediaKind?
     let displayTitle: String
-    let thumbnailURL: URL? // image or video kind; the cell picks the right CachedAsyncImage initializer based on kind
+    let imageSource: MediaImageSource
     let aspectRatio: CGFloat? // image kind only; width / height
     let durationString: String? // video kind only
     let state: State
@@ -18,30 +18,33 @@ struct MediaGridItem: Identifiable, Equatable {
         case loaded(isUpToDate: Bool)
         case loading
         case error(message: String)
+
+        init(_ state: MediaListItem.State) {
+            switch state {
+            case .loaded(let isUpToDate):
+                self = .loaded(isUpToDate: isUpToDate)
+            case .loading:
+                self = .loading
+            case .error(let message):
+                self = .error(message: message)
+            }
+        }
     }
 
-    init(item: MediaMetadataCollectionItem) {
-        switch item.state {
-        case .fresh(let entity):
-            self.init(media: entity.data, id: item.id, state: .loaded(isUpToDate: true))
-        case .stale(let entity):
-            self.init(media: entity.data, id: item.id, state: .loaded(isUpToDate: false))
-        case .fetchingWithData(let entity):
-            self.init(media: entity.data, id: item.id, state: .loading)
-        case .failedWithData(let message, let entity):
-            self.init(media: entity.data, id: item.id, state: .error(message: message))
-        case .fetching, .missing:
-            self.init(placeholderID: item.id, state: .loading)
-        case .failed(let message):
-            self.init(placeholderID: item.id, state: .error(message: message))
+    init(item: MediaListItem) {
+        let state = State(item.state)
+        if let media = item.media {
+            self.init(media: media, id: item.id, state: state)
+        } else {
+            self.init(placeholderID: item.id, state: state)
         }
     }
 
     /// Designated initializer for data-bearing states. Initializes every
     /// stored property exactly once. Reached only via `init(item:)`.
-    private init(media: MediaWithEditContext, id: Int64, state: State) {
-        let payload = media.mediaDetails.parseAsMimeType(mimeType: media.mimeType)
-        let kind = payload.flatMap(MediaKind.init(payload:)) ?? .document
+    private init(media: MediaItem, id: Int64, state: State) {
+        let kind = MediaKind.from(mimeType: media.mimeType)
+        let payload = media.detailsPayload
 
         self.id = id
         self.kind = kind
@@ -49,40 +52,50 @@ struct MediaGridItem: Identifiable, Equatable {
         self.state = state
         self.accessibilityLabel = MediaGridItem.makeAccessibilityLabel(media: media, kind: kind)
 
-        switch payload {
-        case .image(let imageDetails):
-            self.thumbnailURL = MediaThumbnailURL.pick(from: imageDetails, sourceUrl: media.sourceUrl)
-            if imageDetails.width > 0, imageDetails.height > 0 {
+        self.imageSource = MediaImageSource.make(
+            kind: kind,
+            sourceUrl: media.sourceUrl,
+            payload: payload,
+            videoPressDetails: media.videoPressDetails,
+            posterWidth: MediaPosterURL.tileWidth
+        )
+
+        switch kind {
+        case .image:
+            if case .image(let imageDetails) = payload, imageDetails.width > 0, imageDetails.height > 0 {
                 self.aspectRatio = CGFloat(imageDetails.width) / CGFloat(imageDetails.height)
             } else {
                 self.aspectRatio = nil
             }
             self.durationString = nil
-        case .video(let videoDetails):
-            // For video, `thumbnailURL` carries the video file URL itself —
-            // the cell renders it via `CachedAsyncImage(videoUrl:)`, which
-            // extracts a frame for the thumbnail (V1 parity).
-            self.thumbnailURL = URL(string: media.sourceUrl)
+        case .video:
             self.aspectRatio = nil
-            self.durationString = MediaGridDuration.string(forSeconds: videoDetails.length)
-        case .audio, .document, .none:
-            self.thumbnailURL = nil
+            if let videoPressDetails = media.videoPressDetails {
+                self.durationString = MediaGridDuration.string(
+                    forMilliseconds: videoPressDetails.videopress.duration
+                )
+            } else if case .video(let videoDetails) = payload {
+                self.durationString = MediaGridDuration.string(forSeconds: videoDetails.length)
+            } else {
+                self.durationString = nil
+            }
+        case .audio, .document:
             self.aspectRatio = nil
             self.durationString = nil
         }
     }
 
-    /// Designated initializer for payload-less states. Initializes every
+    /// Designated initializer for data-less states. Initializes every
     /// stored property exactly once. The accessibility label branches on
     /// `state` because the same initializer covers both `.fetching` /
-    /// `.missing` (genuinely loading) and `.failed` (error without payload):
+    /// `.missing` (genuinely loading) and `.failed` (error without data):
     /// VoiceOver shouldn't hear "Loading media" while the cell shows an
     /// error icon.
     private init(placeholderID id: Int64, state: State) {
         self.id = id
-        self.kind = nil // unknown: no payload to determine the media type
+        self.kind = nil // unknown: no data to determine the media type
         self.displayTitle = ""
-        self.thumbnailURL = nil
+        self.imageSource = .none
         self.aspectRatio = nil
         self.durationString = nil
         self.state = state
@@ -94,8 +107,8 @@ struct MediaGridItem: Identifiable, Equatable {
         }
     }
 
-    private static func makeTitle(media: MediaWithEditContext) -> String {
-        let raw = (media.title.raw ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    private static func makeTitle(media: MediaItem) -> String {
+        let raw = (media.rawTitle ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if !raw.isEmpty { return raw }
         let slug = media.slug.trimmingCharacters(in: .whitespacesAndNewlines)
         if !slug.isEmpty { return slug }
@@ -105,12 +118,10 @@ struct MediaGridItem: Identifiable, Equatable {
         return Strings.untitled
     }
 
-    private static func makeAccessibilityLabel(media: MediaWithEditContext, kind: MediaKind) -> String {
-        // `WpGmtDateTime` is a typealias for `Date` in the wordpress-rs Swift
-        // binding, so `media.dateGmt` is already a proper Date — no string
-        // parsing needed. The DateFormatter applies the user's locale + time
-        // zone, so a UTC dateGmt renders as local time, matching the V1 cell
-        // view-model's behavior.
+    private static func makeAccessibilityLabel(media: MediaItem, kind: MediaKind) -> String {
+        // The DateFormatter applies the user's locale + time zone, so a UTC
+        // `dateGmt` renders as local time, matching the V1 cell view-model's
+        // behavior.
         let date = MediaGridItem.accessibilityDateFormatter.string(from: media.dateGmt)
         switch kind {
         case .image:
@@ -150,7 +161,7 @@ extension MediaGridItem {
         self.id = id
         self.kind = kind
         self.displayTitle = ""
-        self.thumbnailURL = nil
+        self.imageSource = .none
         self.aspectRatio = nil
         self.durationString = nil
         self.state = state

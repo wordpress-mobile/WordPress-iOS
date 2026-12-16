@@ -41,7 +41,7 @@ struct MediaShareFilenameTests {
         #expect(MediaShareFilename.suggested(title: nil, slug: "", sourceUrl: "", id: 42) == "media-42")
     }
 
-    // Convenience overload, forwards to the primitive helper from a `MediaWithEditContext`.
+    // Convenience overload, forwards to the primitive helper from a `MediaItem`.
     @Test func forMedia_forwardsToTitle() {
         let media = makeMediaFixture(titleRaw: "Vacation", slug: "ignored", sourceUrl: "https://example.com/image.jpg")
         #expect(MediaShareFilename.suggested(for: media) == "Vacation")

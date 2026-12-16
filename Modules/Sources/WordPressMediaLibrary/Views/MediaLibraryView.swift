@@ -11,8 +11,7 @@ import WordPressCore
 /// search field, and switches between the library grid and the search results.
 struct MediaLibraryView: View {
     @ObservedObject var viewModel: MediaLibraryViewModel
-    let service: WpService
-    let client: WordPressClient
+    let backend: any MediaSiteBackend
     let tracker: any MediaTracker
     var externalPickerOptions: [ExternalMediaPickerOption] = []
 
@@ -70,8 +69,7 @@ struct MediaLibraryView: View {
                 }
             } else {
                 MediaLibrarySearchView(
-                    service: service,
-                    client: client,
+                    backend: backend,
                     tracker: tracker,
                     searchText: $searchText,
                     isAspectRatioMode: isAspectRatioMode,
@@ -232,9 +230,11 @@ struct MediaLibraryView: View {
     /// don't push or select a half-baked detail screen.
     @ViewBuilder private func cellContent(for item: MediaGridItem) -> some View {
         let isPendingDelete = viewModel.pendingDeleteIDs.contains(item.id)
+        let tileID = MediaGridCell.accessibilityIdentifier(for: item.id)
 
         if isPendingDelete {
             MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                .accessibilityIdentifier(tileID)
                 .overlay { ProgressView().tint(.white).shadow(radius: 2) }
                 .opacity(0.4)
                 .allowsHitTesting(false)
@@ -254,8 +254,15 @@ struct MediaLibraryView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isPreparingBulkShare)
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
-                .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
+                .accessibilityRepresentation {
+                    Button(item.accessibilityLabel) {
+                        viewModel.toggleSelection(for: item)
+                    }
+                    .disabled(viewModel.isPreparingBulkShare)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityValue(isSelected ? Strings.accessibilitySelected : Strings.accessibilityNotSelected)
+                    .accessibilityIdentifier(tileID)
+                }
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                     .opacity(0.4)
@@ -268,6 +275,12 @@ struct MediaLibraryView: View {
                     MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
                 }
                 .buttonStyle(.plain)
+                .accessibilityRepresentation {
+                    Button(item.accessibilityLabel) {
+                        openDetail(for: item)
+                    }
+                    .accessibilityIdentifier(tileID)
+                }
             } else {
                 MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
             }
@@ -504,9 +517,11 @@ struct MediaLibraryView: View {
                 Image(systemName: "checkmark")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(.white)
+                    .accessibilityHidden(true)
             }
         }
         .padding(6)
+        .accessibilityHidden(true)
     }
 
     private func errorView(_ error: Error) -> some View {
