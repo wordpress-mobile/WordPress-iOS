@@ -12,6 +12,7 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
     @State private var site: WordPressSite?
     @State private var showLoading: Bool = true
     @State private var isLoaded: Bool = false
+    @StateObject private var migrationState = ApplicationPasswordMigrationState()
     private let builder: (WordPressClient) -> Content
 
     weak var presentingViewController: UIViewController?
@@ -40,9 +41,7 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 builder(WordPressClientFactory.shared.instance(for: site))
             } else {
                 RestApiUpgradePrompt(localizedFeatureName: localizedFeatureName) {
-                    Task {
-                        await self.migrate()
-                    }
+                    startMigration()
                 }
                 .onAppear {
                     WPAnalytics.track(
@@ -92,6 +91,20 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 blog: blog
             )
             Loggers.app.error("Failed to create an application password: \(error)")
+        }
+    }
+
+    @MainActor
+    private func startMigration() {
+        // Capture the state object before awaiting so the flag is always cleared
+        // even if SwiftUI removes the view while sign-in is still in flight.
+        let state = migrationState
+        guard !state.isSigningIn else { return }
+        state.isSigningIn = true
+
+        Task {
+            defer { state.isSigningIn = false }
+            await migrate()
         }
     }
 
@@ -171,4 +184,9 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
             )
         }
     }
+}
+
+@MainActor
+private final class ApplicationPasswordMigrationState: ObservableObject {
+    var isSigningIn = false
 }
