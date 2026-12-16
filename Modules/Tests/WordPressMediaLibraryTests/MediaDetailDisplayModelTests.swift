@@ -1,3 +1,4 @@
+import AsyncImageKit
 import Foundation
 import Testing
 import WordPressAPI
@@ -27,7 +28,11 @@ struct MediaDetailDisplayModelTests {
         #expect(model.fileSizeString == nil)
         #expect(
             model.headerImageSource
-                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=1280")!)
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=1280")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
         )
     }
 
@@ -46,7 +51,7 @@ struct MediaDetailDisplayModelTests {
         let model = MediaDetailDisplayModel(media: media)
 
         #expect(model.kind == .video)
-        #expect(model.headerImageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(model.headerImageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
         #expect(model.dimensionsString == "1280 × 720")
     }
 
@@ -63,7 +68,7 @@ struct MediaDetailDisplayModelTests {
         #expect(model.kind == .video)
         #expect(model.dimensionsString == "1920 × 1080")
         #expect(model.fileSizeString == "2.5 MB")
-        #expect(model.headerImageSource == .stillFrame(URL(string: sourceUrl)!))
+        #expect(model.headerImageSource == .stillFrame(URL(string: sourceUrl)!, credentials: .siteHost))
     }
 
     @Test func imageUsesPayloadDimensionsFileSizeAndSizedHeaderImage() {
@@ -94,7 +99,7 @@ struct MediaDetailDisplayModelTests {
         #expect(model.kind == .image)
         #expect(model.dimensionsString == "4032 × 3024")
         #expect(model.fileSizeString == "500 KB")
-        #expect(model.headerImageSource == .image(URL(string: mediumUrl)!))
+        #expect(model.headerImageSource == .image(URL(string: mediumUrl)!, credentials: .siteHost, decodeSize: nil))
     }
 
     @Test func itemWithoutPayloadHasNoDimensionsAndNoFileSize() {
@@ -108,7 +113,14 @@ struct MediaDetailDisplayModelTests {
         #expect(model.kind == .image)
         #expect(model.dimensionsString == nil)
         #expect(model.fileSizeString == nil)
-        #expect(model.headerImageSource == .image(URL(string: "https://example.com/uploads/old.jpg")!))
+        #expect(
+            model.headerImageSource
+                == .image(
+                    URL(string: "https://example.com/uploads/old.jpg")!,
+                    credentials: .siteHost,
+                    decodeSize: ImageSize(width: 1024, height: 1024)
+                )
+        )
     }
 
     @Test func audioWithVideoPayloadHidesDimensionsButShowsFileSize() {
@@ -199,7 +211,11 @@ struct MediaDetailDisplayModelTests {
         #expect(model.fileSizeString == "5 MB")
         #expect(
             model.headerImageSource
-                == .image(URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=1280")!)
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/abc/poster.jpg?w=1280")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
         )
     }
 
@@ -231,7 +247,90 @@ struct MediaDetailDisplayModelTests {
         #expect(model.kind == .image)
         #expect(model.dimensionsString == "1600 × 1200")
         #expect(model.fileSizeString == nil)
-        #expect(model.headerImageSource == .image(URL(string: mediumUrl)!))
+        #expect(model.headerImageSource == .image(URL(string: mediumUrl)!, credentials: .siteHost, decodeSize: nil))
+    }
+
+    @Test func imageWithSizesUsesOriginalWithHeaderDecodeSizeWhenHostRequiresOriginals() {
+        let sourceUrl = "https://example.com/uploads/photo.jpg"
+        let mediumUrl = "https://example.com/uploads/photo-300x200.jpg"
+        let media = makeMedia(
+            mimeType: "image/jpeg",
+            sourceUrl: sourceUrl,
+            detailsPayload: .image(
+                ImageMediaDetails(
+                    fileSize: 500_000,
+                    width: 4032,
+                    height: 3024,
+                    file: "photo.jpg",
+                    sizes: [
+                        "medium": ScaledImageDetails(
+                            file: "photo-300x200.jpg",
+                            width: 300,
+                            height: 200,
+                            sourceUrl: mediumUrl
+                        )
+                    ]
+                )
+            )
+        )
+
+        let model = MediaDetailDisplayModel(media: media, requiresOriginalImageFiles: true)
+
+        #expect(
+            model.headerImageSource
+                == .image(
+                    URL(string: sourceUrl)!,
+                    credentials: .siteHost,
+                    decodeSize: ImageSize(width: 1024, height: 1024)
+                )
+        )
+    }
+
+    @Test func tokenGatedVideoPressHeaderUsesGuid() {
+        let media = makeMedia(
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 12_000,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: true)
+        )
+
+        let model = MediaDetailDisplayModel(media: media)
+
+        #expect(model.headerImageSource == .tokenGatedVideo(guid: "AbCd1234"))
+    }
+
+    @Test func videoPressWithFalseFlagUsesHeaderPosterWithNoHost() {
+        let media = makeMedia(
+            mimeType: "video/videopress",
+            sourceUrl: "https://videos.files.wordpress.com/AbCd1234/clip.mp4",
+            videoPressDetails: VideoPressMediaDetails(
+                width: 1280,
+                height: 720,
+                videopress: VideoPressDetails(
+                    duration: 12_000,
+                    poster: "https://videos.files.wordpress.com/AbCd1234/poster.jpg"
+                )
+            ),
+            jetpackVideoPress: JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: false)
+        )
+
+        let model = MediaDetailDisplayModel(media: media)
+
+        #expect(
+            model.headerImageSource
+                == .image(
+                    URL(string: "https://videos.files.wordpress.com/AbCd1234/poster.jpg?w=1280")!,
+                    credentials: .none,
+                    decodeSize: nil
+                )
+        )
     }
 
     // MARK: - Helpers
@@ -240,7 +339,8 @@ struct MediaDetailDisplayModelTests {
         mimeType: String,
         sourceUrl: String,
         detailsPayload: MediaDetailsPayload? = nil,
-        videoPressDetails: VideoPressMediaDetails? = nil
+        videoPressDetails: VideoPressMediaDetails? = nil,
+        jetpackVideoPress: JetpackVideoPress? = nil
     ) -> MediaItem {
         MediaItem(
             id: 42,
@@ -253,7 +353,8 @@ struct MediaDetailDisplayModelTests {
             renderedDescription: "",
             dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
             detailsPayload: detailsPayload,
-            videoPressDetails: videoPressDetails
+            videoPressDetails: videoPressDetails,
+            jetpackVideoPress: jetpackVideoPress
         )
     }
 

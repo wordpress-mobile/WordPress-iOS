@@ -22,6 +22,7 @@ struct MediaItem: Equatable, Sendable {
     let dateGmt: Date
     let detailsPayload: MediaDetailsPayload?
     let videoPressDetails: VideoPressMediaDetails?
+    let jetpackVideoPress: JetpackVideoPress?
 
     init(
         id: Int64,
@@ -34,7 +35,8 @@ struct MediaItem: Equatable, Sendable {
         renderedDescription: String,
         dateGmt: Date,
         detailsPayload: MediaDetailsPayload?,
-        videoPressDetails: VideoPressMediaDetails? = nil
+        videoPressDetails: VideoPressMediaDetails? = nil,
+        jetpackVideoPress: JetpackVideoPress? = nil
     ) {
         self.id = id
         self.renderedTitle = renderedTitle
@@ -47,6 +49,7 @@ struct MediaItem: Equatable, Sendable {
         self.dateGmt = dateGmt
         self.detailsPayload = detailsPayload
         self.videoPressDetails = videoPressDetails
+        self.jetpackVideoPress = jetpackVideoPress
     }
 }
 

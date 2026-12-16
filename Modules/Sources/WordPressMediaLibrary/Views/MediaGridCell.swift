@@ -4,6 +4,8 @@ import AsyncImageKit
 struct MediaGridCell: View {
     let item: MediaGridItem
     let isAspectRatioMode: Bool
+    let mediaHost: any MediaHostProtocol
+    let videoPressURLSource: any VideoPressURLSource
 
     static func accessibilityIdentifier(for id: Int64) -> String {
         "media-tile-\(id)"
@@ -63,19 +65,32 @@ struct MediaGridCell: View {
     /// The duration badge sits on top via `durationOverlay`.
     @ViewBuilder private var videoContent: some View {
         switch item.imageSource {
-        case .image(let url):
-            CachedAsyncImage(url: url) { image in
+        case .image(let url, let credentials, let decodeSize):
+            let request = credentials.imageRequest(for: url, decodeSize: decodeSize, siteHost: mediaHost)
+            CachedAsyncImage(request: request) { phase in
+                if let image = phase.image {
+                    image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
+                } else {
+                    videoPlaceholder
+                }
+            }
+            .clipped()
+        case .stillFrame(let url, let credentials):
+            CachedAsyncImage(videoUrl: url, host: credentials.resolveHost(mediaHost)) { image in
+                // Letterboxed in aspect-ratio mode, like images (and V1's
+                // `SiteMediaCollectionCell`, which applies the ratio to videos).
                 image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
             } placeholder: {
                 videoPlaceholder
             }
             .clipped()
-        case .stillFrame(let url):
-            CachedAsyncImage(videoUrl: url) { image in
-                // Letterboxed in aspect-ratio mode, like images (and V1's
-                // `SiteMediaCollectionCell`, which applies the ratio to videos).
-                image.resizable().aspectRatio(contentMode: isAspectRatioMode ? .fit : .fill)
-            } placeholder: {
+        case .tokenGatedVideo(let guid):
+            TokenGatedVideoImageView(
+                guid: guid,
+                posterWidth: MediaPosterURL.tileWidth,
+                contentMode: isAspectRatioMode ? .fit : .fill,
+                urlSource: videoPressURLSource
+            ) {
                 videoPlaceholder
             }
             .clipped()
@@ -103,20 +118,28 @@ struct MediaGridCell: View {
     /// caused a much worse rendering bug. See `SiteMediaCollectionCell` for
     /// the V1 reference.
     @ViewBuilder private var imageContent: some View {
-        let imageURL = item.imageSource.imageURL
-        if isAspectRatioMode {
-            CachedAsyncImage(url: imageURL) { image in
-                image.resizable().aspectRatio(contentMode: .fit)
-            } placeholder: {
-                Color(uiColor: .secondarySystemBackground)
+        if case .image(let url, let credentials, let decodeSize) = item.imageSource {
+            let request = credentials.imageRequest(for: url, decodeSize: decodeSize, siteHost: mediaHost)
+            if isAspectRatioMode {
+                CachedAsyncImage(request: request) { phase in
+                    if let image = phase.image {
+                        image.resizable().aspectRatio(contentMode: .fit)
+                    } else {
+                        Color(uiColor: .secondarySystemBackground)
+                    }
+                }
+            } else {
+                CachedAsyncImage(request: request) { phase in
+                    if let image = phase.image {
+                        image.resizable().aspectRatio(contentMode: .fill)
+                    } else {
+                        Color(uiColor: .secondarySystemBackground)
+                    }
+                }
+                .clipped()
             }
         } else {
-            CachedAsyncImage(url: imageURL) { image in
-                image.resizable().aspectRatio(contentMode: .fill)
-            } placeholder: {
-                Color(uiColor: .secondarySystemBackground)
-            }
-            .clipped()
+            Color(uiColor: .secondarySystemBackground)
         }
     }
 

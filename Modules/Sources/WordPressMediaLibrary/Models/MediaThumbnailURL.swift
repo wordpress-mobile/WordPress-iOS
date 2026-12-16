@@ -10,12 +10,17 @@ import WordPressAPIInternal
 enum MediaThumbnailURL {
     private static let preferenceOrder = ["medium", "medium_large", "large", "thumbnail"]
 
-    static func pick(from imageDetails: ImageMediaDetails, sourceUrl: String) -> URL? {
+    /// Returns the first preferred sized image URL, or `nil` when none is usable.
+    static func pickSized(from imageDetails: ImageMediaDetails) -> URL? {
         for key in preferenceOrder {
             if let scaled = imageDetails.sizes?[key], let url = URL(string: scaled.sourceUrl) {
                 return url
             }
         }
-        return URL(string: sourceUrl)
+        return nil
+    }
+
+    static func pick(from imageDetails: ImageMediaDetails, sourceUrl: String) -> URL? {
+        pickSized(from: imageDetails) ?? URL(string: sourceUrl)
     }
 }
