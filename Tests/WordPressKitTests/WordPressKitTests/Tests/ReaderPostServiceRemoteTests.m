@@ -94,7 +94,12 @@
 
     phrase = @"coffee & cake";
     endpoint = [remoteService endpointUrlForSearchPhrase:phrase];
-    XCTAssertTrue([endpoint hasSuffix:@"q=coffee%20&%20cake"], @"The expected search term was not found");
+    XCTAssertTrue([endpoint hasSuffix:@"q=coffee%20%26%20cake"], @"The expected search term was not found");
+
+    NSURLComponents *components = [NSURLComponents componentsWithString:endpoint];
+    XCTAssertEqual(components.queryItems.count, 1, @"The search phrase should be a single query item");
+    XCTAssertEqualObjects(components.queryItems.firstObject.name, @"q");
+    XCTAssertEqualObjects(components.queryItems.firstObject.value, phrase);
 }
 
 @end
