@@ -1,2 +1,75 @@
 # Each approval needs a reviewed detector, digest and reason for shipping the value.
-[]
+#
+# See https://wpmobilep2.wordpress.com/2026/12/02/please-review-secrets-that-ship-in-the-wordpress-and-jetpack-ios-binaries/
+
+# Drop the Zendesk entries, and the Zendesk fields from the secrets file, when the Zendesk SDK is removed.
+- detector: BareHexKey
+  digest: 591ccd22d9dda092
+  reason: >-
+    Zendesk Support SDK app ID.
+    Every target compiles it from the shared secrets file.
+- detector: ZendeskShapedToken
+  path: Applications/WordPress.app/Frameworks/{SupportSDK,SupportProvidersSDK,ZendeskCoreSDK}.framework/**/*
+  reason: Symbols and strings in the Zendesk SDK frameworks.
+- detector: ZendeskShapedToken
+  path: '**/_CodeSignature/CodeResources'
+  reason: Code-signing hashes next to Zendesk SDK file names, different in every build.
+- detector: ZendeskShapedToken
+  path: Applications/WordPress.app/package-list.json
+  reason: Swift package revisions listed next to the Zendesk packages.
+- detector: ZendeskShapedToken
+  digest: 6e4597fd40e07af6
+  reason: UniFFI converter type name.
+- detector: ZendeskShapedToken
+  digest: 7d3754f6497b3dbf
+  reason: Swift identifier.
+- detector: ZendeskShapedToken
+  digest: d27818e903c7b2ad
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: dc164558aa9c0372
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 7cb41fd522b6b308
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 9b5869370dc2435e
+  reason: Mangled Swift symbol.
+
+# WordPress uses none of Box, ImageKit or Mockaroo: these are strings shaped like their keys.
+- detector: BareHexKey
+  digest: 3b0cf7b62985cfe0
+  reason: Hex digit alphabet in Gutenberg.
+- detector: Box
+  digest: 1d22943db5d825d2
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 94685967a53d70a2
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: cc37382e737f1b52
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 3900454483ac24f6
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 4444d6f7b9b4d4fe
+  reason: Bytes in Gutenberg's Zulu language pack.
+- detector: Box
+  digest: 5de95a355ac23bf6
+  reason: Bytes in Gutenberg's Zulu language pack.
+- detector: Mockaroo
+  digest: 81da613f562367cd
+  reason: Swift identifier fragment.
+- detector: Imagekit
+  digest: 9e9cc8b2b5144992
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: 6d89c80409781116
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: 1b031c895e250fa4
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: b0a3822097ac7f21
+  reason: Mangled Swift type name.
