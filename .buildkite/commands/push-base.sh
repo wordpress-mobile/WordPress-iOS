@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # Only the default pipeline on trunk can use a push comparison.
-[[ ${BUILDKITE_PULL_REQUEST:-} == false && ${BUILDKITE_BRANCH:-} == trunk ]]
-[[ ${PIPELINE:-pipeline.yml} == pipeline.yml && -z ${BUILDKITE_TAG:-} ]]
-[[ ${WORDPRESS_CI_FULL_BUILD:-} != 1 ]]
+[[ ${BUILDKITE_PULL_REQUEST:-} == false && ${BUILDKITE_BRANCH:-} == trunk ]] || exit 1
+[[ ${PIPELINE:-pipeline.yml} == pipeline.yml && -z ${BUILDKITE_TAG:-} ]] || exit 1
+[[ ${WORDPRESS_CI_FULL_BUILD:-} != 1 ]] || exit 1
 
 # Print the previous push tip only when the webhook describes this checkout.
 # API and triggered recovery builds can supply a known-good ancestor instead.
@@ -17,12 +17,12 @@ case "${BUILDKITE_SOURCE:-}" in
     ')
     ;;
   api|trigger_job)
-    [[ -n ${CI_CHANGED_FILES_BASE:-} ]]
+    [[ -n ${CI_CHANGED_FILES_BASE:-} ]] || exit 1
     base=$(git rev-parse --quiet --verify --end-of-options "${CI_CHANGED_FILES_BASE}^{commit}")
     ;;
   *) exit 1 ;;
 esac
-[[ "$base" != "$head" ]]
+[[ "$base" != "$head" ]] || exit 1
 git merge-base --is-ancestor "$base" "$head"
 
 message=$(git log -1 --format=%B "$base")
