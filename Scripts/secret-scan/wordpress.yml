@@ -35,6 +35,9 @@
 - detector: ZendeskShapedToken
   digest: 9b5869370dc2435e
   reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 5982f98de95a7090
+  reason: Fragment of exported Swift symbol names, matched by no secrets field.
 
 # WordPress uses none of Box, ImageKit or Mockaroo: these are strings shaped like their keys.
 - detector: BareHexKey
