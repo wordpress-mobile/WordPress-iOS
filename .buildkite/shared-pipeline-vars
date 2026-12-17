@@ -5,7 +5,7 @@
 
 # The ~> modifier is not currently used, but we check for it just in case
 XCODE_VERSION=$(sed -E 's/^~> ?//' .xcode-version)
-CI_TOOLKIT_PLUGIN_VERSION="d6aab8538228fde8ce24d70089c87afaa03ca054"
+CI_TOOLKIT_PLUGIN_VERSION="60ab5a403149e60b398eed7749066c2f340b2005"
 TEST_COLLECTOR_PLUGIN_VERSION="1.11.0"
 DOCKER_PLUGIN_VERSION="5.13.0"
 # This is also the Ruby image tag, so a `.ruby-version` bump can only land once that tag is published on ECR Public.
@@ -22,16 +22,16 @@ export TEST_COLLECTOR="test-collector#v$TEST_COLLECTOR_PLUGIN_VERSION"
 export CLAUDE_PLUGIN="iangmaia/claude-summarize#ce99c67dd57cdf236c3daca82b86a335fd5e9cc2"
 
 # Other upload steps source this file without the toolkit. Default to running every job.
-SKIP_BUILD=false
-SKIP_VALIDATION=false
-SKIP_SWIFT_PACKAGES=false
-if command -v buildkite_diff_base >/dev/null 2>&1 && diff_base=$(buildkite_diff_base); then
-    SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build "$diff_base") || SKIP_BUILD=false
-    SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation "$diff_base") || SKIP_VALIDATION=false
-    SKIP_SWIFT_PACKAGES=$(.buildkite/commands/should-skip-job.sh swift-packages "$diff_base") || SKIP_SWIFT_PACKAGES=false
-    # Unit and UI tests download these builds, including when their comparison fails.
-    if [ "$SKIP_VALIDATION" = false ]; then
-        SKIP_BUILD=false
-    fi
+diff_base=''
+if [ "${PIPELINE:-pipeline.yml}" = pipeline.yml ] && [ "${WORDPRESS_CI_FULL_BUILD:-}" != 1 ] &&
+    command -v buildkite_diff_base >/dev/null 2>&1; then
+    diff_base=$(buildkite_diff_base) || diff_base=''
+fi
+SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build "$diff_base") || SKIP_BUILD=false
+SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation "$diff_base") || SKIP_VALIDATION=false
+SKIP_SWIFT_PACKAGES=$(.buildkite/commands/should-skip-job.sh swift-packages "$diff_base") || SKIP_SWIFT_PACKAGES=false
+# Unit and UI tests download these builds, including when their comparison fails.
+if [ "$SKIP_VALIDATION" = false ]; then
+    SKIP_BUILD=false
 fi
 export SKIP_BUILD SKIP_VALIDATION SKIP_SWIFT_PACKAGES

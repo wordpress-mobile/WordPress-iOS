@@ -1,7 +1,7 @@
 #!/bin/bash -eu
 
 SWIFT_TEST_EXIT_STATUS=0
-if [[ -z ${SKIP_SWIFT_PACKAGES:-} || "$SKIP_SWIFT_PACKAGES" == false ]]; then
+if [[ ${SKIP_SWIFT_PACKAGES:-false} == false ]]; then
   echo "--- :swift: Restoring Swift Packages cache"
   restore_swiftpm_cache --package-resolved Package.resolved --artifacts .build
 
