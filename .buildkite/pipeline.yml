@@ -14,7 +14,7 @@ steps:
   # AINFRA-4031 trial on this draft only. Stop after scanning, with no uploads.
   - label: ":lock: Scan signed WordPress archive and IPA"
     key: "scan-wordpress"
-    if: "build.branch == 'iangmaia/ainfra-4031-scan-signed-candidates' && build.pull_request.id != null"
+    if: "build.branch == 'mokagio/secret-scan-baselines-validation' && build.pull_request.id != null"
     command: |
       set -euo pipefail
       command -v scan_shipped_secrets
@@ -27,7 +27,7 @@ steps:
 
   - label: ":lock: Scan signed Jetpack archive and IPA"
     key: "scan-jetpack"
-    if: "build.branch == 'iangmaia/ainfra-4031-scan-signed-candidates' && build.pull_request.id != null"
+    if: "build.branch == 'mokagio/secret-scan-baselines-validation' && build.pull_request.id != null"
     command: |
       set -euo pipefail
       command -v scan_shipped_secrets
