@@ -273,3 +273,10 @@ steps:
     allow_dependency_failure: true
     agents:
       queue: upload
+
+# Only this push status is used to decide whether the next push can skip checks.
+notify:
+  - github_commit_status:
+      context: buildkite/wordpress-ios/trunk-push
+      blocked_builds_as_pending: true
+    if: build.source == "webhook" && build.branch == "trunk" && build.pull_request.id == null && build.tag == null

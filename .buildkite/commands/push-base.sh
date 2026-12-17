@@ -30,4 +30,18 @@ if grep -qiE '\[(ci[ -]skip|skip[ -]ci)\]' <<< "$message"; then
   exit 1
 fi
 
+# Require a successful default-branch push for this exact commit.
+# Scheduled runs on the same SHA can overwrite the pipeline's general status.
+if [[ $BUILDKITE_SOURCE == webhook ]]; then
+  curl -fsS --max-time 5 "https://api.github.com/repos/wordpress-mobile/WordPress-iOS/commits/$base/status?per_page=100" |
+    jq -e --arg base "$base" '
+      .sha == $base and any(.statuses[];
+        .context == "buildkite/wordpress-ios/trunk-push" and .state == "success" and
+        (.target_url | startswith("https://buildkite.com/automattic/wordpress-ios/builds/")))
+    ' >/dev/null || {
+      echo "No successful trunk push status for ${base:0:12}. Running all checks." >&2
+      exit 1
+    }
+fi
+
 echo "$base"
