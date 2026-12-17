@@ -77,7 +77,8 @@ struct BlogDetailsView: View {
     private func menuSection(_ section: BlogDetailsTableViewModel.Section) -> some View {
         Section {
             switch section.category {
-            case .jetpackInstallCard, .migrationSuccess, .jetpackBrandingCard, .extensiveLogging, .xmlrpcDisabled:
+            case .jetpackInstallCard, .migrationSuccess, .jetpackBrandingCard, .extensiveLogging,
+                .authorizationHeaderBlocked, .xmlrpcDisabled:
                 BlogDetailsCard(viewModel: viewModel, category: section.category)
                     .selectionDisabled()
                     .id(section.category)
