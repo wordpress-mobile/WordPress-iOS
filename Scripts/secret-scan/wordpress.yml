@@ -9,13 +9,13 @@
     Zendesk Support SDK app ID.
     Every target compiles it from the shared secrets file.
 - detector: ZendeskShapedToken
-  path: Applications/WordPress.app/Frameworks/{SupportSDK,SupportProvidersSDK,ZendeskCoreSDK}.framework/**/*
+  path: '**/WordPress.app/Frameworks/{SupportSDK,SupportProvidersSDK,ZendeskCoreSDK}.framework/**/*'
   reason: Symbols and strings in the Zendesk SDK frameworks.
 - detector: ZendeskShapedToken
   path: '**/_CodeSignature/CodeResources'
   reason: Code-signing hashes next to Zendesk SDK file names, different in every build.
 - detector: ZendeskShapedToken
-  path: Applications/WordPress.app/package-list.json
+  path: '**/WordPress.app/package-list.json'
   reason: Swift package revisions listed next to the Zendesk packages.
 - detector: ZendeskShapedToken
   digest: 6e4597fd40e07af6
