@@ -1,6 +1,6 @@
 # Each approval needs a reviewed detector, digest and reason for shipping the value.
 #
-# See https://wpmobilep2.wordpress.com/2026/12/02/please-review-secrets-that-ship-in-the-wordpress-and-jetpack-ios-binaries/
+# See pbArwn-8bw-p2
 
 # Drop the Zendesk entries, and the Zendesk fields from the secrets file, when the Zendesk SDK is removed.
 - detector: BareHexKey
