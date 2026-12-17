@@ -10,8 +10,10 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
     private let localizedFeatureName: String
     private let source: String
     @State private var site: WordPressSite?
-    @State private var showLoading: Bool = true
+    @State private var showLoading: Bool
     @State private var isLoaded: Bool = false
+    @State private var isAuthorizationHeaderBlocked: Bool
+    @State private var isRetrying: Bool = false
     private let builder: (WordPressClient) -> Content
 
     weak var presentingViewController: UIViewController?
@@ -28,6 +30,9 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
         self.source = source
         self.presentingViewController = presentingViewController
         self.builder = content
+        let blocked = ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog)
+        self._isAuthorizationHeaderBlocked = State(initialValue: blocked)
+        self._showLoading = State(initialValue: !blocked)
     }
 
     var body: some View {
@@ -38,6 +43,12 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 ProgressView()
             } else if let site {
                 builder(WordPressClientFactory.shared.instance(for: site))
+            } else if isAuthorizationHeaderBlocked {
+                AuthorizationHeaderBlockedView(isRetrying: isRetrying) {
+                    Task {
+                        await retryBlockedHeader()
+                    }
+                }
             } else {
                 RestApiUpgradePrompt(localizedFeatureName: localizedFeatureName) {
                     Task {
@@ -53,16 +64,28 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 }
             }
         }
+        .onReceive(
+            NotificationCenter.default.publisher(for: ApplicationPasswordRepository.authorizationHeaderBlockedChanged)
+        ) {
+            _ in
+            isAuthorizationHeaderBlocked = ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog)
+            updateSite()
+        }
         .task {
             // This code block should only execute once, like `viewDidLoad`.
 
             guard !isLoaded else { return }
             isLoaded = true
 
+            updateSite()
+            if site != nil || isAuthorizationHeaderBlocked {
+                showLoading = false
+                return
+            }
+
             showLoading = true
             defer { showLoading = false }
 
-            updateSite()
             await attemptToCreatePasswordIfNeeded()
         }
     }
@@ -80,7 +103,20 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 blog: blog
             )
 
+            isAuthorizationHeaderBlocked = false
             updateSite()
+        } catch ApplicationPasswordRepositoryError.authorizationHeaderBlocked {
+            WPAnalytics.track(
+                .applicationPasswordCreated,
+                properties: [
+                    "source": "auto_migration",
+                    "success": "false",
+                    "error": "\(ApplicationPasswordRepositoryError.self)"
+                ] as [String: Any],
+                blog: blog
+            )
+            isAuthorizationHeaderBlocked = true
+            Loggers.app.error("Failed to create an application password because the Authorization header is blocked")
         } catch {
             WPAnalytics.track(
                 .applicationPasswordCreated,
@@ -92,6 +128,50 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                 blog: blog
             )
             Loggers.app.error("Failed to create an application password: \(error)")
+        }
+    }
+
+    private func retryBlockedHeader() async {
+        guard !isRetrying else { return }
+        isRetrying = true
+        defer { isRetrying = false }
+
+        do {
+            try await ApplicationPasswordRepository.shared.createPasswordIfNeeded(for: TaggedManagedObjectID(blog))
+
+            WPAnalytics.track(
+                .applicationPasswordCreated,
+                properties: ["source": "auto_migration", "success": "true"],
+                blog: blog
+            )
+
+            isAuthorizationHeaderBlocked = false
+            updateSite()
+        } catch ApplicationPasswordRepositoryError.authorizationHeaderBlocked {
+            WPAnalytics.track(
+                .applicationPasswordCreated,
+                properties: [
+                    "source": "auto_migration",
+                    "success": "false",
+                    "error": "\(ApplicationPasswordRepositoryError.self)"
+                ] as [String: Any],
+                blog: blog
+            )
+            Notice(title: Strings.stillBlockedNotice).post()
+        } catch {
+            WPAnalytics.track(
+                .applicationPasswordCreated,
+                properties: [
+                    "source": "auto_migration",
+                    "success": "false",
+                    "error": "\(type(of: error))"
+                ] as [String: Any],
+                blog: blog
+            )
+            // The header probe succeeded and cleared the blocked flag, but automatic creation
+            // failed for another reason. Fall through to the manual sign-in prompt.
+            isAuthorizationHeaderBlocked = ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog)
+            Loggers.app.error("Failed to create an application password after retrying blocked header: \(error)")
         }
     }
 
@@ -169,6 +249,36 @@ struct ApplicationPasswordRequiredView<Content: View>: View {
                     "WordPress.com sites are managed through your WordPress.com account, so application passwords aren't available.",
                 comment: "Message shown when a WordPress.com site can't use Application Passwords"
             )
+        }
+
+        static var stillBlockedNotice: String {
+            NSLocalizedString(
+                "applicationPasswordMigration.error.stillBlocked",
+                value: "Your server is still blocking application passwords.",
+                comment:
+                    "Notice shown after tapping Retry when the site's server still strips the Authorization header."
+            )
+        }
+    }
+}
+
+extension ApplicationPasswordRequiredView where Content == ApplicationTokenListView {
+    static func applicationPasswords(
+        for blog: Blog,
+        presentingViewController: UIViewController
+    ) -> Self {
+        let feature = NSLocalizedString(
+            "applicationPasswordRequired.feature.applicationPasswords",
+            value: "Application Passwords Management",
+            comment: "Feature name for managing application passwords in the app"
+        )
+        return Self(
+            blog: blog,
+            localizedFeatureName: feature,
+            source: "application_passwords",
+            presentingViewController: presentingViewController
+        ) {
+            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0, blog: blog))
         }
     }
 }
