@@ -5,7 +5,7 @@
 
 # The ~> modifier is not currently used, but we check for it just in case
 XCODE_VERSION=$(sed -E 's/^~> ?//' .xcode-version)
-CI_TOOLKIT_PLUGIN_VERSION="8.1.0"
+CI_TOOLKIT_PLUGIN_VERSION="d6aab8538228fde8ce24d70089c87afaa03ca054"
 TEST_COLLECTOR_PLUGIN_VERSION="1.11.0"
 DOCKER_PLUGIN_VERSION="5.13.0"
 # This is also the Ruby image tag, so a `.ruby-version` bump can only land once that tag is published on ECR Public.
@@ -25,11 +25,10 @@ export CLAUDE_PLUGIN="iangmaia/claude-summarize#ce99c67dd57cdf236c3daca82b86a335
 SKIP_BUILD=false
 SKIP_VALIDATION=false
 SKIP_SWIFT_PACKAGES=false
-if command -v pr_changed_files >/dev/null 2>&1; then
-    push_base=$(.buildkite/commands/push-base.sh) || push_base=''
-    SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build "$push_base") || SKIP_BUILD=false
-    SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation "$push_base") || SKIP_VALIDATION=false
-    SKIP_SWIFT_PACKAGES=$(.buildkite/commands/should-skip-job.sh swift-packages "$push_base") || SKIP_SWIFT_PACKAGES=false
+if command -v buildkite_diff_base >/dev/null 2>&1 && diff_base=$(buildkite_diff_base); then
+    SKIP_BUILD=$(.buildkite/commands/should-skip-job.sh build "$diff_base") || SKIP_BUILD=false
+    SKIP_VALIDATION=$(.buildkite/commands/should-skip-job.sh validation "$diff_base") || SKIP_VALIDATION=false
+    SKIP_SWIFT_PACKAGES=$(.buildkite/commands/should-skip-job.sh swift-packages "$diff_base") || SKIP_SWIFT_PACKAGES=false
     # Unit and UI tests download these builds, including when their comparison fails.
     if [ "$SKIP_VALIDATION" = false ]; then
         SKIP_BUILD=false
