@@ -107,6 +107,8 @@ steps:
     steps:
       - label: "🔬 :swift: Swift Package Tests and String Catalog Coverage"
         command: .buildkite/commands/run-swift-package-tests.sh
+        env:
+          SKIP_SWIFT_PACKAGES: "$SKIP_SWIFT_PACKAGES"
         skip: "$SKIP_VALIDATION"
         plugins: [$CI_TOOLKIT_PLUGIN]
         notify:
@@ -223,7 +225,7 @@ steps:
 
       - label: ":sleuth_or_spy: Lint Localized Strings Format"
         command: .buildkite/commands/lint-localized-strings-format.sh
-        skip: "$SKIP_LOCALIZATION"
+        skip: "$SKIP_BUILD"
         plugins: [$CI_TOOLKIT_PLUGIN]
         notify:
           - github_commit_status:
