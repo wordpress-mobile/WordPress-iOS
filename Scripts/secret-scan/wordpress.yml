@@ -2,21 +2,107 @@
 #
 # See pbArwn-8bw-p2
 
-# Drop the Zendesk entries, and the Zendesk fields from the secrets file, when the Zendesk SDK is removed.
+# After #26434, remove the Zendesk fields from the secrets file and rescan to prune stale approvals.
 - detector: BareHexKey
   digest: 591ccd22d9dda092
   reason: >-
     Zendesk Support SDK app ID.
     Every target compiles it from the shared secrets file.
+
+# Zendesk framework binaries
 - detector: ZendeskShapedToken
-  path: '**/WordPress.app/Frameworks/{SupportSDK,SupportProvidersSDK,ZendeskCoreSDK}.framework/**/*'
-  reason: Symbols and strings in the Zendesk SDK frameworks.
+  digest: 23e9f45ac4d0117d
+  reason: Request symbol in SupportSDK.
 - detector: ZendeskShapedToken
-  path: '**/_CodeSignature/CodeResources'
-  reason: Code-signing hashes next to Zendesk SDK file names, different in every build.
+  digest: 2a252a358cd432e5
+  reason: View controller name in SupportSDK.
 - detector: ZendeskShapedToken
-  path: '**/WordPress.app/package-list.json'
-  reason: Swift package revisions listed next to the Zendesk packages.
+  digest: 4c9d8c6376b4f99f
+  reason: ZendeskCoreSDK identifier in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 578985ef85548a76
+  reason: Request view controller symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 5d1513bad23e06ae
+  reason: SupportSDK symbol name.
+- detector: ZendeskShapedToken
+  digest: 70e86d29742c69fc
+  reason: Attachment symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: fb964ae65fbb67a0
+  reason: Status symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 6108f69c25494189
+  reason: Article symbol in SupportProvidersSDK.
+- detector: ZendeskShapedToken
+  digest: 6713fea253ca1c79
+  reason: ZendeskCoreSDK identifier in SupportProvidersSDK.
+- detector: ZendeskShapedToken
+  digest: 122209c3d0fec7bf
+  reason: Cold strategy name in ZendeskCoreSDK constant data.
+- detector: ZendeskShapedToken
+  digest: ca3145fedc586ef4
+  reason: Warm strategy name in ZendeskCoreSDK constant data.
+- detector: ZendeskShapedToken
+  digest: 6e3b4ee4bf8f9698
+  reason: URL symbol in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: c5f19fd6829e86f2
+  reason: Swift user type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: f218a9f08b0f5c4f
+  reason: Swift status provider type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: f84e429365e3eaee
+  reason: Swift account provider type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: e8e66e1dd1d941d9
+  reason: Shared symbol in SupportSDK and ZendeskCoreSDK.
+
+# Resource filenames in the app and SupportSDK signing manifests
+- detector: ZendeskShapedToken
+  digest: 75c0fbbf6ae66c42
+  reason: ZDKHelpCenterOverviewSpacerTableViewCell.nib in CodeResources.
+- detector: ZendeskShapedToken
+  digest: fc012e2afa912555
+  reason: ZDKHelpCenterOverviewSeeAllTableViewCell.nib in CodeResources.
+
+# Check changed package-list.json revisions against Package.resolved before updating these entries.
+- detector: ZendeskShapedToken
+  digest: 7c7d18aa59b0958a
+  reason: Swift package revision for color-studio in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 0b3e175fdbdcfd0d
+  reason: Swift package revision for commonui_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 345f37ad31582b3e
+  reason: Swift package revision for core_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: b7d69f5bd51d05c4
+  reason: Swift package revision for mediaeditor-ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 50bd1aa7a08d5b33
+  reason: Swift package revision for messaging_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 7852062f6f5bb9ab
+  reason: Swift package revision for messagingapi_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: f42e2b9e3ff065d7
+  reason: Swift package revision for pulse in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 9e79f1e741e81c90
+  reason: Swift package revision for sdkconfigurations_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 33b1a814f6d1247b
+  reason: Swift package revision for starscream in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 362b807eafca8169
+  reason: Swift package revision for support_providers_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 872a66a5f68d5bae
+  reason: Swift package revision for support_sdk_ios in package-list.json.
+
+# Swift and UniFFI symbols in the app and its extensions
 - detector: ZendeskShapedToken
   digest: 6e4597fd40e07af6
   reason: UniFFI converter type name.
