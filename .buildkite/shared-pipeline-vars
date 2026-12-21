@@ -23,7 +23,7 @@ export CLAUDE_PLUGIN="iangmaia/claude-summarize#ce99c67dd57cdf236c3daca82b86a335
 
 # Other upload steps source this file without the toolkit. Default to running every job.
 diff_base=''
-if [ "${PIPELINE:-pipeline.yml}" = pipeline.yml ] && [ "${WORDPRESS_CI_FULL_BUILD:-}" != 1 ] &&
+if [ "${PIPELINE:-pipeline.yml}" = pipeline.yml ] &&
     command -v buildkite_diff_base >/dev/null 2>&1; then
     diff_base=$(buildkite_diff_base) || diff_base=''
 fi
