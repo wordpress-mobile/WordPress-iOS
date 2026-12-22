@@ -113,17 +113,20 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
             parent.cancelNextUpdateAnimation()
             viewModel.likeActionTapped(with: notification, action: .postLike) { liked in
                 let (image, color) = self.likeInlineActionIcon(filled: liked)
+                let (label, hint) = self.postLikeAccessibility(liked: liked)
                 config.icon = image
                 config.color = color
+                config.accessibilityLabel = label
+                config.accessibilityHint = hint
             }
         }
         let (image, color) = self.likeInlineActionIcon(filled: notification.liked)
+        let (label, hint) = postLikeAccessibility(liked: notification.liked)
         return NotificationsTableViewCellContent.InlineAction.Configuration(
             icon: image,
             color: color,
-            accessibilityLabel: notification.liked
-                ? Strings.postLikeButtonOnAccessibilityLabel : Strings.likeButtonOffAccessibilityLabel,
-            accessibilityHint: notification.liked ? Strings.tapToUnlikeThisPost : Strings.tapToLikeThisPost,
+            accessibilityLabel: label,
+            accessibilityHint: hint,
             action: action
         )
     }
@@ -145,17 +148,20 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
             parent.cancelNextUpdateAnimation()
             viewModel.likeActionTapped(with: notification, action: .commentLike) { liked in
                 let (image, color) = self.likeInlineActionIcon(filled: liked)
+                let (label, hint) = self.commentLikeAccessibility(liked: liked)
                 config.icon = image
                 config.color = color
+                config.accessibilityLabel = label
+                config.accessibilityHint = hint
             }
         }
         let (image, color) = self.likeInlineActionIcon(filled: notification.liked)
+        let (label, hint) = commentLikeAccessibility(liked: notification.liked)
         return NotificationsTableViewCellContent.InlineAction.Configuration(
             icon: image,
             color: color,
-            accessibilityLabel: notification.liked
-                ? Strings.commentLikeButtonOnAccessibilityLabel : Strings.likeButtonOffAccessibilityLabel,
-            accessibilityHint: notification.liked ? Strings.tapToUnlikeThisComment : Strings.tapToLikeThisComment,
+            accessibilityLabel: label,
+            accessibilityHint: hint,
             action: action
         )
     }
@@ -164,6 +170,18 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
         let image = Image.DS.icon(named: filled ? .starFill : .starOutline)
         let color: Color? = filled ? AppColor.primary : nil
         return (image: image, color: color)
+    }
+
+    private func postLikeAccessibility(liked: Bool) -> (label: String, hint: String) {
+        liked
+            ? (Strings.postLikeButtonOnAccessibilityLabel, Strings.tapToUnlikeThisPost)
+            : (Strings.likeButtonOffAccessibilityLabel, Strings.tapToLikeThisPost)
+    }
+
+    private func commentLikeAccessibility(liked: Bool) -> (label: String, hint: String) {
+        liked
+            ? (Strings.commentLikeButtonOnAccessibilityLabel, Strings.tapToUnlikeThisComment)
+            : (Strings.likeButtonOffAccessibilityLabel, Strings.tapToLikeThisComment)
     }
 
     enum Strings {

@@ -129,6 +129,70 @@ struct NotificationCellTests {
     }
 }
 
+/// Checks that VoiceOver gets the like button's new state after a tap.
+@MainActor
+struct NotificationCellLikeButtonTests {
+    private let contextManager = ContextManager.forTesting()
+    private let cell = NotificationTableViewCell(style: .default, reuseIdentifier: nil)
+    private let list = NotificationsViewController.loadFromStoryboard()
+
+    @Test func likingAPostUpdatesTheAccessibilityLabel() throws {
+        let notification = try NotificationUtility(coreDataStack: contextManager).loadNewPostNotification()
+        let likeButton = try configureLikeButton(for: notification)
+        #expect(likeButton.accessibilityLabel == "Not liked")
+
+        likeButton.action()
+
+        #expect(likeButton.accessibilityLabel == "You've Liked this post")
+        #expect(likeButton.accessibilityHint == "Double Tap to Unlike this Post")
+    }
+
+    @Test func likingACommentUpdatesTheAccessibilityLabel() throws {
+        let notification = try NotificationUtility(coreDataStack: contextManager).loadCommentNotification()
+        let likeButton = try configureLikeButton(for: notification)
+        #expect(likeButton.accessibilityLabel == "Not liked")
+
+        likeButton.action()
+
+        #expect(likeButton.accessibilityLabel == "You've Liked this comment")
+        #expect(likeButton.accessibilityHint == "Double Tap to Unlike this Comment")
+    }
+
+    private func configureLikeButton(
+        for notification: WordPressData.Notification
+    ) throws -> NotificationsTableViewCellContent.InlineAction.Configuration {
+        let viewModel = NotificationsViewModel(
+            notificationMediator: UnansweredLikeMediator(),
+            contextManager: contextManager
+        )
+        cell.configure(with: viewModel, notification: notification, parent: list)
+        let content = try #require(cell.content)
+        guard case .regular(let row) = content.style else {
+            throw UnexpectedCellStyle()
+        }
+        return try #require(row.inlineAction)
+    }
+
+    private struct UnexpectedCellStyle: Error {}
+}
+
+/// Accepts likes without calling back, so a test sees only the change made at the tap.
+private struct UnansweredLikeMediator: NotificationSyncMediatorProtocol {
+    func toggleLikeForPostNotification(
+        isLike: Bool,
+        postID: UInt,
+        siteID: UInt,
+        completion: @escaping (Result<Bool, Error>) -> Void
+    ) {}
+
+    func toggleLikeForCommentNotification(
+        isLike: Bool,
+        commentID: UInt,
+        siteID: UInt,
+        completion: @escaping (Result<Bool, Error>) -> Void
+    ) {}
+}
+
 /// Size classes only reach a cell through a window, so the size-class tests host the cell in one.
 @MainActor
 private func makeWindow(horizontal: UIUserInterfaceSizeClass, vertical: UIUserInterfaceSizeClass) throws -> UIWindow {

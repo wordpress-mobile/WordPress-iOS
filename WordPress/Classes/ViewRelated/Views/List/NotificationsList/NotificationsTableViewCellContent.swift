@@ -75,8 +75,6 @@ fileprivate extension NotificationsTableViewCellContent {
 
                     InlineAction(configuration: inlineAction)
                         .padding(.top, actionIconTopPadding())
-                        .accessibilityLabel(inlineAction.accessibilityLabel)
-                        .accessibilityHint(inlineAction.accessibilityHint)
                         .accessibilitySortPriority(0) // Screenreaders should see the action button last
                 }
             }
@@ -204,11 +202,10 @@ extension NotificationsTableViewCellContent {
 
             @Published var icon: SwiftUI.Image
             @Published var color: Color?
+            @Published var accessibilityLabel: String
+            @Published var accessibilityHint: String
 
             let action: () -> Void
-
-            let accessibilityLabel: String
-            let accessibilityHint: String
 
             init(
                 icon: SwiftUI.Image,
@@ -239,6 +236,8 @@ extension NotificationsTableViewCellContent {
                         transaction.animation = nil
                     }
             }
+            .accessibilityLabel(configuration.accessibilityLabel)
+            .accessibilityHint(configuration.accessibilityHint)
         }
     }
 }
