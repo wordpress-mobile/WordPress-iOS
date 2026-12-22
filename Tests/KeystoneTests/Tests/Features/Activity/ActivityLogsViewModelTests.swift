@@ -42,3 +42,12 @@ struct ActivityLogsViewModelTests {
         #expect(viewModel.excludedActivityGroups.isEmpty)
     }
 }
+
+struct ActivityLogRowViewModelTests {
+    @Test func timeIncludesTheDateOnlyWhenAsked() throws {
+        let activity = try Activity.mock()
+
+        #expect(ActivityLogRowViewModel(activity: activity, showsDate: true).time.contains("2020"))
+        #expect(!ActivityLogRowViewModel(activity: activity).time.contains("2020"))
+    }
+}
