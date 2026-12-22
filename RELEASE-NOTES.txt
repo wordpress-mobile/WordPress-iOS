@@ -1,5 +1,6 @@
 27.7
 -----
+* [*] Notifications: VoiceOver now says when you've liked a post or comment from the notifications list [#26562]
 
 
 27.6
