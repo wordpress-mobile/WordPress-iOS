@@ -70,8 +70,11 @@ private struct ReaderSiteHeader: View {
                 ReaderSiteIconView(site: site, size: .large)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text(viewModel.title)
-                    .font(Font(WPStyleGuide.fontForTextStyle(.title1, fontWeight: .semibold)))
+                // A site with no name has its host as the title, which the link below already shows.
+                if !viewModel.title.isEmpty, viewModel.title != viewModel.siteUrl {
+                    Text(viewModel.title)
+                        .font(Font(WPStyleGuide.fontForTextStyle(.title1, fontWeight: .semibold)))
+                }
                 Group {
                     if let site = viewModel.site, let url = URL(string: site.siteURL) {
                         Link(viewModel.siteUrl, destination: url)
