@@ -47,7 +47,7 @@ fileprivate extension NotificationsTableViewCellContent {
         @ScaledMetric(relativeTo: .subheadline) private var textScale = 1
 
         private var rootStackAlignment: VerticalAlignment {
-            return textsSize.height >= avatarSize.height ? .top : .center
+            textsSize.height >= avatarSize.height ? .top : .center
         }
 
         private let info: Style.Regular
@@ -79,7 +79,8 @@ fileprivate extension NotificationsTableViewCellContent {
                         .accessibilityHint(inlineAction.accessibilityHint)
                         .accessibilitySortPriority(0) // Screenreaders should see the action button last
                 }
-            }.accessibilityElement(children: .contain)
+            }
+            .accessibilityElement(children: .contain)
             .padding(.trailing, .DS.Padding.double)
         }
 
@@ -173,15 +174,18 @@ fileprivate extension NotificationsTableViewCellContent {
 
                     Spacer()
 
-                    Button(action: {
-                        info.action?()
-                    }, label: {
-                        Text(Strings.undoButtonText)
-                            .style(.bodySmall(.regular))
-                            .foregroundStyle(Color.white)
-                            .accessibilityHint(Strings.undoButtonHint)
-                            .padding(.trailing, .DS.Padding.medium)
-                    })
+                    Button(
+                        action: {
+                            info.action?()
+                        },
+                        label: {
+                            Text(Strings.undoButtonText)
+                                .style(.bodySmall(.regular))
+                                .foregroundStyle(Color.white)
+                                .accessibilityHint(Strings.undoButtonHint)
+                                .padding(.trailing, .DS.Padding.medium)
+                        }
+                    )
                 }
             }
             .frame(height: 60)
@@ -206,7 +210,13 @@ extension NotificationsTableViewCellContent {
             let accessibilityLabel: String
             let accessibilityHint: String
 
-            init(icon: SwiftUI.Image, color: Color? = nil, accessibilityLabel: String, accessibilityHint: String, action: @escaping () -> Void) {
+            init(
+                icon: SwiftUI.Image,
+                color: Color? = nil,
+                accessibilityLabel: String,
+                accessibilityHint: String,
+                action: @escaping () -> Void
+            ) {
                 self.icon = icon
                 self.color = color
                 self.accessibilityLabel = accessibilityLabel
@@ -255,9 +265,12 @@ private struct SizeModifier: ViewModifier {
     func body(content: Content) -> some View {
         content.background(
             sizeView
-                .onPreferenceChange(SizePreferenceKey.self, perform: { value in
-                    size = value
-                })
+                .onPreferenceChange(
+                    SizePreferenceKey.self,
+                    perform: { value in
+                        size = value
+                    }
+                )
         )
     }
 }
@@ -277,12 +290,18 @@ private extension View {
             style: .regular(
                 .init(
                     title: "John Smith liked your comment more than all other comments as asdf",
-                    description: "Here is what I think of all this: Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+                    description:
+                        "Here is what I think of all this: Lorem ipsum dolor sit amet, consectetur adipiscing elit",
                     shouldShowIndicator: true,
                     avatarStyle: .single(
                         URL(string: "https://i.pickadummy.com/index.php?imgsize=40x40")!
                     ),
-                    inlineAction: .init(icon: .DS.icon(named: .ellipsisHorizontal), accessibilityLabel: "", accessibilityHint: "", action: {})
+                    inlineAction: .init(
+                        icon: .DS.icon(named: .ellipsisHorizontal),
+                        accessibilityLabel: "",
+                        accessibilityHint: "",
+                        action: {}
+                    )
                 )
             )
         )
@@ -290,14 +309,20 @@ private extension View {
         NotificationsTableViewCellContent(
             style: .regular(
                 .init(
-                    title: "Albert Einstein and Marie Curie liked your comment on Quantum Mechanical solution for Hydrogen",
+                    title:
+                        "Albert Einstein and Marie Curie liked your comment on Quantum Mechanical solution for Hydrogen",
                     description: "Mary Carpenter • marycarpenter.com",
                     shouldShowIndicator: true,
                     avatarStyle: .double(
                         URL(string: "https://i.pickadummy.com/index.php?imgsize=34x34")!,
                         URL(string: "https://i.pickadummy.com/index.php?imgsize=34x34")!
                     ),
-                    inlineAction: .init(icon: .init(systemName: "plus"), accessibilityLabel: "", accessibilityHint: "", action: {})
+                    inlineAction: .init(
+                        icon: .init(systemName: "plus"),
+                        accessibilityLabel: "",
+                        accessibilityHint: "",
+                        action: {}
+                    )
                 )
             )
         )
@@ -312,7 +337,12 @@ private extension View {
                         URL(string: "https://i.pickadummy.com/index.php?imgsize=28x28")!,
                         URL(string: "https://i.pickadummy.com/index.php?imgsize=28x28")!
                     ),
-                    inlineAction: .init(icon: .init(systemName: "square.and.arrow.up"), accessibilityLabel: "", accessibilityHint: "", action: {})
+                    inlineAction: .init(
+                        icon: .init(systemName: "square.and.arrow.up"),
+                        accessibilityLabel: "",
+                        accessibilityHint: "",
+                        action: {}
+                    )
                 )
             )
         )
