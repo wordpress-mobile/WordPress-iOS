@@ -92,9 +92,11 @@ private struct ReaderSiteHeader: View {
             }
             HStack {
                 HStack(spacing: 12) {
-                    ReaderFollowButton(isFollowing: viewModel.isFollowingSite,
-                                       isEnabled: viewModel.isFollowEnabled && !viewModel.isFollowLoading,
-                                       size: .regular) {
+                    ReaderFollowButton(
+                        isFollowing: viewModel.isFollowingSite,
+                        isEnabled: viewModel.isFollowEnabled && !viewModel.isFollowLoading,
+                        size: .regular
+                    ) {
                         viewModel.updateFollowStatus()
                     }
                     if viewModel.isFollowLoading {
@@ -103,7 +105,9 @@ private struct ReaderSiteHeader: View {
                     }
                 }
 
-                if viewModel.isFollowingSite, let site = viewModel.site, site.canManageNotifications, !viewModel.isFollowLoading {
+                if viewModel.isFollowingSite, let site = viewModel.site, site.canManageNotifications,
+                    !viewModel.isFollowLoading
+                {
                     ReaderSubscriptionNotificationSettingsButton(site: site)
                         .padding(.horizontal, 2)
                         .padding(.vertical, 8)
@@ -122,24 +126,28 @@ private struct ReaderSiteHeader: View {
         let countsString = String(format: Constants.countsFormat, viewModel.postCount, viewModel.followerCount)
         let stringItems = countsString.components(separatedBy: " ")
 
-        return stringItems.reduce(Text(verbatim: ""), {
-            var text = Text($1)
-            if $1 == viewModel.postCount || $1 == viewModel.followerCount {
-                text = text.font(.subheadline)
-            } else {
-                text = text.font(.subheadline).foregroundColor(.secondary)
+        return stringItems.reduce(
+            Text(verbatim: ""),
+            {
+                var text = Text($1)
+                if $1 == viewModel.postCount || $1 == viewModel.followerCount {
+                    text = text.font(.subheadline)
+                } else {
+                    text = text.font(.subheadline).foregroundColor(.secondary)
+                }
+                return $0 + text + Text(verbatim: " ")
             }
-            return $0 + text + Text(verbatim: " ")
-        })
+        )
     }
 
     struct Constants {
-        static let countsFormat = NSLocalizedString("reader.blog.header.values",
-                                                    value: "%1$@ posts • %2$@ subscribers",
-                                                    comment: "The formatted number of posts and followers for a site. " +
-                                                    "'%1$@' is a placeholder for the blog post count. " +
-                                                    "'%2$@' is a placeholder for the blog subscriber count. " +
-                                                    "Example: `5,000 posts • 10M subscribers`")
+        static let countsFormat = NSLocalizedString(
+            "reader.blog.header.values",
+            value: "%1$@ posts • %2$@ subscribers",
+            comment: "The formatted number of posts and followers for a site. "
+                + "'%1$@' is a placeholder for the blog post count. "
+                + "'%2$@' is a placeholder for the blog subscriber count. " + "Example: `5,000 posts • 10M subscribers`"
+        )
     }
 }
 
@@ -158,14 +166,16 @@ private final class ReaderSiteHeaderViewModel: ObservableObject {
 
     private let onFollowTap: (_ completion: @escaping () -> Void) -> Void
 
-    init(title: String = "",
-         siteUrl: String = "",
-         siteDetails: String = "",
-         postCount: String = "",
-         followerCount: String = "",
-         isFollowingSite: Bool = false,
-         isFollowEnabled: Bool = true,
-         onFollowTap: @escaping (_ completion: @escaping () -> Void) -> Void = { _ in }) {
+    init(
+        title: String = "",
+        siteUrl: String = "",
+        siteDetails: String = "",
+        postCount: String = "",
+        followerCount: String = "",
+        isFollowingSite: Bool = false,
+        isFollowEnabled: Bool = true,
+        onFollowTap: @escaping (_ completion: @escaping () -> Void) -> Void = { _ in }
+    ) {
         self.title = title
         self.siteUrl = siteUrl
         self.siteDetails = siteDetails
