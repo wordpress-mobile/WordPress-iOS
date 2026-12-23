@@ -1,5 +1,6 @@
 27.7
 -----
+* [*] Reader: Show a site's address once, not twice, in the site header when the site has no name [#26561]
 
 
 27.6
