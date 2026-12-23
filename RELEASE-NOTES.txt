@@ -1,5 +1,6 @@
 27.7
 -----
+* [*] My Site: Show the date, not just the time, on the Recent activity card [#26563]
 
 
 27.6
