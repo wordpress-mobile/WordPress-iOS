@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import WordPressAPI
 @testable import WordPressComments
 
 // The Fetcher closure is @Sendable, so tests can't mutate captured locals
@@ -169,8 +170,65 @@ struct PostTitleResolverTests {
         #expect(PostTitleResolver.normalizedTitle("<p> </p>") == nil)
     }
 
+    @Test(arguments: [PostEndpointType.posts, .pages])
+    func invalidStatusFallsBackOnlyForTheRejectedRoute(rejected: PostEndpointType) async throws {
+        let log = TitleRequestLog()
+        let fetch = PostTitleResolver.networkFetcher { endpoint, params in
+            await log.record(endpoint, params)
+            if endpoint == rejected, params.status == [.any] {
+                throw WpApiError.stub(code: .InvalidParam)
+            }
+            return endpoint == .pages ? [params.include[0]: "Page"] : [:]
+        }
+
+        #expect(try await fetch([1]).titles == [1: "Page"])
+        #expect(try await fetch([2]).titles == [2: "Page"])
+
+        let other: PostEndpointType = rejected == .pages ? .posts : .pages
+        let requests = await log.requests
+        #expect(
+            requests[rejected] == [
+                .init(perPage: 1, include: [1], status: [.any]),
+                .init(perPage: 1, include: [1]),
+                .init(perPage: 1, include: [2])
+            ]
+        )
+        #expect(
+            requests[other] == [
+                .init(perPage: 1, include: [1], status: [.any]),
+                .init(perPage: 1, include: [2], status: [.any])
+            ]
+        )
+    }
+
+    @Test(arguments: [WpApiError.stub(code: .InvalidParam, statusCode: 500), .stub(statusCode: 400)])
+    func otherErrorsKeepStatusAndRetryTheFailedIDs(error: WpApiError) async throws {
+        let log = TitleRequestLog()
+        let fetch = PostTitleResolver.networkFetcher { endpoint, params in
+            await log.record(endpoint, params)
+            if endpoint == .posts { return [1: "Post"] }
+            throw error
+        }
+
+        for _ in 0..<2 {
+            let result = try await fetch([1, 2])
+            #expect(result.titles == [1: "Post"])
+            #expect(result.retryable == [2])
+        }
+        let pages = await log.requests[.pages]
+        #expect(pages == Array(repeating: .init(perPage: 1, include: [2], status: [.any]), count: 2))
+    }
+
     @Test func unknownIDReportsLoading() {
         let resolver = PostTitleResolver { _ in PostTitleResolver.FetchResult(titles: [:]) }
         #expect(resolver.titleState(for: 99) == .loading)
+    }
+}
+
+private actor TitleRequestLog {
+    private(set) var requests: [PostEndpointType: [PostListParams]] = [:]
+
+    func record(_ endpoint: PostEndpointType, _ params: PostListParams) {
+        requests[endpoint, default: []].append(params)
     }
 }
