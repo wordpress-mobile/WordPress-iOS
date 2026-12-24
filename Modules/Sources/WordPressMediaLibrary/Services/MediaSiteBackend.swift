@@ -5,8 +5,9 @@ import Foundation
 /// view models never touch `WordPressClient`, `WpService`, or collections.
 protocol MediaSiteBackend: Sendable {
     @MainActor func makeList(search: String?) -> any MediaList
+    func fetchRawText(id: Int64) async throws -> MediaRawText
     func deleteMedia(id: Int64) async throws
-    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaItem
+    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaRawText
 }
 
 /// Per-grid media list seam (one for the library grid, one per committed

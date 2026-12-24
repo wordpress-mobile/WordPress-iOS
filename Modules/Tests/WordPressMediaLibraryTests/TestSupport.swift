@@ -223,7 +223,51 @@ extension MediaWithEditContext {
             mediaDetails: TestMediaDetails(payload: detailsPayload, videoPressDetails: videoPressDetails),
             postId: nil,
             sourceUrl: sourceUrl,
-            missingImageSizes: []
+            missingImageSizes: [],
+            additionalFields: nil
+        )
+    }
+}
+
+extension MediaWithViewContext {
+    static func fixture(
+        id: Int64 = 9999,
+        titleRendered: String = "",
+        slug: String = "",
+        sourceUrl: String = "",
+        mimeType: String = "",
+        altText: String = "",
+        captionRendered: String = "",
+        descriptionRendered: String = "",
+        dateGmt: Date = Date(timeIntervalSince1970: 0),
+        detailsPayload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
+    ) -> MediaWithViewContext {
+        MediaWithViewContext(
+            id: id,
+            date: WpDateString(value: ""),
+            dateGmt: dateGmt,
+            guid: PostGuidWithViewContext(rendered: ""),
+            link: "",
+            modified: WpDateString(value: ""),
+            modifiedGmt: Date(timeIntervalSince1970: 0),
+            slug: slug,
+            status: .inherit,
+            postType: "",
+            title: PostTitleWithViewContext(rendered: titleRendered),
+            author: 0,
+            commentStatus: .closed,
+            pingStatus: .closed,
+            template: "",
+            altText: altText,
+            caption: MediaCaptionWithViewContext(rendered: captionRendered),
+            description: MediaDescriptionWithViewContext(rendered: descriptionRendered),
+            mediaType: .file,
+            mimeType: mimeType,
+            mediaDetails: TestMediaDetails(payload: detailsPayload, videoPressDetails: videoPressDetails),
+            postId: nil,
+            sourceUrl: sourceUrl,
+            additionalFields: nil
         )
     }
 }
@@ -231,20 +275,20 @@ extension MediaWithEditContext {
 /// Builds a `MediaItem` for share filename tests.
 func makeMediaFixture(
     id: Int64 = 9999,
-    titleRaw: String? = nil,
+    renderedTitle: String = "",
     slug: String = "",
     sourceUrl: String = "",
     mimeType: String = ""
 ) -> MediaItem {
     MediaItem(
         id: id,
-        rawTitle: titleRaw,
+        renderedTitle: renderedTitle,
         slug: slug,
         sourceUrl: sourceUrl,
         mimeType: mimeType,
         altText: "",
-        rawCaption: "",
-        rawDescription: "",
+        renderedCaption: "",
+        renderedDescription: "",
         dateGmt: Date(timeIntervalSince1970: 0),
         detailsPayload: nil
     )

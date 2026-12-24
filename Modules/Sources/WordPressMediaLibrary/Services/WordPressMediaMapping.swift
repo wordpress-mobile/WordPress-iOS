@@ -47,23 +47,32 @@ enum WordPressMediaMapping {
         }
     }
 
-    static func mapMedia(_ media: MediaWithEditContext) -> MediaItem {
+    static func mapMedia(_ media: MediaWithViewContext) -> MediaItem {
         let videoPressDetails =
             media.mimeType == "video/videopress"
             ? media.mediaDetails.parseVideopress(mimeType: media.mimeType)
             : nil
         return MediaItem(
             id: media.id,
-            rawTitle: media.title.raw,
+            renderedTitle: media.title.rendered,
             slug: media.slug,
             sourceUrl: media.sourceUrl,
             mimeType: media.mimeType,
             altText: media.altText,
-            rawCaption: media.caption.raw,
-            rawDescription: media.description.raw,
+            renderedCaption: media.caption.rendered,
+            renderedDescription: media.description.rendered,
             dateGmt: media.dateGmt,
             detailsPayload: media.mediaDetails.parseAsMimeType(mimeType: media.mimeType),
             videoPressDetails: videoPressDetails
+        )
+    }
+
+    static func mapRawText(_ media: MediaWithEditContext) -> MediaRawText {
+        MediaRawText(
+            rawTitle: media.title.raw,
+            rawCaption: media.caption.raw,
+            rawDescription: media.description.raw,
+            altText: media.altText
         )
     }
 
