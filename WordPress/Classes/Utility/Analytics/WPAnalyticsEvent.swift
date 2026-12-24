@@ -647,6 +647,7 @@ import WordPressShared
     case applicationPasswordMigrationPrompted
     case applicationPasswordCreated
     case applicationPasswordReauthPrompted
+    case applicationPasswordAuthorizationHeaderBlocked
 
     case wpcomWebSignIn
     case wpcomSignInGateShown
@@ -1826,6 +1827,8 @@ import WordPressShared
             return "application_password_created"
         case .applicationPasswordReauthPrompted:
             return "application_password_reauth_prompted"
+        case .applicationPasswordAuthorizationHeaderBlocked:
+            return "application_password_authorization_header_blocked"
 
         case .wpcomWebSignIn:
             return "wpcom_web_sign_in"

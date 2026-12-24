@@ -308,6 +308,7 @@ class ApplicationPasswordsRepositoryTests {
 
         let creationMonitor = Monitor()
         let revocationMonitor = Monitor()
+        let probeMonitor = Monitor()
         stubApiDiscovery(siteHost: "atomic.com")
         stubJetpackProxyCreateApplicationPassword(
             siteId: 456,
@@ -317,6 +318,10 @@ class ApplicationPasswordsRepositoryTests {
         )
         stubWPComWpV2GetUser(siteId: 456)
         stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+        stub(condition: isHost("atomic.com") && isPath("/wp-json/wp/v2/users/me")) { _ in
+            probeMonitor.requestReceived()
+            return Self.notLoggedInResponse()
+        }
 
         let repository = ApplicationPasswordRepository.forTesting(
             coreDataStack: coreDataStack,
@@ -329,14 +334,16 @@ class ApplicationPasswordsRepositoryTests {
 
         #expect(creationMonitor.numberOfRequests == 1)
         #expect(revocationMonitor.numberOfRequests == 1)
+        #expect(probeMonitor.numberOfRequests == 0)
         #expect(await password(of: blog) == nil)
 
-        // The repository does not create another password on a site it knows is blocked.
+        // The repository probes without creating another password on a site it knows is blocked.
         await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
 
         #expect(creationMonitor.numberOfRequests == 1)
+        #expect(probeMonitor.numberOfRequests == 1)
 
         // A new repository instance (simulating an app relaunch) still remembers the site is blocked.
         let relaunched = ApplicationPasswordRepository.forTesting(
@@ -349,6 +356,230 @@ class ApplicationPasswordsRepositoryTests {
         }
 
         #expect(creationMonitor.numberOfRequests == 1)
+        #expect(probeMonitor.numberOfRequests == 2)
+    }
+
+    @Test(
+        "The zero-creation probe clears the blocked flag once the Authorization header reaches WordPress",
+        arguments: ["invalid_username", "invalid_email", "incorrect_password"]
+    )
+    func probeClearsBlockedFlagWhenHeaderReachesWordPress(errorCode: String) async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        let isHeaderBlocked = OSAllocatedUnfairLock(initialState: true)
+        let creationMonitor = Monitor()
+        let probeCredentials = OSAllocatedUnfairLock(initialState: [String]())
+
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "working token", monitor: creationMonitor)
+        stubCurrentApplicationPassword(host: "atomic.com")
+        stub(
+            condition: { request in
+                isHeaderBlocked.withLock { $0 } && request.url?.host == "atomic.com"
+                    && request.url?.path == "/wp-json/wp/v2/users/me/application-passwords/introspect"
+            },
+            response: { _ in Self.notLoggedInResponse() }
+        )
+        stub(condition: isHost("atomic.com") && isPath("/wp-json/wp/v2/users/me")) { request in
+            if let auth = request.value(forHTTPHeaderField: "Authorization") {
+                probeCredentials.withLock { $0.append(auth) }
+            }
+            if isHeaderBlocked.withLock({ $0 }) {
+                return Self.notLoggedInResponse()
+            }
+            let json = #"{"code":"\#(errorCode)","message":"Invalid credentials.","data":{"status":401}}"#
+            return HTTPStubsResponse(
+                data: json.data(using: .utf8)!,
+                statusCode: 401,
+                headers: ["Content-Type": "application/json"]
+            )
+        }
+
+        let notificationCenter = NotificationCenter()
+        let changeCount = OSAllocatedUnfairLock(initialState: 0)
+        let observer = notificationCenter.addObserver(
+            forName: ApplicationPasswordRepository.authorizationHeaderBlockedChanged,
+            object: nil,
+            queue: nil
+        ) { _ in
+            changeCount.withLock { $0 += 1 }
+        }
+        defer { notificationCenter.removeObserver(observer) }
+
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults,
+            notificationCenter: notificationCenter
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+
+        // Simulate the hosting provider allowing the Authorization header, then relaunching.
+        isHeaderBlocked.withLock { $0 = false }
+        let relaunched = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults,
+            notificationCenter: notificationCenter
+        )
+        try await relaunched.createPasswordIfNeeded(for: blog)
+
+        #expect(creationMonitor.numberOfRequests == 2)
+        #expect(await password(of: blog) == "working token")
+        let isBlocked = await coreDataStack.performQuery { [userDefaults] context in
+            guard let blog = try? context.existingObject(with: blog) else { return true }
+            return ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog, userDefaults: userDefaults)
+        }
+        #expect(!isBlocked)
+
+        // Verify the probe sent synthetic Basic credentials rather than the real user's login.
+        let sentAuth = try #require(probeCredentials.withLock { $0.first })
+        #expect(sentAuth.hasPrefix("Basic "))
+        let decoded = Data(base64Encoded: String(sentAuth.dropFirst("Basic ".count)))
+            .flatMap { String(data: $0, encoding: .utf8) }
+        #expect(decoded?.hasPrefix("wordpress-app-header-check-") == true)
+
+        await Task.yield()
+        #expect(changeCount.withLock { $0 } >= 1)
+    }
+
+    @Test(
+        "An inconclusive probe response keeps the blocked flag without creating a password",
+        arguments: [
+            (500, "application/json", #"{"code":"internal_error","message":"Server error"}"#),
+            (401, "text/html", "<html><body>Unauthorized</body></html>"),
+            (
+                401, "application/json",
+                #"{"code":"application_passwords_disabled","message":"Disabled.","data":{"status":401}}"#
+            )
+        ]
+    )
+    func inconclusiveProbeKeepsBlockedFlag(statusCode: Int32, contentType: String, body: String) async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        let creationMonitor = Monitor()
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token", monitor: creationMonitor)
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+        stub(condition: isHost("atomic.com") && isPath("/wp-json/wp/v2/users/me")) { _ in
+            HTTPStubsResponse(
+                data: body.data(using: .utf8)!,
+                statusCode: statusCode,
+                headers: ["Content-Type": contentType]
+            )
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+    }
+
+    @Test("A cross-origin REST API root keeps the blocked flag without probing across origins")
+    func crossOriginRestApiRootDoesNotClearBlockedFlag() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        let creationMonitor = Monitor()
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token", monitor: creationMonitor)
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+
+        // Point the stored root at a different origin while discovery fails, forcing fallback to the
+        // cross-origin root. Even if that origin answered invalid_username, the probe must stay blocked.
+        try await setRestApiRootURL("https://other-origin.example/wp-json/", of: blog)
+        stubApiDiscoveryFailure(siteHost: "atomic.com")
+        stub(condition: isHost("other-origin.example")) { _ in
+            Issue.record("The probe should not trust or contact a cross-origin API root")
+            let json = #"{"code":"invalid_username","message":"Unknown username.","data":{"status":401}}"#
+            return HTTPStubsResponse(
+                data: json.data(using: .utf8)!,
+                statusCode: 401,
+                headers: ["Content-Type": "application/json"]
+            )
+        }
+
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+    }
+
+    @Test("The blocked callback fires once on transition to blocked and not on repeated blocked calls")
+    func blockedHandlerFiresOncePerTransition() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
+        stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
+        stub(condition: isHost("atomic.com") && isPath("/wp-json/wp/v2/users/me")) { _ in
+            Self.notLoggedInResponse()
+        }
+
+        let flaggedBlogs = OSAllocatedUnfairLock(initialState: [TaggedManagedObjectID<Blog>]())
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults,
+            onAuthorizationHeaderBlocked: { blogID in
+                flaggedBlogs.withLock { $0.append(blogID) }
+            }
+        )
+
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(flaggedBlogs.withLock { $0 } == [blog])
+
+        let isBlocked = await coreDataStack.performQuery { [userDefaults] context in
+            guard let blog = try? context.existingObject(with: blog) else { return false }
+            return ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog, userDefaults: userDefaults)
+        }
+        #expect(isBlocked)
+
+        // Repeated calls while still blocked do not fire the handler again.
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(flaggedBlogs.withLock { $0 } == [blog])
     }
 
     @Test("The blocked flag matches normalized site URLs across relaunches without affecting other sites")
@@ -375,8 +606,15 @@ class ApplicationPasswordsRepositoryTests {
         ) { _ in
             HTTPStubsResponse(data: "abcd".data(using: .utf8)!, statusCode: 200, headers: nil)
         }
-        stub(condition: isHost("blocked.example.com") && isPath("/subsite/wp-json/wp/v2/users/me")) { _ in
-            HTTPStubsResponse(data: #"{"id":1,"username":"demo"}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
+        stub(condition: isHost("blocked.example.com") && isPath("/subsite/wp-json/wp/v2/users/me")) { request in
+            if request.value(forHTTPHeaderField: "Authorization") != nil {
+                return Self.notLoggedInResponse()
+            }
+            return HTTPStubsResponse(
+                data: #"{"id":1,"username":"demo"}"#.data(using: .utf8)!,
+                statusCode: 200,
+                headers: nil
+            )
         }
         stub(
             condition: isHost("blocked.example.com")
