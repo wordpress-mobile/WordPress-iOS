@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/buildkite/pipeline-schema/main/schema.json
 ---
 
-# Weekly public-beta promotion — run by a Buildkite schedule (see docs/testflight-promotion.md).
+# Weekly public-beta promotion — run by a Buildkite schedule (see docs/release-process.md).
 
 agents:
   queue: mac

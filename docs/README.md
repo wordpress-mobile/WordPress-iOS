@@ -17,6 +17,7 @@
 ## Others 
 
 - [Localization](localization.md)
+- [Release Process](release-process.md)
 - [Feature Flags](feature-flags.md)
 - [UI Tests](ui-tests.md)
 - [Formattable Content](formattable-content.md)
