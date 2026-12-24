@@ -29,19 +29,20 @@ struct SelfHostedSiteAuthenticator {
         return try! WpUuid.parse(input: uuid)
     }
 
-    static var wordPressAppName: String {
-        let appName: String
-        switch BuildSettings.current.brand {
+    static func appName(for brand: AppBrand = BuildSettings.current.brand) -> String {
+        switch brand {
         case .wordpress:
-            appName = "WordPress"
+            "WordPress"
         case .jetpack:
-            appName = "Jetpack"
+            "Jetpack"
         case .reader:
-            appName = "WordPress Reader"
+            "WordPress Reader"
         }
+    }
 
+    static var wordPressAppName: String {
         let deviceName = UIDevice.current.name
-        return "\(appName) iOS app on \(deviceName)"
+        return "\(appName()) iOS app on \(deviceName)"
     }
 
     static let applicationPasswordUpdated = Foundation.Notification.Name(
