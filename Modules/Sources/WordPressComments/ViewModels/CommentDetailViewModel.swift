@@ -339,7 +339,7 @@ final class CommentDetailViewModel: ObservableObject {
         // fails into `.failed`.
         isDeleted = false
         content = .loaded(detail)
-        titleResolver.resolve(ids: [detail.postID])
+        titleResolver.resolve([detail.post])
         // Fire once per screen, on the first successful fetch only.
         if isFirstFetch {
             tracker?.track(.detailViewed(commentID: commentID, postID: detail.postID))
