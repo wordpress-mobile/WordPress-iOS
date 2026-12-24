@@ -45,10 +45,24 @@ final class MediaLibraryViewModel: ObservableObject {
     let videoPressURLSource: any VideoPressURLSource
     let detailCapabilities: MediaLibraryCapabilities
     private let requiresOriginalImageFiles: Bool
+    private var pendingInitialAction: MediaLibraryInitialAction?
 
     /// Whether the signed-in user may add media to this library.
     /// Gates the Add menu and any future entry point that starts an upload.
     var canAddMedia: Bool { detailCapabilities.supportsUpload }
+
+    /// Whether an unconsumed initial action is still waiting to run.
+    var hasPendingInitialAction: Bool { pendingInitialAction != nil }
+
+    /// Consumes and returns the one-time initial action when the user can add
+    /// media. The first call always clears the action, including when
+    /// `canAddMedia` is false.
+    func takeInitialAction() -> MediaLibraryInitialAction? {
+        let action = pendingInitialAction
+        pendingInitialAction = nil
+        guard canAddMedia else { return nil }
+        return action
+    }
 
     /// Caches the most-recent `MediaItem` per item id so `makeDetailVM(for:)`
     /// can hand the detail screen a resolved value without re-fetching.
@@ -277,7 +291,8 @@ final class MediaLibraryViewModel: ObservableObject {
         noticePresenter: any MediaNoticePresenting,
         mediaHost: any MediaLibraryMediaHost,
         videoPressURLSource: any VideoPressURLSource,
-        capabilities: MediaLibraryCapabilities
+        capabilities: MediaLibraryCapabilities,
+        initialAction: MediaLibraryInitialAction? = nil
     ) {
         Self.nextLogInstanceID += 1
         self.logID = "\(search == nil ? "library" : "search")#\(Self.nextLogInstanceID)"
@@ -293,6 +308,7 @@ final class MediaLibraryViewModel: ObservableObject {
         self.videoPressURLSource = videoPressURLSource
         self.detailCapabilities = capabilities
         self.requiresOriginalImageFiles = mediaHost.requiresOriginalImageFiles
+        self.pendingInitialAction = initialAction
         startUploaderObserver()
     }
 
@@ -419,6 +435,7 @@ final class MediaLibraryViewModel: ObservableObject {
     // MARK: - Selection mode (M5)
 
     func enterSelectionMode() {
+        pendingInitialAction = nil
         isSelectionModeActive = true
     }
 
