@@ -225,6 +225,21 @@ Views, visitors and the other numbers charted over time can't work that way. The
 - `level` is for a running total, such as subscribers: its value today, which was lower by `growth` for every day before.
 - `hourly` says whether the field has values by the hour. The others are null then, as they are from WordPress.com.
 
+### Media
+
+The primary site's media fixture (`/wp/v2/sites/106707880/media`) consists of three mappings:
+
+- Two list answers (`v2_sites_106707880_media_page_1.json` and `v2_sites_106707880_media_page_2.json`), matching on `page=1` or `page=2` with `include` absent, and returning `X-WP-Total: 12` and `X-WP-TotalPages: 2`.
+- One item answer (`v2_sites_106707880_media_items.json`), matching when `include` is present and returning all 12 items (10 images, one PDF, and one MP3).
+
+Keep these rules when editing the media fixture:
+
+- No other mapping may answer `/wp/v2/sites/106707880/media`, so requests for extra pages or missing parameters fail unanswered.
+- Do not match on `context`, `per_page`, `_fields`, or `status`, so the same mappings continue to answer if the app switches list context.
+- Every item must carry the full edit-context field set (with matching `raw` and `rendered` titles and identical `modified_gmt` in the list and item answers).
+
+The `-ui-test-reset-everything` reset wipes Core Data and `UserDefaults`, but it does not clear the wordpress-rs cache database in the app's `Library` folder. On a warm cache, wordpress-rs skips item requests for IDs whose `modified_gmt` has not changed, which can hide broken item fixtures or parsing locally. Changing `modified_gmt` triggers a refetch, but a cached tile keeps its old data and label if that refetch fails. To get a cold run locally, remove the Jetpack app from the Simulator before running `MediaFixtureTests` (each CI job runs on a fresh Simulator in its own VM, though tests within the same job share that Simulator).
+
 ### Analytics
 
 A suite on the fixtures backend can assert on the analytics events the app sends. The app's requests to Tracks are answered by a fixture like any other request, and the test reads the events out of them, so what it sees is what Tracks would have received:

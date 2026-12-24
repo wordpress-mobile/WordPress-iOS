@@ -23,8 +23,6 @@ FOUNDATION_EXPORT const unsigned char WordPressVersionString[];
 #import <WordPress/MenusViewController.h>
 #import <WordPress/Media+Extensions.h>
 
-#import <WordPress/NSObject+Helpers.h>
-
 #import <WordPress/PostCategoryService.h>
 #import <WordPress/PostTagService.h>
 

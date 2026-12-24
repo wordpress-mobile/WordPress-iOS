@@ -241,7 +241,7 @@ NS_ASSUME_NONNULL_BEGIN
         return coreREST;
     }
     if (blog.xmlrpcApi) {
-        return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.password];
+        return [[TaxonomyServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.xmlrpcPassword];
     }
     return nil;
 }

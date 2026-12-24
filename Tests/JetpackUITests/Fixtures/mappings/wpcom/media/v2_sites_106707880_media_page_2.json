@@ -1,0 +1,109 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/media",
+    "queryParameters": {
+      "page": {
+        "equalTo": "2"
+      },
+      "include": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "X-WP-Total": "12",
+      "X-WP-TotalPages": "2"
+    },
+    "jsonBody": [
+      {
+        "id": 372,
+        "date": "2019-05-28T16:51:02",
+        "date_gmt": "2019-05-28T16:51:02",
+        "guid": {
+          "raw": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf",
+          "rendered": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf"
+        },
+        "modified": "2019-05-28T16:51:02",
+        "modified_gmt": "2019-05-28T16:51:02",
+        "slug": "sample-brochure",
+        "status": "inherit",
+        "type": "attachment",
+        "link": "https://infocusphotographers.com/sample-brochure/",
+        "permalink_template": "https://infocusphotographers.com/?attachment_id=372",
+        "generated_slug": "sample-brochure",
+        "title": {
+          "raw": "sample-brochure",
+          "rendered": "sample-brochure"
+        },
+        "author": 742098,
+        "comment_status": "open",
+        "ping_status": "closed",
+        "template": "",
+        "description": {
+          "raw": "",
+          "rendered": ""
+        },
+        "caption": {
+          "raw": "",
+          "rendered": ""
+        },
+        "alt_text": "",
+        "media_type": "file",
+        "mime_type": "application/pdf",
+        "media_details": {
+          "filesize": 245760
+        },
+        "post": null,
+        "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf",
+        "missing_image_sizes": []
+      },
+      {
+        "id": 371,
+        "date": "2019-05-28T16:51:00",
+        "date_gmt": "2019-05-28T16:51:00",
+        "guid": {
+          "raw": "https://infocusphotographers.files.wordpress.com/2019/05/sample-audio.mp3",
+          "rendered": "https://infocusphotographers.files.wordpress.com/2019/05/sample-audio.mp3"
+        },
+        "modified": "2019-05-28T16:51:00",
+        "modified_gmt": "2019-05-28T16:51:00",
+        "slug": "sample-audio",
+        "status": "inherit",
+        "type": "attachment",
+        "link": "https://infocusphotographers.com/sample-audio/",
+        "permalink_template": "https://infocusphotographers.com/?attachment_id=371",
+        "generated_slug": "sample-audio",
+        "title": {
+          "raw": "sample-audio",
+          "rendered": "sample-audio"
+        },
+        "author": 742098,
+        "comment_status": "open",
+        "ping_status": "closed",
+        "template": "",
+        "description": {
+          "raw": "",
+          "rendered": ""
+        },
+        "caption": {
+          "raw": "",
+          "rendered": ""
+        },
+        "alt_text": "",
+        "media_type": "file",
+        "mime_type": "audio/mpeg",
+        "media_details": {
+          "filesize": 1048576,
+          "length": 185,
+          "length_formatted": "3:05"
+        },
+        "post": null,
+        "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/sample-audio.mp3",
+        "missing_image_sizes": []
+      }
+    ]
+  }
+}

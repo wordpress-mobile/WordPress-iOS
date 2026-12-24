@@ -1,7 +1,7 @@
 import Combine
 import Foundation
 
-/// Detects bulk deletes that overlap a media grid's paged load.
+/// Detects deletes that overlap a media grid's paged load.
 ///
 /// Grids load every page by offset. Deleting items while a load requests
 /// later pages shifts the server's list, so the load skips the items that
@@ -23,6 +23,11 @@ final class MediaPageShiftMonitor {
     /// whose load started before the change must load again from page 1.
     @Published private(set) var generation = 0
 
+    /// Emits synchronously on `@MainActor` right after `generation` increments
+    /// so an observing view model stops a running load before its in-flight
+    /// page call can resume on the next turn.
+    private let pageShiftSubject = PassthroughSubject<Void, Never>()
+
     private var activeLoadCount = 0
     private var loadStartCount = 0
 
@@ -43,6 +48,17 @@ final class MediaPageShiftMonitor {
         guard anySucceeded else { return }
         if batch.overlapsLoad || loadStartCount != batch.loadStartCount {
             generation += 1
+            pageShiftSubject.send()
+        }
+    }
+
+    /// Runs `handler` synchronously on `@MainActor` each time `generation`
+    /// increments. Cancel the returned token to stop observing.
+    func onPageShift(_ handler: @escaping @MainActor () -> Void) -> AnyCancellable {
+        pageShiftSubject.sink {
+            MainActor.assumeIsolated {
+                handler()
+            }
         }
     }
 }

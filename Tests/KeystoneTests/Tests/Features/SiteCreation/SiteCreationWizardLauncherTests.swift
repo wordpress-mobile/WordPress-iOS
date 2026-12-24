@@ -1,12 +1,13 @@
+import AutomatticTracks
 import Testing
 
 @testable import WordPress
 
 struct SiteCreationWizardLauncherTests {
-    @Test func jetpackWithFlagGetsShortFlow() {
+    @Test func jetpackTreatmentGetsShortFlow() {
         let launcher = SiteCreationWizardLauncher(
             isJetpack: true,
-            isShortFlowEnabled: true,
+            abTesting: StubABTesting(variation: .treatment),
             isPlansInSiteCreationEnabled: true
         )
 
@@ -17,7 +18,7 @@ struct SiteCreationWizardLauncherTests {
     @Test func shortFlowWithoutPlansSkipsPlanStep() {
         let launcher = SiteCreationWizardLauncher(
             isJetpack: true,
-            isShortFlowEnabled: true,
+            abTesting: StubABTesting(variation: .treatment),
             isPlansInSiteCreationEnabled: false
         )
 
@@ -25,25 +26,56 @@ struct SiteCreationWizardLauncherTests {
         #expect(launcher.steps == [.address, .siteAssembly])
     }
 
-    @Test func jetpackWithoutFlagGetsCurrentFlow() {
-        let launcher = SiteCreationWizardLauncher(
-            isJetpack: true,
-            isShortFlowEnabled: false,
-            isPlansInSiteCreationEnabled: true
-        )
-
-        #expect(launcher.flow == .current)
-        #expect(launcher.steps == [.intent, .design, .address, .plan, .siteAssembly])
-    }
-
-    @Test func wordPressAppGetsCurrentFlowEvenWithFlag() {
+    @Test func wordPressAppGetsCurrentFlow() {
+        let abTesting = StubABTesting(variation: .treatment)
         let launcher = SiteCreationWizardLauncher(
             isJetpack: false,
-            isShortFlowEnabled: true,
+            abTesting: abTesting,
             isPlansInSiteCreationEnabled: true
         )
 
         #expect(launcher.flow == .current)
         #expect(launcher.steps == [.intent, .design, .address, .siteAssembly])
+        #expect(abTesting.requestedExperiments.isEmpty)
+    }
+
+    @Test func jetpackControlGetsCurrentFlow() {
+        let abTesting = StubABTesting(variation: .control)
+        let launcher = SiteCreationWizardLauncher(
+            isJetpack: true,
+            abTesting: abTesting,
+            isPlansInSiteCreationEnabled: true
+        )
+
+        #expect(launcher.flow == .current)
+        #expect(abTesting.requestedExperiments == ["jpios_site_creation_short_flow_v1"])
+    }
+
+    @Test func jetpackWithoutAssignmentGetsCurrentFlow() {
+        let launcher = SiteCreationWizardLauncher(
+            isJetpack: true,
+            abTesting: StubABTesting(variation: nil),
+            isPlansInSiteCreationEnabled: true
+        )
+
+        #expect(launcher.flow == .current)
+    }
+}
+
+private final class StubABTesting: ABTesting {
+    let variation: Variation?
+    private(set) var requestedExperiments: [String] = []
+
+    init(variation: Variation?) {
+        self.variation = variation
+    }
+
+    func refresh(completion: (() -> Void)?) {
+        completion?()
+    }
+
+    func experiment(_ name: String) -> Variation? {
+        requestedExperiments.append(name)
+        return variation
     }
 }

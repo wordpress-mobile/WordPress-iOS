@@ -47,7 +47,7 @@ public struct LoggingURLRedactor {
             return false
         }
 
-        let auth_schemes = ["wordpress", "wpinternal", "wordpress-oauth-v2", "wpdebug", "wpalpha"]
+        let auth_schemes = ["wordpress", "wpinternal", "wordpress-oauth-v2", "wpdebug"]
 
         // If the scheme doesn't match, this definitely isn't an auth URL
         guard let scheme = url.scheme, auth_schemes.contains(scheme) else {

@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-10-23 11:39:22+0000 */
+/* Translation-Revision-Date: 2026-12-10 10:58:42+0000 */
 /* Plural-Forms: nplurals=1; plural=0; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ko_KR */
@@ -5714,8 +5714,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "실행 취소";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6372,8 +6371,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "블로깅에 대한 알림을 일주일에 <strong>한 번<\/strong> %1$@ %2$@에 받게 됩니다.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "앱에 알림이 표시됩니다.";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6536,6 +6534,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "댓글 추가";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "서버에서 애플리케이션 비밀번호로 로그인이 차단되고 있습니다. 도움말은 호스팅 공급업체에 문의하세요.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "로그인이 취소되었음";
 
@@ -6562,6 +6563,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "사이트의 XML-RPC 엔드포인트를 확인할 수 없습니다.";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "이 앱은 사용자가 13세 이상이어야 합니다. Apple 계정에서 13세 미만으로 통보되어서 로그아웃되었으며 이 기기에서 사이트가 제거되었습니다.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "이 앱은 사용자가 13세 이상이어야 합니다. Apple 계정에서 13세 미만으로 통보되어서 로그인할 수 없습니다.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "연령 요건이 충족되지 않음";
 
 /* Age between dates equaling one hour. */
 "an hour" = "1시간";
@@ -6632,9 +6642,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "생성일";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "이 애플리케이션 비밀번호는 현재 앱에서 사용 중입니다.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "최근 사용";
 
@@ -6658,6 +6665,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of application passwords list */
 "applicationPassword.list.title" = "애플리케이션 비밀번호";
+
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "해지";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "이 애플리케이션 비밀번호는 현재 앱에서 사용 중이며, 여기에서 해지할 수 없습니다.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "애플리케이션 비밀번호를 해지할 수 없음";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "\"%1$@\" 해지 여부 이 비밀번호를 사용하는 앱에서는 사이트에 접근할 수 없게 됩니다.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "애플리케이션 비밀번호 해지 여부가 사이트에서 확인되지 않았습니다. 다시 시도해 주세요.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "애플리케이션 비밀번호 해지";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "사용 중인 애플리케이션 비밀번호를 앱에서 확인할 수 없습니다. 비밀번호를 해지하기 전에 다시 시도하세요.";
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "현재 사이트의 URL을 찾을 수 없습니다.";
@@ -6987,9 +7015,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "로그 로드 중 오류 발생";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "파일로 내보내기";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "상세 로깅";
 
@@ -7038,9 +7063,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "새 봇 채팅";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "새 지원 티켓";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "대화 없음";
 
@@ -7049,21 +7071,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "로그를 찾을 수 없음";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "공유 또는 저장할 파일로 저장";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "지원팀에 직접 로그 보내기";
-
-/* Button to share content */
-"com.jetpack.support.share" = "공유";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "활동 로그 공유";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "지원팀과 공유 중입니다!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "위의 버튼을 사용하여 새 대화 시작";
@@ -7119,6 +7126,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "보내기";
 
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "대화";
+
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "사람의 지원으로 이전됨";
 
@@ -7135,7 +7145,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.unified.conversations.loading" = "대화 로드 중...";
 
 /* Title of the screen listing the user's support conversations. */
-"com.jetpack.support.unified.conversations.title" = "도움말 이용";
+"com.jetpack.support.unified.conversations.title" = "도움말 가져오기";
 
 /* Message shown when a support request fails. */
 "com.jetpack.support.unified.error.message" = "문제가 발생했습니다. 나중에 다시 시도해 보세요.";
@@ -7272,6 +7282,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "%1$@에 회신";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "변경 사항 저장 중";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "답글 발송 중";
 
@@ -7281,8 +7294,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "임시글 삭제";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "변경 사항 취소";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "계속 편집하기";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "클릭하여";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "임시글 저장";
@@ -7295,6 +7314,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "이 글에 대한 댓글은 마감되었습니다.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "변경 사항을 저장하지 못했습니다.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "답글을 보내지 못했습니다.";
@@ -7310,6 +7332,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "답글을 남겨 주세요...";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "댓글 편집";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "답글";
@@ -7349,6 +7374,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "영구적으로 삭제";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "편집";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "더 보기";
@@ -7437,6 +7465,45 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "댓글에 좋아요를 표시하지 못했습니다.";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "대기 중인 댓글 검토";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "검토";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "검토 완료";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "댓글 %1$d개가 검토되었습니다.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "댓글 %1$d개가 검토되었습니다.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "이 세션에서 검토된 댓글이 없습니다.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d\/%2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "건너뛰기";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "%1$d개를 건너뛰었습니다.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "댓글 %1$d개를 건너뛰었습니다.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "댓글 %1$d개를 건너뛰었습니다.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "검토 대기 중";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "휴지통으로 댓글 이동 중 오류 발생";
 
@@ -7487,6 +7554,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "휴지통";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "결과 없음";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "댓글 검색";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "앱에 저장된 사용자 이름 또는 비밀번호가 만료되었을 수 있습니다. 설정에서 비밀번호를 재입력 후 다시 시도해 보세요.";
@@ -8044,6 +8117,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "자세히 표시";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "계속 편집하려면 편집기를 다시 로드하세요.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "편집기 다시 로드";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "편집기 작동 중지됨";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "편집기 오류";
 
@@ -8052,6 +8134,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "미디어 삽입 실패";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "선택한 미디어를 로드할 수 없습니다. 이 기기에 완전히 다운로드되지 않았을 수 있습니다.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "캡처한 미디어를 처리할 수 없습니다.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "일부 미디어를 삽입할 수 없음";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "아이템 %1$d개를 로드할 수 없으며 건너뛰었습니다. 이 기기에 완전히 다운로드되지 않았을 수 있습니다.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "아이템 1개를 로드할 수 없으며 건너뛰었습니다. 이 기기에 완전히 다운로드되지 않았을 수 있습니다.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "모두";
@@ -8073,24 +8170,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "미분류";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld개 단어";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld개 단어";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld개 단어";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld개 단어";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld개 단어";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld개 단어";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "예: 1122334455";
@@ -9527,7 +9606,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "비디오 촬영";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "추가";
 
 /* Button name in the more menu */
@@ -9544,6 +9623,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "선택";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "취소";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "완료";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "확인";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "취소";
@@ -9565,6 +9653,99 @@ Example: Reply to Pamela Nguyen */
 
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "삭제되었습니다.";
+
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "삭제";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "이 아이템을 영구적으로 삭제하시겠습니까?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "대체 텍스트";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "대체 텍스트";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "대체 텍스트";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "이미지 캡션";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "캡션";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "캡션";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "이미지 설명";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "설명";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "설명";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "이미지 제목";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "제목";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "제목";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "규격";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "파일 이름";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "파일 크기";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "파일 형식";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "MIME 형식";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "업로드됨";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "오디오";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "문서";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "이미지 미리보기";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "비디오 미리보기";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "공유 취소";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "소스 URL이 유효하지 않습니다.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "미디어를 삭제할 수 없음";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "변경 사항을 저장할 수 없음";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "미디어를 공유할 수 없음";
 
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "이 필터의 미디어 없음";
@@ -9589,6 +9770,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "이미지";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "필터";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "비디오";
@@ -9637,6 +9821,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "검색과 일치하는 미디어 없음";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "선택되지 않음";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "선택됨";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "삭제 중";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "선택한 아이템 삭제";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "이러한 아이템을 영구적으로 삭제하시겠습니까?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "일부 아이템을 삭제할 수 없습니다. 다시 시도해 주세요.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "선택";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "공유할 아이템 준비 중";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "선택한 아이템을 공유할 수 없습니다.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "아이템 선택";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d개 이미지 선택됨";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d개 이미지 선택됨";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d개 아이템 선택됨";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d개 아이템 선택됨";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "선택한 아이템을 공유할 수 없습니다.";
@@ -9743,6 +9969,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "선택한 파일에 접근할 수 없습니다.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "사이트에 연결할 수 없습니다. 아직 로그인되어 있는지 확인하세요.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "파일 형식을 확인할 수 없습니다.";
 
@@ -9764,35 +9993,50 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "계속 업로드하기";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "모두 업로드됨";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "모든 업로드 취소";
-
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "업로드 취소";
 
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "진행 중인 모든 업로드가 취소됩니다. 취소할 수 없습니다.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "모든 실패 무시";
+/* Bulk action: cancel every in-flight upload. */
+"mediaLibrary.uploads.bulk.cancelAllUploads" = "모든 업로드 항목 취소";
+
+/* Bulk action: remove every failed upload from the queue. */
+"mediaLibrary.uploads.bulk.removeAll" = "실패한 모두 제거";
 
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "모든 실패 다시 시도";
 
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "업로드 취소";
+
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "닫기";
 
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "업로드 항목 없음";
+
 /* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "무시";
+"mediaLibrary.uploads.remove" = "제거";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "다시 시도";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "업로드";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "이미지 플레이그라운드";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "무료 사진 라이브러리";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "외부 미디어";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "무료 사진 라이브러리";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "이미지 플레이그라운드";
@@ -9895,6 +10139,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "젯팩 앱에서는 워드프레스 앱의 모든 기능을 보유하며, 이제 통계, 리더, 알림 등에 독점적으로 접근할 수 있습니다.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "젯팩 앱에서는 워드프레스 앱의 모든 기능을 보유하며, 이제 통계, 알림 등에 독점적으로 접근할 수 있습니다.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "전환은 무료이며 1분밖에 걸리지 않습니다.";
@@ -10456,6 +10703,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "비주얼 편집기";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "계속";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "나가기";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "지금 나가면 미디어 업로드처럼 아직 진행 중인 모든 것이 중지되며 페이지에 추가되지 않습니다.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "지금 나가면 미디어 업로드처럼 아직 진행 중인 모든 것이 중지되며 글에 추가되지 않습니다.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "페이지가 아직 준비되지 않았음";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "글이 아직 준비되지 않았음";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "미디어 업로드와 같은 몇 가지가 편집기에서 아직 진행 중입니다. 계속하면 페이지에서 누락되거나 손상될 수 있습니다.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "미디어 업로드와 같은 몇 가지가 편집기에서 아직 진행 중입니다. 계속하면 글에서 누락되거나 손상될 수 있습니다.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "보기";
 
@@ -10566,6 +10837,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "\"%@\"을 영구 삭제하시겠습니까?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "이 기기에서 이 글을 더는 사용할 수 없습니다. 목록을 새로 고치고 다시 시도하세요.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "앱이 이전에 변경한 내용을 서버에 업로드하는 중입니다. 나중에 다시 시도하세요.";
@@ -11374,6 +11648,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "reader.notice.user.block.failed";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "알림";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "북마크";
 
@@ -11548,14 +11825,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "최근";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "저장한 글의 한도 1,000개에 도달했습니다. 더 저장하려면 일부를 제거하세요.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "이 글을 저장하고 원할 때마다 돌아와서 다시 읽으세요. 동일한 워드프레스닷컴 계정에 로그인된 기기 전체에서 저장한 글이 동기화됩니다.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "나중에 보기 위해 글 저장";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "저장됨";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "글의 북마크 아이콘을 눌러 목록에 저장하세요.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "저장한 글 없음";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "저장한 글을 로드할 수 없음";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "선택한 파일은 유효한 저장된 글 내보내기 파일이 아닙니다.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "글 %1$d개만 이 기기에 저장됩니다. 저장한 글 1,000개까지 계정에서 유지됩니다. 일부를 제거하여 공간을 확보하세요.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "글 %1$d개만 이 기기에 저장됩니다. 저장한 글 1,000개까지 계정에서 유지됩니다. 일부를 제거하여 공간을 확보하세요.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "저장한 글 한도에 도달";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "댓글 %1$d개";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "댓글 %1$d개";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "%1$@ 저장됨";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "저장된 글 설정";
@@ -11590,11 +11900,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d 가져옴, %2$d 건너뜀, %3$d 실패함.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "회원님 계정에 글 저장 중...";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "저장된 글";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "저장한 글을 가져오거나 내보내려면 워드프레스닷컴에 로그인하세요.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "저장된 글";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "제거";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "저장한 글 중에서 글을 제거할 수 없습니다.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "기록 지우기";
@@ -11725,6 +12047,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "%@ 팔로우 취소";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "소개";
 
 /* Field title */
 "reader.userProfile.site" = "사이트";
@@ -12095,6 +12420,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "도메인 선택";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "무료로 시작하여 언제든지 사용자 정의 도메인 네임으로 업그레이드하세요.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "무료로 시작";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "%1$@에서 무료로 시작";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "추가";
 
@@ -12446,6 +12780,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "구독자";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "최신 글 %1$@의 좋아요 개수: %2$@개";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "총 워드프레스닷컴 구독자: %@";
 
@@ -12701,6 +13038,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "최대 7일 상당의 로그가 저장됩니다.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "%1$@ 지원의 AI와 채팅 중입니다.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "활성화";
 
@@ -12791,11 +13131,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "젯팩 모바일 봇 대본";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "앱 내부에서 무엇이 진행 중인지 알아보세요.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "애플리케이션 로그";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "진단";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "언제든지 지원팀의 답변 이용";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
-"support.root.getHelp.title" = "도움말 이용";
+"support.root.getHelp.title" = "도움말 가져오기";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "어떻게 도와드릴까요?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "시작하는 데 도움이 되는 설명서와 튜토리얼입니다.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "도움말 센터";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "지원 프로필 로드하기";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "지원 프로필";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "지원 채팅에 접근하려면 워드프레스닷컴에 로그인하세요.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "워드프레스닷컴 로그인";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "문제 진단에 도움이 되는 도구";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "시스템 상태 보고서";
+
+/* Title of the support screen. */
+"support.root.title" = "고객지원";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "커뮤니티 포럼에서 질문하고 자원봉사자 그룹으로부터 도움말을 받으세요.";
@@ -12808,9 +13187,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Support email label. */
 "support.row.contactEmail.title" = "이메일";
-
-/* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "지원 문의";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "디버그";
@@ -12884,6 +13260,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "태그";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "이 사이트를 업데이트하려면 워드프레스닷컴에 다시 로그인하세요.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "활성화하기";
@@ -13222,6 +13601,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "계정의 사이트를 로드할 수 없습니다. 나중에 다시 시도해 주세요.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "이전에 사용한 워드프레스닷컴 계정으로 로그인하세요.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "이메일 주소%@(으)로 로그인해 주세요.";
 
@@ -13239,12 +13621,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "로그인";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "워드프레스닷컴 로그인";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "계정에 접근하려면 워드프레스닷컴에 로그인해야 합니다.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "첨부 파일 추가";

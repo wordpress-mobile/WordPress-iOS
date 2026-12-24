@@ -1,29 +1,26 @@
 #!/bin/bash -eu
 
-# Usage: should-skip-job.sh [validation|localization|build|swift-packages]
+# Usage: should-skip-job.sh [validation|build|swift-packages] [diff-base]
 # Prints a skip reason, or false to run. Both exit 0; invalid arguments exit 15.
 # Whole jobs use this output at pipeline upload; swift-packages selects part of a job.
-# Only webhook PRs can skip. WORDPRESS_CI_FULL_BUILD=1 forces a full run.
+# Webhook PRs and verified trunk push ranges can skip. CI_FULL_BUILD=1 forces a full run.
 
 run_job() { echo false; exit 0; }
 
 job="${1:-}"
 case "$job" in
-  validation|localization|build|swift-packages) ;;
+  validation|build|swift-packages) ;;
   *) echo "Unknown job type: $job" >&2; exit 15 ;;
 esac
 
-if [[ "${WORDPRESS_CI_FULL_BUILD:-}" == 1 || "${BUILDKITE_SOURCE:-}" != webhook ||
-      -n "${BUILDKITE_TAG:-}" || ! "${BUILDKITE_PULL_REQUEST:-}" =~ ^[0-9]+$ ]]; then
-  run_job
-fi
+[[ -n ${2:-} ]] || run_job
 
 # Documentation and release metadata are unrelated to all four jobs.
 PATTERNS=(
-  '*.md' '*.po' '*.pot' 'docs/*' '.gitignore' 'config/Version.public.xcconfig'
-  'RELEASE-NOTES.txt'
-  'WordPress/Resources/beta_app_description.txt' 'WordPress/Resources/release_notes.txt'
-  'WordPress/Jetpack/Resources/beta_app_description.txt' 'WordPress/Jetpack/Resources/release_notes.txt'
+  'README.md' 'CONTRIBUTING.md' 'CODE-OF-CONDUCT.md' 'SECURITY.md' 'AGENTS.md' 'CLAUDE.md'
+  'docs/*' '.github/*.md' '.claude/skills/*.md' '.github/dependabot.yml' '.gitignore'
+  'CODESTYLE.md' 'MIGRATIONS.md' 'RELEASE-NOTES.txt'
+  'WordPress/Resources/AppStoreStrings.po' 'WordPress/Jetpack/Resources/AppStoreStrings.po'
 )
 # The builds, the unit tests, the string catalog check and the GlotPress lane run Fastlane
 # through Bundler. Only its App Store metadata can be ignored.
@@ -41,6 +38,6 @@ case "$job" in
     ;;
 esac
 
-pr_changed_files --all-match "${PATTERNS[@]}" || run_job
+check_changed_files --base "$2" --all-match "${PATTERNS[@]}" >&2 || run_job
 
 echo "No relevant files changed"

@@ -137,6 +137,7 @@ func waitForState(
 /// Polls `condition` until it holds, for side effects (like file deletion)
 /// that no published state reflects.
 func waitUntil(
+    isolation: isolated (any Actor)? = #isolation,
     timeout: Duration = .seconds(5),
     _ condition: () -> Bool
 ) async throws {
@@ -151,8 +152,30 @@ func waitUntil(
 // MARK: - MediaWithEditContext fixture
 
 private final class TestMediaDetails: MediaDetails {
+    private let payload: MediaDetailsPayload?
+    private let videoPressDetails: VideoPressMediaDetails?
+
+    init(
+        payload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
+    ) {
+        self.payload = payload
+        self.videoPressDetails = videoPressDetails
+        super.init(noHandle: .init())
+    }
+
+    required init(unsafeFromHandle handle: UInt64) {
+        self.payload = nil
+        self.videoPressDetails = nil
+        super.init(unsafeFromHandle: handle)
+    }
+
     override func parseAsMimeType(mimeType: String) -> MediaDetailsPayload? {
-        nil
+        payload
+    }
+
+    override func parseVideopress(mimeType: String) -> VideoPressMediaDetails? {
+        videoPressDetails
     }
 }
 
@@ -160,14 +183,23 @@ extension MediaWithEditContext {
     static func fixture(
         id: Int64 = 9999,
         titleRaw: String? = nil,
+        titleRendered: String? = nil,
         slug: String = "",
         sourceUrl: String = "",
-        mimeType: String = ""
+        mimeType: String = "",
+        altText: String = "",
+        captionRaw: String = "",
+        captionRendered: String = "",
+        descriptionRaw: String = "",
+        descriptionRendered: String = "",
+        dateGmt: Date = Date(timeIntervalSince1970: 0),
+        detailsPayload: MediaDetailsPayload? = nil,
+        videoPressDetails: VideoPressMediaDetails? = nil
     ) -> MediaWithEditContext {
         MediaWithEditContext(
             id: id,
             date: WpDateString(value: ""),
-            dateGmt: Date(timeIntervalSince1970: 0),
+            dateGmt: dateGmt,
             guid: PostGuidWithEditContext(raw: nil, rendered: ""),
             link: "",
             modified: WpDateString(value: ""),
@@ -178,17 +210,17 @@ extension MediaWithEditContext {
             password: nil,
             permalinkTemplate: "",
             generatedSlug: "",
-            title: PostTitleWithEditContext(raw: titleRaw, rendered: titleRaw ?? ""),
+            title: PostTitleWithEditContext(raw: titleRaw, rendered: titleRendered ?? titleRaw ?? ""),
             author: 0,
             commentStatus: .closed,
             pingStatus: .closed,
             template: "",
-            altText: "",
-            caption: MediaCaptionWithEditContext(raw: "", rendered: ""),
-            description: MediaDescriptionWithEditContext(raw: "", rendered: ""),
+            altText: altText,
+            caption: MediaCaptionWithEditContext(raw: captionRaw, rendered: captionRendered),
+            description: MediaDescriptionWithEditContext(raw: descriptionRaw, rendered: descriptionRendered),
             mediaType: .file,
             mimeType: mimeType,
-            mediaDetails: TestMediaDetails(noHandle: .init()),
+            mediaDetails: TestMediaDetails(payload: detailsPayload, videoPressDetails: videoPressDetails),
             postId: nil,
             sourceUrl: sourceUrl,
             missingImageSizes: []
@@ -196,15 +228,26 @@ extension MediaWithEditContext {
     }
 }
 
-/// Top-level alias matching the call shape used by selection / share tests.
+/// Builds a `MediaItem` for share filename tests.
 func makeMediaFixture(
     id: Int64 = 9999,
     titleRaw: String? = nil,
     slug: String = "",
     sourceUrl: String = "",
     mimeType: String = ""
-) -> MediaWithEditContext {
-    .fixture(id: id, titleRaw: titleRaw, slug: slug, sourceUrl: sourceUrl, mimeType: mimeType)
+) -> MediaItem {
+    MediaItem(
+        id: id,
+        rawTitle: titleRaw,
+        slug: slug,
+        sourceUrl: sourceUrl,
+        mimeType: mimeType,
+        altText: "",
+        rawCaption: "",
+        rawDescription: "",
+        dateGmt: Date(timeIntervalSince1970: 0),
+        detailsPayload: nil
+    )
 }
 
 // MARK: - MediaUploadPolicy helper

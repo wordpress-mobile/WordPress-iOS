@@ -9,15 +9,6 @@ import WordPressAPIInternal
 public enum MediaKind: String, CaseIterable, Hashable, Sendable {
     case image, video, audio, document
 
-    init?(payload: MediaDetailsPayload) {
-        switch payload {
-        case .image: self = .image
-        case .video: self = .video
-        case .audio: self = .audio
-        case .document: self = .document
-        }
-    }
-
     /// Coarse, best-effort classification of a content type before an upload
     /// is materialized. Defaults to `.document` for anything that isn't
     /// recognizably image, video, or audio. The materializer derives the

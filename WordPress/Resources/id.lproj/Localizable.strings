@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-10-23 11:39:04+0000 */
+/* Translation-Revision-Date: 2026-12-10 10:58:36+0000 */
 /* Plural-Forms: nplurals=2; plural=n > 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: id */
@@ -5717,8 +5717,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
    Button in the notification presented when a prompt is skipped
    Button title. Reverts a comment moderation action.
    Button title. Reverts the previous notification operation
-   Revert an operation
-   Revert enabling notification after successfully subcribing to the comments for the post. */
+   Revert an operation */
 "Undo" = "Urungkan";
 
 /* Title for a button that unsubscribes the user from the post. */
@@ -6375,8 +6374,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Blogging Reminders description confirming a user's choices. The placeholder will be replaced at runtime with a day of the week. The HTML markup is used to bold the word 'once'. */
 "You'll get a reminder to blog <strong>once<\/strong> a week on %@ at %@." = "Anda akan mendapat pengingat blogging <strong>satu kali<\/strong> seminggu pada %1$@ pada %2$@.";
 
-/* Message for the action with opt-out revert action.
-   The app successfully subscribed to the comments for the post */
+/* Message for the action with opt-out revert action. */
 "You'll get notifications in the app" = "Anda akan menerima pemberitahuan di aplikasi";
 
 /* Blogging Reminders description confirming a user's choices. The first placeholder will be populated with a count of the number of times a week they'll be reminded. The second will be a formatted list of days. For example: 'You'll get reminders to blog 2 times a week on Monday and Tuesday. */
@@ -6539,6 +6537,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Accessibility identifier for an 'Add Comment' button */
 "addCommentButton.accessibilityIdentifity" = "Tambah Komentar";
 
+/* Error message when a self-hosted site's server blocks application password authentication by not passing the HTTP Authorization header to WordPress. */
+"addSite.selfHosted.authorizationHeaderBlocked" = "Server Anda memblokir login dengan kata sandi aplikasi. Hubungi penyedia hosting Anda untuk mendapatkan bantuan.";
+
 /* Error message when user cancels login */
 "addSite.selfHosted.cancelled" = "Login dibatalkan";
 
@@ -6565,6 +6566,15 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Error message when the app cannot find the XML-RPC endpoint of a self-hosted WordPress site */
 "addSite.selfHosted.xmlrpcEndpointNotFound" = "Tidak dapat menentukan titik akhir XML-RPC situs";
+
+/* Message shown after age restriction enforcement signs a person out and removes their sites */
+"ageRequirement.restrictionAlert.signedOutMessage" = "Aplikasi ini mewajibkan pengguna berusia 13 tahun atau lebih. Akun Apple Anda melaporkan bahwa usia Anda di bawah 13 tahun, sehingga Anda dikeluarkan dari akun dan situs Anda dihapus dari perangkat ini.";
+
+/* Message shown when an age-restricted person tries to sign in */
+"ageRequirement.restrictionAlert.signedOutUserMessage" = "Aplikasi ini mewajibkan pengguna berusia 13 tahun atau lebih. Akun Apple Anda melaporkan bahwa usia Anda di bawah 13 tahun, sehingga Anda tidak dapat login.";
+
+/* Title of an alert explaining that the person does not meet the app's minimum age requirement */
+"ageRequirement.restrictionAlert.title" = "Syarat usia tidak terpenuhi";
 
 /* Age between dates equaling one hour. */
 "an hour" = "satu jam";
@@ -6635,9 +6645,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Title of row for displaying an application password's creation date */
 "applicationPassword.item.creationDate" = "Tanggal Pembuatan";
 
-/* Footer message indicating that this application password is currently active and being used by the app */
-"applicationPassword.item.currentlyInUse" = "Kata sandi aplikasi ini sedang digunakan oleh aplikasi.";
-
 /* Title of row for displaying an application password's last used date */
 "applicationPassword.item.lastUsed" = "Terakhir Digunakan";
 
@@ -6661,6 +6668,27 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Title of application passwords list */
 "applicationPassword.list.title" = "Kata Sandi Aplikasi";
+
+/* Confirmation button for revoking an application password */
+"applicationPassword.revoke.button" = "Cabut";
+
+/* Explanation for protecting the current application password */
+"applicationPassword.revoke.current" = "Kata sandi aplikasi ini sedang digunakan oleh aplikasi dan tidak dapat dicabut di sini.";
+
+/* Title of application password revocation error */
+"applicationPassword.revoke.errorTitle" = "Tidak Dapat Mencabut Kata Sandi Aplikasi";
+
+/* Revocation confirmation. %1$@ is the application password name. */
+"applicationPassword.revoke.message" = "Cabut \"%1$@\"? Aplikasi yang menggunakan kata sandi ini akan kehilangan akses ke situs Anda.";
+
+/* Error when a site does not confirm revocation */
+"applicationPassword.revoke.notConfirmed" = "Situs tidak mengonfirmasi bahwa kata sandi aplikasi dicabut. Coba lagi.";
+
+/* Button and confirmation title for revoking an application password */
+"applicationPassword.revoke.title" = "Cabut Kata Sandi Aplikasi";
+
+/* Explanation when the app cannot safely revoke an application password */
+"applicationPassword.revoke.unknownCurrent" = "Aplikasi tidak dapat memverifikasi kata sandi aplikasi mana yang digunakannya. Coba lagi sebelum mencabut kata sandi.";
 
 /* Error message when the current site's url cannot be found */
 "applicationPasswordMigration.error.siteUrlNotFound" = "Tidak dapat menemukan url situs saat ini";
@@ -6990,9 +7018,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Error title when logs fail to load */
 "com.jetpack.support.errorLoadingLogs" = "Error saat memuat log";
 
-/* Option to export log as a file */
-"com.jetpack.support.exportAsFile" = "Ekspor sebagai file";
-
 /* Toggle title for enabling extensive logging */
 "com.jetpack.support.extensiveLogging" = "Pencatatan Log Ekstensif";
 
@@ -7041,9 +7066,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* The title of a new bot chat in the support area of the app */
 "com.jetpack.support.new-bot-chat" = "Obrolan Bot Baru";
 
-/* Option to create a new support ticket */
-"com.jetpack.support.newSupportTicket" = "Tiket Dukungan Baru";
-
 /* Label shown when there are no bot conversations */
 "com.jetpack.support.noConversations" = "Tidak Ada Percakapan";
 
@@ -7052,21 +7074,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 
 /* Label shown when no log files are available */
 "com.jetpack.support.noLogsFound" = "Log Tidak Ditemukan";
-
-/* Description for saving log as a file */
-"com.jetpack.support.saveAsFile" = "Simpan sebagai file untuk dibagikan atau disimpan";
-
-/* Description for sending logs to support */
-"com.jetpack.support.sendLogsToSupport" = "Kirim log langsung ke tim dukungan";
-
-/* Button to share content */
-"com.jetpack.support.share" = "Bagikan";
-
-/* Navigation title for sharing activity log */
-"com.jetpack.support.shareActivityLog" = "Bagikan Log Aktivitas";
-
-/* Message shown when sharing log with support */
-"com.jetpack.support.sharingWithSupport" = "Berbagi dengan dukungan!";
 
 /* Description encouraging user to start a new conversation */
 "com.jetpack.support.startNewConversation" = "Mulai percakapan baru dengan tombol di atas";
@@ -7122,6 +7129,9 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Button that sends the message written for the AI Assistant. */
 "com.jetpack.support.unified.conversation.send" = "Kirim";
 
+/* Navigation bar title of a single support conversation, shown while its subject is on screen. */
+"com.jetpack.support.unified.conversation.title" = "Percakapan";
+
 /* Shown in a conversation where the AI Assistant handed the question to the support team. */
 "com.jetpack.support.unified.conversation.transferred" = "Dialihkan ke tim dukungan";
 
@@ -7138,7 +7148,7 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 "com.jetpack.support.unified.conversations.loading" = "Memuat percakapan...";
 
 /* Title of the screen listing the user's support conversations. */
-"com.jetpack.support.unified.conversations.title" = "Dapatkan bantuan";
+"com.jetpack.support.unified.conversations.title" = "Dapatkan Bantuan";
 
 /* Message shown when a support request fails. */
 "com.jetpack.support.unified.error.message" = "Terjadi kesalahan. Silakan coba lagi nanti.";
@@ -7275,6 +7285,9 @@ Example: Comment on
 Example: Reply to Pamela Nguyen */
 "comment.header.subText.reply" = "Balasan untuk %1$@";
 
+/* VoiceOver announcement made when changes to an edited comment start saving */
+"commentComposer.accessibility.saving" = "Menyimpan perubahan";
+
 /* VoiceOver announcement made when a reply starts sending */
 "commentComposer.accessibility.sending" = "Mengirim balasan";
 
@@ -7284,8 +7297,14 @@ Example: Reply to Pamela Nguyen */
 /* Button label to delete a saved draft */
 "commentComposer.action.deleteDraft" = "Hapus Konsep";
 
+/* Button label to discard unsaved changes to a comment */
+"commentComposer.action.discardChanges" = "Buang Perubahan";
+
 /* Button label to continue editing instead of discarding changes */
 "commentComposer.action.keepEditing" = "Lanjutkan Mengedit";
+
+/* Button label to save changes to an edited comment */
+"commentComposer.action.save" = "Simpan";
 
 /* Button label to save the current text as a draft */
 "commentComposer.action.saveDraft" = "Simpan Konsep";
@@ -7298,6 +7317,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message shown when comments are disabled for the post */
 "commentComposer.error.closed" = "Komentar untuk pos ini telah ditutup.";
+
+/* Error message shown when editing a comment fails */
+"commentComposer.error.editFailed" = "Gagal menyimpan perubahan.";
 
 /* Error message shown when sending a reply fails */
 "commentComposer.error.replyFailed" = "Gagal mengirim balasan.";
@@ -7313,6 +7335,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Placeholder text in the composer text input field */
 "commentComposer.placeholder" = "Tinggalkan balasan…";
+
+/* Title of the compose screen for editing a comment */
+"commentComposer.title.edit" = "Edit Komentar";
 
 /* Title of the compose screen for replying to a comment */
 "commentComposer.title.reply" = "Balas";
@@ -7352,6 +7377,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Moderation toolbar button that permanently deletes a comment */
 "commentDetail.action.deletePermanently" = "Hapus Secara Permanen";
+
+/* Button label to edit a comment on the detail screen */
+"commentDetail.action.edit" = "Edit";
 
 /* Accessibility label for the overflow menu button on the comment detail screen */
 "commentDetail.action.moreActions" = "Lainnya";
@@ -7440,6 +7468,45 @@ Example: Reply to Pamela Nguyen */
 /* Error title */
 "comments.failedToLike" = "Gagal menyukai komentar";
 
+/* Accessibility label for the Review button */
+"comments.review.accessibility" = "Tinjau komentar tertunda";
+
+/* Button to review loaded pending comments */
+"comments.review.button" = "Tinjau";
+
+/* Heading after all captured comments have been reviewed */
+"comments.review.complete" = "Tinjauan selesai";
+
+/* Review result for multiple confirmed moderations; %1$d is the count */
+"comments.review.moderated.many" = "%1$d komentar dimoderasi.";
+
+/* Review result for one confirmed moderation; %1$d is the count */
+"comments.review.moderated.one" = "%1$d komentar dimoderasi.";
+
+/* Result when all captured comments were already handled or missing */
+"comments.review.none" = "Tidak ada komentar yang dimoderasi dalam sesi ini.";
+
+/* Review position. %1$d is the one-based position; %2$d is the fixed batch size */
+"comments.review.position" = "%1$d dari %2$d";
+
+/* Leave this comment pending and advance */
+"comments.review.skip" = "Lewati";
+
+/* Skipped count following a moderated count; %1$d is the count */
+"comments.review.skipped.clause" = "%1$d dilewati.";
+
+/* Review result when only comments were skipped; %1$d is the count */
+"comments.review.skipped.many" = "%1$d komentar dilewati.";
+
+/* Review result when only one comment was skipped; %1$d is the count */
+"comments.review.skipped.one" = "%1$d komentar dilewati.";
+
+/* Combined review result; %1$@ is the moderated sentence, %2$@ is the skipped sentence */
+"comments.review.summary.both" = "%1$@ %2$@";
+
+/* Pending comment review screen title */
+"comments.review.title" = "Menunggu Peninjauan";
+
 /* Title for the error notice shown when trashing a comment fails. */
 "comments.trash.error.title" = "Error membuang komentar";
 
@@ -7490,6 +7557,12 @@ Example: Reply to Pamela Nguyen */
 
 /* Tab title showing trashed comments */
 "commentsList.tab.trash" = "Tempat Sampah";
+
+/* Shown after a comments search returns no matches */
+"commentsSearch.noResults" = "Tidak ada hasil";
+
+/* Comments search field placeholder and initial empty prompt */
+"commentsSearch.prompt" = "Cari komentar";
 
 /* Error message informing a user about an invalid password. */
 "common.reEnterPasswordMessage" = "Nama pengguna atau kata sandi yang disimpan di dalam aplikasi ini mungkin sudah usang. Masukkan kembali kata sandi Anda dalam pengaturan dan coba lagi.";
@@ -8047,6 +8120,15 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Tampilkan Lebih Banyak";
 
+/* Message shown over the editor after it crashes, above a button to reload it */
+"editor.crashed.description" = "Muat ulang editor untuk melanjutkan pengeditan.";
+
+/* Button title to reload the editor after it crashes */
+"editor.crashed.reload" = "Muat Ulang Editor";
+
+/* Title shown over the editor after it crashes */
+"editor.crashed.title" = "Editor berhenti berfungsi";
+
 /* Title shown when the editor encounters an error */
 "editor.error.title" = "Error Editor";
 
@@ -8055,6 +8137,21 @@ Example: Reply to Pamela Nguyen */
 
 /* Error message when media insertion fails */
 "editor.media.failedToInsert" = "Gagal memasukkan media";
+
+/* Error message when media picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.failedToLoadSelected" = "Media yang dipilih tidak dapat dimuat. Item tersebut mungkin belum terunduh sempurna ke perangkat ini.";
+
+/* Error message when a photo or video taken with the camera from the block inserter cannot be processed */
+"editor.media.failedToProcessCaptured" = "Media yang terekam tidak dapat diproses.";
+
+/* Error message when some, but not all, of the media picked in the block inserter fails to insert */
+"editor.media.someFailedToInsert" = "Beberapa media tidak dapat disisipkan";
+
+/* Error message when some of the media items picked in the block inserter cannot be loaded, e.g. iCloud photos. %1$d is a placeholder for the number of items. */
+"editor.media.someSelectedFailedToLoad.plural" = "%1$d item tidak dapat dimuat dan telah dilewati. Item tersebut mungkin belum terunduh sempurna ke perangkat ini.";
+
+/* Error message when one of several media items picked in the block inserter cannot be loaded, e.g. an iCloud photo */
+"editor.media.someSelectedFailedToLoad.singular" = "1 item tidak dapat dimuat dan telah dilewati. Item tersebut mungkin belum terunduh sempurna ke perangkat ini.";
 
 /* Category name for section showing all patterns */
 "editor.patterns.all" = "Semua";
@@ -8076,24 +8173,6 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Tanpa Kategori";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: few. */
-"editor.textCounter.wordCount|==|plural.few" = "%1$ld kata";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: many. */
-"editor.textCounter.wordCount|==|plural.many" = "%1$ld kata";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: one. */
-"editor.textCounter.wordCount|==|plural.one" = "%1$ld kata";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: other. */
-"editor.textCounter.wordCount|==|plural.other" = "%1$ld kata";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: two. */
-"editor.textCounter.wordCount|==|plural.two" = "%1$ld kata";
-
-/* Number of words in the editor. %1$ld is the count. Plural category: zero. */
-"editor.textCounter.wordCount|==|plural.zero" = "%1$ld kata";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "misalnya 1122334455";
@@ -9530,7 +9609,7 @@ Example: Reply to Pamela Nguyen */
 /* Add-menu item that opens the camera in video mode. */
 "mediaLibrary.addMenu.takeVideo" = "Rekam Video";
 
-/* Accessibility label for the toolbar + button that opens the Add menu. */
+/* Title of the toolbar + button that opens the Add menu. Read by VoiceOver and shown when the toolbar moves into its overflow menu. */
 "mediaLibrary.addMenu.title" = "Tambah";
 
 /* Button name in the more menu */
@@ -9547,6 +9626,15 @@ Example: Reply to Pamela Nguyen */
 
 /* Media screen navigation bar button Select title */
 "mediaLibrary.buttonSelect" = "Pilih";
+
+/* Cancel action — used in alert dismissals */
+"mediaLibrary.common.cancel" = "Batalkan";
+
+/* Confirmation action — used in editor toolbars */
+"mediaLibrary.common.done" = "Selesai";
+
+/* Acknowledgement action — used in alert dismissals */
+"mediaLibrary.common.ok" = "Oke";
 
 /* Verb. Button title. Tapping cancels an action. */
 "mediaLibrary.deleteConfirmationCancel" = "Batal";
@@ -9569,6 +9657,99 @@ Example: Reply to Pamela Nguyen */
 /* Text displayed in HUD after successfully deleting a media item */
 "mediaLibrary.deletionSuccessMessage" = "Dihapus!";
 
+/* Destructive button title in the delete-confirmation alert */
+"mediaLibrary.detail.deleteAction" = "Hapus";
+
+/* Confirmation message in the delete alert */
+"mediaLibrary.detail.deleteConfirmation" = "Apakah Anda yakin ingin menghapus item ini secara permanen?";
+
+/* Hint shown under the alt text editor */
+"mediaLibrary.detail.field.altText.hint" = "Teks alt";
+
+/* Label for the alt text field on the media detail screen */
+"mediaLibrary.detail.field.altText.label" = "Teks Alt";
+
+/* Placeholder for the alt text editor */
+"mediaLibrary.detail.field.altText.placeholder" = "Teks alt";
+
+/* Hint shown under the caption editor */
+"mediaLibrary.detail.field.caption.hint" = "Keterangan gambar";
+
+/* Label for the caption field on the media detail screen */
+"mediaLibrary.detail.field.caption.label" = "Keterangan";
+
+/* Placeholder for the caption editor */
+"mediaLibrary.detail.field.caption.placeholder" = "Keterangan";
+
+/* Hint shown under the description editor */
+"mediaLibrary.detail.field.description.hint" = "Deskripsi gambar";
+
+/* Label for the description field on the media detail screen */
+"mediaLibrary.detail.field.description.label" = "Deskripsi";
+
+/* Placeholder for the description editor */
+"mediaLibrary.detail.field.description.placeholder" = "Deskripsi";
+
+/* Hint shown under the title editor */
+"mediaLibrary.detail.field.title.hint" = "Judul gambar";
+
+/* Label for the title field on the media detail screen */
+"mediaLibrary.detail.field.title.label" = "Judul";
+
+/* Placeholder for the title editor */
+"mediaLibrary.detail.field.title.placeholder" = "Judul";
+
+/* Footer caption showing the entity ID; %1$@ is the media ID, e.g. 1305 */
+"mediaLibrary.detail.idFooter" = "ID %1$@";
+
+/* Label for the dimensions row on the media detail screen */
+"mediaLibrary.detail.metadata.dimensions" = "Dimensi";
+
+/* Label for the file name row on the media detail screen */
+"mediaLibrary.detail.metadata.fileName" = "Nama Berkas";
+
+/* Label for the file size row on the media detail screen */
+"mediaLibrary.detail.metadata.fileSize" = "Ukuran Berkas";
+
+/* Label for the file type row on the media detail screen */
+"mediaLibrary.detail.metadata.fileType" = "Jenis Berkas";
+
+/* Label for the MIME type row on the media detail screen */
+"mediaLibrary.detail.metadata.mimeType" = "Jenis MIME";
+
+/* Label for the uploaded-date row on the media detail screen */
+"mediaLibrary.detail.metadata.uploaded" = "Diunggah";
+
+/* Label for the URL row on the media detail screen */
+"mediaLibrary.detail.metadata.url" = "URL";
+
+/* Accessibility label for the audio icon header. */
+"mediaLibrary.detail.preview.audioAccessibility" = "Audio";
+
+/* Accessibility label for the document icon header. */
+"mediaLibrary.detail.preview.documentAccessibility" = "Dokumen";
+
+/* Accessibility label for the image preview header. */
+"mediaLibrary.detail.preview.imageAccessibility" = "Pratinjau gambar";
+
+/* Accessibility label for the video preview header. */
+"mediaLibrary.detail.preview.videoAccessibility" = "Pratinjau video";
+
+/* Accessibility label for the in-progress share spinner; tapping it cancels the share download. */
+"mediaLibrary.detail.share.cancelAccessibility" = "Batalkan berbagi";
+
+/* Error shown when share fails due to an invalid source URL. */
+"mediaLibrary.detail.share.error.invalidURL" = "URL sumber tidak valid.";
+
+/* Title for the delete-failure alert on the detail screen */
+"mediaLibrary.detail.unableToDeleteTitle" = "Tidak dapat menghapus media";
+
+/* Title for the notice shown when saving a media item's title, caption, description or alt text fails */
+"mediaLibrary.detail.unableToSaveTitle" = "Tidak dapat menyimpan perubahan";
+
+/* Title for the share-failure alert on the detail screen */
+"mediaLibrary.detail.unableToShareTitle" = "Tidak dapat berbagi media";
+
 /* Message shown when the Media Library has items but none match the active filter */
 "mediaLibrary.empty.filtered" = "Tidak ada media untuk filter ini";
 
@@ -9589,6 +9770,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Title of the images filter option in the Media Library filter menu */
 "mediaLibrary.filter.images" = "Gambar";
+
+/* Title of the toolbar menu that filters the Media Library by media type. Shown when the toolbar moves into its overflow menu and read by VoiceOver. */
+"mediaLibrary.filter.title" = "Filter";
 
 /* Title of the videos filter option in the Media Library filter menu */
 "mediaLibrary.filter.videos" = "Video";
@@ -9637,6 +9821,48 @@ Example: Reply to Pamela Nguyen */
 
 /* Message displayed when no results are returned from a media library search. Should match Calypso. */
 "mediaLibrary.searchResultsEmptyTitle" = "Tidak ada media yang cocok dengan pencarian Anda";
+
+/* VoiceOver value for a cell whose checkmark badge is off in selection mode. */
+"mediaLibrary.selection.accessibility.notSelected" = "Tidak dipilih";
+
+/* VoiceOver value for a cell whose checkmark badge is on in selection mode. */
+"mediaLibrary.selection.accessibility.selected" = "Dipilih";
+
+/* VoiceOver value appended to a cell that has an in-flight delete request. */
+"mediaLibrary.selection.cell.accessibility.deleting" = "Menghapus";
+
+/* VoiceOver label for the icon-only Trash button in the selection-mode bottom toolbar. */
+"mediaLibrary.selection.delete.accessibilityLabel" = "Hapus item yang dipilih";
+
+/* Confirmation dialog title when deleting multiple items from the V2 Media Library. */
+"mediaLibrary.selection.deleteConfirmation.many" = "Apakah Anda yakin ingin menghapus item ini secara permanen?";
+
+/* Alert message shown when a bulk delete fails for some or all of the selected items. */
+"mediaLibrary.selection.deleteFailed.message" = "Beberapa item tidak dapat dihapus. Coba lagi.";
+
+/* Nav-bar button that enters selection mode in the V2 Media Library. */
+"mediaLibrary.selection.select" = "Pilih";
+
+/* VoiceOver label for the inline progress indicator while a bulk share is downloading. */
+"mediaLibrary.selection.share.accessibility.preparing" = "Menyiapkan item yang akan dibagikan";
+
+/* Alert message shown when none of the selected items has a shareable media URL. */
+"mediaLibrary.selection.shareNothing.message" = "Item yang dipilih tidak dapat dibagikan.";
+
+/* Bottom toolbar title shown in selection mode when no items are selected. */
+"mediaLibrary.selection.title.empty" = "Pilih Item";
+
+/* Bottom toolbar title when 2+ images are selected. %1$d is the count. */
+"mediaLibrary.selection.title.image.plural" = "%1$d Gambar Dipilih";
+
+/* Bottom toolbar title when exactly one image is selected. %1$d is the count (always 1 here). */
+"mediaLibrary.selection.title.image.singular" = "%1$d Gambar Dipilih";
+
+/* Bottom toolbar title when 2+ items are selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.plural" = "%1$d Item Dipilih";
+
+/* Bottom toolbar title when exactly one item is selected (mixed or non-image). */
+"mediaLibrary.selection.title.item.singular" = "%1$d Item Dipilih";
 
 /* Text displayed in HUD if there was an error attempting to share a group of media items. */
 "mediaLibrary.sharingFailureMessage" = "Tidak dapat membagikan item yang dipilih.";
@@ -9743,6 +9969,9 @@ Example: Reply to Pamela Nguyen */
 /* Error shown when iOS denies access to a file picked via Files. */
 "mediaLibrary.upload.error.securityScopedAccess" = "Gagal mengakses berkas yang dipilih.";
 
+/* Error shown on a failed upload when the app has no working connection to the site, for example after the site was removed or its credentials are missing. */
+"mediaLibrary.upload.error.siteUnavailable" = "Tidak dapat terhubung ke situs Anda. Pastikan Anda masih login ke situs.";
+
 /* Error shown when no UTType can be derived from the picker output. */
 "mediaLibrary.upload.error.unknownContentType" = "Gagal menentukan jenis berkas.";
 
@@ -9764,11 +9993,8 @@ Example: Reply to Pamela Nguyen */
 /* Cancel-the-alert button on the bulk-cancel confirmation dialog. Keeps uploads running. */
 "mediaLibrary.uploads.alert.keepUploading" = "Lanjutkan mengunggah";
 
-/* Empty-state label shown on the Uploads screen after the last item resolves. */
-"mediaLibrary.uploads.allDone" = "Semua berhasil diunggah";
-
-/* Bulk action: cancel every in-flight upload. */
-"mediaLibrary.uploads.bulk.cancelAll" = "Batalkan semua unggahan";
+/* Label shown on the Uploads screen when the last upload in the queue finished while the screen was open. */
+"mediaLibrary.uploads.allUploaded" = "Semua telah diunggah";
 
 /* Destructive button title in the confirmation alert for canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.confirm" = "Batalkan unggahan";
@@ -9776,23 +10002,35 @@ Example: Reply to Pamela Nguyen */
 /* Body of the confirmation alert shown before canceling every in-flight upload. */
 "mediaLibrary.uploads.bulk.cancelAll.message" = "Semua proses pengunggahan yang sedang berjalan akan dibatalkan. Tindakan ini tidak dapat dibatalkan.";
 
-/* Bulk action: dismiss every failed upload. */
-"mediaLibrary.uploads.bulk.dismissAll" = "Abaikan semua yang gagal";
-
 /* Bulk action: retry every failed upload. */
 "mediaLibrary.uploads.bulk.retryAll" = "Coba lagi semua yang gagal";
+
+/* Per-row action: cancel an in-progress upload. Read by VoiceOver. */
+"mediaLibrary.uploads.cancel" = "Batalkan unggahan";
 
 /* Button to dismiss the modally-presented Uploads queue screen. */
 "mediaLibrary.uploads.close" = "Tutup";
 
-/* Per-row action: remove a failed upload from the queue. */
-"mediaLibrary.uploads.dismiss" = "Abaikan";
+/* Empty-state label shown on the Uploads screen when the queue has no items. */
+"mediaLibrary.uploads.empty" = "Tidak Ada Unggahan";
 
 /* Per-row action: retry a failed upload. */
 "mediaLibrary.uploads.retry" = "Coba lagi";
 
 /* Navigation title for the Uploads queue screen. */
 "mediaLibrary.uploads.title" = "Unggahan";
+
+/* Add-menu item that opens Apple's Image Playground */
+"mediaLibrary.v2.addMenu.imagePlayground" = "Image Playground";
+
+/* Add-menu item that opens the Stock Photos picker */
+"mediaLibrary.v2.addMenu.stockPhotos" = "Pustaka Foto Gratis";
+
+/* Fallback filename stem when an external picker provides no usable name */
+"mediaLibrary.v2.externalMedia.defaultStem" = "Media Eksternal";
+
+/* Title of the Stock Photos picker (matches V1 MediaPickerMenu+External.swift) */
+"mediaLibrary.v2.stockPhotos.title" = "Pustaka Foto Gratis";
 
 /* A name of the action in the context menu */
 "mediaPicker.imagePlayground" = "Playground Gambar";
@@ -9895,6 +10133,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Description for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.description" = "Aplikasi Jetpack memiliki semua fungsionalitas aplikasi WordPress, dan sekarang memiliki akses eksklusif ke Statistik, Pembaca, Notifikasi, dan lainnya.";
+
+/* Description for the static screen prompting users to switch to the Jetpack app, used while the WordPress app shows Reader. */
+"movedToJetpack.descriptionWithoutReader" = "Selain menawarkan semua fungsionalitas aplikasi WordPress, aplikasi Jetpack kini juga menghadirkan akses eksklusif ke Statistik, Pemberitahuan, dan masih banyak lagi.";
 
 /* Hint for the static screen displayed prompting users to switch the Jetpack app. */
 "movedToJetpack.hint" = "Beralihlah ke aplikasi—gratis dan prosesnya cepat!";
@@ -10471,6 +10712,30 @@ Example: Reply to Pamela Nguyen */
 /* Post Editor / Button in the 'More' menu */
 "postEditor.moreMenu.visualEditor" = "Editor Visual";
 
+/* Button to save, publish or preview anyway in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.continue" = "Lanjutkan";
+
+/* Button to close the editor in an alert shown while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leave" = "Tinggalkan";
+
+/* Message of an alert shown when closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePageMessage" = "Jika Anda meninggalkan halaman ini sekarang, semua proses yang sedang berlangsung, seperti pengunggahan media, akan berhenti dan elemen tersebut tidak akan ditambahkan ke halaman Anda.";
+
+/* Message of an alert shown when closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.leavePostMessage" = "Jika Anda meninggalkan halaman ini sekarang, semua proses yang sedang berlangsung, seperti pengunggahan media, akan berhenti dan elemen tersebut tidak akan ditambahkan ke pos Anda.";
+
+/* Title of an alert shown when saving or closing the editor for a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.pageTitle" = "Halaman Anda belum siap";
+
+/* Title of an alert shown when saving or closing the editor for a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.postTitle" = "Pos Anda belum siap";
+
+/* Message of an alert shown when saving, publishing or previewing a page while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePageMessage" = "Di editor, ada proses yang masih berlangsung, misalnya pengunggahan media. Jika Anda tetap keluar, unggahan tersebut mungkin hilang atau tidak tampil sempurna di halaman Anda.";
+
+/* Message of an alert shown when saving, publishing or previewing a post while something, like a media upload, is in progress */
+"postEditor.notReadyAlert.savePostMessage" = "Di editor, ada proses yang masih berlangsung, misalnya pengunggahan media. Jika Anda tetap keluar, unggahan tersebut mungkin hilang atau tidak tampil sempurna di pos Anda.";
+
 /* A 'View' action for a snackbar informing the user that some media files requires their attention */
 "postEditor.postHasFailingMediaUploadsSnackbar.actionView" = "Lihat";
 
@@ -10581,6 +10846,9 @@ Example: Reply to Pamela Nguyen */
 
 /* Message of the confirmation alert when deleting a page from the trash. */
 "postList.deletePermanently.alertMessage" = "Anda yakin ingin menghapus \"%@\" secara permanen?";
+
+/* Error message: a list refresh removed the post from the device before an action on it finished */
+"postList.errorPostUnavailableMessage" = "Pos ini tidak lagi tersedia di perangkat ini. Segarkan daftarnya dan coba lagi.";
 
 /* An error message */
 "postList.errorUnsyncedChangesMessage" = "Aplikasi sedang mengunggah perubahan yang dibuat sebelumnya ke server. Silakan coba lagi nanti.";
@@ -11389,6 +11657,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Notice title when blocking a user fails. */
 "reader.notice.user.blocked" = "pembaca.pemberitahuan.pengguna.blokir.gagal";
 
+/* Accessibility label for the bell button in Reader that opens the Notifications list */
+"reader.notificationsBell.accessibilityLabel" = "Pemberitahuan";
+
 /* Button accessibility label */
 "reader.post.buttonBookmark.accessibilityLabel" = "Bookmark";
 
@@ -11563,14 +11834,47 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Used in multiple contexts, usually as a screen title */
 "reader.recent.title" = "Terbaru";
 
+/* Shown in Reader when saving a post fails because the WordPress.com account already has the most saved posts it can keep. */
+"reader.saveForLater.error.tooManySaves" = "Anda telah mencapai batas 1.000 pos yang disimpan. Hapus beberapa pos agar bisa menyimpan lagi.";
+
+/* Body text of alert informing users about the Reader Save for Later feature, when saved posts sync with their WordPress.com account. */
+"reader.saveForLaterAlert.description.synced" = "Simpan pos ini, dan buka kembali untuk membacanya kapan saja. Pos yang disimpan disinkronkan di seluruh perangkat Anda yang login ke akun WordPress.com yang sama.";
+
 /* Title of alert informing users about the Reader Save for Later feature. */
 "reader.saveForLaterAlert.title" = "Simpan Pos untuk Nanti";
 
 /* Used in multiple contexts, usually as a screen title */
 "reader.saved.title" = "Disimpan";
 
+/* Hint shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.description" = "Ketuk ikon bookmark pada pos untuk menyimpannya ke daftar Anda.";
+
+/* Title shown in Reader's Saved screen when the user hasn't saved any posts. */
+"reader.savedPosts.empty.title" = "Tidak ada pos yang disimpan";
+
+/* Title shown in Reader's Saved screen when the saved posts couldn't be loaded. */
+"reader.savedPosts.error.title" = "Tidak dapat memuat pos yang disimpan";
+
 /* Error when the imported file doesn't match the expected JSON format */
 "reader.savedPosts.import.invalidFormat" = "File yang dipilih bukan merupakan hasil ekspor pos tersimpan yang valid.";
+
+/* Banner in Reader's Saved screen when posts couldn't be saved to the account because it has 1,000 saved posts (plural). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.plural" = "%1$d pos hanya disimpan di perangkat ini. Akun Anda dapat menampung hingga 1.000 pos yang disimpan. Hapus beberapa pos untuk memberi ruang bagi pos baru.";
+
+/* Banner in Reader's Saved screen when a post couldn't be saved to the account because it has 1,000 saved posts (singular). %1$d is the number of posts. */
+"reader.savedPosts.limitBanner.message.singular" = "%1$d pos hanya disimpan di perangkat ini. Akun Anda dapat menampung hingga 1.000 pos yang disimpan. Hapus beberapa pos untuk memberi ruang bagi pos ini.";
+
+/* Title of a banner in Reader's Saved screen when the account already has the most saved posts it can keep. */
+"reader.savedPosts.limitBanner.title" = "Batas pos yang disimpan telah tercapai";
+
+/* Number of comments on a post in Reader's Saved screen (plural). %1$d is the count. */
+"reader.savedPosts.row.commentCount.plural" = "%1$d komentar";
+
+/* Number of comments on a post in Reader's Saved screen (singular). %1$d is the count. */
+"reader.savedPosts.row.commentCount.singular" = "%1$d komentar";
+
+/* When a post was saved, in Reader's Saved screen. %1$@ is a date, such as 'Nov 9' or 'Nov 9, 2025'. */
+"reader.savedPosts.row.savedDate" = "Disimpan pada %1$@";
 
 /* Accessibility label for the button that opens saved Reader posts import and export settings */
 "reader.savedPosts.settings.button.accessibilityLabel" = "Pengaturan pos tersimpan";
@@ -11605,11 +11909,23 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Result message after importing saved posts. %1$d is imported count, %2$d is skipped count, %3$d is failed count. */
 "reader.savedPosts.settings.importResult" = "%1$d diimpor, %2$d dilewati, %3$d gagal.";
 
+/* Status text shown while the posts in an imported file are saved to the WordPress.com account */
+"reader.savedPosts.settings.importingStatus" = "Menyimpan pos ke akun Anda...";
+
 /* Navigates to saved Reader posts export and import screen */
 "reader.savedPosts.settings.row" = "Pos Tersimpan";
 
+/* Error shown in saved posts settings when there's no WordPress.com account */
+"reader.savedPosts.settings.signInRequired" = "Login ke WordPress.com untuk mengimpor atau mengekspor pos yang disimpan.";
+
 /* Title for the saved Reader posts settings screen */
 "reader.savedPosts.settings.title" = "Pos Tersimpan";
+
+/* Button that removes a post from Reader's Saved screen. */
+"reader.savedPosts.unsave.button" = "Hapus";
+
+/* Shown in Reader's Saved screen when removing a saved post fails. */
+"reader.savedPosts.unsave.error" = "Tidak dapat menghapus pos dari pos yang disimpan.";
 
 /* Reader Search */
 "reader.search.clearHistory" = "Bersihkan Riwayat";
@@ -11740,6 +12056,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Accessibility label for unsubscribing from a tag */
 "reader.tags.unfollow.accessibility.label" = "Batal Mengikuti %@";
+
+/* Title of the field that shows a user's bio in the Reader profile sheet */
+"reader.userProfile.about" = "Tentang";
 
 /* Field title */
 "reader.userProfile.site" = "Situs";
@@ -12110,6 +12429,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to progress to the next step after selecting domain in Site Creation */
 "siteCreation.domains.buttons.selectDomain" = "Pilih domain";
 
+/* Body of the card offering the free WordPress.com address in Site Creation. The address is the card's title. */
+"siteCreation.domains.freeAddressCard.body" = "Mulai gratis dan upgrade ke nama domain khusus kapan saja.";
+
+/* Button on the card offering the free WordPress.com address in Site Creation. Choosing it moves to the next step. */
+"siteCreation.domains.freeAddressCard.button" = "Mulai gratis";
+
+/* Accessibility label of the button on the card offering the free WordPress.com address in Site Creation. %1$@ is the free address, for example example.wordpress.com. */
+"siteCreation.domains.freeAddressCard.buttonAccessibilityLabel" = "Mulai gratis dengan %1$@";
+
 /* Default text for adding a new item when no label is provided */
 "siteCustomTaxonomies.defaultAddNew" = "Tambah";
 
@@ -12464,6 +12792,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Insights 'Subscribers' header */
 "stats.insights.subscribers.title" = "Pengikut";
 
+/* A hint shown in site stats with the number of likes the site's latest post has received. The %1$@ placeholder is the post title, and %2$@ is the number of likes, which can be any number including 0 and 1. Keep %2$@ on its own, not next to a word that would have to change with the number. */
+"stats.insights.totalLikes.guideText.latestPostCount" = "Suka pada pos terbaru %1$@: %2$@";
+
 /* Label displaying total number of WordPress.com subscribers. %@ is the total. */
 "stats.insights.totalSubscribers.dotcomCount" = "Total Pengikut WordPress.com: %@";
 
@@ -12719,6 +13050,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Footer text explaining the log retention policy in the Activity Logs screen. */
 "support.activityLogs.sectionFooter" = "Log hingga tujuh hari disimpan.";
 
+/* Fixed line at the top of the AI support chat telling the user they are chatting with AI. %1$@ is the name of the organization the AI acts for, such as WordPress.com. */
+"support.aiDisclosure.message" = "Anda sedang mengobrol dengan AI dari Dukungan %1$@.";
+
 /* Button title to enable extensive logging. */
 "support.alert.enable" = "Aktifkan";
 
@@ -12809,11 +13143,50 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* A title for a text that displays a transcript from a conversation between Jetpack Mobile Bot (chat bot) and a user */
 "support.chatBot.zendesk.transcript" = "Transkrip Bot Seluler Jetpack";
 
+/* Description of the row that opens the app's logs. */
+"support.root.applicationLogs.detail" = "Cari tahu apa yang sedang dilakukan aplikasi tersebut di balik layar.";
+
+/* Title of the row that opens the app's logs. */
+"support.root.applicationLogs.title" = "Log Aplikasi";
+
+/* Header of the section listing the app's diagnostic tools. */
+"support.root.diagnostics.header" = "Diagnostik";
+
 /* Description of the row that opens the support conversations. */
 "support.root.getHelp.detail" = "Dapatkan jawaban dari tim dukungan kami, kapan saja";
 
 /* Title of the row that opens the support conversations with the AI Assistant and support team. */
-"support.root.getHelp.title" = "Dapatkan bantuan";
+"support.root.getHelp.title" = "Dapatkan Bantuan";
+
+/* Header of the section listing the ways to get help. */
+"support.root.help.header" = "Ada yang bisa kami bantu?";
+
+/* Description of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.detail" = "Dokumentasi dan tutorial untuk membantu Anda memulai.";
+
+/* Title of the row that opens the mobile apps support documentation. */
+"support.root.helpCenter.title" = "Pusat Bantuan";
+
+/* Shown while the support screen loads the signed-in user's profile. */
+"support.root.loading" = "Memuat Profil Dukungan";
+
+/* Header of the section showing the signed-in user's support profile. */
+"support.root.profile.header" = "Profil Dukungan";
+
+/* Explains why signing in to WordPress.com is needed to reach the support conversations. */
+"support.root.signIn.detail" = "Login ke WordPress.com untuk mengakses obrolan dukungan.";
+
+/* Title of the button that starts WordPress.com sign-in from the support screen. */
+"support.root.signIn.title" = "Login ke WordPress.com";
+
+/* Description of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.detail" = "Alat untuk membantu mendiagnosis kendala";
+
+/* Title of the row that opens the app's diagnostic tools. */
+"support.root.systemStatus.title" = "Laporan Status Sistem";
+
+/* Title of the support screen. */
+"support.root.title" = "Dukungan";
 
 /* Suggestion in Support view to visit the Forums. */
 "support.row.communityForum.title" = "Ajukan pertanyaan di forum komunitas dan dapatkan bantuan dari komunitas relawan kami.";
@@ -12828,7 +13201,7 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 "support.row.contactEmail.title" = "E-mail";
 
 /* Option in Support view to contact the support team. */
-"support.row.contactUs.title" = "Hubungi bantuan";
+"support.row.contactUs.title" = "Hubungi Dukungan";
 
 /* Option in Support view to enable/disable adding debug information to support ticket. */
 "support.row.debug.title" = "Debug";
@@ -12902,6 +13275,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Title for the tags screen */
 "tags.title" = "Tag";
+
+/* Error message when categories or tags of a site can't be updated because the WordPress.com sign-in is no longer valid. */
+"taxonomy.error.noRemote" = "Login kembali ke WordPress.com untuk memperbarui situs ini.";
 
 /* Accessibility label for the spinner shown while a theme is being activated */
 "themeBrowser.cell.activating" = "Mengaktifkan";
@@ -13240,6 +13616,9 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Error message when failing to load account's site after signing in */
 "wpComLogin.error.loadingSites" = "Situs akun Anda tidak dapat dimuat. Coba lagi nanti.";
 
+/* Error message when user signs in with a different WordPress.com account than the one the app expects */
+"wpComLogin.error.mismatchedAccount" = "Silakan login dengan akun WordPress.com yang Anda gunakan sebelumnya.";
+
 /* Error message when user signs in with an unexpected email address. The first argument is the expected email address */
 "wpComLogin.error.mismatchedEmail" = "Silakan login dengan alamat email %@";
 
@@ -13257,12 +13636,6 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 
 /* Button title to Sign In to WordPress.com */
 "wpcom.token.alert.button.signin" = "Login";
-
-/* Message title to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin" = "Login ke WordPress.com";
-
-/* Detailed message to be displayed when the user needs to re-authenticate their WordPress.com account. */
-"wpcom.token.fix.signin.message" = "Anda perlu login ke WordPress.com untuk mengakses akun Anda.";
 
 /* Managing Zendesk attachments */
 "zendeskAttachmentsSection.addAttachment" = "Tambah Lampiran";
