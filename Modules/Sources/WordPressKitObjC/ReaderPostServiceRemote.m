@@ -143,7 +143,10 @@ NSString * const ParamKeyMetaValue = @"site,feed";
 {
     NSAssert([phrase length] > 0, @"A search phrase is required.");
 
-    NSString *endpoint = [NSString stringWithFormat:@"read/search?q=%@", [phrase wp_stringByUrlEncoding]];
+    NSMutableCharacterSet *allowedCharacters = [[NSCharacterSet URLQueryAllowedCharacterSet] mutableCopy];
+    [allowedCharacters removeCharactersInString:@"&+=#"];
+    NSString *encodedPhrase = [phrase stringByAddingPercentEncodingWithAllowedCharacters:allowedCharacters];
+    NSString *endpoint = [NSString stringWithFormat:@"read/search?q=%@", encodedPhrase];
     NSString *absolutePath = [self pathForEndpoint:endpoint withVersion:WordPressComRESTAPIVersion_1_2];
     NSURL *url = [NSURL URLWithString:absolutePath relativeToURL:self.wordPressComRESTAPI.baseURL];
     return [url absoluteString];
