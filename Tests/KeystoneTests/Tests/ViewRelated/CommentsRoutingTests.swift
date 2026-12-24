@@ -30,6 +30,17 @@ struct CommentsRoutingTests {
         )
     }
 
+    @Test(arguments: [
+        ("https://example.com", CommentsRouting.LinkDestination.webView),
+        ("HTTP://example.com", .webView),
+        ("mailto:hello@example.com", .system),
+        ("tel:5550100", .system)
+    ])
+    func linkDestination(address: String, expected: CommentsRouting.LinkDestination) throws {
+        let url = try #require(URL(string: address))
+        #expect(CommentsRouting.destination(for: url) == expected)
+    }
+
     @MainActor
     @Test(arguments: [false, true])
     func accountDraftSurvivesSwitchToDirectAccess(hasUserID: Bool) throws {
