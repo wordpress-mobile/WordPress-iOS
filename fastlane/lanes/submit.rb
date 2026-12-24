@@ -8,7 +8,7 @@ require 'spaceship'
 #
 #   Wednesday → `promote_build` (promote.rb): a person picks a trunk build → public beta
 #   Monday    → `gather_app_store_candidates`: lists the public beta builds, a person chooses one or none
-#               → `submit_build_for_app_store_review`
+#               → `submit_build_for_app_store_review` → `finalize_app_store_submission`
 #
 # Reuses the Slack, Buildkite and App Store Connect helpers in promote.rb.
 
@@ -97,6 +97,45 @@ platform :ios do
     UI.success("Finished the App Store submission of #{build_code}.")
   rescue StandardError => e
     notify_slack(":x: *App Store submission* failed: #{e.message}", cc_release_managers: true) unless result_posted
+    raise
+  end
+
+  # Creates a draft GitHub release for the submitted version, targeting the commit the build came from. There is no
+  # version bump: trunk builds read their marketing version from App Store Connect. Safe to re-run: an existing
+  # release for the version or the commit is reported instead of creating another.
+  #
+  # @param [String] build_code The four-part build code that was submitted, e.g. `27.8.0.33012`.
+  # @called_by CI (`.buildkite/commands/finalize-app-store-submission.sh`)
+  desc 'Create a draft GitHub release for a build submitted to App Store review'
+  lane :finalize_app_store_submission do |build_code: nil|
+    ensure_promotion_on_trunk!
+
+    build_code = build_code.to_s.strip
+    unless AppStoreSubmission.valid_build_code?(build_code)
+      UI.user_error!("`build_code` must be a four-part build code, e.g. `build_code:27.8.0.33012` (got #{build_code.inspect})")
+    end
+
+    marketing_version = marketing_version_for_build_code(build_code)
+    commit = release_commit_for_build_code(build_code: build_code, marketing_version: marketing_version)
+
+    existing = GithubReleaseDraft.existing_release(github_releases, version: marketing_version, commit: commit)
+    if existing
+      UI.important("A GitHub release for #{marketing_version} or #{commit} already exists: #{existing[:html_url]}")
+      notify_slack(GithubReleaseDraft.existing_message(existing, version: marketing_version))
+      next
+    end
+
+    url = create_github_release(
+      repository: GITHUB_REPO,
+      version: marketing_version,
+      target: commit,
+      release_assets: [],
+      prerelease: false,
+      is_draft: true
+    )
+    notify_slack(GithubReleaseDraft.created_message(version: marketing_version, url: url))
+  rescue StandardError => e
+    notify_slack(GithubReleaseDraft.failure_message(build_code: build_code, error: e.message), cc_release_managers: true)
     raise
   end
 end
@@ -272,4 +311,28 @@ def upload_release_notes_and_submit(app:, build_code:, marketing_version:)
     # Precheck can't check in-app purchases with an API key and fails if asked to.
     precheck_include_in_app_purchases: false
   )
+end
+
+# The commit the trunk build came from. Fails, telling the person to create the release by hand, unless the Buildkite
+# build named by the build code uploaded it from trunk.
+def release_commit_for_build_code(build_code:, marketing_version:)
+  number = AppStoreSubmission.buildkite_build_number(build_code)
+  buildkite_build =
+    begin
+      fetch_buildkite_build(number)
+    rescue StandardError => e
+      UI.user_error!("Could not fetch Buildkite build ##{number} (#{e.message}). Run this step again. #{GithubReleaseDraft.by_hand(marketing_version)}")
+    end
+
+  GithubReleaseDraft.release_commit(buildkite_build, build_code: build_code, marketing_version: marketing_version, branch: DEFAULT_BRANCH)
+rescue GithubReleaseDraft::Error => e
+  UI.user_error!(e.message)
+end
+
+# Every GitHub release of the repository, drafts included, as GithubReleaseDraft release hashes.
+def github_releases
+  github = Fastlane::Helper::GithubHelper.new(github_token: get_required_env('GITHUB_TOKEN'))
+  github.client.releases(GITHUB_REPO).map do |release|
+    { tag_name: release.tag_name, target_commitish: release.target_commitish, html_url: release.html_url, draft: release.draft }
+  end
 end

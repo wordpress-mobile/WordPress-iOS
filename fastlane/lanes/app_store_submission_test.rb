@@ -343,11 +343,15 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal({ 'label' => "Don't submit this week", 'value' => 'dont_submit' }, steps_from_yaml([]).first.dig('fields', 0, 'options').last)
   end
 
-  def test_steps_submit_step
+  def test_steps_order
     steps = steps_from_yaml
-    assert_equal 2, steps.count
+    assert_equal 4, steps.count
+    assert_equal 'submit_to_app_store_block', steps[0]['key']
+    assert_equal 'wait', steps[2]
+  end
 
-    submit = steps.last
+  def test_steps_submit_step
+    submit = steps_from_yaml[1]
     assert_equal ':rocket: Submit build to App Store review', submit['label']
     assert_equal '.buildkite/commands/submit-build-for-app-store-review.sh', submit['command']
     assert_equal ['$CI_TOOLKIT_PLUGIN'], submit['plugins']
@@ -364,6 +368,14 @@ class AppStoreSubmissionTest < Minitest::Test # rubocop:disable Metrics/ClassLen
     assert_equal({ ok: true, skipped: true, reason: 'r' }, S.plan_result({ action: :skip, reason: 'r' }))
     assert_equal({ ok: false, error: 'r' }, S.plan_result({ action: :fail, reason: 'r' }))
     assert_raises(ArgumentError) { S.plan_result({ action: :submit }) }
+  end
+
+  def test_steps_finalize_step
+    finalize = steps_from_yaml.last
+    assert_equal ':package: Draft the GitHub release', finalize['label']
+    assert_equal '.buildkite/commands/finalize-app-store-submission.sh', finalize['command']
+    assert_equal ['$CI_TOOLKIT_PLUGIN'], finalize['plugins']
+    assert_equal({ 'queue' => 'mac' }, finalize['agents'])
   end
 
   def test_steps_refuse_an_invalid_build_code
