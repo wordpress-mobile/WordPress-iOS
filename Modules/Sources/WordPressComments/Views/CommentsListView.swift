@@ -37,6 +37,7 @@ struct CommentsListView: View {
             }
         }
         .listStyle(.plain)
+        .accessibilityIdentifier("comments-list")
         .background(CommentDetailLink(selection: $selectedComment, context: context))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -61,11 +62,15 @@ struct CommentsListView: View {
                     }
                     .buttonStyle(.borderedProminent)
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("comments-error-state")
             } else if viewModel.showsEmptyState {
                 ContentUnavailableView(
                     viewModel.filter.emptyStateMessage,
                     systemImage: "bubble.left"
                 )
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("comments-empty-state")
             }
         }
         // Keyed by filter: the tab container swaps the observed view model
