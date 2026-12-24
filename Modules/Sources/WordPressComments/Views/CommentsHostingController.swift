@@ -100,7 +100,8 @@ private final class CommentsContext: ObservableObject {
         searchViewModel = CommentsSearchViewModel(
             service: service,
             onItemsAppended: { titleResolver.resolve(ids: $0.map(\.postID)) },
-            changeEvents: coordinator.events.eraseToAnyPublisher()
+            changeEvents: coordinator.events.eraseToAnyPublisher(),
+            siteModerator: detailContext.siteModerator
         )
     }
 }
