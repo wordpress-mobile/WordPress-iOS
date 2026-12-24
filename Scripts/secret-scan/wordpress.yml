@@ -59,13 +59,10 @@
   digest: e8e66e1dd1d941d9
   reason: Shared symbol in SupportSDK and ZendeskCoreSDK.
 
-# Resource filenames in the app and SupportSDK signing manifests
+# Signing manifests of the app and SupportSDK
 - detector: ZendeskShapedToken
-  digest: 75c0fbbf6ae66c42
-  reason: ZDKHelpCenterOverviewSpacerTableViewCell.nib in CodeResources.
-- detector: ZendeskShapedToken
-  digest: fc012e2afa912555
-  reason: ZDKHelpCenterOverviewSeeAllTableViewCell.nib in CodeResources.
+  path: '**/_CodeSignature/CodeResources'
+  reason: Code-signing hashes next to Zendesk SDK file names, different in every build.
 
 # Check changed package-list.json revisions against Package.resolved before updating these entries.
 - detector: ZendeskShapedToken
