@@ -253,7 +253,7 @@ extension BlogDetailsViewController {
     }
 
     public func showComments(from source: BlogDetailsNavigationSource) {
-        if let v2 = CommentsRouting.makeViewController(for: blog) {
+        if let v2 = CommentsRouting.makeViewController(for: blog, presenter: self) {
             trackCommentsV2Opened(from: source)
             presentationDelegate?.presentBlogDetailsViewController(v2)
             return
