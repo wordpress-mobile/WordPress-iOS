@@ -1,3 +1,5 @@
+import WordPressAPIInternal
+
 /// TODO: Move the app-wide Notice API into a shared module and remove this bridge.
 @MainActor
 public protocol NoticePresenting {
@@ -6,7 +8,12 @@ public protocol NoticePresenting {
 
 extension NoticePresenting {
     func presentModerationFailure(_ error: Error) {
-        let trashDisabled = error as? CommentModerationError == .trashNotSupported
-        present(title: trashDisabled ? Strings.trashNotSupported : Strings.moderationFailed)
+        if error as? CommentModerationError == .trashNotSupported {
+            present(title: Strings.trashNotSupported)
+        } else if (error as? WpApiError)?.isPermissionRefusal == true {
+            present(title: Strings.moderationNotPermitted)
+        } else {
+            present(title: Strings.moderationFailed)
+        }
     }
 }

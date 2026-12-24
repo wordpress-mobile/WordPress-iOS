@@ -5,14 +5,14 @@ import Testing
 struct CommentsCapabilityResolverTests {
     @Test func resolveCachesASuccessfulLookup() async {
         let capabilities = FakeCommentsCapabilities()
-        capabilities.canModerate = false
+        capabilities.isSiteModerator = false
         let resolver = CommentsCapabilityResolver(capabilities: capabilities)
-        #expect(resolver.canModerate == nil)
+        #expect(resolver.isSiteModerator == nil)
 
         #expect(await resolver.resolve() == false)
         #expect(await resolver.resolve() == false)
 
-        #expect(resolver.canModerate == false)
+        #expect(resolver.isSiteModerator == false)
         #expect(capabilities.invocations == 1)
     }
 
@@ -48,7 +48,7 @@ struct CommentsCapabilityResolverTests {
         let resolver = CommentsCapabilityResolver(capabilities: capabilities)
 
         #expect(await resolver.resolve() == nil)
-        #expect(resolver.canModerate == nil)
+        #expect(resolver.isSiteModerator == nil)
 
         capabilities.error = nil
         #expect(await resolver.resolve() == true)

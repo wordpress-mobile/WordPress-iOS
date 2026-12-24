@@ -11,7 +11,8 @@ func makeComment(
     post: Int64 = 10,
     status: CommentStatus = .approved,
     date: Date? = Date(timeIntervalSince1970: 1_700_000_000),
-    link: String? = nil
+    link: String? = nil,
+    allowedMethods: [String]? = nil
 ) -> CommentWithViewContext {
     CommentWithViewContext(
         id: id,
@@ -27,7 +28,7 @@ func makeComment(
         status: status,
         commentType: .comment,
         authorAvatarUrls: avatar.map { [.size96: $0] } ?? [:],
-        additionalFields: WpAdditionalFields()
+        additionalFields: makeAdditionalFields(allowedMethods: allowedMethods)
     )
 }
 
@@ -36,11 +37,34 @@ func makeItem(
     authorName: String = "Author",
     content: String = "<p>Hello <strong>world</strong></p>",
     post: Int64 = 10,
-    status: CommentStatus = .approved
+    status: CommentStatus = .approved,
+    allowedMethods: [String]? = nil
 ) -> CommentListItem {
     CommentListItem(
-        comment: makeComment(id: id, authorName: authorName, content: content, post: post, status: status)
+        comment: makeComment(
+            id: id,
+            authorName: authorName,
+            content: content,
+            post: post,
+            status: status,
+            allowedMethods: allowedMethods
+        )
     )
+}
+
+/// The full method set core sends for a comment the user holds the comment
+/// moderation permission for.
+let moderatorMethods = ["GET", "POST", "PUT", "PATCH", "DELETE"]
+
+/// Additional fields carrying a `_links.self` entry whose target hints allow
+/// `allowedMethods`; empty fields when nil (WordPress older than 6.7).
+func makeAdditionalFields(allowedMethods: [String]?) -> WpAdditionalFields {
+    guard let allowedMethods else { return WpAdditionalFields() }
+    let links: [String: Any] = [
+        "self": [["href": "https://example.com/wp-json/wp/v2/comments/1", "targetHints": ["allow": allowedMethods]]]
+    ]
+    let data = try! JSONSerialization.data(withJSONObject: ["_links": links])
+    return try! WpAdditionalFields.fromJsonString(json: String(decoding: data, as: UTF8.self))
 }
 
 extension CommentWithViewContext {
@@ -53,7 +77,8 @@ extension CommentWithViewContext {
         post: Int64 = 10,
         parent: Int64 = 0,
         status: CommentStatus = .approved,
-        date: Date? = Date(timeIntervalSince1970: 1_700_000_000)
+        date: Date? = Date(timeIntervalSince1970: 1_700_000_000),
+        allowedMethods: [String]? = nil
     ) -> CommentWithViewContext {
         CommentWithViewContext(
             id: id,
@@ -69,7 +94,7 @@ extension CommentWithViewContext {
             status: status,
             commentType: .comment,
             authorAvatarUrls: avatar.map { [.size96: $0] } ?? [:],
-            additionalFields: WpAdditionalFields()
+            additionalFields: makeAdditionalFields(allowedMethods: allowedMethods)
         )
     }
 }
@@ -86,7 +111,8 @@ extension CommentWithEditContext {
         post: Int64 = 10,
         parent: Int64 = 0,
         status: CommentStatus = .approved,
-        date: Date? = Date(timeIntervalSince1970: 1_700_000_000)
+        date: Date? = Date(timeIntervalSince1970: 1_700_000_000),
+        allowedMethods: [String]? = nil
     ) -> CommentWithEditContext {
         CommentWithEditContext(
             id: id,
@@ -105,7 +131,7 @@ extension CommentWithEditContext {
             status: status,
             commentType: .comment,
             authorAvatarUrls: avatar.map { [.size96: $0] } ?? [:],
-            additionalFields: WpAdditionalFields()
+            additionalFields: makeAdditionalFields(allowedMethods: allowedMethods)
         )
     }
 }
