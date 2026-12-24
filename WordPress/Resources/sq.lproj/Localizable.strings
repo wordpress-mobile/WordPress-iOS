@@ -5829,14 +5829,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "Përdore";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Përdorni përpunuesin me blloqe";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Përdor buton ikone";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Përdorni stile teme";
 
 /* A placeholder for the twitter username
    Account Settings Username label
