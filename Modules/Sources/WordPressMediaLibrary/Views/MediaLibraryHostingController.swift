@@ -39,11 +39,11 @@ public enum MediaLibraryHostingController {
 /// Use a site-specific view identity when changing the client.
 ///
 /// Resolves `WpService` from the actor-isolated `WordPressClient` before
-/// constructing `MediaLibraryViewModel`, which needs the service synchronously.
-/// The resolution is a single actor hop (no network), so the loading state is
-/// effectively instantaneous; the error/retry path covers the rare case where
-/// service creation throws. Both the resolved service and the library view
-/// model are passed to `MediaLibraryView` so it can build search view models.
+/// constructing the site backend and `MediaLibraryViewModel`. The resolution
+/// is a single actor hop (no network), so the loading state is effectively
+/// instantaneous; the error/retry path covers the rare case where service
+/// creation throws. Both the backend and the library view model are passed to
+/// `MediaLibraryView` so it can build search view models.
 public struct MediaLibraryScreen: View {
     let client: WordPressClient
     let tracker: any MediaTracker
@@ -63,18 +63,20 @@ public struct MediaLibraryScreen: View {
     /// this state when the screen is popped, but not on a tab switch.
     private final class Resolved {
         let viewModel: MediaLibraryViewModel
-        let service: WpService
+        let backend: any MediaSiteBackend
 
-        init(viewModel: MediaLibraryViewModel, service: WpService) {
+        init(viewModel: MediaLibraryViewModel, backend: any MediaSiteBackend) {
             self.viewModel = viewModel
-            self.service = service
+            self.backend = backend
         }
 
         deinit {
-            // Ends selection mode, which also cancels an in-flight bulk share
-            // and releases its payload. The view model's own deinit is too
-            // late: the bulk share task keeps it alive until the download ends.
+            // Stops any running load and ends selection mode (which also
+            // cancels an in-flight bulk share and releases its payload). The
+            // view model's own deinit is too late: waiting requests and the
+            // bulk share task keep it alive until they finish.
             Task { @MainActor [viewModel] in
+                viewModel.stop()
                 viewModel.exitSelectionMode()
             }
         }
@@ -105,8 +107,7 @@ public struct MediaLibraryScreen: View {
             if let resolved {
                 MediaLibraryView(
                     viewModel: resolved.viewModel,
-                    service: resolved.service,
-                    client: client,
+                    backend: resolved.backend,
                     tracker: tracker,
                     externalPickerOptions: externalPickerOptions
                 )
@@ -123,10 +124,11 @@ public struct MediaLibraryScreen: View {
             guard resolved == nil else { return }
             do {
                 let service = try await client.service
+                let backend = WordPressMediaSiteBackend(service: service, client: client)
                 resolved = Resolved(
                     viewModel: MediaLibraryViewModel(
-                        service: service,
-                        client: client,
+                        backend: backend,
+                        pageShiftMonitor: .shared,
                         tracker: tracker,
                         uploader: uploader,
                         webPageFactory: webPageFactory,
@@ -134,7 +136,7 @@ public struct MediaLibraryScreen: View {
                         noticePresenter: noticePresenter,
                         capabilities: capabilities
                     ),
-                    service: service
+                    backend: backend
                 )
             } catch {
                 self.error = error

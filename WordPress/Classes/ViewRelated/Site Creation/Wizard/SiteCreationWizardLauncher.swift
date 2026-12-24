@@ -12,12 +12,28 @@ final class SiteCreationWizardLauncher {
     /// The WordPress app always runs the current flow and never shows the plan step.
     init(
         isJetpack: Bool = AppConfiguration.isJetpack,
-        isShortFlowEnabled: Bool = FeatureFlag.siteCreationShortFlow.enabled,
+        abTesting: @autoclosure () -> ABTesting? = ExPlat.shared,
         isPlansInSiteCreationEnabled: Bool = RemoteFeatureFlag.plansInSiteCreation.enabled()
     ) {
-        let flow: SiteCreationFlow = isJetpack && isShortFlowEnabled ? .short : .current
+        let flow = Self.flow(isJetpack: isJetpack, abTesting: abTesting)
         self.flow = flow
         self.steps = Self.steps(for: flow, includesPlan: isJetpack && isPlansInSiteCreationEnabled)
+    }
+
+    /// Makes a launcher after a pending assignment fetch settles, so a person who starts
+    /// site creation right after signing in gets the flow ExPlat assigned them.
+    @MainActor
+    static func makeAfterPendingAssignments() async -> SiteCreationWizardLauncher {
+        await ABTest.waitForPendingRefresh()
+        return SiteCreationWizardLauncher()
+    }
+
+    /// To stop a running experiment, disable it on ExPlat.
+    private static func flow(isJetpack: Bool, abTesting: () -> ABTesting?) -> SiteCreationFlow {
+        guard isJetpack else {
+            return .current
+        }
+        return ABTest.siteCreationShortFlow.isTreatmentVariation(in: abTesting()) ? .short : .current
     }
 
     private static func steps(for flow: SiteCreationFlow, includesPlan: Bool) -> [SiteCreationStep] {
@@ -31,7 +47,7 @@ final class SiteCreationWizardLauncher {
     }
 
     private lazy var wizard: SiteCreationWizard = {
-        return SiteCreationWizard(steps: steps.map { initStep($0) })
+        SiteCreationWizard(steps: steps.map { initStep($0) })
     }()
 
     lazy var ui: UIViewController? = {

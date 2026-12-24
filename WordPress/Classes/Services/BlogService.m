@@ -551,7 +551,7 @@ NSErrorDomain const BlogServiceErrorDomain = @"BlogServiceErrorDomain";
     }
 
     if (blog.xmlrpcApi) {
-        return [[BlogServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.password];
+        return [[BlogServiceRemoteXMLRPC alloc] initWithApi:blog.xmlrpcApi username:blog.username password:blog.xmlrpcPassword];
     }
 
     return nil;

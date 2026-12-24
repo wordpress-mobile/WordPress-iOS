@@ -43,4 +43,28 @@ struct MediaPageShiftMonitorTests {
         monitor.endDeletes(nextBatch, anySucceeded: true)
         #expect(monitor.generation == 0)
     }
+
+    @Test func onPageShiftNotifiesSynchronouslyAfterGenerationIncrementsAndStopsOnCancel() {
+        var observedGenerations: [Int] = []
+        let subscription = monitor.onPageShift { [monitor] in
+            observedGenerations.append(monitor.generation)
+        }
+
+        monitor.loadStarted()
+        let firstBatch = monitor.beginDeletes()
+        monitor.endDeletes(firstBatch, anySucceeded: true)
+        #expect(observedGenerations == [1])
+
+        let failedBatch = monitor.beginDeletes()
+        monitor.endDeletes(failedBatch, anySucceeded: false)
+        #expect(observedGenerations == [1])
+
+        subscription.cancel()
+
+        let afterCancelBatch = monitor.beginDeletes()
+        monitor.endDeletes(afterCancelBatch, anySucceeded: true)
+        #expect(monitor.generation == 2)
+        #expect(observedGenerations == [1])
+        monitor.loadEnded()
+    }
 }

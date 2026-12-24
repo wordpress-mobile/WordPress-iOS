@@ -40,12 +40,14 @@ final class ReaderHomeViewController: ReaderStreamViewController {
     }
 
     private func showCreateSiteFlow() {
-        let wizardLauncher = SiteCreationWizardLauncher()
-        guard let wizard = wizardLauncher.ui else {
-            return wpAssertionFailure("something went wrong")
+        Task { @MainActor in
+            let wizardLauncher = await SiteCreationWizardLauncher.makeAfterPendingAssignments()
+            guard let wizard = wizardLauncher.ui else {
+                return wpAssertionFailure("something went wrong")
+            }
+            present(wizard, animated: true)
+            SiteCreationAnalyticsHelper.trackSiteCreationAccessed(source: "home", flow: wizardLauncher.flow)
         }
-        present(wizard, animated: true)
-        SiteCreationAnalyticsHelper.trackSiteCreationAccessed(source: "home", flow: wizardLauncher.flow)
     }
 
     private func showCreatePostScreen(blog: Blog) {

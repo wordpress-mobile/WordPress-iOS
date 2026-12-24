@@ -1,14 +1,12 @@
+import Foundation
 import Testing
+import WordPressAPI
+import WordPressAPIInternal
 
 @testable import WordPressMediaLibrary
 
 @MainActor
 struct MediaLibraryViewModelFilterTests {
-    // The pure type-filter is the only view-model logic testable without a real
-    // `WpService` / `WordPressClient`. The load, observe, empty-state, and error
-    // paths run through the app, not unit tests, because the view model builds
-    // its collection directly from the service (no injection seam).
-
     private let mixed: [MediaGridItem] = [
         MediaGridItem(testID: 1, kind: .image),
         MediaGridItem(testID: 2, kind: .video),
@@ -28,5 +26,109 @@ struct MediaLibraryViewModelFilterTests {
     @Test func unknownKindExcludedFromSpecificFilter() {
         let result = MediaLibraryViewModel.applyingKindFilter(mixed, kind: .image)
         #expect(result.map(\.id) == [1]) // id 3 (unknown) excluded
+    }
+
+    @Test func filterClassifiesItemsByMimeTypeAcrossMissingAndMismatchedPayloads() async {
+        let audioDetails = AudioMediaDetails(
+            fileSize: 4096,
+            length: 12,
+            lengthFormatted: "0:12",
+            dataFormat: "mp4",
+            codec: nil,
+            sampleRate: nil,
+            channels: nil,
+            bitsPerSample: nil,
+            lossless: nil,
+            channelMode: nil,
+            bitrate: nil,
+            compressionRatio: nil,
+            fileFormat: "mp4"
+        )
+        let videoPress = MediaItem(
+            id: 101,
+            rawTitle: "VideoPress Clip",
+            slug: "videopress-clip",
+            sourceUrl: "https://videos.files.wordpress.com/abc/clip.mp4",
+            mimeType: "video/videopress",
+            altText: "",
+            rawCaption: "",
+            rawDescription: "",
+            dateGmt: Date(timeIntervalSince1970: 1_700_000_000),
+            detailsPayload: nil,
+            videoPressDetails: VideoPressMediaDetails(
+                width: 2024,
+                height: 3840,
+                videopress: VideoPressDetails(
+                    duration: 32_759,
+                    poster: "https://videos.files.wordpress.com/abc/poster.jpg"
+                )
+            )
+        )
+        let mp4WithAudioPayload = MediaItem(
+            id: 102,
+            rawTitle: "No Creation Time MP4",
+            slug: "no-creation-time-mp4",
+            sourceUrl: "https://example.com/media/no-creation-time.mp4",
+            mimeType: "video/mp4",
+            altText: "",
+            rawCaption: "",
+            rawDescription: "",
+            dateGmt: Date(timeIntervalSince1970: 1_700_000_001),
+            detailsPayload: .audio(audioDetails)
+        )
+        let mp3 = MediaItem(
+            id: 103,
+            rawTitle: "Audio Track",
+            slug: "audio-track",
+            sourceUrl: "https://example.com/media/track.mp3",
+            mimeType: "audio/mpeg",
+            altText: "",
+            rawCaption: "",
+            rawDescription: "",
+            dateGmt: Date(timeIntervalSince1970: 1_700_000_002),
+            detailsPayload: .audio(audioDetails)
+        )
+        let pdf = MediaItem(
+            id: 104,
+            rawTitle: "Brochure",
+            slug: "brochure",
+            sourceUrl: "https://example.com/media/brochure.pdf",
+            mimeType: "application/pdf",
+            altText: "",
+            rawCaption: "",
+            rawDescription: "",
+            dateGmt: Date(timeIntervalSince1970: 1_700_000_003),
+            detailsPayload: .document(DocumentMediaDetails(fileSize: 2048))
+        )
+        let oldImage = MediaItem(
+            id: 105,
+            rawTitle: "Old Photo",
+            slug: "old-photo",
+            sourceUrl: "https://example.com/media/old-photo.jpg",
+            mimeType: "image/jpeg",
+            altText: "",
+            rawCaption: "",
+            rawDescription: "",
+            dateGmt: Date(timeIntervalSince1970: 1_700_000_004),
+            detailsPayload: nil
+        )
+
+        let fixture = MediaLibraryTestFixture(
+            serverItems: [videoPress, mp4WithAudioPayload, mp3, pdf, oldImage].map { .loaded($0) }
+        )
+
+        await fixture.viewModel.loadIfNeeded()
+
+        fixture.viewModel.setKind(.video)
+        #expect(fixture.viewModel.displayItems.map(\.id) == [101, 102])
+
+        fixture.viewModel.setKind(.audio)
+        #expect(fixture.viewModel.displayItems.map(\.id) == [103])
+
+        fixture.viewModel.setKind(.document)
+        #expect(fixture.viewModel.displayItems.map(\.id) == [104])
+
+        fixture.viewModel.setKind(.image)
+        #expect(fixture.viewModel.displayItems.map(\.id) == [105])
     }
 }

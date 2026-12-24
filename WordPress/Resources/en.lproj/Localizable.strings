@@ -3604,6 +3604,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Show More";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "OK";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Reload the editor to continue editing.";
 
@@ -3657,6 +3660,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Category name for patterns without a category */
 "editor.patterns.uncategorized" = "Uncategorized";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Tap to view error details";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Sorry, loading the editor failed. Please try again.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Editor load error";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Network connection lost, working offline";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Working Offline";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Loading plugins failed, using default editor configuration.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Editing VideoPress settings is not yet supported in the app. To make changes, edit the post on the web.";
 
 /* VoiceOver accessibility hint, informing the user the button can be used to Edit the Comment. */
 "Edits the comment." = "Edits the comment.";
@@ -10983,6 +11007,15 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Button to view the plugin on WordPress.org website */
 "sitePluginsList.itemAction.viewOnWordPressOrg" = "View on WordPress.org";
 
+/* Option to enable the block editor for new posts */
+"siteSettings.editor.useBlockEditor" = "Use Block Editor";
+
+/* Option to enable theme styles in the block editor */
+"siteSettings.editor.useThemeStyles" = "Use Theme Styles";
+
+/* Option to load blocks provided by plugins installed on the site */
+"siteSettings.editor.useThirdPartyBlocks" = "Use Third-Party Blocks (Beta)";
+
 /* Title for screen to select the privacy options for a blog */
 "siteSettings.privacy.title" = "Privacy";
 
@@ -12729,17 +12762,8 @@ Example: given a notice format "Following %@" and empty site name, this will be 
 /* Use the current image */
 "Use" = "Use";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Use block editor";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Use icon button";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Use theme styles";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "Use third-party blocks (beta)";
 
 /* Sites's User Profile. Displayed when the name is empty! */
 "user.details.title.user" = "Site's User";

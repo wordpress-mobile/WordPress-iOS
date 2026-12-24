@@ -2,23 +2,18 @@
 
 In WordPress for iOS, we use [feature flags](https://martinfowler.com/articles/feature-toggles.html) to allow us to merge in-progress features into `trunk`, while still allowing us to safely deliver builds for testing and production. It's mostly useful for features that require multiple PRs to ship, and may take some time to complete.
 
-We currently do this through [`BuildConfiguration`](https://github.com/wordpress-mobile/WordPress-iOS/blob/trunk/WordPress/Classes/Utility/BuildInformation/BuildConfiguration.swift) and [`FeatureFlag`](https://github.com/wordpress-mobile/WordPress-iOS/blob/trunk/WordPress/Classes/Utility/BuildInformation/FeatureFlag.swift).
+We currently do this through [`BuildConfiguration`](https://github.com/wordpress-mobile/WordPress-iOS/blob/trunk/Modules/Sources/BuildSettingsKit/BuildConfiguration.swift) and [`FeatureFlag`](https://github.com/wordpress-mobile/WordPress-iOS/blob/trunk/WordPress/Classes/Utility/BuildInformation/FeatureFlag.swift).
 
 ### BuildConfiguration
 
 `BuildConfiguration` is an enum which reflects the type of build that is currently running:
 
 ```swift
-case localDeveloper // debug
-
-/// Continuous integration builds for Automattic employees to test branches & PRs
-case a8cBranchTest // alpha
-
-/// Beta released internally for Automattic employees
-case a8cPrereleaseTesting. // internal - Firebase App Distribution / TestFlight
+/// Development build, usually run from Xcode.
+case debug
 
 /// Production build released in the app store
-case appStore // release
+case release
 ```
 
 ### FeatureFlag
@@ -37,9 +32,9 @@ enum FeatureFlag: Int {
         case .exampleFeature:
             return true
         case .newMediaPicker:
-            return BuildConfiguration.current == .localDeveloper
+            return BuildConfiguration.current == .debug
         case .replaceAllImagesWithRaccoons:
-            return BuildConfiguration.current ~= [.localDeveloper, .a8cBranchTest, .a8cPrereleaseTesting]
+            return BuildConfiguration.current.isInternal
         }
     }
 }
@@ -49,7 +44,7 @@ Here, we have three features which will be active in the following circumstances
 
 * `exampleFeature` will always be enabled
 * `newMediaPicker` will only be enabled for local / debug builds
-* `replaceAllImagesWithRaccoons` will be enabled for debug, alpha, and internal builds
+* `replaceAllImagesWithRaccoons` will be enabled for internal builds
 
 ### Putting it all together
 
