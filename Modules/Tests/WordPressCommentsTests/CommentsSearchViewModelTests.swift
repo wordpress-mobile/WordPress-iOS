@@ -290,11 +290,11 @@ struct CommentsSearchViewModelTests {
         #expect(!model.canLoadMore)
     }
 
-    @Test func detailFetch404KeepsResultButModeration404RemovesIt() async {
+    @Test func missingCommentOnFetchKeepsResultButModerationRemovesIt() async {
         let service = FakeCommentsService()
         service.searchResults = [.success(makePage(items: [makeItem(id: 1)], hasNext: false))]
-        service.fetchCommentResult = .failure(WpApiError.stub(statusCode: 404))
-        service.setStatusResult = .failure(WpApiError.stub(statusCode: 404))
+        service.fetchCommentResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
+        service.setStatusResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
         let coordinator = CommentsModerationCoordinator(service: service)
         let model = CommentsSearchViewModel(service: service, changeEvents: coordinator.events.eraseToAnyPublisher())
         await model.submit("abc")

@@ -152,7 +152,7 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
                 return .edited
             }
         } catch {
-            if case .edit = mode, (error as? WpApiError)?.httpStatusCode == 404 {
+            if case .edit = mode, (error as? WpApiError)?.isMissingComment == true {
                 return .commentDeleted
             }
             errorMessage = errorText(for: error)

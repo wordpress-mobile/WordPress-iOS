@@ -258,7 +258,7 @@ final class CommentDetailViewModel: ObservableObject {
             do {
                 try await coordinator.perform(action, on: detail)
             } catch {
-                noticePresenter?.present(title: Strings.moderationFailed)
+                noticePresenter?.presentModerationFailure(error)
             }
             self?.pendingAction = nil
         }
@@ -295,7 +295,7 @@ final class CommentDetailViewModel: ObservableObject {
             isMissing = false
         } catch {
             _ = await replies
-            isMissing = (error as? WpApiError)?.httpStatusCode == 404
+            isMissing = (error as? WpApiError)?.isMissingComment == true
             content = .failed
             return
         }
