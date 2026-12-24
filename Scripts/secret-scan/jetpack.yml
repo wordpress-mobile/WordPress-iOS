@@ -1,0 +1,164 @@
+# Each approval needs a reviewed detector, digest and reason for shipping the value.
+#
+# See pbArwn-8bw-p2
+
+# After #26434, remove the Zendesk fields from the secrets file and rescan to prune stale approvals.
+- detector: BareHexKey
+  digest: 591ccd22d9dda092
+  reason: >-
+    Zendesk Support SDK app ID.
+    Every target compiles it from the shared secrets file.
+
+# Zendesk framework binaries
+- detector: ZendeskShapedToken
+  digest: 23e9f45ac4d0117d
+  reason: Request symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 2a252a358cd432e5
+  reason: View controller name in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 4c9d8c6376b4f99f
+  reason: ZendeskCoreSDK identifier in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 578985ef85548a76
+  reason: Request view controller symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 5d1513bad23e06ae
+  reason: SupportSDK symbol name.
+- detector: ZendeskShapedToken
+  digest: 70e86d29742c69fc
+  reason: Attachment symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: fb964ae65fbb67a0
+  reason: Status symbol in SupportSDK.
+- detector: ZendeskShapedToken
+  digest: 6108f69c25494189
+  reason: Article symbol in SupportProvidersSDK.
+- detector: ZendeskShapedToken
+  digest: 6713fea253ca1c79
+  reason: ZendeskCoreSDK identifier in SupportProvidersSDK.
+- detector: ZendeskShapedToken
+  digest: 122209c3d0fec7bf
+  reason: Cold strategy name in ZendeskCoreSDK constant data.
+- detector: ZendeskShapedToken
+  digest: ca3145fedc586ef4
+  reason: Warm strategy name in ZendeskCoreSDK constant data.
+- detector: ZendeskShapedToken
+  digest: 6e3b4ee4bf8f9698
+  reason: URL symbol in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: c5f19fd6829e86f2
+  reason: Swift user type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: f218a9f08b0f5c4f
+  reason: Swift status provider type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: f84e429365e3eaee
+  reason: Swift account provider type reference in ZendeskCoreSDK.
+- detector: ZendeskShapedToken
+  digest: e8e66e1dd1d941d9
+  reason: Shared symbol in SupportSDK and ZendeskCoreSDK.
+
+# Resource filenames in the app and SupportSDK signing manifests
+- detector: ZendeskShapedToken
+  digest: 75c0fbbf6ae66c42
+  reason: ZDKHelpCenterOverviewSpacerTableViewCell.nib in CodeResources.
+- detector: ZendeskShapedToken
+  digest: fc012e2afa912555
+  reason: ZDKHelpCenterOverviewSeeAllTableViewCell.nib in CodeResources.
+
+# Check changed package-list.json revisions against Package.resolved before updating these entries.
+- detector: ZendeskShapedToken
+  digest: 7c7d18aa59b0958a
+  reason: Swift package revision for color-studio in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 0b3e175fdbdcfd0d
+  reason: Swift package revision for commonui_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 345f37ad31582b3e
+  reason: Swift package revision for core_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: b7d69f5bd51d05c4
+  reason: Swift package revision for mediaeditor-ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 50bd1aa7a08d5b33
+  reason: Swift package revision for messaging_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 7852062f6f5bb9ab
+  reason: Swift package revision for messagingapi_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: f42e2b9e3ff065d7
+  reason: Swift package revision for pulse in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 9e79f1e741e81c90
+  reason: Swift package revision for sdkconfigurations_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 33b1a814f6d1247b
+  reason: Swift package revision for starscream in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 362b807eafca8169
+  reason: Swift package revision for support_providers_sdk_ios in package-list.json.
+- detector: ZendeskShapedToken
+  digest: 872a66a5f68d5bae
+  reason: Swift package revision for support_sdk_ios in package-list.json.
+
+# Swift and UniFFI symbols in the app and its extensions
+- detector: ZendeskShapedToken
+  digest: 6e4597fd40e07af6
+  reason: UniFFI converter type name.
+- detector: ZendeskShapedToken
+  digest: 7d3754f6497b3dbf
+  reason: Swift identifier.
+- detector: ZendeskShapedToken
+  digest: d27818e903c7b2ad
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: dc164558aa9c0372
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 7cb41fd522b6b308
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 9b5869370dc2435e
+  reason: Mangled Swift symbol.
+- detector: ZendeskShapedToken
+  digest: 5982f98de95a7090
+  reason: Fragment of exported Swift symbol names, matched by no secrets field.
+
+# Jetpack uses none of Box, ImageKit or Mockaroo: these are strings shaped like their keys.
+- detector: BareHexKey
+  digest: 3b0cf7b62985cfe0
+  reason: Hex digit alphabet in Gutenberg.
+- detector: Box
+  digest: 1d22943db5d825d2
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 94685967a53d70a2
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: cc37382e737f1b52
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 3900454483ac24f6
+  reason: Swift identifier fragment.
+- detector: Box
+  digest: 4444d6f7b9b4d4fe
+  reason: Bytes in Gutenberg's Zulu language pack.
+- detector: Box
+  digest: 5de95a355ac23bf6
+  reason: Bytes in Gutenberg's Zulu language pack.
+- detector: Mockaroo
+  digest: 81da613f562367cd
+  reason: Swift identifier fragment.
+- detector: Imagekit
+  digest: 9e9cc8b2b5144992
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: 6d89c80409781116
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: 1b031c895e250fa4
+  reason: Mangled Swift type name.
+- detector: Imagekit
+  digest: b0a3822097ac7f21
+  reason: Mangled Swift type name.

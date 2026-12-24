@@ -279,6 +279,8 @@ platform :ios do
       export_options: { **COMMON_EXPORT_OPTIONS, method: 'app-store' }
     )
 
+    scan_shipped_build('jetpack')
+
     upload_build_to_testflight(
       ipa_path: lane_context[SharedValues::IPA_OUTPUT_PATH],
       whats_new_path: JETPACK_RELEASE_NOTES_PATH,
@@ -387,6 +389,7 @@ platform :ios do
       app_identifier = WORDPRESS_BUNDLE_IDENTIFIER
     when 'jetpack'
       scheme = 'Jetpack'
+      scan_app = app
       output_name = APP_STORE_CONNECT_BUILD_NAME_JETPACK
       sentry_project_slug = SENTRY_PROJECT_SLUG_JETPACK
       app_identifier = JETPACK_BUNDLE_IDENTIFIER
