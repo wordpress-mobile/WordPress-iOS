@@ -564,7 +564,7 @@ struct CommentDetailViewModelTests {
 
     // MARK: - Reply/edit composer gating and presentation
 
-    @Test func canReplyRequiresModerationAndActiveStatus() async {
+    @Test func canReplyRequiresAnApprovedOrPermittedPendingComment() async {
         let approvedVM = await makeLoadedVM(status: .approved)
         #expect(approvedVM.canReply == true)
 
@@ -580,15 +580,13 @@ struct CommentDetailViewModelTests {
         let otherVM = await makeLoadedVM(status: .custom("draft"))
         #expect(otherVM.canReply == false)
 
-        // Without the permission the toolbar hides (and so blocks reply)
-        // regardless of the loaded status.
         let cannotModerateCapabilities = FakeCommentsCapabilities()
         cannotModerateCapabilities.isSiteModerator = false
         let cannotModerateService = FakeCommentsService()
         cannotModerateService.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, editContext: false))
         let cannotModerateVM = makeVM(service: cannotModerateService, capabilities: cannotModerateCapabilities)
         await cannotModerateVM.onAppear()
-        #expect(cannotModerateVM.canReply == false)
+        #expect(cannotModerateVM.canReply)
 
         // Before the authoritative fetch lands (seed only), canReply is false.
         let seed = makeItem(id: 1, status: .approved)
@@ -618,7 +616,8 @@ struct CommentDetailViewModelTests {
             resolver: await makeResolvedSiteModerator(isSiteModerator: false)
         )
         #expect(!readOnlyVM.showsToolbar)
-        #expect(!readOnlyVM.showsReply)
+        #expect(readOnlyVM.showsReply)
+        #expect(!readOnlyVM.canReply)
     }
 
     @Test func knownCapabilitySkipsTheLookupAndFailedLookupDegradesToReadOnly() async {
@@ -645,8 +644,9 @@ struct CommentDetailViewModelTests {
     @Test func showsReplyRendersDisabledButtonBeforeFetchCompletes() async {
         let service = BlockingCommentsService()
         let vm = makeVM(seed: makeItem(id: 1, status: .approved), service: service)
-        // Capability unresolved: nothing renders yet.
-        #expect(!vm.showsReply)
+        // An approved row can show Reply before the capability lookup.
+        #expect(vm.showsReply)
+        #expect(!vm.canReply)
 
         async let appear: Void = vm.onAppear()
         await waitUntil { !service.fetchCommentInvocations.isEmpty }

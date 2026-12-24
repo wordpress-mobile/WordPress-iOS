@@ -54,7 +54,7 @@ struct CommentComposerViewModelTests {
     }
 
     @Test func approveNoteShownOnlyForPendingReplyParent() {
-        let pendingVM = makeComposerVM(mode: .reply(parent: makeDetail(status: .hold)))
+        let pendingVM = makeComposerVM(mode: .reply(parent: makeDetail(status: .hold), approveParent: true))
         #expect(pendingVM.showsApproveNote)
 
         let approvedVM = makeComposerVM(mode: .reply(parent: makeDetail(status: .approved)))
@@ -97,24 +97,23 @@ struct CommentComposerViewModelTests {
 
     // MARK: - Send: reply
 
-    @Test func sendReplyApprovesOnlyAPendingParent() async {
-        let pendingService = FakeCommentsService()
-        pendingService.createReplyResult = .success(makeDetail(id: 99, status: .approved))
-        pendingService.setStatusResult = .success(makeDetail(id: 1, status: .approved))
-        let pendingVM = makeComposerVM(mode: .reply(parent: makeDetail(id: 1, status: .hold)), service: pendingService)
-        pendingVM.text = "hi"
-        _ = await pendingVM.send()
-        #expect(pendingService.setStatusInvocations.map(\.status) == [.approved])
-
-        let approvedService = FakeCommentsService()
-        approvedService.createReplyResult = .success(makeDetail(id: 99, status: .approved))
-        let approvedVM = makeComposerVM(
-            mode: .reply(parent: makeDetail(id: 1, status: .approved)),
-            service: approvedService
+    @Test(arguments: [false, true])
+    func approvalNoteAndRequestFollowCallerDecision(approveParent: Bool) async {
+        let service = FakeCommentsService()
+        service.createReplyResult = .success(makeDetail(id: 99))
+        service.fetchStatusResults = [.success(.pending)]
+        service.setStatusResult = .success(makeDetail(id: 1, status: .approved))
+        let vm = makeComposerVM(
+            mode: .reply(parent: makeDetail(id: 1, status: .hold), approveParent: approveParent),
+            service: service
         )
-        approvedVM.text = "hi"
-        _ = await approvedVM.send()
-        #expect(approvedService.setStatusInvocations.isEmpty)
+        #expect(vm.showsApproveNote == approveParent)
+
+        vm.text = "hi"
+        _ = await vm.send()
+
+        #expect(service.fetchStatusInvocations == (approveParent ? [1] : []))
+        #expect(service.setStatusInvocations.map(\.status) == (approveParent ? [.approved] : []))
     }
 
     @Test func sendReplySuccessDeletesDraftAndReturnsNotice() async {
@@ -133,22 +132,28 @@ struct CommentComposerViewModelTests {
 
         let outcome = await vm.send()
 
-        #expect(outcome == .replied(notice: Strings.noticeReplySent))
+        #expect(outcome == .replied(notice: "Reply sent."))
         #expect(store.deleted == [1])
         // repliedTo is tracked by the coordinator, not the composer; the
         // composer only ever tracks editorOpened, and only in edit mode.
         #expect(!spy.trackedEvents.contains(.editorOpened(commentID: 1, postID: 10)))
     }
 
-    @Test func sendReplyPendingStatusWordsNoticeAccordingly() async {
-        let service = FakeCommentsService()
-        service.createReplyResult = .success(makeDetail(id: 99, status: .hold))
-        let vm = makeComposerVM(mode: .reply(parent: makeDetail(id: 1, status: .approved)), service: service)
-        vm.text = "hi"
+    @Test func replyNoticeUsesReturnedStatus() async {
+        let cases: [(CommentStatus, String)] = [
+            (CommentStatus.hold, "Reply submitted for moderation."),
+            (.spam, "Reply was marked as spam."),
+            (.trash, "Reply was moved to Trash."),
+            (.custom("private"), "Reply submitted for moderation.")
+        ]
+        for (status, notice) in cases {
+            let service = FakeCommentsService()
+            service.createReplyResult = .success(makeDetail(id: 99, status: status))
+            let vm = makeComposerVM(mode: .reply(parent: makeDetail()), service: service)
+            vm.text = "hi"
 
-        let outcome = await vm.send()
-
-        #expect(outcome == .replied(notice: Strings.noticeReplyPending))
+            #expect(await vm.send() == .replied(notice: notice))
+        }
     }
 
     @Test func sendReplyAlreadyPostedWordsNoticeAccordingly() async {
@@ -165,7 +170,7 @@ struct CommentComposerViewModelTests {
 
         let outcome = await vm.send()
 
-        #expect(outcome == .replied(notice: Strings.noticeReplyAlreadyPosted))
+        #expect(outcome == .replied(notice: "This reply has already been posted."))
         #expect(store.deleted == [1])
     }
 
@@ -189,16 +194,25 @@ struct CommentComposerViewModelTests {
         #expect(store.deleted.isEmpty)
     }
 
-    @Test func sendReplyClosedErrorShowsClosedMessage() async {
-        let service = FakeCommentsService()
-        service.createReplyResult = .failure(WpApiError.stub(code: .CommentClosed))
-        let vm = makeComposerVM(mode: .reply(parent: makeDetail(id: 1, status: .approved)), service: service)
-        vm.text = "hi"
+    @Test func replyErrorsKeepDraft() async {
+        let cases: [(WpApiError, String)] = [
+            (WpApiError.stub(code: .CommentClosed, statusCode: 403), "Comments are closed for this post."),
+            (.stub(code: .CommentFlood, statusCode: 400), "You're replying too quickly. Wait a moment and try again."),
+            (.stub(code: .CannotEdit, statusCode: 403), "You don't have permission to reply to this comment."),
+            (.stub(statusCode: 401), "You don't have permission to reply to this comment."),
+            (.stub(statusCode: 500), "Failed to send reply.")
+        ]
+        for (error, message) in cases {
+            let service = FakeCommentsService()
+            service.createReplyResult = .failure(error)
+            let vm = makeComposerVM(mode: .reply(parent: makeDetail()), service: service)
+            vm.text = "hi"
 
-        let outcome = await vm.send()
-
-        #expect(outcome == nil)
-        #expect(vm.errorMessage == Strings.composerErrorClosed)
+            #expect(await vm.send() == nil)
+            #expect(vm.errorMessage == message)
+            #expect(vm.text == "hi")
+            #expect(vm.canSend)
+        }
     }
 
     // MARK: - Send: edit
