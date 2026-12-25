@@ -14,9 +14,10 @@ NSString * const WPTabBarCurrentlySelectedScreenNotifications = @"Notifications"
 NSNotificationName const WPTabBarHeightChangedNotification = @"WPTabBarHeightChangedNotification";
 static NSString * const WPTabBarFrameKeyPath = @"frame";
 
-@interface WPTabBarController () <UITabBarControllerDelegate>
+@interface WPTabBarController () <UITabBarControllerDelegate, UITabBarControllerSidebarDelegate>
 
 @property (nonatomic, strong) NotificationsViewController *notificationsViewController;
+
 
 @property (nonatomic, strong) MeViewController *meViewController;
 
@@ -62,8 +63,16 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
         _readerNavigationController = [self makeReaderNavigationController];
         _notificationsNavigationController = [self makeNotificationsNavigationController];
         _meNavigationController = [self makeMeNavigationController];
-        self.mode = UITabBarControllerModeTabBar;
-        [self updateTabsSelecting:WPTabMySites];
+        _readerRootViewController = [[AdaptiveTabRootViewController alloc] initWithNavigationController:_readerNavigationController];
+        _notificationsRootViewController = [[AdaptiveTabRootViewController alloc] initWithNavigationController:_notificationsNavigationController];
+        [self showFirstReaderScreenInNavigationController:_readerNavigationController];
+        [self showFirstNotificationsScreenInNavigationController:_notificationsNavigationController];
+        self.mode = UITabBarControllerModeTabSidebar;
+        if (@available(iOS 27.0, *)) {
+            self.sidebar.preferredPlacement = UITabBarControllerSidebarPlacementSidebar;
+        }
+        [self updateTabsSelecting:self.initialAppTab];
+        self.sidebar.delegate = self;
         [self observeAccountAvatar];
         
         [[NSNotificationCenter defaultCenter] addObserver:self
@@ -103,7 +112,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (UINavigationController *)makeReaderNavigationController
 {
-    UINavigationController *navigationController = [UINavigationController new];
+    UINavigationController *navigationController = [AdaptiveColumnNavigationController new];
     navigationController.view.backgroundColor = [UIColor systemBackgroundColor];
 
     navigationController.tabBarItem.image = [UIImage imageNamed:@"tab-bar-reader"];
@@ -114,26 +123,26 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [scrollEdgeAppearance configureWithOpaqueBackground];
     navigationController.tabBarItem.scrollEdgeAppearance = scrollEdgeAppearance;
 
-    [self showFirstReaderScreenInNavigationController:navigationController];
     return navigationController;
 }
 
 /// Replaces the Reader tab's screens with a first screen for the current account.
 - (void)showFirstReaderScreenInNavigationController:(UINavigationController *)navigationController
 {
+    [self resetReaderContent];
     if (self.shouldUseStaticReader) {
         self.readerPresenter = nil;
         UIViewController *rootVC = [[MovedToJetpackViewController alloc] initWithSource:MovedToJetpackSourceReader];
         [navigationController setViewControllers:@[rootVC] animated:NO];
     } else {
         self.readerPresenter = [[ReaderPresenter alloc] init];
-        [self.readerPresenter prepareForTabBarPresentationInNavigationController:navigationController];
+        [self configureAdaptiveReader];
     }
 }
 
 - (UINavigationController *)makeNotificationsNavigationController
 {
-    UINavigationController *navigationController = [UINavigationController new];
+    UINavigationController *navigationController = [AdaptiveColumnNavigationController new];
     self.notificationsTabBarImage = [UIImage imageNamed:@"tab-bar-notifications"];
     self.notificationsTabBarImageUnread = [[UIImage imageNamed:@"tab-bar-notifications-unread"] imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
     navigationController.tabBarItem.image = self.notificationsTabBarImage;
@@ -141,13 +150,13 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     navigationController.tabBarItem.accessibilityLabel = NSLocalizedString(@"Notifications", @"Notifications tab bar item accessibility label");
     navigationController.tabBarItem.title = NSLocalizedString(@"Notifications", @"Notifications tab bar item accessibility label");
 
-    [self showFirstNotificationsScreenInNavigationController:navigationController];
     return navigationController;
 }
 
 /// Replaces the Notifications tab's screens with a new list, or the Moved-to-Jetpack poster.
 - (void)showFirstNotificationsScreenInNavigationController:(UINavigationController *)navigationController
 {
+    [self resetNotificationsContent];
     UIViewController *rootViewController;
     if (self.shouldUseStaticNotifications) {
         // The poster can replace a live list; drop the old list with it.
@@ -158,6 +167,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
         rootViewController = self.notificationsViewController;
     }
     [navigationController setViewControllers:@[rootViewController] animated:NO];
+    [self configureAdaptiveNotifications];
 }
 
 - (void)setShouldUseStaticNotifications:(BOOL)shouldUseStaticNotifications
@@ -221,6 +231,8 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [super setSelectedTab:selectedTab];
     [self updateTabBarMinimizeBehavior];
     [self updateAccountAvatarForSelection];
+    [self updateAdaptiveTabBarVisibilityAnimated:NO];
+    [self rememberSelectedAppTab];
 }
 
 - (void)showMySitesTab
@@ -245,7 +257,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (void)popNotificationsTabToRoot
 {
-    [self.notificationsNavigationController popToRootViewControllerAnimated:NO];
+    [self resetNotificationsNavigation];
 }
 
 - (NSString *)currentlySelectedScreen
@@ -284,18 +296,26 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
 - (void)tabBarController:(UITabBarController *)tabBarController didSelectTab:(UITab *)selectedTab previousTab:(UITab *)previousTab
 {
-    [self updateTabBarMinimizeBehavior];
-    [self updateAccountAvatarForSelection];
-}
-
-#pragma mark - UITabBarDelegate
-
-- (void)tabBar:(UITabBar *)tabBar didSelectItem:(UITabBarItem *)item
-{
     UIImpactFeedbackGenerator *generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleSoft];
     [generator impactOccurred];
 
-    [self animateSelectedItem:item for:tabBar];
+    [self updateTabBarMinimizeBehavior];
+    [self updateAccountAvatarForSelection];
+    [self updateAdaptiveTabBarVisibilityAnimated:NO];
+    [self rememberSelectedAppTab];
+}
+
+- (void)tabBarController:(UITabBarController *)tabBarController sidebarAvailabilityDidChange:(UITabBarControllerSidebar *)sidebar
+{
+    [self updateAdaptiveTabBarVisibilityAnimated:NO];
+}
+
+- (void)tabBarController:(UITabBarController *)tabBarController sidebarVisibilityWillChange:(UITabBarControllerSidebar *)sidebar animator:(id<UITabBarControllerSidebarAnimating>)animator
+{
+    __weak WPTabBarController *weakSelf = self;
+    [animator addCompletion:^{
+        [weakSelf updateAdaptiveContentSafeArea];
+    }];
 }
 
 #pragma mark - Notification Activity
@@ -314,7 +334,7 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
     [self showFirstReaderScreenInNavigationController:self.readerNavigationController];
 
     if (notification.object == nil) {
-        [self.notificationsNavigationController popToRootViewControllerAnimated:NO];
+        [self resetNotificationsNavigation];
     }
 }
 
@@ -447,6 +467,13 @@ static NSString * const WPTabBarFrameKeyPath = @"frame";
 
     self.view.accessibilityIdentifier = @"root_vc";
     [self startObserversForTabAccessTracking];
+    [self observeAdaptiveTabBarTraits];
+}
+
+- (void)viewDidLayoutSubviews
+{
+    [super viewDidLayoutSubviews];
+    [self updateAdaptiveContentSafeArea];
 }
 
 - (void)viewDidAppear:(BOOL)animated
