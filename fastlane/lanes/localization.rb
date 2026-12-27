@@ -30,6 +30,7 @@ GLOTPRESS_TO_LPROJ_APP_LOCALE_CODES = {
   'es' => 'es',         # Spanish
   'fr' => 'fr',         # French
   'he' => 'he',         # Hebrew
+  'hi' => 'hi',         # Hindi
   'hr' => 'hr',         # Croatian
   'hu' => 'hu',         # Hungarian
   'id' => 'id',         # Indonesian

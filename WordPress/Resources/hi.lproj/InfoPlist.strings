@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--Warning: Auto-generated file, do not edit.-->
+<plist version="1.0">
+  <dict>
+    <key>NSCameraUsageDescription</key>
+    <string>आपकी पोस्ट में उपयोग के लिए फ़ोटो या वीडियो लेने के लिए।</string>
+    <key>NSLocationUsageDescription</key>
+    <string>वर्डप्रेस उन साइटों की पोस्ट में आपका स्थान जोड़ना चाहता है, जहाँ आपने जियोटैगिंग सक्षम की है।</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>वर्डप्रेस उन साइटों की पोस्ट में आपका स्थान जोड़ना चाहता है, जहाँ आपने जियोटैगिंग सक्षम की है।</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>अपने वीडियो में आवाज़ रिकॉर्ड करने के लिए माइक्रोफ़ोन एक्सेस सक्षम करें।</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>आपकी पोस्ट में फ़ोटो या वीडियो जोड़ने के लिए।</string>
+  </dict>
+</plist>

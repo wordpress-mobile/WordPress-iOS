@@ -17,7 +17,7 @@ require_relative 'translation_validator'
 # The model call is INJECTED as a `complete` callable, not hard-wired, so the prompt-building and validation
 # logic stays pure and unit-testable without the SDK or the network. `AITranslator.with_anthropic` builds the
 # live, Claude-backed instance; the unit tests build one around a canned-reply lambda.
-class AITranslator # rubocop:disable Metrics/ClassLength -- mostly static localization config (33-locale name map + prompt templates)
+class AITranslator # rubocop:disable Metrics/ClassLength -- mostly static localization config (34-locale name map + prompt templates)
   DEFAULT_MODEL = 'claude-opus-4-8'
 
   # lproj code → human language name for the prompt. Covers the current ship locales; an unmapped code falls
@@ -26,7 +26,7 @@ class AITranslator # rubocop:disable Metrics/ClassLength -- mostly static locali
     'ar' => 'Arabic', 'bg' => 'Bulgarian', 'cs' => 'Czech', 'cy' => 'Welsh', 'da' => 'Danish',
     'de' => 'German', 'en-AU' => 'English (Australia)', 'en-CA' => 'English (Canada)',
     'en-GB' => 'English (United Kingdom)', 'es' => 'Spanish', 'fr' => 'French', 'he' => 'Hebrew',
-    'hr' => 'Croatian', 'hu' => 'Hungarian', 'id' => 'Indonesian', 'is' => 'Icelandic', 'it' => 'Italian',
+    'hi' => 'Hindi', 'hr' => 'Croatian', 'hu' => 'Hungarian', 'id' => 'Indonesian', 'is' => 'Icelandic', 'it' => 'Italian',
     'ja' => 'Japanese', 'ko' => 'Korean', 'nb' => 'Norwegian Bokmål', 'nl' => 'Dutch', 'pl' => 'Polish',
     'pt' => 'Portuguese', 'pt-BR' => 'Portuguese (Brazil)', 'ro' => 'Romanian', 'ru' => 'Russian',
     'sk' => 'Slovak', 'sq' => 'Albanian', 'sv' => 'Swedish', 'th' => 'Thai', 'tr' => 'Turkish',
