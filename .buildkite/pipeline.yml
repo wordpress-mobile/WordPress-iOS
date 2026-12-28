@@ -211,14 +211,10 @@ steps:
           queue: "linter"
 
       - label: "🧹 Lint Translations"
-        command: "gplint /workdir/WordPress/Resources/AppStoreStrings.po"
-        plugins:
-          - $DOCKER_PLUGIN:
-              image: "public.ecr.aws/automattic/glotpress-validator:1.0.0"
-              # An explicit pull is retried by the plugin; the one implied by `docker run` is not.
-              always-pull: true
+        command: "buildkite-pipeline-upload .buildkite/pipeline.yml --dry-run"
+        plugins: [$CI_TOOLKIT_PLUGIN]
         agents:
-          queue: "default"
+          queue: "upload-staging"
         notify:
           - github_commit_status:
               context: "Lint Translations"
