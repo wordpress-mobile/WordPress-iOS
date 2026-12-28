@@ -218,7 +218,7 @@ steps:
               # An explicit pull is retried by the plugin; the one implied by `docker run` is not.
               always-pull: true
         agents:
-          queue: "default"
+          queue: "default-staging"
         notify:
           - github_commit_status:
               context: "Lint Translations"
