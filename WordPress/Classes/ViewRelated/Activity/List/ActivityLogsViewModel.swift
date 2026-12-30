@@ -175,7 +175,7 @@ final class ActivityLogsViewModel: ObservableObject {
 }
 
 private func makeViewModels(for activities: [Activity]) async -> [ActivityLogRowViewModel] {
-    activities.map(ActivityLogRowViewModel.init)
+    activities.map { ActivityLogRowViewModel(activity: $0) }
 }
 
 struct GetActivityLogsParameters: Hashable {

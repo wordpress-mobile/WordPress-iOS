@@ -11,7 +11,7 @@ struct DashboardActivityLogListView: View {
                 Button(action: {
                     onActivityTap(activity)
                 }) {
-                    ActivityLogRowView(viewModel: ActivityLogRowViewModel(activity: activity))
+                    ActivityLogRowView(viewModel: ActivityLogRowViewModel(activity: activity, showsDate: true))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
                 }

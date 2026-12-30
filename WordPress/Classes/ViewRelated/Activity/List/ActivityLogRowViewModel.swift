@@ -17,7 +17,8 @@ struct ActivityLogRowViewModel: Identifiable {
     let tintColor: Color
     let activity: Activity
 
-    init(activity: Activity) {
+    /// - Parameter showsDate: Whether `time` includes the date, for a list that isn't grouped by day.
+    init(activity: Activity, showsDate: Bool = false) {
         self.activity = activity
         self.id = activity.activityID
 
@@ -30,7 +31,7 @@ struct ActivityLogRowViewModel: Identifiable {
         }
 
         self.date = activity.published
-        self.time = activity.published.formatted(date: .omitted, time: .shortened)
+        self.time = activity.published.formatted(date: showsDate ? .abbreviated : .omitted, time: .shortened)
         self.title = activity.summary.localizedCapitalized
         self.subtitle = activity.text
 
