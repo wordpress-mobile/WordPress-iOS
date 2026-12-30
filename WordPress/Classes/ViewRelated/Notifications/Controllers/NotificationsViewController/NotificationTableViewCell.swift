@@ -10,12 +10,23 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
 
     // MARK: - API
 
-    func configure(with notification: WordPressData.Notification, deletionRequest: NotificationDeletionRequest, parent: NotificationsViewController, onDeletionRequestCanceled: @escaping () -> Void) {
-        let style = NotificationsTableViewCellContent.Style.altered(.init(text: deletionRequest.kind.legendText, action: onDeletionRequestCanceled))
+    func configure(
+        with notification: WordPressData.Notification,
+        deletionRequest: NotificationDeletionRequest,
+        parent: NotificationsViewController,
+        onDeletionRequestCanceled: @escaping () -> Void
+    ) {
+        let style = NotificationsTableViewCellContent.Style.altered(
+            .init(text: deletionRequest.kind.legendText, action: onDeletionRequestCanceled)
+        )
         self.host(.init(style: style), parent: parent)
     }
 
-    func configure(with viewModel: NotificationsViewModel, notification: WordPressData.Notification, parent: NotificationsViewController) {
+    func configure(
+        with viewModel: NotificationsViewModel,
+        notification: WordPressData.Notification,
+        parent: NotificationsViewController
+    ) {
         // The cell isn't in the table yet, so read the size class from the list's window.
         let horizontalSizeClass = (parent.view.window ?? parent.view).traitCollection.horizontalSizeClass
         let title: AttributedString? = {
@@ -41,7 +52,11 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
 
     // MARK: - Private Methods
 
-    private func inlineAction(viewModel: NotificationsViewModel, notification: WordPressData.Notification, parent: NotificationsViewController) -> NotificationsTableViewCellContent.InlineAction.Configuration? {
+    private func inlineAction(
+        viewModel: NotificationsViewModel,
+        notification: WordPressData.Notification,
+        parent: NotificationsViewController
+    ) -> NotificationsTableViewCellContent.InlineAction.Configuration? {
         let notification = notification.parsed()
         switch notification {
         case .comment(let notification):
@@ -56,7 +71,11 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
         }
     }
 
-    private func shareInlineAction(viewModel: NotificationsViewModel, notification: WordPressData.Notification, parent: UIViewController) -> NotificationsTableViewCellContent.InlineAction.Configuration {
+    private func shareInlineAction(
+        viewModel: NotificationsViewModel,
+        notification: WordPressData.Notification,
+        parent: UIViewController
+    ) -> NotificationsTableViewCellContent.InlineAction.Configuration {
         let action: () -> Void = { [weak self] in
             guard let self, let content = viewModel.sharePostActionTapped(with: notification) else {
                 return
@@ -77,59 +96,72 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
         )
     }
 
-    private func postLikeInlineAction(viewModel: NotificationsViewModel,
-                                      notification: NewPostNotification,
-                                      parent: NotificationsViewController) -> NotificationsTableViewCellContent.InlineAction.Configuration {
+    private func postLikeInlineAction(
+        viewModel: NotificationsViewModel,
+        notification: NewPostNotification,
+        parent: NotificationsViewController
+    ) -> NotificationsTableViewCellContent.InlineAction.Configuration {
         let action: () -> Void = { [weak self, weak parent] in
             guard let self,
-                  let parent,
-                  let content = self.content,
-                  case let .regular(style) = content.style,
-                  let config = style.inlineAction
+                let parent,
+                let content = self.content,
+                case let .regular(style) = content.style,
+                let config = style.inlineAction
             else {
                 return
             }
             parent.cancelNextUpdateAnimation()
             viewModel.likeActionTapped(with: notification, action: .postLike) { liked in
                 let (image, color) = self.likeInlineActionIcon(filled: liked)
+                let (label, hint) = self.postLikeAccessibility(liked: liked)
                 config.icon = image
                 config.color = color
+                config.accessibilityLabel = label
+                config.accessibilityHint = hint
             }
         }
         let (image, color) = self.likeInlineActionIcon(filled: notification.liked)
+        let (label, hint) = postLikeAccessibility(liked: notification.liked)
         return NotificationsTableViewCellContent.InlineAction.Configuration(
             icon: image,
             color: color,
-            accessibilityLabel: notification.liked ? Strings.postLikeButtonOnAccessibilityLabel : Strings.likeButtonOffAccessibilityLabel,
-            accessibilityHint: notification.liked ? Strings.tapToUnlikeThisPost : Strings.tapToLikeThisPost,
+            accessibilityLabel: label,
+            accessibilityHint: hint,
             action: action
         )
     }
 
-    private func commentLikeInlineAction(viewModel: NotificationsViewModel,
-                                         notification: CommentNotification,
-                                         parent: NotificationsViewController) -> NotificationsTableViewCellContent.InlineAction.Configuration {
+    private func commentLikeInlineAction(
+        viewModel: NotificationsViewModel,
+        notification: CommentNotification,
+        parent: NotificationsViewController
+    ) -> NotificationsTableViewCellContent.InlineAction.Configuration {
         let action: () -> Void = { [weak self, weak parent] in
             guard let self,
-                  let parent,
-                  let content = self.content,
-                  case let .regular(style) = content.style,
-                  let config = style.inlineAction else {
+                let parent,
+                let content = self.content,
+                case let .regular(style) = content.style,
+                let config = style.inlineAction
+            else {
                 return
             }
             parent.cancelNextUpdateAnimation()
             viewModel.likeActionTapped(with: notification, action: .commentLike) { liked in
                 let (image, color) = self.likeInlineActionIcon(filled: liked)
+                let (label, hint) = self.commentLikeAccessibility(liked: liked)
                 config.icon = image
                 config.color = color
+                config.accessibilityLabel = label
+                config.accessibilityHint = hint
             }
         }
         let (image, color) = self.likeInlineActionIcon(filled: notification.liked)
+        let (label, hint) = commentLikeAccessibility(liked: notification.liked)
         return NotificationsTableViewCellContent.InlineAction.Configuration(
             icon: image,
             color: color,
-            accessibilityLabel: notification.liked ? Strings.commentLikeButtonOnAccessibilityLabel : Strings.likeButtonOffAccessibilityLabel,
-            accessibilityHint: notification.liked ? Strings.tapToUnlikeThisComment : Strings.tapToLikeThisComment,
+            accessibilityLabel: label,
+            accessibilityHint: hint,
             action: action
         )
     }
@@ -138,6 +170,18 @@ final class NotificationTableViewCell: HostingTableViewCell<NotificationsTableVi
         let image = Image.DS.icon(named: filled ? .starFill : .starOutline)
         let color: Color? = filled ? AppColor.primary : nil
         return (image: image, color: color)
+    }
+
+    private func postLikeAccessibility(liked: Bool) -> (label: String, hint: String) {
+        liked
+            ? (Strings.postLikeButtonOnAccessibilityLabel, Strings.tapToUnlikeThisPost)
+            : (Strings.likeButtonOffAccessibilityLabel, Strings.tapToLikeThisPost)
+    }
+
+    private func commentLikeAccessibility(liked: Bool) -> (label: String, hint: String) {
+        liked
+            ? (Strings.commentLikeButtonOnAccessibilityLabel, Strings.tapToUnlikeThisComment)
+            : (Strings.likeButtonOffAccessibilityLabel, Strings.tapToLikeThisComment)
     }
 
     enum Strings {
