@@ -424,10 +424,14 @@ class ReaderDetailViewController: UIViewController, ReaderDetailView {
     /// Scroll the content to a given #hash
     ///
     func scroll(to hash: String) {
-        webView.evaluateJavaScript(
-            "document.getElementById('\(hash)').offsetTop",
-            completionHandler: { [weak self] height, _ in
-                guard let self, let height = height as? CGFloat else {
+        // Pass the hash as an argument, because an ID can contain any character, including quotes.
+        webView.callAsyncJavaScript(
+            "return document.getElementById(hash)?.offsetTop ?? null",
+            arguments: ["hash": hash],
+            in: nil,
+            in: .page,
+            completionHandler: { [weak self] result in
+                guard let self, let height = try? result.get() as? CGFloat else {
                     return
                 }
 
