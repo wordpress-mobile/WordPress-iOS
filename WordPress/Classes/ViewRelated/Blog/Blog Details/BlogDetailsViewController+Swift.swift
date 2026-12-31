@@ -418,19 +418,7 @@ extension BlogDetailsViewController {
     }
 
     public func showApplicationPasswords() {
-        let feature = NSLocalizedString(
-            "applicationPasswordRequired.feature.applicationPasswords",
-            value: "Application Passwords Management",
-            comment: "Feature name for managing application passwords in the app"
-        )
-        let view = ApplicationPasswordRequiredView(
-            blog: blog,
-            localizedFeatureName: feature,
-            source: "application_passwords",
-            presentingViewController: self
-        ) {
-            ApplicationTokenListView(dataProvider: ApplicationPasswordService(api: $0, blog: self.blog))
-        }
+        let view = ApplicationPasswordRequiredView.applicationPasswords(for: blog, presentingViewController: self)
         presentationDelegate?.presentBlogDetailsViewController(UIHostingController(rootView: view))
     }
 }
