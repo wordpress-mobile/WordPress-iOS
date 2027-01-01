@@ -1,6 +1,6 @@
 27.7
 -----
-
+* [**] Add Hindi to the app languages
 
 27.6
 -----
