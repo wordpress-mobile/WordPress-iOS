@@ -5,28 +5,14 @@ import WordPressCore
 /// UIKit entry point for the dashboard and iPad detail column.
 public enum CommentsHostingController {
     @MainActor
-    public static func make(
-        client: WordPressClient,
-        makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
-        tracker: any CommentsTracker,
-        noticePresenter: any NoticePresenting,
-        draftStore: any CommentDraftStoring
-    ) -> UIViewController {
-        let host = CommentsRootHostingController(
-            rootView: CommentsView(
-                client: client,
-                makeContentRenderer: makeContentRenderer,
-                tracker: tracker,
-                noticePresenter: noticePresenter,
-                draftStore: draftStore
-            )
-        )
+    public static func make(rootView: some View) -> UIViewController {
+        let host = CommentsRootHostingController(rootView: rootView)
         host.navigationItem.largeTitleDisplayMode = .never
         return host
     }
 }
 
-private final class CommentsRootHostingController: UIHostingController<CommentsView> {
+private final class CommentsRootHostingController<Content: View>: UIHostingController<Content> {
     private weak var laidOutSearchController: UISearchController?
 
     override func viewDidLayoutSubviews() {
