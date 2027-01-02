@@ -13,6 +13,7 @@ import os
 class ApplicationPasswordsRepositoryTests {
     let coreDataStack = ContextManager.forTesting()
     let keychain = TestKeychain()
+    let userDefaults = InMemoryUserDefaults()
 
     /// Stubs registered by this test instance. Other Swift Testing suites run concurrently
     /// and share the process-wide `HTTPStubs` registry, so tests must only remove their own
@@ -49,7 +50,11 @@ class ApplicationPasswordsRepositoryTests {
         try await signInWPComAccount()
         let blog = try await createSimpleSite()
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(
             throws: AutoDiscoveryAttemptFailure.self,
             "Simple site does not support application passwords",
@@ -71,7 +76,11 @@ class ApplicationPasswordsRepositoryTests {
         stubCurrentApplicationPassword(host: "atomic.com")
         stubWPComWpV2GetUser(siteId: 456)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)
@@ -90,7 +99,11 @@ class ApplicationPasswordsRepositoryTests {
         stubCurrentApplicationPassword(host: "atomic.com", monitor: validationMonitor)
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token", monitor: creationMonitor)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)
@@ -113,7 +126,11 @@ class ApplicationPasswordsRepositoryTests {
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
         stubCurrentApplicationPassword(host: "atomic.com")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let restApiRootURL = await restApiRootURL(of: blog)
@@ -132,7 +149,11 @@ class ApplicationPasswordsRepositoryTests {
         stubCurrentApplicationPassword(host: "atomic.com")
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         #expect(discoveryMonitor.numberOfRequests == 0)
@@ -155,7 +176,11 @@ class ApplicationPasswordsRepositoryTests {
         stubApiDiscoveryFailure(siteHost: "atomic.com")
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let restApiRootURL = await restApiRootURL(of: blog)
@@ -193,7 +218,11 @@ class ApplicationPasswordsRepositoryTests {
         }
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         let task = Task {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -221,7 +250,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid)
         stubCurrentApplicationPassword(host: host)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)
@@ -255,7 +288,11 @@ class ApplicationPasswordsRepositoryTests {
             return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 401, headers: nil)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
 
         await #expect(throws: ApplicationPasswordRepositoryError.restApiInaccessible) {
             try await repository.createPasswordIfNeeded(for: blog)
@@ -281,7 +318,11 @@ class ApplicationPasswordsRepositoryTests {
         stubWPComWpV2GetUser(siteId: 456)
         stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -296,6 +337,225 @@ class ApplicationPasswordsRepositoryTests {
         }
 
         #expect(creationMonitor.numberOfRequests == 1)
+
+        // A new repository instance (simulating an app relaunch) still remembers the site is blocked.
+        let relaunched = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await relaunched.createPasswordIfNeeded(for: blog)
+        }
+
+        #expect(creationMonitor.numberOfRequests == 1)
+    }
+
+    @Test("The blocked flag matches normalized site URLs across relaunches without affecting other sites")
+    func blockedAuthorizationHeaderNormalizationAndIsolation() async throws {
+        defer { removeStubs() }
+
+        let blockedBlog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://Blocked.Example.com:443/subsite/"
+            blog.xmlrpc = "https://blocked.example.com/subsite/xmlrpc.php"
+            blog.restApiRootURL = "https://blocked.example.com/subsite/wp-json/"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        let blockedCreationMonitor = Monitor()
+        stub(condition: isHost("blocked.example.com") && isPath("/subsite/wp-login.php")) { _ in
+            HTTPStubsResponse(data: "<html>Logged in</html>".data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com") && isPath("/subsite/wp-admin/admin-ajax.php")
+                && containsQueryParams(["action": "rest-nonce"])
+        ) { _ in
+            HTTPStubsResponse(data: "abcd".data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(condition: isHost("blocked.example.com") && isPath("/subsite/wp-json/wp/v2/users/me")) { _ in
+            HTTPStubsResponse(data: #"{"id":1,"username":"demo"}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com")
+                && isPath("/subsite/wp-json/wp/v2/users/me/application-passwords")
+        ) { _ in
+            blockedCreationMonitor.requestReceived()
+            let json = """
+                {
+                    "uuid": "56cadaa8-e810-4752-abf9-cc39e120ea97",
+                    "app_id": "",
+                    "name": "Test",
+                    "password": "temp token"
+                }
+                """
+            return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com")
+                && isPath("/subsite/wp-json/wp/v2/users/me/application-passwords/introspect")
+        ) { _ in
+            Self.notLoggedInResponse()
+        }
+        stub(
+            condition: isHost("blocked.example.com") && isMethodDELETE()
+                && isPath(
+                    "/subsite/wp-json/wp/v2/users/me/application-passwords/56cadaa8-e810-4752-abf9-cc39e120ea97"
+                )
+        ) { _ in
+            HTTPStubsResponse(data: #"{"deleted":true}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blockedBlog)
+        }
+        #expect(blockedCreationMonitor.numberOfRequests == 1)
+
+        // Same site represented with lowercase host, no explicit default port, and no trailing slash.
+        let sameSiteBlog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://blocked.example.com/subsite"
+            blog.xmlrpc = "https://blocked.example.com/subsite/xmlrpc.php"
+            blog.restApiRootURL = "https://blocked.example.com/subsite/wp-json/"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+
+        let relaunched = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await relaunched.createPasswordIfNeeded(for: sameSiteBlog)
+        }
+        #expect(blockedCreationMonitor.numberOfRequests == 1)
+
+        // A sibling subdirectory on the same host has its own flag entry and is not blocked.
+        let siblingBlog = try await coreDataStack.performAndSave { context in
+            let blog = Blog(context: context)
+            blog.url = "https://blocked.example.com/other"
+            blog.xmlrpc = "https://blocked.example.com/other/xmlrpc.php"
+            blog.restApiRootURL = "https://blocked.example.com/other/wp-json/"
+            blog.username = "demo"
+            blog.password = "pass"
+            return TaggedManagedObjectID(blog)
+        }
+        stub(condition: isHost("blocked.example.com") && isPath("/other/wp-login.php")) { _ in
+            HTTPStubsResponse(data: "<html>Logged in</html>".data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com") && isPath("/other/wp-admin/admin-ajax.php")
+                && containsQueryParams(["action": "rest-nonce"])
+        ) { _ in
+            HTTPStubsResponse(data: "abcd".data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(condition: isHost("blocked.example.com") && isPath("/other/wp-json/wp/v2/users/me")) { _ in
+            HTTPStubsResponse(data: #"{"id":1,"username":"demo"}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com")
+                && isPath("/other/wp-json/wp/v2/users/me/application-passwords")
+        ) { _ in
+            let json = """
+                {
+                    "uuid": "79f1b6cb-0a84-4e33-a530-4f7c14830445",
+                    "app_id": "",
+                    "name": "Test",
+                    "password": "other token"
+                }
+                """
+            return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+        stub(
+            condition: isHost("blocked.example.com")
+                && isPath("/other/wp-json/wp/v2/users/me/application-passwords/introspect")
+        ) { _ in
+            let json = """
+                {
+                    "uuid": "79f1b6cb-0a84-4e33-a530-4f7c14830445",
+                    "app_id": "",
+                    "name": "Test",
+                    "created": "2025-07-15T22:14:13",
+                    "last_used": "2025-07-25T02:43:58",
+                    "last_ip": "127.0.0.1",
+                    "_links": {}
+                }
+                """
+            return HTTPStubsResponse(data: json.data(using: .utf8)!, statusCode: 200, headers: nil)
+        }
+
+        try await relaunched.createPasswordIfNeeded(for: siblingBlog)
+        #expect(await password(of: siblingBlog) == "other token")
+    }
+
+    @Test("Saving a verified application password clears the persisted blocked flag")
+    func savingVerifiedPasswordClearsPersistedBlockedFlag() async throws {
+        defer { removeStubs() }
+
+        try await signInWPComAccount()
+        let blog = try await createAtomicSite()
+
+        let isHeaderBlocked = OSAllocatedUnfairLock(initialState: true)
+        let creationMonitor = Monitor()
+        stubApiDiscovery(siteHost: "atomic.com")
+        stubWPComWpV2GetUser(siteId: 456)
+        stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token", monitor: creationMonitor)
+        stubCurrentApplicationPassword(host: "atomic.com")
+        stub(
+            condition: { request in
+                isHeaderBlocked.withLock { $0 } && request.url?.host == "atomic.com"
+                    && request.url?.path == "/wp-json/wp/v2/users/me/application-passwords/introspect"
+            },
+            response: { _ in Self.notLoggedInResponse() }
+        )
+
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
+            try await repository.createPasswordIfNeeded(for: blog)
+        }
+        #expect(creationMonitor.numberOfRequests == 1)
+
+        // Simulate interactive sign-in storing a working password after the host is fixed.
+        isHeaderBlocked.withLock { $0 = false }
+        try await coreDataStack.performAndSave { [keychain] context in
+            let blog = try context.existingObject(with: blog)
+            try blog.setApplicationToken("interactive token", using: keychain)
+        }
+
+        let relaunched = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
+        try await relaunched.saveApplicationPassword(of: blog)
+
+        // Clear the stored tokens so `createPasswordIfNeeded` must create a new password, proving
+        // the persisted blocked flag was removed rather than bypassed by an existing token.
+        try await coreDataStack.performAndSave { [keychain] context in
+            try context.existingObject(with: blog).deleteApplicationToken(using: keychain)
+        }
+        let freshKeychain = TestKeychain()
+        let afterClear = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: freshKeychain,
+            userDefaults: userDefaults
+        )
+        try await afterClear.createPasswordIfNeeded(for: blog)
+
+        #expect(creationMonitor.numberOfRequests == 2)
     }
 
     @Test("A self-hosted site whose server blocks the Authorization header gets the new password revoked")
@@ -319,7 +579,11 @@ class ApplicationPasswordsRepositoryTests {
             return HTTPStubsResponse(data: #"{"deleted":true}"#.data(using: .utf8)!, statusCode: 200, headers: nil)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -348,7 +612,11 @@ class ApplicationPasswordsRepositoryTests {
         )
 
         // Copies the site's password to the repository's store.
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         // Only the repository's store has the password now, like a site that was removed and added again.
@@ -379,7 +647,11 @@ class ApplicationPasswordsRepositoryTests {
         stubJetpackProxyCreateApplicationPassword(siteId: 456, password: "new token")
         stubCurrentApplicationPasswordNotLoggedIn(host: "atomic.com")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.authorizationHeaderBlocked) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -404,7 +676,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: "1234 5678", monitor: monitor)
         stubCurrentApplicationPassword(host: host)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
 
         await withThrowingTaskGroup(of: Void.self) { group in
             for index in 1...5 {
@@ -440,7 +716,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
         stubCurrentApplicationPassword(host: host)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         let task = Task {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -469,7 +749,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
         stubCurrentApplicationPassword(host: host)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
 
         let first = Task { try await repository.createPasswordIfNeeded(for: blog) }
         await monitor.hasReceivedRequest()
@@ -504,7 +788,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteCreateApplicationPassword(host: host, password: uuid, monitor: monitor)
         stubCurrentApplicationPassword(host: host)
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
 
         let numberOfTasks = 5
         var tasks: [Task<Void, Error>] = []
@@ -565,7 +853,11 @@ class ApplicationPasswordsRepositoryTests {
             return TaggedManagedObjectID(blog)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -601,7 +893,11 @@ class ApplicationPasswordsRepositoryTests {
             return TaggedManagedObjectID(blog)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         if hasStoredPassword {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -637,7 +933,11 @@ class ApplicationPasswordsRepositoryTests {
 
         // Seed the persisted entry as an older app could, before the domain move.
         stubCurrentApplicationPassword(host: oldHost)
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.saveApplicationPassword(of: blog)
 
         let oldRequests = Monitor()
@@ -680,7 +980,11 @@ class ApplicationPasswordsRepositoryTests {
             return TaggedManagedObjectID(blog)
         }
         stubCurrentApplicationPassword(host: host)
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         if hasStoredPassword {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -724,7 +1028,11 @@ class ApplicationPasswordsRepositoryTests {
             try blog.setApplicationToken("valid token", using: keychain)
             return TaggedManagedObjectID(blog)
         }
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -755,13 +1063,21 @@ class ApplicationPasswordsRepositoryTests {
             in: coreDataStack,
             using: keychain
         )
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.saveApplicationPassword(of: blog)
         #expect(requests.numberOfRequests == 2)
         #expect(await password(of: blog) == credentials.password)
 
         // A new repository reads the saved entry without another credential-bearing request.
-        let restored = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let restored = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await restored.saveApplicationPassword(of: blog)
         #expect(requests.numberOfRequests == 2)
         await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
@@ -795,7 +1111,11 @@ class ApplicationPasswordsRepositoryTests {
             return TaggedManagedObjectID(blog)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -829,7 +1149,11 @@ class ApplicationPasswordsRepositoryTests {
             return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)
@@ -862,7 +1186,11 @@ class ApplicationPasswordsRepositoryTests {
             return TaggedManagedObjectID(blog)
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)
@@ -894,7 +1222,11 @@ class ApplicationPasswordsRepositoryTests {
             return HTTPStubsResponse(error: URLError(.notConnectedToInternet))
         }
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         await #expect(throws: ApplicationPasswordRepositoryError.insecureConnection) {
             try await repository.createPasswordIfNeeded(for: blog)
         }
@@ -923,7 +1255,11 @@ class ApplicationPasswordsRepositoryTests {
         stubSelfHostedSiteWpV2GetUser()
         stubSelfHostedSiteCreateApplicationPassword(host: "localhost", password: "abcd efgh")
 
-        let repository = ApplicationPasswordRepository.forTesting(coreDataStack: coreDataStack, keychain: keychain)
+        let repository = ApplicationPasswordRepository.forTesting(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
         try await repository.createPasswordIfNeeded(for: blog)
 
         let password = await password(of: blog)

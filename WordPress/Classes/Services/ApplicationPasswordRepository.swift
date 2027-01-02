@@ -32,28 +32,38 @@ import WordPressCore
 actor ApplicationPasswordRepository {
     static let shared: ApplicationPasswordRepository = .init(
         coreDataStack: ContextManager.shared,
-        keychain: AppKeychain()
+        keychain: AppKeychain(),
+        userDefaults: UserDefaults.standard
     )
 
     private let coreDataStack: CoreDataStack
     private let storage: ApplicationPasswordStorage
     private var inflightTasks: [TaggedManagedObjectID<Blog>: Task<ApplicationPassword, Error>] = [:]
 
-    /// Sites whose server did not pass the Authorization header to WordPress for a newly created password.
-    /// Creating another password cannot help, so the repository stops trying. Kept in memory only, so the
-    /// app tries again after a relaunch, in case the host has been fixed.
-    private var authorizationHeaderBlockedBlogs: Set<TaggedManagedObjectID<Blog>> = []
+    /// Persists sites whose server did not pass the Authorization header to WordPress for a newly
+    /// created password, so the app does not create another unusable password after relaunching.
+    private let authorizationHeaderBlockedStore: AuthorizationHeaderBlockedStore
 
     static func forTesting(
         coreDataStack: CoreDataStack,
-        keychain: KeychainAccessible
+        keychain: KeychainAccessible,
+        userDefaults: UserPersistentRepository
     ) -> ApplicationPasswordRepository {
-        ApplicationPasswordRepository(coreDataStack: coreDataStack, keychain: keychain)
+        ApplicationPasswordRepository(
+            coreDataStack: coreDataStack,
+            keychain: keychain,
+            userDefaults: userDefaults
+        )
     }
 
-    private init(coreDataStack: CoreDataStack, keychain: KeychainAccessible) {
+    private init(
+        coreDataStack: CoreDataStack,
+        keychain: KeychainAccessible,
+        userDefaults: UserPersistentRepository
+    ) {
         self.coreDataStack = coreDataStack
         self.storage = .init(keychain: keychain)
+        self.authorizationHeaderBlockedStore = .init(userDefaults: userDefaults)
     }
 
     /// The application password was stored via `Blog.setApplicationToken`, not in the `ApplicationPasswordStorage`.
@@ -94,6 +104,7 @@ actor ApplicationPasswordRepository {
             return
         }
 
+        authorizationHeaderBlockedStore.remove(site.siteURL)
         try await storage.save(.init(password: .init(uuid: uuid, password: credentials.token), owners: owners))
     }
 
@@ -117,11 +128,11 @@ actor ApplicationPasswordRepository {
     func createPasswordIfNeeded(for blogId: TaggedManagedObjectID<Blog>) async throws {
         let validation = try await validatePasswords(in: blogId)
         if validation.validPassword != nil {
-            authorizationHeaderBlockedBlogs.remove(blogId)
+            authorizationHeaderBlockedStore.remove(validation.siteURL)
             return
         }
 
-        guard !authorizationHeaderBlockedBlogs.contains(blogId) else {
+        guard !authorizationHeaderBlockedStore.contains(validation.siteURL) else {
             throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
         }
 
@@ -273,6 +284,7 @@ private extension ApplicationPasswordRepository {
         }
 
         return PasswordValidation(
+            siteURL: siteUrl,
             validPassword: validPasswords.first,
             rejectedPasswords: validPasswords.isEmpty ? invalidPasswords : []
         )
@@ -337,7 +349,7 @@ private extension ApplicationPasswordRepository {
             // Assigning this password would switch a Jetpack-connected site from the WP.com proxy, which
             // works, to direct requests, which the server rejects.
             await revokePassword(password, dotComApi: dotComApi, dotComSiteId: dotComSiteId, dotOrgApi: dotOrgApi)
-            authorizationHeaderBlockedBlogs.insert(blogId)
+            authorizationHeaderBlockedStore.insert(siteURL)
             if dotComApi != nil, dotComSiteId != nil {
                 // Callers need the blocked error, not a Core Data failure. A token left behind is still
                 // cleared by the re-authentication prompt on the next 401.
@@ -731,10 +743,69 @@ private enum ApplicationPasswordOwner: Codable, Hashable {
 }
 
 private struct PasswordValidation {
+    var siteURL: URL
     var validPassword: ApplicationPassword?
     /// Stored passwords the site answered with a 401, which are still in the store. Empty when
     /// `validPassword` is not nil, because the rejected ones are deleted in that case.
     var rejectedPasswords: [ApplicationPassword]
+}
+
+private struct AuthorizationHeaderBlockedStore {
+    private static let defaultsKey = "ApplicationPasswordRepository.authorizationHeaderBlockedSiteURLs"
+
+    private let userDefaults: UserPersistentRepository
+
+    init(userDefaults: UserPersistentRepository) {
+        self.userDefaults = userDefaults
+    }
+
+    func contains(_ siteURL: URL) -> Bool {
+        blockedSiteKeys().contains(Self.normalizedSiteKey(for: siteURL))
+    }
+
+    func insert(_ siteURL: URL) {
+        var keys = blockedSiteKeys()
+        let (inserted, _) = keys.insert(Self.normalizedSiteKey(for: siteURL))
+        guard inserted else { return }
+        userDefaults.set(keys.sorted(), forKey: Self.defaultsKey)
+    }
+
+    func remove(_ siteURL: URL) {
+        var keys = blockedSiteKeys()
+        guard keys.remove(Self.normalizedSiteKey(for: siteURL)) != nil else { return }
+        if keys.isEmpty {
+            userDefaults.removeObject(forKey: Self.defaultsKey)
+        } else {
+            userDefaults.set(keys.sorted(), forKey: Self.defaultsKey)
+        }
+    }
+
+    private func blockedSiteKeys() -> Set<String> {
+        Set(userDefaults.array(forKey: Self.defaultsKey) as? [String] ?? [])
+    }
+
+    static func normalizedSiteKey(for url: URL) -> String {
+        guard var components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
+            return url.absoluteString.lowercased()
+        }
+
+        components.scheme = components.scheme?.lowercased()
+        components.host = components.host?.lowercased()
+        if (components.scheme == "https" && components.port == 443)
+            || (components.scheme == "http" && components.port == 80)
+        {
+            components.port = nil
+        }
+        components.user = nil
+        components.password = nil
+        components.query = nil
+        components.fragment = nil
+        while components.path.hasSuffix("/") {
+            components.path.removeLast()
+        }
+
+        return components.string ?? url.absoluteString.lowercased()
+    }
 }
 
 private enum IssuedPasswordVerification {
