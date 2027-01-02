@@ -30,39 +30,74 @@ import WordPressCore
 /// continuing to work as it is. The `createPasswordIfNeeded` function ensures the `Blog.getApplicationToken` returns the valid one.
 
 actor ApplicationPasswordRepository {
+    typealias AuthorizationHeaderBlockedHandler = @Sendable (TaggedManagedObjectID<Blog>) -> Void
+
+    nonisolated static let authorizationHeaderBlockedChanged = Foundation.Notification.Name(
+        rawValue: "ApplicationPasswordRepository.authorizationHeaderBlockedChanged"
+    )
+
     static let shared: ApplicationPasswordRepository = .init(
         coreDataStack: ContextManager.shared,
         keychain: AppKeychain(),
-        userDefaults: UserDefaults.standard
+        userDefaults: UserDefaults.standard,
+        notificationCenter: .default,
+        onAuthorizationHeaderBlocked: { blogID in
+            Task { @MainActor in
+                guard let blog = try? ContextManager.shared.mainContext.existingObject(with: blogID) else {
+                    return
+                }
+                WPAnalytics.track(.applicationPasswordAuthorizationHeaderBlocked, blog: blog)
+            }
+        }
     )
 
     private let coreDataStack: CoreDataStack
     private let storage: ApplicationPasswordStorage
+    private let notificationCenter: NotificationCenter
+    private let onAuthorizationHeaderBlocked: AuthorizationHeaderBlockedHandler
     private var inflightTasks: [TaggedManagedObjectID<Blog>: Task<ApplicationPassword, Error>] = [:]
 
     /// Persists sites whose server did not pass the Authorization header to WordPress for a newly
     /// created password, so the app does not create another unusable password after relaunching.
     private let authorizationHeaderBlockedStore: AuthorizationHeaderBlockedStore
 
+    nonisolated static func isAuthorizationHeaderBlocked(
+        for blog: Blog,
+        userDefaults: UserPersistentRepository = UserDefaults.standard
+    ) -> Bool {
+        guard let siteURL = try? blog.getUrl() else {
+            return false
+        }
+        return AuthorizationHeaderBlockedStore(userDefaults: userDefaults).contains(siteURL)
+    }
+
     static func forTesting(
         coreDataStack: CoreDataStack,
         keychain: KeychainAccessible,
-        userDefaults: UserPersistentRepository
+        userDefaults: UserPersistentRepository,
+        notificationCenter: NotificationCenter = .default,
+        onAuthorizationHeaderBlocked: @escaping AuthorizationHeaderBlockedHandler = { _ in }
     ) -> ApplicationPasswordRepository {
         ApplicationPasswordRepository(
             coreDataStack: coreDataStack,
             keychain: keychain,
-            userDefaults: userDefaults
+            userDefaults: userDefaults,
+            notificationCenter: notificationCenter,
+            onAuthorizationHeaderBlocked: onAuthorizationHeaderBlocked
         )
     }
 
     private init(
         coreDataStack: CoreDataStack,
         keychain: KeychainAccessible,
-        userDefaults: UserPersistentRepository
+        userDefaults: UserPersistentRepository,
+        notificationCenter: NotificationCenter,
+        onAuthorizationHeaderBlocked: @escaping AuthorizationHeaderBlockedHandler
     ) {
         self.coreDataStack = coreDataStack
         self.storage = .init(keychain: keychain)
+        self.notificationCenter = notificationCenter
+        self.onAuthorizationHeaderBlocked = onAuthorizationHeaderBlocked
         self.authorizationHeaderBlockedStore = .init(userDefaults: userDefaults)
     }
 
@@ -104,7 +139,7 @@ actor ApplicationPasswordRepository {
             return
         }
 
-        authorizationHeaderBlockedStore.remove(site.siteURL)
+        clearAuthorizationHeaderBlocked(site.siteURL)
         try await storage.save(.init(password: .init(uuid: uuid, password: credentials.token), owners: owners))
     }
 
@@ -128,12 +163,21 @@ actor ApplicationPasswordRepository {
     func createPasswordIfNeeded(for blogId: TaggedManagedObjectID<Blog>) async throws {
         let validation = try await validatePasswords(in: blogId)
         if validation.validPassword != nil {
-            authorizationHeaderBlockedStore.remove(validation.siteURL)
+            clearAuthorizationHeaderBlocked(validation.siteURL)
             return
         }
 
-        guard !authorizationHeaderBlockedStore.contains(validation.siteURL) else {
-            throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
+        if authorizationHeaderBlockedStore.contains(validation.siteURL) {
+            let probe = try await probeAuthorizationHeader(
+                siteURL: validation.siteURL,
+                apiRootURL: validation.apiRootURL
+            )
+            switch probe {
+            case .reachedWordPress:
+                clearAuthorizationHeaderBlocked(validation.siteURL)
+            case .stillBlocked, .inconclusive:
+                throw ApplicationPasswordRepositoryError.authorizationHeaderBlocked
+            }
         }
 
         // `createPasswordIfNeeded` can be called by multiple callers at the same time. We want to avoid
@@ -285,6 +329,7 @@ private extension ApplicationPasswordRepository {
 
         return PasswordValidation(
             siteURL: siteUrl,
+            apiRootURL: apiRootURL,
             validPassword: validPasswords.first,
             rejectedPasswords: validPasswords.isEmpty ? invalidPasswords : []
         )
@@ -349,7 +394,7 @@ private extension ApplicationPasswordRepository {
             // Assigning this password would switch a Jetpack-connected site from the WP.com proxy, which
             // works, to direct requests, which the server rejects.
             await revokePassword(password, dotComApi: dotComApi, dotComSiteId: dotComSiteId, dotOrgApi: dotOrgApi)
-            authorizationHeaderBlockedStore.insert(siteURL)
+            markAuthorizationHeaderBlocked(siteURL, blogId: blogId)
             if dotComApi != nil, dotComSiteId != nil {
                 // Callers need the blocked error, not a Core Data failure. A token left behind is still
                 // cleared by the re-authentication prompt on the next 401.
@@ -426,6 +471,79 @@ private extension ApplicationPasswordRepository {
         let result = try await api.post(path: "/wp/v2/users/me/application-passwords", parameters: parameters).get()
         let json = try JSONSerialization.data(withJSONObject: result, options: [])
         return try JSONDecoder().decode(ApplicationPassword.self, from: json)
+    }
+
+    /// Checks whether the site's server now passes the `Authorization` header to WordPress without
+    /// creating an application password.
+    ///
+    /// Call this only for a site that has already been flagged after failing to verify a newly
+    /// created password. WordPress sets its `using_application_passwords` option on first creation
+    /// and never clears it; before that option is set, WordPress returns `rest_not_logged_in` even
+    /// when the header gets through, so the check is only reliable after at least one creation.
+    func probeAuthorizationHeader(
+        siteURL: URL,
+        apiRootURL: ParsedUrl
+    ) async throws -> AuthorizationHeaderProbe {
+        guard siteURL.hasSameOrigin(as: apiRootURL.asURL()) else {
+            return .inconclusive
+        }
+
+        // A synthetic nonexistent username avoids triggering failed-login lockouts on a real account.
+        let api = WordPressAPI(
+            urlSession: URLSession(configuration: .ephemeral),
+            notifyingDelegate: PulseNetworkLogger.shared,
+            siteInfo: .selfHosted(siteUrl: try .from(url: siteURL), apiRoot: apiRootURL),
+            authentication: .init(
+                username: "wordpress-app-header-check-\(UUID().uuidString.lowercased())",
+                password: UUID().uuidString.lowercased()
+            )
+        )
+        do {
+            _ = try await api.users.retrieveMeWithViewContext()
+            return .inconclusive
+        } catch let error as WpApiError {
+            try Task.checkCancellation()
+            if error.isCancellationError() {
+                throw CancellationError()
+            }
+            guard case let .WpError(errorCode, _, statusCode, _, _, _) = error, statusCode == 401 else {
+                return .inconclusive
+            }
+            switch errorCode {
+            case .Unauthorized:
+                return .stillBlocked
+            case .CustomError("invalid_username"),
+                .CustomError("invalid_email"),
+                .CustomError("incorrect_password"):
+                return .reachedWordPress
+            default:
+                return .inconclusive
+            }
+        } catch {
+            try Task.checkCancellation()
+            if error.isCancellationError() {
+                throw CancellationError()
+            }
+            return .inconclusive
+        }
+    }
+
+    func markAuthorizationHeaderBlocked(_ siteURL: URL, blogId: TaggedManagedObjectID<Blog>) {
+        guard authorizationHeaderBlockedStore.insert(siteURL) else { return }
+        onAuthorizationHeaderBlocked(blogId)
+        postAuthorizationHeaderBlockedChanged()
+    }
+
+    func clearAuthorizationHeaderBlocked(_ siteURL: URL) {
+        guard authorizationHeaderBlockedStore.remove(siteURL) else { return }
+        postAuthorizationHeaderBlockedChanged()
+    }
+
+    func postAuthorizationHeaderBlockedChanged() {
+        let center = notificationCenter
+        Task { @MainActor in
+            center.post(name: Self.authorizationHeaderBlockedChanged, object: nil)
+        }
     }
 
     func verifyIssuedPassword(
@@ -744,6 +862,7 @@ private enum ApplicationPasswordOwner: Codable, Hashable {
 
 private struct PasswordValidation {
     var siteURL: URL
+    var apiRootURL: ParsedUrl
     var validPassword: ApplicationPassword?
     /// Stored passwords the site answered with a 401, which are still in the store. Empty when
     /// `validPassword` is not nil, because the rejected ones are deleted in that case.
@@ -763,21 +882,25 @@ private struct AuthorizationHeaderBlockedStore {
         blockedSiteKeys().contains(Self.normalizedSiteKey(for: siteURL))
     }
 
-    func insert(_ siteURL: URL) {
+    @discardableResult
+    func insert(_ siteURL: URL) -> Bool {
         var keys = blockedSiteKeys()
         let (inserted, _) = keys.insert(Self.normalizedSiteKey(for: siteURL))
-        guard inserted else { return }
+        guard inserted else { return false }
         userDefaults.set(keys.sorted(), forKey: Self.defaultsKey)
+        return true
     }
 
-    func remove(_ siteURL: URL) {
+    @discardableResult
+    func remove(_ siteURL: URL) -> Bool {
         var keys = blockedSiteKeys()
-        guard keys.remove(Self.normalizedSiteKey(for: siteURL)) != nil else { return }
+        guard keys.remove(Self.normalizedSiteKey(for: siteURL)) != nil else { return false }
         if keys.isEmpty {
             userDefaults.removeObject(forKey: Self.defaultsKey)
         } else {
             userDefaults.set(keys.sorted(), forKey: Self.defaultsKey)
         }
+        return true
     }
 
     private func blockedSiteKeys() -> Set<String> {
@@ -808,11 +931,39 @@ private struct AuthorizationHeaderBlockedStore {
     }
 }
 
+private enum AuthorizationHeaderProbe {
+    case reachedWordPress
+    case stillBlocked
+    case inconclusive
+}
+
 private enum IssuedPasswordVerification {
     case accepted
     case authorizationHeaderBlocked
     /// The check failed in a way that does not show whether the password works.
     case inconclusive
+}
+
+private extension URL {
+    func hasSameOrigin(as other: URL) -> Bool {
+        guard let lhsScheme = scheme?.lowercased(),
+            let rhsScheme = other.scheme?.lowercased(),
+            lhsScheme == rhsScheme,
+            let lhsHost = host?.lowercased(),
+            let rhsHost = other.host?.lowercased(),
+            lhsHost == rhsHost
+        else {
+            return false
+        }
+
+        let defaultPort: Int? =
+            switch lhsScheme {
+            case "https": 443
+            case "http": 80
+            default: nil
+            }
+        return (port ?? defaultPort) == (other.port ?? defaultPort)
+    }
 }
 
 private enum WaitResult {
