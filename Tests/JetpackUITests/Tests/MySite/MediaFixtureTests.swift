@@ -34,6 +34,10 @@ final class MediaFixtureTests: JetpackUITestCase {
         // and page 2 completes it.
         try waitForMediaListRequests(pages: [1, 2])
         waitForAllTilesLoaded(in: media)
+        XCTAssertTrue(
+            media.addMenuButton.exists,
+            "Expected Add menu button in the Media navigation bar"
+        )
 
         let imageDetail = try media.openTile(id: Self.featuredImageID)
         try waitForSingleItemEditRequest(id: Self.featuredImageID)

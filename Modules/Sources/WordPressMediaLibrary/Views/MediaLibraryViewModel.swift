@@ -6,22 +6,25 @@ import WordPressAPI
 import WordPressAPIInternal
 import WordPressCore
 
-/// App-target switches that gate which detail screen affordances are
-/// available. Public so app-side routing can populate it without going
+/// App-target switches that gate which library and detail screen affordances
+/// are available. Public so app-side routing can populate it without going
 /// through the (internal) view model type.
 public struct MediaLibraryCapabilities: Equatable, Sendable {
     public let supportsAltEditing: Bool
     public let supportsMetadataEditing: Bool
     public let supportsDeletion: Bool
+    public let supportsUpload: Bool
 
     public init(
         supportsAltEditing: Bool,
         supportsMetadataEditing: Bool,
-        supportsDeletion: Bool
+        supportsDeletion: Bool,
+        supportsUpload: Bool
     ) {
         self.supportsAltEditing = supportsAltEditing
         self.supportsMetadataEditing = supportsMetadataEditing
         self.supportsDeletion = supportsDeletion
+        self.supportsUpload = supportsUpload
     }
 }
 
@@ -42,6 +45,10 @@ final class MediaLibraryViewModel: ObservableObject {
     let videoPressURLSource: any VideoPressURLSource
     let detailCapabilities: MediaLibraryCapabilities
     private let requiresOriginalImageFiles: Bool
+
+    /// Whether the signed-in user may add media to this library.
+    /// Gates the Add menu and any future entry point that starts an upload.
+    var canAddMedia: Bool { detailCapabilities.supportsUpload }
 
     /// Caches the most-recent `MediaItem` per item id so `makeDetailVM(for:)`
     /// can hand the detail screen a resolved value without re-fetching.

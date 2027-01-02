@@ -3,6 +3,7 @@ import XCTest
 /// The site's media library.
 final class MediaScreen: ScreenObject {
     var grid: XCUIElement { app.scrollViews["media-grid"] }
+    var addMenuButton: XCUIElement { app.navigationBars.buttons["media-add-menu"] }
 
     init(app: XCUIApplication) throws {
         try super.init(expectedElementGetters: [Self.navigationBarTitle("Media")], app: app)

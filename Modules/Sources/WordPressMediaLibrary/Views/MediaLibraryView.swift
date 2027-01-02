@@ -131,7 +131,9 @@ struct MediaLibraryView: View {
                         .disabled(!viewModel.canEnterSelectionMode)
                 }
                 filterMenu
-                addMenu
+                if viewModel.canAddMedia {
+                    addMenu
+                }
             }
         }
         // The selection bar is a safe-area inset, not a
@@ -430,6 +432,7 @@ struct MediaLibraryView: View {
                 // `Label` so the overflow menu of a narrow toolbar shows a title.
                 Label(Strings.addMenuTitle, systemImage: "plus")
             }
+            .accessibilityIdentifier("media-add-menu")
         }
     }
 

@@ -368,7 +368,8 @@ struct MediaDetailViewModelTests {
         let readOnly = MediaLibraryCapabilities(
             supportsAltEditing: false,
             supportsMetadataEditing: false,
-            supportsDeletion: false
+            supportsDeletion: false,
+            supportsUpload: false
         )
         let initial = MediaItem.pdfFixture(
             id: 18,

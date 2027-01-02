@@ -123,7 +123,8 @@ extension MediaLibraryCapabilities {
     static let allEnabled = MediaLibraryCapabilities(
         supportsAltEditing: true,
         supportsMetadataEditing: true,
-        supportsDeletion: true
+        supportsDeletion: true,
+        supportsUpload: true
     )
 }
 
