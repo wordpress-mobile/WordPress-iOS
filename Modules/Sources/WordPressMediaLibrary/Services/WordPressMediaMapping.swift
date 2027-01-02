@@ -52,6 +52,10 @@ enum WordPressMediaMapping {
             media.mimeType == "video/videopress"
             ? media.mediaDetails.parseVideopress(mimeType: media.mimeType)
             : nil
+        let jetpackVideoPress =
+            media.mimeType.hasPrefix("video/")
+            ? media.additionalFields?.parseJetpackVideopress()
+            : nil
         return MediaItem(
             id: media.id,
             renderedTitle: media.title.rendered,
@@ -63,7 +67,8 @@ enum WordPressMediaMapping {
             renderedDescription: media.description.rendered,
             dateGmt: media.dateGmt,
             detailsPayload: media.mediaDetails.parseAsMimeType(mimeType: media.mimeType),
-            videoPressDetails: videoPressDetails
+            videoPressDetails: videoPressDetails,
+            jetpackVideoPress: jetpackVideoPress
         )
     }
 

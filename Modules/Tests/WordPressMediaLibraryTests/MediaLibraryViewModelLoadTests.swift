@@ -765,6 +765,8 @@ struct MediaLibraryViewModelLoadTests {
             webPageFactory: StubMediaDetailWebPageFactory(),
             shareService: StubMediaDetailShareService(),
             noticePresenter: RecordingMediaNoticePresenter(),
+            mediaHost: StubMediaLibraryMediaHost(),
+            videoPressURLSource: FakeVideoPressURLSource(),
             capabilities: .allEnabled
         )
         weak var weakFirstViewModel = firstViewModel

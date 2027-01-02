@@ -1,8 +1,84 @@
+import AsyncImageKit
+import AVFoundation
 import Foundation
 import UIKit
 import WordPressAPI
 import WordPressAPIInternal
 @testable import WordPressMediaLibrary
+
+@MainActor
+final class StubMediaLibraryMediaHost: MediaLibraryMediaHost {
+    let requiresOriginalImageFiles: Bool
+
+    init(requiresOriginalImageFiles: Bool = false) {
+        self.requiresOriginalImageFiles = requiresOriginalImageFiles
+    }
+
+    func authenticatedRequest(for url: URL) async throws -> URLRequest {
+        URLRequest(url: url)
+    }
+
+    func authenticatedAsset(for url: URL) async throws -> AVURLAsset {
+        AVURLAsset(url: url)
+    }
+}
+
+@MainActor
+final class FakeVideoPressURLSource: VideoPressURLSource {
+    enum Error: Swift.Error {
+        case missingStub(guid: String)
+    }
+
+    var cachedAnswers: [String: VideoPressMediaURLs] = [:]
+    var fetchResults: [String: Result<VideoPressMediaURLs, Swift.Error>] = [:]
+    var heldGUIDs: Set<String> = []
+    private(set) var fetchCounts: [String: Int] = [:]
+
+    private var heldContinuations: [String: [CheckedContinuation<Void, Never>]] = [:]
+    private var arrivedContinuations: [String: [CheckedContinuation<Void, Never>]] = [:]
+
+    func cachedURLs(forGUID guid: String) -> VideoPressMediaURLs? {
+        cachedAnswers[guid]
+    }
+
+    func urls(forGUID guid: String) async throws -> VideoPressMediaURLs {
+        fetchCounts[guid, default: 0] += 1
+        if heldGUIDs.contains(guid) {
+            if let waiters = arrivedContinuations.removeValue(forKey: guid) {
+                for waiter in waiters {
+                    waiter.resume()
+                }
+            }
+            await withCheckedContinuation { continuation in
+                heldContinuations[guid, default: []].append(continuation)
+            }
+        }
+        guard let result = fetchResults[guid] else {
+            throw Error.missingStub(guid: guid)
+        }
+        let urls = try result.get()
+        cachedAnswers[guid] = urls
+        return urls
+    }
+
+    func waitForHeldFetch(guid: String) async {
+        if !(heldContinuations[guid]?.isEmpty ?? true) {
+            return
+        }
+        await withCheckedContinuation { continuation in
+            arrivedContinuations[guid, default: []].append(continuation)
+        }
+    }
+
+    func releaseFetch(guid: String) {
+        heldGUIDs.remove(guid)
+        if let continuations = heldContinuations.removeValue(forKey: guid) {
+            for continuation in continuations {
+                continuation.resume()
+            }
+        }
+    }
+}
 
 @MainActor
 final class RecordingMediaTracker: MediaTracker {
@@ -199,6 +275,8 @@ struct MediaLibraryTestFixture {
     let shareService: StubMediaDetailShareService
     let noticePresenter: RecordingMediaNoticePresenter
     let webPageFactory: StubMediaDetailWebPageFactory
+    let mediaHost: StubMediaLibraryMediaHost
+    let videoPressURLSource: FakeVideoPressURLSource
     let viewModel: MediaLibraryViewModel
 
     init(
@@ -206,6 +284,8 @@ struct MediaLibraryTestFixture {
         pageSize: Int = 100,
         search: String? = nil,
         pageShiftMonitor: MediaPageShiftMonitor? = nil,
+        mediaHost: StubMediaLibraryMediaHost = StubMediaLibraryMediaHost(),
+        videoPressURLSource: FakeVideoPressURLSource = FakeVideoPressURLSource(),
         capabilities: MediaLibraryCapabilities = .allEnabled
     ) {
         let backend = FakeMediaSiteBackend(serverItems: serverItems, pageSize: pageSize)
@@ -222,6 +302,8 @@ struct MediaLibraryTestFixture {
             webPageFactory: webPageFactory,
             shareService: shareService,
             noticePresenter: noticePresenter,
+            mediaHost: mediaHost,
+            videoPressURLSource: videoPressURLSource,
             capabilities: capabilities
         )
         self.backend = backend
@@ -231,6 +313,8 @@ struct MediaLibraryTestFixture {
         self.shareService = shareService
         self.noticePresenter = noticePresenter
         self.webPageFactory = webPageFactory
+        self.mediaHost = mediaHost
+        self.videoPressURLSource = videoPressURLSource
         self.viewModel = viewModel
     }
 }
@@ -242,11 +326,15 @@ struct MediaDetailTestFixture {
     let shareService: StubMediaDetailShareService
     let noticePresenter: RecordingMediaNoticePresenter
     let webPageFactory: StubMediaDetailWebPageFactory
+    let mediaHost: StubMediaLibraryMediaHost
+    let videoPressURLSource: FakeVideoPressURLSource
     let viewModel: MediaDetailViewModel
 
     init(
         media: MediaItem,
         rawText: MediaRawText? = nil,
+        mediaHost: StubMediaLibraryMediaHost = StubMediaLibraryMediaHost(),
+        videoPressURLSource: FakeVideoPressURLSource = FakeVideoPressURLSource(),
         capabilities: MediaLibraryCapabilities = .allEnabled
     ) {
         let rawTextByID = rawText.map { [media.id: $0] } ?? [:]
@@ -263,6 +351,8 @@ struct MediaDetailTestFixture {
             webPageFactory: webPageFactory,
             shareService: shareService,
             noticePresenter: noticePresenter,
+            mediaHost: mediaHost,
+            videoPressURLSource: videoPressURLSource,
             capabilities: capabilities
         )
         self.backend = backend
@@ -270,6 +360,8 @@ struct MediaDetailTestFixture {
         self.shareService = shareService
         self.noticePresenter = noticePresenter
         self.webPageFactory = webPageFactory
+        self.mediaHost = mediaHost
+        self.videoPressURLSource = videoPressURLSource
         self.viewModel = viewModel
     }
 }

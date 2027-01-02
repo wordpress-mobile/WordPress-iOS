@@ -179,6 +179,24 @@ private final class TestMediaDetails: MediaDetails {
     }
 }
 
+private final class TestAdditionalFields: WpAdditionalFields {
+    private let jetpackVideoPress: JetpackVideoPress?
+
+    init(jetpackVideoPress: JetpackVideoPress?) {
+        self.jetpackVideoPress = jetpackVideoPress
+        super.init(noHandle: .init())
+    }
+
+    required init(unsafeFromHandle handle: UInt64) {
+        self.jetpackVideoPress = nil
+        super.init(unsafeFromHandle: handle)
+    }
+
+    override func parseJetpackVideopress() -> JetpackVideoPress? {
+        jetpackVideoPress
+    }
+}
+
 extension MediaWithEditContext {
     static func fixture(
         id: Int64 = 9999,
@@ -241,9 +259,15 @@ extension MediaWithViewContext {
         descriptionRendered: String = "",
         dateGmt: Date = Date(timeIntervalSince1970: 0),
         detailsPayload: MediaDetailsPayload? = nil,
-        videoPressDetails: VideoPressMediaDetails? = nil
+        videoPressDetails: VideoPressMediaDetails? = nil,
+        jetpackVideoPress: JetpackVideoPress? = nil,
+        hasAdditionalFields: Bool = false
     ) -> MediaWithViewContext {
-        MediaWithViewContext(
+        let additionalFields: WpAdditionalFields? =
+            (jetpackVideoPress != nil || hasAdditionalFields)
+            ? TestAdditionalFields(jetpackVideoPress: jetpackVideoPress)
+            : nil
+        return MediaWithViewContext(
             id: id,
             date: WpDateString(value: ""),
             dateGmt: dateGmt,
@@ -267,7 +291,7 @@ extension MediaWithViewContext {
             mediaDetails: TestMediaDetails(payload: detailsPayload, videoPressDetails: videoPressDetails),
             postId: nil,
             sourceUrl: sourceUrl,
-            additionalFields: nil
+            additionalFields: additionalFields
         )
     }
 }

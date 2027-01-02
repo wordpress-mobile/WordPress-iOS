@@ -216,6 +216,73 @@ struct WordPressMediaMappingTests {
         #expect(mapped.videoPressDetails == nil)
     }
 
+    // MARK: - Jetpack VideoPress additional fields mapping
+
+    @Test func mapMediaCarriesJetpackVideoPressForVideoMp4WithTrueFlag() {
+        let value = JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: true)
+        let source = MediaWithViewContext.fixture(
+            id: 501,
+            mimeType: "video/mp4",
+            jetpackVideoPress: value
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.jetpackVideoPress == value)
+    }
+
+    @Test func mapMediaCarriesJetpackVideoPressForVideoPressWithFalseFlag() {
+        let value = JetpackVideoPress(guid: "EfGh5678", needsPlaybackToken: false)
+        let source = MediaWithViewContext.fixture(
+            id: 502,
+            mimeType: "video/videopress",
+            jetpackVideoPress: value
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.jetpackVideoPress == value)
+    }
+
+    @Test func mapMediaLeavesJetpackVideoPressNilWhenStubReturnsNil() {
+        let source = MediaWithViewContext.fixture(
+            id: 503,
+            mimeType: "video/mp4",
+            jetpackVideoPress: nil,
+            hasAdditionalFields: true
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.jetpackVideoPress == nil)
+    }
+
+    @Test func mapMediaLeavesJetpackVideoPressNilWhenAdditionalFieldsAbsent() {
+        let source = MediaWithViewContext.fixture(
+            id: 504,
+            mimeType: "video/mp4",
+            jetpackVideoPress: nil,
+            hasAdditionalFields: false
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.jetpackVideoPress == nil)
+    }
+
+    @Test func mapMediaIgnoresJetpackVideoPressForNonVideoMimeType() {
+        let value = JetpackVideoPress(guid: "AbCd1234", needsPlaybackToken: true)
+        let source = MediaWithViewContext.fixture(
+            id: 505,
+            mimeType: "image/jpeg",
+            jetpackVideoPress: value
+        )
+
+        let mapped = WordPressMediaMapping.mapMedia(source)
+
+        #expect(mapped.jetpackVideoPress == nil)
+    }
+
     // MARK: - Update parameters mapping (4 editable fields)
 
     @Test func makeUpdateParamsSetsOnlyTitle() {

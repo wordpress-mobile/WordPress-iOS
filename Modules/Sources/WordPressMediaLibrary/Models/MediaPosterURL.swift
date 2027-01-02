@@ -31,6 +31,10 @@ enum MediaPosterURL {
         return components.url ?? url
     }
 
+    static func usableURL(_ url: URL) -> URL? {
+        usableURL(from: url.absoluteString)
+    }
+
     private static func usableURL(from rawPoster: String) -> URL? {
         guard let components = URLComponents(string: rawPoster),
             let scheme = components.scheme?.lowercased(),

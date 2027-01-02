@@ -38,7 +38,10 @@ final class MediaLibraryViewModel: ObservableObject {
     let webPageFactory: any MediaDetailWebPageFactory
     let shareService: any MediaDetailShareService
     let noticePresenter: any MediaNoticePresenting
+    let mediaHost: any MediaLibraryMediaHost
+    let videoPressURLSource: any VideoPressURLSource
     let detailCapabilities: MediaLibraryCapabilities
+    private let requiresOriginalImageFiles: Bool
 
     /// Caches the most-recent `MediaItem` per item id so `makeDetailVM(for:)`
     /// can hand the detail screen a resolved value without re-fetching.
@@ -265,6 +268,8 @@ final class MediaLibraryViewModel: ObservableObject {
         webPageFactory: any MediaDetailWebPageFactory,
         shareService: any MediaDetailShareService,
         noticePresenter: any MediaNoticePresenting,
+        mediaHost: any MediaLibraryMediaHost,
+        videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities
     ) {
         Self.nextLogInstanceID += 1
@@ -277,7 +282,10 @@ final class MediaLibraryViewModel: ObservableObject {
         self.webPageFactory = webPageFactory
         self.shareService = shareService
         self.noticePresenter = noticePresenter
+        self.mediaHost = mediaHost
+        self.videoPressURLSource = videoPressURLSource
         self.detailCapabilities = capabilities
+        self.requiresOriginalImageFiles = mediaHost.requiresOriginalImageFiles
         startUploaderObserver()
     }
 
@@ -922,7 +930,7 @@ final class MediaLibraryViewModel: ObservableObject {
         // after it to a new row and column, and the animated reflow made
         // tiles slide diagonally across each other when items were added
         // or removed.
-        items = listItems.map(MediaGridItem.init(item:))
+        items = listItems.map { MediaGridItem(item: $0, requiresOriginalImageFiles: requiresOriginalImageFiles) }
         displayItems = Self.applyingKindFilter(items, kind: kind)
         reconcileSelection()
     }
@@ -975,6 +983,8 @@ final class MediaLibraryViewModel: ObservableObject {
             webPageFactory: webPageFactory,
             shareService: shareService,
             noticePresenter: noticePresenter,
+            mediaHost: mediaHost,
+            videoPressURLSource: videoPressURLSource,
             capabilities: detailCapabilities
         )
     }

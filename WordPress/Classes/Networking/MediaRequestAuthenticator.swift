@@ -11,7 +11,7 @@ extension URL {
     /// Whether the URL is a Photon URL.
     ///
     fileprivate func isPhoton() -> Bool {
-        return host == photonHost
+        host == photonHost
     }
 }
 
@@ -21,6 +21,15 @@ extension URL {
 /// This also includes regular and photon URLs.
 ///
 struct MediaRequestAuthenticator {
+    /// Credential strategy chosen for a video `AVURLAsset`. Exposed as a pure
+    /// value so unit tests can assert the host-matching rules directly because
+    /// `AVURLAsset` does not expose its options dictionary.
+    enum AssetAuthentication: Equatable {
+        case plain
+        case bearerToken(String)
+        case atomicReadAccessCookie(siteID: Int, username: String, authToken: String)
+    }
+
     /// Errors conditions that this class can find.
     ///
     enum Error: Swift.Error {
@@ -30,6 +39,12 @@ struct MediaRequestAuthenticator {
         case cannotCreatePrivateURL(components: URLComponents)
         case cannotFindWPContentInPhotonPath(components: URLComponents)
         case failedToLoadAtomicAuthenticationCookies(underlyingError: Swift.Error)
+    }
+
+    private let atomicCookieStore: AtomicReadAccessCookieStore
+
+    init(atomicCookieStore: AtomicReadAccessCookieStore = .shared) {
+        self.atomicCookieStore = atomicCookieStore
     }
 
     // MARK: - Request Authentication
@@ -61,7 +76,8 @@ struct MediaRequestAuthenticator {
         for url: URL,
         from host: MediaHost,
         onComplete provide: @escaping (URLRequest) -> (),
-        onFailure fail: @escaping (Error) -> ()) {
+        onFailure fail: @escaping (Error) -> ()
+    ) {
 
         // A private Atomic site serves its media from its own mapped domain, which the
         // WP.com allowlist below rightly refuses to send the account token to. Route those
@@ -69,10 +85,11 @@ struct MediaRequestAuthenticator {
         // to public-api.wordpress.com, and WP.com decides whether the viewer can access
         // the file.
         if case .privateAtomicWPComSite(let siteID, _, let authToken, let siteHost) = host,
-           let siteHost,
-           !url.isWordPressComHost,
-           url.host?.lowercased() == siteHost.lowercased(),
-           let request = atomicProxyRequest(for: url, siteID: siteID, authToken: authToken) {
+            let siteHost,
+            !url.isWordPressComHost,
+            url.host?.lowercased() == siteHost.lowercased(),
+            let request = atomicProxyRequest(for: url, siteID: siteID, authToken: authToken)
+        {
             provide(request)
             return
         }
@@ -99,7 +116,8 @@ struct MediaRequestAuthenticator {
                 for: url,
                 authToken: authToken,
                 onComplete: provide,
-                onFailure: fail)
+                onFailure: fail
+            )
         case .privateAtomicWPComSite(let siteID, let username, let authToken, _):
             if url.isPhoton() {
                 authenticatedRequestForPrivateAtomicSiteThroughPhoton(
@@ -107,7 +125,8 @@ struct MediaRequestAuthenticator {
                     siteID: siteID,
                     authToken: authToken,
                     onComplete: provide,
-                    onFailure: fail)
+                    onFailure: fail
+                )
             } else {
                 authenticatedRequestForPrivateAtomicSite(
                     for: url,
@@ -115,39 +134,77 @@ struct MediaRequestAuthenticator {
                     username: username,
                     authToken: authToken,
                     onComplete: provide,
-                    onFailure: fail)
+                    onFailure: fail
+                )
             }
         }
     }
 
-    func authenticatedAsset(for url: URL, host: MediaHost) async throws -> AVURLAsset {
+    static func assetAuthentication(for url: URL, host: MediaHost) -> AssetAuthentication {
         switch host {
-        case .publicSite: AVURLAsset(url: url)
-        case .publicWPComSite: AVURLAsset(url: url)
-        case .privateSelfHostedSite: AVURLAsset(url: url)
-        case .privateWPComSite(let authToken): authenticatedAsset(for: url, authToken: authToken)
-        case .privateAtomicWPComSite(_, _, let authToken, _): authenticatedAsset(for: url, authToken: authToken)
+        case .publicSite, .publicWPComSite, .privateSelfHostedSite:
+            return .plain
+        case .privateWPComSite(let authToken):
+            return url.isWordPressComHost ? .bearerToken(authToken) : .plain
+        case .privateAtomicWPComSite(let siteID, let username, let authToken, let siteHost):
+            // The site's own host comes first, including when it is a
+            // WordPress.com host: bearer token video requests fail range
+            // validation in AVFoundation, whereas the read-access cookie is
+            // issued for the site's own domain and serves 206 responses.
+            if let siteHost, !siteHost.isEmpty, url.host?.lowercased() == siteHost.lowercased() {
+                return .atomicReadAccessCookie(siteID: siteID, username: username, authToken: authToken)
+            }
+            if url.isWordPressComHost {
+                return .bearerToken(authToken)
+            }
+            return .plain
         }
     }
 
-    private func authenticatedAsset(for url: URL, authToken: String) -> AVURLAsset {
-        guard url.isWordPressComHost else {
-            Loggers.networking.warning("Refusing to attach the WP.com token to a non-WP.com host: \(url.host ?? "no host")")
+    func authenticatedAsset(for url: URL, host: MediaHost) async throws -> AVURLAsset {
+        switch Self.assetAuthentication(for: url, host: host) {
+        case .plain:
+            switch host {
+            case .privateWPComSite, .privateAtomicWPComSite:
+                Loggers.networking.warning(
+                    "Refusing to attach the WP.com token to a non-WP.com host: \(url.host ?? "no host")"
+                )
+            case .publicSite, .publicWPComSite, .privateSelfHostedSite:
+                break
+            }
             return AVURLAsset(url: url)
+        case .bearerToken(let authToken):
+            let finalURL = Self.httpsURL(from: url)
+            let headers: [String: String] = ["Authorization": "Bearer \(authToken)"]
+            return AVURLAsset(
+                url: finalURL,
+                options: [
+                    "AVURLAssetHTTPHeaderFieldsKey": headers
+                ]
+            )
+        case .atomicReadAccessCookie(let siteID, let username, let authToken):
+            let cookie = try await atomicCookieStore.cookie(
+                siteID: siteID,
+                username: username,
+                authToken: authToken
+            )
+            let finalURL = Self.httpsURL(from: url)
+            return AVURLAsset(
+                url: finalURL,
+                options: [
+                    AVURLAssetHTTPCookiesKey: [cookie]
+                ]
+            )
         }
+    }
 
-        // Just in case, enforce HTTPs
-        var finalURL = url
+    private static func httpsURL(from url: URL) -> URL {
+        // Just in case, enforce HTTPS so credentials and cookies are never sent over HTTP.
         if var components = URLComponents(url: url, resolvingAgainstBaseURL: true) {
             components.scheme = secureHttpScheme
-            finalURL = components.url ?? url
+            return components.url ?? url
         }
-
-        let headers: [String: String] = ["Authorization": "Bearer \(authToken)"]
-
-        return AVURLAsset(url: finalURL, options: [
-            "AVURLAssetHTTPHeaderFieldsKey": headers
-        ])
+        return url
     }
 
     // MARK: - Request Authentication: Specific Scenarios
@@ -165,7 +222,8 @@ struct MediaRequestAuthenticator {
         for url: URL,
         authToken: String,
         onComplete provide: (URLRequest) -> (),
-        onFailure fail: (Error) -> ()) {
+        onFailure fail: (Error) -> ()
+    ) {
 
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
             fail(Error.cannotBreakDownURLIntoComponents(url: url))
@@ -200,15 +258,18 @@ struct MediaRequestAuthenticator {
         username: String,
         authToken: String,
         onComplete provide: @escaping (URLRequest) -> (),
-        onFailure fail: @escaping (Error) -> ()) {
+        onFailure fail: @escaping (Error) -> ()
+    ) {
 
         guard url.isHostedAtWPCom,
-            var components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
-                provide(URLRequest(url: url))
-                return
+            var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else {
+            provide(URLRequest(url: url))
+            return
         }
 
-        guard let account = try? WPAccount.lookupDefaultWordPressComAccount(in: ContextManager.shared.mainContext) else {
+        guard let account = try? WPAccount.lookupDefaultWordPressComAccount(in: ContextManager.shared.mainContext)
+        else {
             provide(URLRequest(url: url))
             return
         }
@@ -262,7 +323,8 @@ struct MediaRequestAuthenticator {
         siteID: Int,
         authToken: String,
         onComplete provide: @escaping (URLRequest) -> (),
-        onFailure fail: @escaping (Error) -> ()) {
+        onFailure fail: @escaping (Error) -> ()
+    ) {
 
         guard let request = atomicProxyRequest(for: url, siteID: siteID, authToken: authToken) else {
             if let components = URLComponents(url: url, resolvingAgainstBaseURL: true) {
@@ -283,7 +345,8 @@ struct MediaRequestAuthenticator {
     /// or the URL cannot be decomposed).
     private func atomicProxyRequest(for url: URL, siteID: Int, authToken: String) -> URLRequest? {
         guard let sourceComponents = URLComponents(url: url, resolvingAgainstBaseURL: true),
-              let wpContentRange = sourceComponents.path.range(of: "/wp-content") else {
+            let wpContentRange = sourceComponents.path.range(of: "/wp-content")
+        else {
             return nil
         }
 
@@ -317,7 +380,9 @@ struct MediaRequestAuthenticator {
     ///
     private func tokenAuthenticatedWPComRequest(for url: URL, authToken: String) -> URLRequest {
         guard url.isWordPressComHost else {
-            Loggers.networking.warning("Refusing to attach the WP.com token to a non-WP.com host: \(url.host ?? "no host")")
+            Loggers.networking.warning(
+                "Refusing to attach the WP.com token to a non-WP.com host: \(url.host ?? "no host")"
+            )
             return URLRequest(url: url)
         }
 

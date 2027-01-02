@@ -109,6 +109,26 @@ struct CachedAsyncImageTests {
         #expect(cache.reads == readsBefore)
     }
 
+    @Test("Request initializer shows an image cached at the request's decode size")
+    func requestInitializerShowsImageWithDecodeSize() async throws {
+        let decodeSize = ImageSize(width: 300, height: 300)
+        let downloader = ImageDownloader(cache: cache)
+        downloader.setCachedImage(Self.image, for: imageURL, size: decodeSize)
+
+        let request = ImageRequest(
+            url: imageURL,
+            options: ImageRequestOptions(size: decodeSize)
+        )
+        let recorder = Recorder()
+        let harness = Harness(
+            RecordingRequestView(request: request, downloader: downloader, recorder: recorder)
+        )
+        try await harness.settle()
+
+        #expect(recorder.renders.first?.hasImage == true)
+        #expect(recorder.renders.last?.hasImage == true)
+    }
+
     private static let image = UIGraphicsImageRenderer(size: CGSize(width: 1, height: 1)).image { _ in }
 }
 
@@ -139,6 +159,21 @@ private struct RecordingView: View {
                 let _ = recorder.renders.append(.init(url: url, hasImage: phase.image != nil))
                 Color.clear
             }
+        }
+    }
+}
+
+private struct RecordingRequestView: View {
+    let request: ImageRequest
+    let downloader: ImageDownloader
+    let recorder: Recorder
+
+    var body: some View {
+        CachedAsyncImage(request: request, imageDownloader: downloader) { phase in
+            let _ = recorder.renders.append(
+                .init(url: request.source.url!, hasImage: phase.image != nil)
+            )
+            Color.clear
         }
     }
 }

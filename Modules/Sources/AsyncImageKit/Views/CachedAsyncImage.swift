@@ -146,7 +146,9 @@ public struct CachedAsyncImage<Content>: View where Content: View {
         }
     }
 
-    private init(
+    /// Initializes an image view from an explicit `ImageRequest`, allowing callers
+    /// to pass `ImageRequestOptions` such as a pixel decode size.
+    public init(
         request: ImageRequest?,
         imageDownloader: ImageDownloader = .shared,
         @ViewBuilder content: @escaping (AsyncImagePhase) -> Content

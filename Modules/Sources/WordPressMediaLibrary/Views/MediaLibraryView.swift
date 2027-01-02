@@ -76,6 +76,8 @@ struct MediaLibraryView: View {
                     webPageFactory: viewModel.webPageFactory,
                     shareService: viewModel.shareService,
                     noticePresenter: viewModel.noticePresenter,
+                    mediaHost: viewModel.mediaHost,
+                    videoPressURLSource: viewModel.videoPressURLSource,
                     capabilities: viewModel.detailCapabilities,
                     openDetail: { openedDetail = $0 }
                 )
@@ -233,24 +235,34 @@ struct MediaLibraryView: View {
         let tileID = MediaGridCell.accessibilityIdentifier(for: item.id)
 
         if isPendingDelete {
-            MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
-                .accessibilityIdentifier(tileID)
-                .overlay { ProgressView().tint(.white).shadow(radius: 2) }
-                .opacity(0.4)
-                .allowsHitTesting(false)
-                .accessibilityValue(Strings.cellDeletingAccessibilityValue)
-                .disabled(true)
+            MediaGridCell(
+                item: item,
+                isAspectRatioMode: isAspectRatioMode,
+                mediaHost: viewModel.mediaHost,
+                videoPressURLSource: viewModel.videoPressURLSource
+            )
+            .accessibilityIdentifier(tileID)
+            .overlay { ProgressView().tint(.white).shadow(radius: 2) }
+            .opacity(0.4)
+            .allowsHitTesting(false)
+            .accessibilityValue(Strings.cellDeletingAccessibilityValue)
+            .disabled(true)
         } else if viewModel.isSelectionModeActive {
             if viewModel.canOpenDetail(for: item) {
                 let isSelected = viewModel.isSelected(item)
                 Button {
                     viewModel.toggleSelection(for: item)
                 } label: {
-                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
-                        .overlay(alignment: .topTrailing) {
-                            selectionBadge(isSelected: isSelected)
-                                .opacity(viewModel.isPreparingBulkShare ? 0.5 : 1.0)
-                        }
+                    MediaGridCell(
+                        item: item,
+                        isAspectRatioMode: isAspectRatioMode,
+                        mediaHost: viewModel.mediaHost,
+                        videoPressURLSource: viewModel.videoPressURLSource
+                    )
+                    .overlay(alignment: .topTrailing) {
+                        selectionBadge(isSelected: isSelected)
+                            .opacity(viewModel.isPreparingBulkShare ? 0.5 : 1.0)
+                    }
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isPreparingBulkShare)
@@ -264,15 +276,25 @@ struct MediaLibraryView: View {
                     .accessibilityIdentifier(tileID)
                 }
             } else {
-                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
-                    .opacity(0.4)
+                MediaGridCell(
+                    item: item,
+                    isAspectRatioMode: isAspectRatioMode,
+                    mediaHost: viewModel.mediaHost,
+                    videoPressURLSource: viewModel.videoPressURLSource
+                )
+                .opacity(0.4)
             }
         } else {
             if viewModel.canOpenDetail(for: item) {
                 Button {
                     openDetail(for: item)
                 } label: {
-                    MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                    MediaGridCell(
+                        item: item,
+                        isAspectRatioMode: isAspectRatioMode,
+                        mediaHost: viewModel.mediaHost,
+                        videoPressURLSource: viewModel.videoPressURLSource
+                    )
                 }
                 .buttonStyle(.plain)
                 .accessibilityRepresentation {
@@ -282,7 +304,12 @@ struct MediaLibraryView: View {
                     .accessibilityIdentifier(tileID)
                 }
             } else {
-                MediaGridCell(item: item, isAspectRatioMode: isAspectRatioMode)
+                MediaGridCell(
+                    item: item,
+                    isAspectRatioMode: isAspectRatioMode,
+                    mediaHost: viewModel.mediaHost,
+                    videoPressURLSource: viewModel.videoPressURLSource
+                )
             }
         }
     }

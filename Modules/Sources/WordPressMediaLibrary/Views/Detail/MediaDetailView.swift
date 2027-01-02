@@ -12,10 +12,14 @@ struct MediaDetailView: View {
             Section {
                 EmptyView()
             } header: {
-                MediaPreviewHeader(display: viewModel.display)
-                    .frame(maxWidth: .infinity)
-                    .listRowInsets(EdgeInsets())
-                    .textCase(nil)
+                MediaPreviewHeader(
+                    display: viewModel.display,
+                    mediaHost: viewModel.mediaHost,
+                    videoPressURLSource: viewModel.videoPressURLSource
+                )
+                .frame(maxWidth: .infinity)
+                .listRowInsets(EdgeInsets())
+                .textCase(nil)
             }
 
             editableFieldsSection
