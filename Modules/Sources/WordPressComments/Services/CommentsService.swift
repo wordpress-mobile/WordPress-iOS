@@ -215,9 +215,10 @@ extension WpApiError {
         }
     }
 
-    /// The WP REST error code carried by the error, when it has one. Used to
-    /// map the bounded moderation failures (`rest_comment_failed_edit`,
-    /// `rest_already_trashed`) to their real outcomes.
+    var isMissingComment: Bool {
+        wpErrorCode == .CommentInvalidId
+    }
+
     var wpErrorCode: WpErrorCode? {
         if case .WpError(let errorCode, _, _, _, _, _) = self { return errorCode }
         return nil

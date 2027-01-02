@@ -81,15 +81,14 @@ final class CommentReviewViewModel: ObservableObject, Identifiable {
         // even if the session is released while its request is running.
         Task { [coordinator, noticePresenter, weak self] in
             var landed: CommentListItem.Status?
-            var failed = false
             do {
                 if case .statusChanged(_, let status) = try await coordinator.perform(action, on: loaded) {
                     landed = status
                 }
             } catch {
-                failed = true
+                noticePresenter.presentModerationFailure(error)
             }
-            if failed || landed == .pending {
+            if landed == .pending {
                 noticePresenter.present(title: Strings.moderationFailed)
             }
             guard let self, !self.isDismissed, self.detail === detail else { return }

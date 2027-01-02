@@ -143,6 +143,40 @@ struct CommentDetailViewModelTests {
         #expect(vm.isToolbarEnabled)
     }
 
+    @Test func refusedTrashShowsSpecificNoticeAndKeepsActions() async {
+        let service = FakeCommentsService()
+        service.trashError = WpApiError.stub(code: .TrashNotSupported)
+        let notices = FakeNoticePresenter()
+        let coordinator = CommentsModerationCoordinator(service: service)
+        let vm = await makeLoadedVM(status: .hold, coordinator: coordinator, noticePresenter: notices)
+        let actions = vm.toolbarModel
+
+        vm.perform(.trash)
+        await waitUntil { vm.pendingAction == nil }
+
+        #expect(notices.presented == ["This site has Trash turned off."])
+        #expect(vm.header?.status == .pending)
+        #expect(vm.toolbarModel == actions)
+        #expect(vm.isToolbarEnabled)
+    }
+
+    @Test(arguments: [true, false])
+    func failedLoadIdentifiesMissingComment(missing: Bool) async {
+        let service = FakeCommentsService()
+        service.fetchCommentResult = .failure(
+            WpApiError.stub(
+                code: missing ? .CommentInvalidId : .CustomError("invalid_site"),
+                statusCode: 404
+            )
+        )
+        let vm = makeVM(service: service)
+
+        await vm.onAppear()
+
+        #expect(vm.content == .failed)
+        #expect(vm.isMissing == missing)
+    }
+
     @Test func secondPerformAfterFailurePresentsSecondNotice() async {
         let noticePresenter = FakeNoticePresenter()
         let coordinatorService = FakeCommentsService()
@@ -500,7 +534,7 @@ struct CommentDetailViewModelTests {
         // The comment is genuinely gone: the retry fetch fails. It must surface
         // as failed and stay terminal rather than falsely re-enabling the
         // toolbar.
-        service.fetchCommentResult = .failure(WpApiError.stub(statusCode: 404))
+        service.fetchCommentResult = .failure(WpApiError.stub(code: .CommentInvalidId, statusCode: 404))
         await vm.retry()
         #expect(vm.content == .failed)
         #expect(vm.isDeleted)
