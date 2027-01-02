@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-13 08:00:42+0000 */
+/* Translation-Revision-Date: 2026-12-14 06:53:17+0000 */
 /* Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n == 0 || n % 100 >= 2 && n % 100 <= 19) ? 1 : 2); */
 /* Generator: GlotPress/4.1.0 */
 /* Language: ro */
@@ -5847,17 +5847,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "Folosește";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Folosește editorul de blocuri";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Folosește butonul icon";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Folosește stilurile temei";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "Folosește blocuri terțe (Beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -8150,6 +8141,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Arată mai multe";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "OK";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Reîncarcă editorul pentru a continua editarea.";
 
@@ -8221,6 +8215,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Number of words in the editor. %1$d is the count. Plural category: zero. */
 "editor.textCounter.wordCount|==|plural.zero" = "%1$d cuvinte";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Atinge pentru a vedea detalii despre eroare";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Regret, încărcarea editorului a eșuat. Te rog să încerci din nou.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Eroare la încărcarea editorului";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Conexiune la rețea este pierdută, lucrează offline";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Lucrează offline";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "Încărcarea modulelor a eșuat, folosesc configurarea implicită pentru editor.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "Editarea setărilor VideoPress nu este încă acceptată în aplicație. Pentru a face modificări, editează articolul pe web.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "de exemplu, 1122334455";

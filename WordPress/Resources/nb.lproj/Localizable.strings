@@ -3963,9 +3963,6 @@ translators: %s: Block name e.g. \"Image block\" */
 /* Use the current image */
 "Use" = "Bruk";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Bruk blokkredigering";
-
 /* A placeholder for the twitter username
    Account Settings Username label
    Label for entering username in the username field

@@ -5838,17 +5838,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "使用";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "使用區塊編輯器";
-
 /* No comment provided by engineer. */
 "Use icon button" = "使用圖示按鈕";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "使用佈景主題樣式";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "使用第三方區塊 (測試功能)";
 
 /* A placeholder for the twitter username
    Account Settings Username label

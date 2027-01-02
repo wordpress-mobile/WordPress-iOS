@@ -5784,9 +5784,6 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "Use";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Use block editor";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Use icon button";
 

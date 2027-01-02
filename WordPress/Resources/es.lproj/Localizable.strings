@@ -1,4 +1,4 @@
-/* Translation-Revision-Date: 2026-12-10 06:41:13+0000 */
+/* Translation-Revision-Date: 2026-12-14 08:11:04+0000 */
 /* Plural-Forms: nplurals=2; plural=n != 1; */
 /* Generator: GlotPress/4.1.0 */
 /* Language: es */
@@ -5847,17 +5847,8 @@ translators: %s: Select control option value e.g: \"Auto, 25%\". */
 /* Use the current image */
 "Use" = "Utilizar";
 
-/* Option to enable the block editor for new posts */
-"Use block editor" = "Usar el editor de bloques";
-
 /* No comment provided by engineer. */
 "Use icon button" = "Usar botón de icono";
-
-/* Option to enable theme styles in the block editor */
-"Use theme styles" = "Usar estilos de tema";
-
-/* Option to load blocks provided by plugins installed on the site */
-"Use third-party blocks (beta)" = "Usar bloques de terceros (beta)";
 
 /* A placeholder for the twitter username
    Account Settings Username label
@@ -8150,6 +8141,9 @@ Example: Reply to Pamela Nguyen */
 /* Button title to expand and show more blocks */
 "editor.blockInserter.showMore" = "Mostrar más";
 
+/* Button title to dismiss an alert in the editor */
+"editor.common.ok" = "Aceptar";
+
 /* Message shown over the editor after it crashes, above a button to reload it */
 "editor.crashed.description" = "Recargar el editor para seguir editando.";
 
@@ -8221,6 +8215,27 @@ Example: Reply to Pamela Nguyen */
 
 /* Number of words in the editor. %1$d is the count. Plural category: zero. */
 "editor.textCounter.wordCount|==|plural.zero" = "%1$d palabras";
+
+/* Label of a disclosure that reveals technical details after the editor fails to load */
+"editor.web.loadErrorDetails" = "Toca aquí para ver los detalles del error";
+
+/* Message shown in place of the editor when it fails to load */
+"editor.web.loadErrorMessage" = "Lo siento, no se ha podido cargar el editor. Inténtalo de nuevo.";
+
+/* Heading shown in place of the editor when it fails to load */
+"editor.web.loadErrorTitle" = "Error al cargar el editor";
+
+/* Screen reader announcement when the device goes offline and editing continues */
+"editor.web.offlineAnnouncement" = "Conexión de red perdida, trabajando sin conexión";
+
+/* Banner shown above the editor while the device is offline */
+"editor.web.offlineIndicator" = "Trabajo sin conexión";
+
+/* Notice shown when the site's editor plugins fail to load and the editor continues without them */
+"editor.web.pluginsLoadFailed" = "No se han podido cargar los plugins; se utilizará la configuración por defecto del editor.";
+
+/* Notice shown in a VideoPress block's settings, which the app cannot edit */
+"editor.web.videoPressSettingsUnsupported" = "La aplicación aún no permite modificar los ajustes de VideoPress. Para hacer cambios, edita la publicación en la web.";
 
 /* Register Domain - Address information field Number placeholder */
 "eg. 1122334455" = "p.ej. 1122334455";
