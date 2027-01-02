@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/wp/v2/sites/106707880/media/372"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "id": 372,
+      "date": "2019-05-28T16:51:02",
+      "date_gmt": "2019-05-28T16:51:02",
+      "guid": {
+        "raw": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf",
+        "rendered": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf"
+      },
+      "modified": "2019-05-28T16:51:02",
+      "modified_gmt": "2019-05-28T16:51:02",
+      "slug": "sample-brochure",
+      "status": "inherit",
+      "type": "attachment",
+      "link": "https://infocusphotographers.com/sample-brochure/",
+      "permalink_template": "https://infocusphotographers.com/?attachment_id=372",
+      "generated_slug": "sample-brochure",
+      "title": {
+        "raw": "sample-brochure",
+        "rendered": "sample-brochure"
+      },
+      "author": 742098,
+      "comment_status": "open",
+      "ping_status": "closed",
+      "template": "",
+      "description": {
+        "raw": "",
+        "rendered": ""
+      },
+      "caption": {
+        "raw": "Smoke test caption",
+        "rendered": "<p>Rendered caption, not shown</p>\n"
+      },
+      "alt_text": "",
+      "media_type": "file",
+      "mime_type": "application/pdf",
+      "media_details": {
+        "filesize": 245760
+      },
+      "post": null,
+      "source_url": "https://infocusphotographers.files.wordpress.com/2019/05/sample-brochure.pdf",
+      "missing_image_sizes": []
+    }
+  }
+}

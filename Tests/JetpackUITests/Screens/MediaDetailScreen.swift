@@ -8,12 +8,18 @@ final class MediaDetailScreen: ScreenObject {
 
     var form: XCUIElement { app.collectionViews["media-detail"] }
     var titleRow: XCUIElement { titleRowGetter(app) }
+    var captionRow: XCUIElement { app.buttons["media-detail-caption"] }
     var dimensionsRow: XCUIElement { form.staticTexts["media-detail-dimensions"] }
     var fileSizeRow: XCUIElement { form.staticTexts["media-detail-file-size"] }
 
     /// The title shown in the editable Title row.
     var titleValue: String? {
         titleRow.value as? String
+    }
+
+    /// The caption shown in the editable Caption row.
+    var captionValue: String? {
+        captionRow.value as? String
     }
 
     init(app: XCUIApplication) throws {

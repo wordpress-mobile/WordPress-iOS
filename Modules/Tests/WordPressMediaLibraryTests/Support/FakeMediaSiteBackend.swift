@@ -16,7 +16,7 @@ enum FakeMediaBackendError: Error, LocalizedError, Equatable {
 }
 
 /// Model-based fake for `MediaSiteBackend` and `MediaList`, encoding the
-/// behavior of wordpress-rs 0.12.0's media metadata collection and media
+/// behavior of wordpress-rs's view-context media metadata collection and media
 /// service so unit tests exercise real paging and cache semantics:
 ///
 /// 1. The list is stored. `loadItems()` returns the stored list in order, and
@@ -42,17 +42,42 @@ enum FakeMediaBackendError: Error, LocalizedError, Equatable {
 ///    `update_media_membership`), and emits a change.
 /// 8. A `loadNextPage()` overtaken by a `refresh()` (even if that refresh
 ///    later fails) throws and adds nothing.
+/// 9. Each server item can hold a `MediaRawText` beside its rendered text.
+/// 10. `fetchRawText(id:)` returns the item's raw text without modifying lists
+///     or emitting changes.
+/// 11. `updateMedia(id:field:value:)` updates the field's raw text, updates
+///     the item's rendered text (wrapping caption/description in `<p>` tags
+///     and setting the rendered title directly), and applies rule 7.
 ///
 /// When a list is created with a non-empty `search` string, paging filters
-/// `serverItems` case-insensitively across title, slug, source URL, alt text,
-/// caption, and description.
+/// `serverItems` case-insensitively across rendered title, slug, source URL,
+/// alt text, rendered caption, and rendered description.
 @MainActor
 final class FakeMediaSiteBackend: MediaSiteBackend {
     var serverItems: [MediaListItem]
+    var rawTextByID: [Int64: MediaRawText]
     var pageSize: Int
 
     /// Created lists, in creation order.
     private(set) var lists: [FakeMediaList] = []
+
+    // MARK: Fetch raw text controls
+
+    /// Fails every `fetchRawText` call when set.
+    var fetchRawTextError: Error?
+    /// Per-call `fetchRawText` errors keyed by 1-based call index.
+    var fetchRawTextErrorsByCall: [Int: Error] = [:]
+    /// When true, `fetchRawText(id:)` suspends until released via
+    /// `releaseFetchRawText(id:)` or `releaseAllFetchRawText()`.
+    var holdFetchRawText = false
+
+    private(set) var fetchRawTextCallCount = 0
+    private(set) var fetchRawTextCountsByID: [Int64: Int] = [:]
+    var heldFetchRawTextIDs: [Int64] { fetchRawTextGate.heldKeys }
+
+    func fetchRawTextCount(for id: Int64) -> Int {
+        fetchRawTextCountsByID[id, default: 0]
+    }
 
     // MARK: Delete controls
 
@@ -80,8 +105,8 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
     var updateError: Error?
     /// Per-call update errors keyed by 1-based call index.
     var updateErrorsByCall: [Int: Error] = [:]
-    /// Optional override for the updated `MediaItem` returned by `updateMedia`.
-    var updateHandler: ((Int64, MediaEditableField, String) throws -> MediaItem)?
+    /// Optional override for the updated `MediaRawText` returned by `updateMedia`.
+    var updateHandler: ((Int64, MediaEditableField, String) throws -> MediaRawText)?
     /// When true, `updateMedia(id:field:value:)` suspends until released via
     /// `releaseUpdate(id:)` or `releaseAllUpdates()`.
     var holdUpdates = false
@@ -89,11 +114,17 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
     private(set) var updateCallCount = 0
     var heldUpdateIDs: [Int64] { updateGate.heldKeys }
 
+    private let fetchRawTextGate = CallGate<Int64>()
     private let deleteGate = CallGate<Int64>()
     private let updateGate = CallGate<Int64>()
 
-    init(serverItems: [MediaListItem] = [], pageSize: Int = 100) {
+    init(
+        serverItems: [MediaListItem] = [],
+        rawTextByID: [Int64: MediaRawText] = [:],
+        pageSize: Int = 100
+    ) {
         self.serverItems = serverItems
+        self.rawTextByID = rawTextByID
         self.pageSize = pageSize
     }
 
@@ -108,6 +139,28 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
         for list in lists {
             list.emitChange()
         }
+    }
+
+    func fetchRawText(id: Int64) async throws -> MediaRawText {
+        fetchRawTextCallCount += 1
+        fetchRawTextCountsByID[id, default: 0] += 1
+        let callIndex = fetchRawTextCallCount
+
+        if holdFetchRawText {
+            try await fetchRawTextGate.wait(for: id)
+        }
+
+        if let error = fetchRawTextErrorsByCall[callIndex] {
+            throw error
+        }
+        if let fetchRawTextError {
+            throw fetchRawTextError
+        }
+
+        guard let rawText = rawTextByID[id] else {
+            throw FakeMediaBackendError.itemNotFound(id)
+        }
+        return rawText
     }
 
     func deleteMedia(id: Int64) async throws {
@@ -135,7 +188,7 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
         }
     }
 
-    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaItem {
+    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaRawText {
         updateCallCount += 1
         let callIndex = updateCallCount
 
@@ -150,25 +203,48 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
             throw updateError
         }
 
-        let updated: MediaItem
+        let updatedRaw: MediaRawText
         if let updateHandler {
-            updated = try updateHandler(id, field, value)
+            updatedRaw = try updateHandler(id, field, value)
         } else {
             guard let existing = serverItems.first(where: { $0.id == id })?.media else {
                 throw FakeMediaBackendError.itemNotFound(id)
             }
-            updated = Self.applying(field: field, value: value, to: existing)
+            let currentRaw = rawTextByID[id] ?? Self.defaultRawText(from: existing)
+            updatedRaw = Self.applyingRaw(field: field, value: value, to: currentRaw)
         }
+        rawTextByID[id] = updatedRaw
 
-        let updatedListItem = MediaListItem.loaded(updated)
-        if let index = serverItems.firstIndex(where: { $0.id == id }) {
+        if let index = serverItems.firstIndex(where: { $0.id == id }),
+            let existing = serverItems[index].media
+        {
+            let renderedValue = updatedRaw.value(for: field)
+            let updatedMedia = Self.applyingRendered(field: field, value: renderedValue, to: existing)
+            let updatedListItem = MediaListItem.loaded(updatedMedia)
             serverItems[index] = updatedListItem
+            for list in lists {
+                list.upsertStoredItem(updatedListItem)
+                list.emitChange()
+            }
         }
-        for list in lists {
-            list.upsertStoredItem(updatedListItem)
-            list.emitChange()
+        return updatedRaw
+    }
+
+    // MARK: Fetch raw text gate controls
+
+    func waitForHeldFetchRawText(count: Int = 1, timeout: Duration = .seconds(5)) async throws {
+        try await waitUntil(timeout: timeout) {
+            self.heldFetchRawTextIDs.count >= count
         }
-        return updated
+    }
+
+    func releaseFetchRawText(id: Int64) {
+        fetchRawTextGate.release(key: id)
+    }
+
+    func releaseAllFetchRawText() {
+        holdFetchRawText = false
+        fetchRawTextGate.releaseAll()
     }
 
     // MARK: Delete gate controls
@@ -207,16 +283,39 @@ final class FakeMediaSiteBackend: MediaSiteBackend {
 
     // MARK: Internal helpers
 
-    private static func applying(field: MediaEditableField, value: String, to item: MediaItem) -> MediaItem {
-        MediaItem(
+    private static func defaultRawText(from item: MediaItem) -> MediaRawText {
+        MediaRawText(
+            rawTitle: item.renderedTitle,
+            rawCaption: item.renderedCaption,
+            rawDescription: item.renderedDescription,
+            altText: item.altText
+        )
+    }
+
+    private static func applyingRaw(
+        field: MediaEditableField,
+        value: String,
+        to raw: MediaRawText
+    ) -> MediaRawText {
+        MediaRawText(
+            rawTitle: field == .title ? value : raw.rawTitle,
+            rawCaption: field == .caption ? value : raw.rawCaption,
+            rawDescription: field == .description ? value : raw.rawDescription,
+            altText: field == .altText ? value : raw.altText
+        )
+    }
+
+    private static func applyingRendered(field: MediaEditableField, value: String, to item: MediaItem) -> MediaItem {
+        let paragraph = value.isEmpty ? "" : "<p>\(value)</p>"
+        return MediaItem(
             id: item.id,
-            rawTitle: field == .title ? value : item.rawTitle,
+            renderedTitle: field == .title ? value : item.renderedTitle,
             slug: item.slug,
             sourceUrl: item.sourceUrl,
             mimeType: item.mimeType,
             altText: field == .altText ? value : item.altText,
-            rawCaption: field == .caption ? value : item.rawCaption,
-            rawDescription: field == .description ? value : item.rawDescription,
+            renderedCaption: field == .caption ? paragraph : item.renderedCaption,
+            renderedDescription: field == .description ? paragraph : item.renderedDescription,
             dateGmt: item.dateGmt,
             detailsPayload: item.detailsPayload,
             videoPressDetails: item.videoPressDetails
@@ -486,14 +585,14 @@ final class FakeMediaList: MediaList {
         return backend.serverItems.filter { item in
             guard let media = item.media else { return false }
             let fields = [
-                media.rawTitle,
+                media.renderedTitle,
                 media.slug,
                 media.sourceUrl,
                 media.altText,
-                media.rawCaption,
-                media.rawDescription
+                media.renderedCaption,
+                media.renderedDescription
             ]
-            return fields.contains { $0?.localizedCaseInsensitiveContains(query) == true }
+            return fields.contains { $0.localizedCaseInsensitiveContains(query) }
         }
     }
 

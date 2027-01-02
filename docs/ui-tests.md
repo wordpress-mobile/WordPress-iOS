@@ -227,16 +227,17 @@ Views, visitors and the other numbers charted over time can't work that way. The
 
 ### Media
 
-The primary site's media fixture (`/wp/v2/sites/106707880/media`) consists of three mappings:
+The primary site's media fixture (`/wp/v2/sites/106707880/media`) consists of five mappings:
 
-- Two list answers (`v2_sites_106707880_media_page_1.json` and `v2_sites_106707880_media_page_2.json`), matching on `page=1` or `page=2` with `include` absent, and returning `X-WP-Total: 12` and `X-WP-TotalPages: 2`.
+- Two list answers (`v2_sites_106707880_media_page_1.json` and `v2_sites_106707880_media_page_2.json`), matching on `page=1` or `page=2` with `include` absent, and returning `X-WP-Total: 12` and `X-WP-TotalPages: 2`. The library lists in view context (`context=view`, `status=inherit,private`).
 - One item answer (`v2_sites_106707880_media_items.json`), matching when `include` is present and returning all 12 items (10 images, one PDF, and one MP3).
+- Two single-item answers (`v2_sites_106707880_media_384.json` and `v2_sites_106707880_media_372.json`), matching `GET /wp/v2/sites/106707880/media/<id>`. The detail screen sends an edit-context single-item request when it opens to load raw editable text, so every item a test opens needs a single-item answer.
 
 Keep these rules when editing the media fixture:
 
 - No other mapping may answer `/wp/v2/sites/106707880/media`, so requests for extra pages or missing parameters fail unanswered.
-- Do not match on `context`, `per_page`, `_fields`, or `status`, so the same mappings continue to answer if the app switches list context.
-- Every item must carry the full edit-context field set (with matching `raw` and `rendered` titles and identical `modified_gmt` in the list and item answers).
+- Do not match on `context`, `per_page`, `_fields`, or `status` on the list, item, or single-item mappings; `MediaFixtureTests` asserts the query parameters explicitly so a wrong context or status fails with a clear message.
+- Every item must carry the full edit-context field set and stay identical in every answer that holds it (list, item, and single-item answers, with the same `modified_gmt`). The PDF (item 372) sets `caption.raw` and `caption.rendered` to different values so the smoke test proves raw text reached the detail screen.
 
 The `-ui-test-reset-everything` reset wipes Core Data and `UserDefaults`, but it does not clear the wordpress-rs cache database in the app's `Library` folder. On a warm cache, wordpress-rs skips item requests for IDs whose `modified_gmt` has not changed, which can hide broken item fixtures or parsing locally. Changing `modified_gmt` triggers a refetch, but a cached tile keeps its old data and label if that refetch fails. To get a cold run locally, remove the Jetpack app from the Simulator before running `MediaFixtureTests` (each CI job runs on a fresh Simulator in its own VM, though tests within the same job share that Simulator).
 

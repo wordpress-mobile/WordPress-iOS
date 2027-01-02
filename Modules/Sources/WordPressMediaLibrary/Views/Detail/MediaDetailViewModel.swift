@@ -11,8 +11,11 @@ final class MediaDetailViewModel: ObservableObject {
     @Published private(set) var display: MediaDetailDisplayModel
     @Published private(set) var pendingValues: [MediaEditableField: String] = [:]
     @Published private(set) var inFlightSaveFields: Set<MediaEditableField> = []
+    @Published private(set) var waitingEditField: MediaEditableField?
+    @Published private(set) var activeEditingField: MediaEditableField?
     @Published private(set) var isDeleting: Bool = false
     @Published private(set) var isSharing: Bool = false
+    @Published var editErrorMessage: String?
     @Published var deleteErrorMessage: String?
     @Published var shareErrorMessage: String?
     /// Cleanup chokepoint: whatever payload leaves this slot gets its temp
@@ -46,7 +49,16 @@ final class MediaDetailViewModel: ObservableObject {
     private let tracker: any MediaTracker
     private let webPageFactory: any MediaDetailWebPageFactory
 
+    enum RawTextFetchState: Equatable {
+        case idle
+        case loading
+        case loaded
+        case failed
+    }
+
     private var didFireOpen = false
+    private(set) var rawTextFetchState: RawTextFetchState = .idle
+    private var rawTextFetchTask: Task<Void, Never>?
     private var inFlightSaveTask: [MediaEditableField: Task<Void, Never>] = [:]
     /// The latest value committed while the field's save was in flight.
     private var queuedSaveValues: [MediaEditableField: String] = [:]
@@ -102,18 +114,41 @@ final class MediaDetailViewModel: ObservableObject {
         self.capabilities = capabilities
     }
 
+    deinit {
+        rawTextFetchTask?.cancel()
+    }
+
     func onAppear() {
-        guard !didFireOpen else { return }
-        didFireOpen = true
-        tracker.track(.mediaLibraryPreviewedItem)
+        if !didFireOpen {
+            didFireOpen = true
+            tracker.track(.mediaLibraryPreviewedItem)
+        }
+        // Fetch once per opening of the detail screen. After a failure, only
+        // an explicit edit tap retries.
+        if rawTextFetchState == .idle {
+            startRawTextFetch()
+        }
     }
 
     func displayValue(for field: MediaEditableField) -> String {
-        pendingValues[field] ?? field.value(in: display)
+        if let pending = pendingValues[field] {
+            return MediaDetailDisplayModel.rowText(pending, for: field)
+        }
+        return display.rowValue(for: field)
+    }
+
+    func editorValue(for field: MediaEditableField) -> String? {
+        if let pending = pendingValues[field] {
+            return pending
+        }
+        return display.rawValue(for: field)
     }
 
     var visibleEditableFields: [MediaEditableField] {
-        var fields: [MediaEditableField] = [.title, .caption, .description]
+        var fields: [MediaEditableField] = [.title]
+        if display.kind == .image || display.rawText != nil {
+            fields.append(contentsOf: [.caption, .description])
+        }
         if showsAltText { fields.append(.altText) }
         return fields
     }
@@ -122,9 +157,128 @@ final class MediaDetailViewModel: ObservableObject {
         capabilities.supportsAltEditing && display.kind == .image
     }
 
+    func requestEdit(for field: MediaEditableField) {
+        guard isEditable(field) else { return }
+        guard waitingEditField == nil, activeEditingField == nil else { return }
+
+        if display.rawText != nil {
+            activeEditingField = field
+            return
+        }
+
+        waitingEditField = field
+        startRawTextFetch()
+    }
+
+    func dismissFieldEditor() {
+        activeEditingField = nil
+    }
+
+    func cancelPendingEdit() {
+        waitingEditField = nil
+    }
+
+    func prepareDeleteConfirmation() {
+        cancelPendingEdit()
+    }
+
+    private func startRawTextFetch() {
+        guard rawTextFetchState == .idle || rawTextFetchState == .failed else { return }
+        rawTextFetchState = .loading
+        let mediaID = display.id
+        let backend = self.backend
+        Loggers.mediaLibrary.debug("Fetching raw text for media \(mediaID)")
+        rawTextFetchTask = Task { [weak self] in
+            do {
+                let rawText = try await backend.fetchRawText(id: mediaID)
+                guard !Task.isCancelled else { return }
+                Loggers.mediaLibrary.debug("Fetched raw text for media \(mediaID)")
+                self?.handleRawTextFetchSuccess(rawText)
+            } catch {
+                guard !Task.isCancelled else { return }
+                // Info level: a 403 failure is expected when a non-editor
+                // opens another person's media item. Log only the error kind
+                // and status so a response body can never leak item text.
+                Loggers.mediaLibrary.info(
+                    "Failed to fetch raw text for media \(mediaID): \(Self.rawTextFetchErrorSummary(error))"
+                )
+                self?.handleRawTextFetchFailure(error)
+            }
+        }
+    }
+
+    static func rawTextFetchErrorSummary(_ error: Error) -> String {
+        if let apiError = error as? WpApiError {
+            switch apiError {
+            case .InvalidHttpStatusCode(let statusCode, _, _):
+                return "InvalidHttpStatusCode(statusCode: \(statusCode))"
+            case .RequestExecutionFailed(let statusCode, _, let reason, _, _):
+                let reasonName = requestExecutionErrorReasonName(reason)
+                if let statusCode {
+                    return "RequestExecutionFailed(statusCode: \(statusCode), reason: \(reasonName))"
+                }
+                return "RequestExecutionFailed(reason: \(reasonName))"
+            case .MediaFileNotFound:
+                return "MediaFileNotFound"
+            case .MediaFileUnreadable:
+                return "MediaFileUnreadable"
+            case .ResponseParsingError:
+                return "ResponseParsingError"
+            case .SiteUrlParsingError:
+                return "SiteUrlParsingError"
+            case .UnknownError(let statusCode, _, _, _):
+                return "UnknownError(statusCode: \(statusCode))"
+            case .WpError(let errorCode, _, let statusCode, _, _, _):
+                return "WpError(errorCode: \(errorCode), statusCode: \(statusCode))"
+            }
+        }
+        let nsError = error as NSError
+        return "\(type(of: error))(domain: \(nsError.domain), code: \(nsError.code))"
+    }
+
+    private static func requestExecutionErrorReasonName(_ reason: RequestExecutionErrorReason) -> String {
+        switch reason {
+        case .invalidSslError: return "invalidSslError"
+        case .nonExistentSiteError: return "nonExistentSiteError"
+        case .httpAuthenticationRequiredError: return "httpAuthenticationRequiredError"
+        case .httpAuthenticationRejectedError: return "httpAuthenticationRejectedError"
+        case .httpForbiddenError: return "httpForbiddenError"
+        case .httpTimeoutError: return "httpTimeoutError"
+        case .misconfiguredHttpAuthenticationError: return "misconfiguredHttpAuthenticationError"
+        case .misconfiguredRateLimitError: return "misconfiguredRateLimitError"
+        case .deviceIsOfflineError: return "deviceIsOfflineError"
+        case .cancellationError: return "cancellationError"
+        case .connectionError: return "connectionError"
+        case .httpError: return "httpError"
+        case .genericError: return "genericError"
+        case .cloudflareError: return "cloudflareError"
+        }
+    }
+
+    private func handleRawTextFetchSuccess(_ rawText: MediaRawText) {
+        rawTextFetchTask = nil
+        rawTextFetchState = .loaded
+        display.applyFetchedRawText(rawText)
+        guard let field = waitingEditField else { return }
+        waitingEditField = nil
+        guard isEditable(field) else { return }
+        activeEditingField = field
+    }
+
+    private func handleRawTextFetchFailure(_ error: Error) {
+        rawTextFetchTask = nil
+        rawTextFetchState = .failed
+        guard let field = waitingEditField else { return }
+        waitingEditField = nil
+        guard isEditable(field) else { return }
+        editErrorMessage = error.localizedDescription
+    }
+
     func commitField(_ field: MediaEditableField, value: String) {
-        // Skip work when the value didn't change, unless its last save failed.
-        guard value != displayValue(for: field) || failedSaveFields.contains(field) else { return }
+        // Compare against the field's current editor value (pending or raw),
+        // never the row's plain text, so unchanged HTML starts no save and a
+        // revert made while another save runs is still queued.
+        guard value != editorValue(for: field) || failedSaveFields.contains(field) else { return }
 
         failedSaveFields.remove(field)
         pendingValues[field] = value
@@ -151,7 +305,7 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     private func performSave(field: MediaEditableField, value: String) async {
-        let outcome: Result<MediaItem, Error>
+        let outcome: Result<MediaRawText, Error>
         do {
             let server = try await backend.updateMedia(id: display.id, field: field, value: value)
             outcome = .success(server)
@@ -162,7 +316,7 @@ final class MediaDetailViewModel: ObservableObject {
         applyOutcome(field: field, outcome: outcome)
     }
 
-    private func applyOutcome(field: MediaEditableField, outcome: Result<MediaItem, Error>) {
+    private func applyOutcome(field: MediaEditableField, outcome: Result<MediaRawText, Error>) {
         inFlightSaveTask[field] = nil
         inFlightSaveFields.remove(field)
 
@@ -179,7 +333,7 @@ final class MediaDetailViewModel: ObservableObject {
 
         if let queued = queuedSaveValues.removeValue(forKey: field) {
             // A newer value supersedes the one that just saved or failed.
-            if queued != field.value(in: display) {
+            if queued != display.rawValue(for: field) {
                 pendingValues[field] = queued
                 startSave(field: field, value: queued)
             } else {
@@ -227,6 +381,7 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     func share() {
+        cancelPendingEdit()
         guard isShareEnabled, shareTask == nil else { return }
         isSharing = true
         tracker.track(.siteMediaShareTapped(count: 1))
@@ -262,6 +417,7 @@ final class MediaDetailViewModel: ObservableObject {
     /// whose sheet is up (e.g. the screen left the window because of a tab
     /// switch) is left alone; the sheet's completion handler owns it.
     func viewDidDisappear() {
+        cancelPendingEdit()
         cancelShare()
         if sharePayload != nil, !isSharePayloadPresented {
             sharePayload = nil
@@ -314,7 +470,7 @@ final class MediaDetailViewModel: ObservableObject {
             sourceUrl: url,
             mimeType: display.mimeType,
             suggestedFilename: MediaShareFilename.suggested(
-                title: display.title,
+                title: displayValue(for: .title),
                 slug: display.slug,
                 sourceUrl: display.sourceUrl,
                 id: display.id
@@ -323,6 +479,7 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     func delete() async {
+        cancelPendingEdit()
         guard !isAnyOperationInFlight else { return }
         isDeleting = true
         let deleteBatch = pageShiftMonitor.beginDeletes()
@@ -347,12 +504,13 @@ final class MediaDetailViewModel: ObservableObject {
     }
 
     func openSourceURL() {
+        cancelPendingEdit()
         // Presenting the web page during an in-flight delete would cover the
         // delete's pop, leaving the sheet over a screen for an item that no
         // longer exists.
         guard !isAnyOperationInFlight else { return }
         guard let url = URL(string: display.sourceUrl), !display.sourceUrl.isEmpty else { return }
-        presentedWebPage = WebPage(url: url, title: display.title)
+        presentedWebPage = WebPage(url: url, title: displayValue(for: .title))
     }
 
     func makeWebPageController(for page: WebPage) -> UIViewController {

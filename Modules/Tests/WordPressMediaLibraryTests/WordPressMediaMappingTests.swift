@@ -80,7 +80,7 @@ struct WordPressMediaMappingTests {
 
     // MARK: - Media field mapping
 
-    @Test func mapMediaCopiesEveryFieldUsingRawTextFields() {
+    @Test func mapMediaCopiesEveryFieldUsingRenderedTextUnchanged() {
         let uploadDate = Date(timeIntervalSince1970: 1_710_000_000)
         let payload = MediaDetailsPayload.image(
             ImageMediaDetails(
@@ -91,17 +91,14 @@ struct WordPressMediaMappingTests {
                 sizes: nil
             )
         )
-        let source = MediaWithEditContext.fixture(
+        let source = MediaWithViewContext.fixture(
             id: 42,
-            titleRaw: "Raw Title & More",
-            titleRendered: "Rendered &amp; Escaped Title",
+            titleRendered: "Rendered &amp; <b>Escaped</b> Title",
             slug: "sunset-photo",
             sourceUrl: "https://example.com/wp-content/uploads/sunset.jpg",
             mimeType: "image/jpeg",
             altText: "Golden sunset over ocean",
-            captionRaw: "Raw caption text",
             captionRendered: "<p>Rendered caption text</p>",
-            descriptionRaw: "Raw description text",
             descriptionRendered: "<p>Rendered description text</p>",
             dateGmt: uploadDate,
             detailsPayload: payload
@@ -113,17 +110,58 @@ struct WordPressMediaMappingTests {
             mapped
                 == MediaItem(
                     id: 42,
-                    rawTitle: "Raw Title & More",
+                    renderedTitle: "Rendered &amp; <b>Escaped</b> Title",
                     slug: "sunset-photo",
                     sourceUrl: "https://example.com/wp-content/uploads/sunset.jpg",
                     mimeType: "image/jpeg",
                     altText: "Golden sunset over ocean",
-                    rawCaption: "Raw caption text",
-                    rawDescription: "Raw description text",
+                    renderedCaption: "<p>Rendered caption text</p>",
+                    renderedDescription: "<p>Rendered description text</p>",
                     dateGmt: uploadDate,
                     detailsPayload: payload
                 )
         )
+    }
+
+    @Test func mapRawTextCopiesRawFieldsAndAltTextFromEditContext() {
+        let source = MediaWithEditContext.fixture(
+            id: 42,
+            titleRaw: "Raw & \"Quoted\" Title",
+            titleRendered: "Rendered &amp; &#8220;Quoted&#8221; Title",
+            altText: "Chart: x < 5 &amp; more",
+            captionRaw: "Raw <b>caption</b>",
+            captionRendered: "<p>Rendered caption</p>",
+            descriptionRaw: "Raw description",
+            descriptionRendered: "<p>Rendered description</p>"
+        )
+
+        let mapped = WordPressMediaMapping.mapRawText(source)
+
+        #expect(
+            mapped
+                == MediaRawText(
+                    rawTitle: "Raw & \"Quoted\" Title",
+                    rawCaption: "Raw <b>caption</b>",
+                    rawDescription: "Raw description",
+                    altText: "Chart: x < 5 &amp; more"
+                )
+        )
+    }
+
+    @Test func mapRawTextPreservesNilRawTitle() {
+        let source = MediaWithEditContext.fixture(
+            id: 43,
+            titleRaw: nil,
+            titleRendered: "Rendered Only",
+            altText: "Alt",
+            captionRaw: "",
+            descriptionRaw: ""
+        )
+
+        let mapped = WordPressMediaMapping.mapRawText(source)
+
+        #expect(mapped.rawTitle == nil)
+        #expect(mapped.altText == "Alt")
     }
 
     @Test func mapMediaCarriesVideoPressDetailsForVideoPressMimeType() {
@@ -135,7 +173,7 @@ struct WordPressMediaMappingTests {
                 poster: "https://videos.files.wordpress.com/abc/poster.jpg"
             )
         )
-        let source = MediaWithEditContext.fixture(
+        let source = MediaWithViewContext.fixture(
             id: 403,
             mimeType: "video/videopress",
             videoPressDetails: details
@@ -147,7 +185,7 @@ struct WordPressMediaMappingTests {
     }
 
     @Test func mapMediaLeavesVideoPressDetailsNilWhenParseReturnsNil() {
-        let source = MediaWithEditContext.fixture(
+        let source = MediaWithViewContext.fixture(
             id: 404,
             mimeType: "video/videopress",
             videoPressDetails: nil
@@ -167,7 +205,7 @@ struct WordPressMediaMappingTests {
                 poster: "https://videos.files.wordpress.com/abc/poster.jpg"
             )
         )
-        let source = MediaWithEditContext.fixture(
+        let source = MediaWithViewContext.fixture(
             id: 405,
             mimeType: "video/mp4",
             videoPressDetails: details
@@ -257,14 +295,14 @@ struct WordPressMediaMappingTests {
         MediaMetadataCollectionItem(id: id, parent: nil, menuOrder: nil, state: state)
     }
 
-    private func makeEntity(id: Int64) -> FullEntityMediaWithEditContext {
-        FullEntityMediaWithEditContext(
+    private func makeEntity(id: Int64) -> FullEntityMediaWithViewContext {
+        FullEntityMediaWithViewContext(
             entityId: EntityId(
                 dbSite: DbSite(rowId: 1, siteType: .selfHosted, mappedSiteId: 1),
-                table: .mediaEditContext,
+                table: .mediaViewContext,
                 rowid: id
             ),
-            data: MediaWithEditContext.fixture(id: id)
+            data: MediaWithViewContext.fixture(id: id)
         )
     }
 }

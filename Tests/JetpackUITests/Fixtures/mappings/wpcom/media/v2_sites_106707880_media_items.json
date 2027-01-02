@@ -1340,8 +1340,8 @@
           "rendered": ""
         },
         "caption": {
-          "raw": "",
-          "rendered": ""
+          "raw": "Smoke test caption",
+          "rendered": "<p>Rendered caption, not shown</p>\n"
         },
         "alt_text": "",
         "media_type": "file",

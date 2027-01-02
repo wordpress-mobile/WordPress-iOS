@@ -19,12 +19,24 @@ final class WordPressMediaSiteBackend: MediaSiteBackend {
 
     @MainActor
     func makeList(search: String?) -> any MediaList {
+        // Explicit `inherit` and `private` statuses match wp-admin's media
+        // library and require `edit_posts`, so a Subscriber receives a server
+        // error instead of a 200 list whose item fetches all fail.
         let collection = service.media()
-            .createMediaMetadataCollectionWithEditContext(
-                filter: MediaListFilter(search: search, mediaType: nil),
+            .createMediaMetadataCollectionWithViewContext(
+                filter: MediaListFilter(
+                    search: search,
+                    status: [.inherit, .private],
+                    mediaType: nil
+                ),
                 perPage: 100
             )
         return WordPressMediaList(collection: collection, client: client)
+    }
+
+    func fetchRawText(id: Int64) async throws -> MediaRawText {
+        let media = try await client.api.media.retrieveWithEditContext(mediaId: MediaId(id)).data
+        return WordPressMediaMapping.mapRawText(media)
     }
 
     func deleteMedia(id: Int64) async throws {
@@ -32,19 +44,19 @@ final class WordPressMediaSiteBackend: MediaSiteBackend {
         _ = try await service.media().deleteMediaPermanently(mediaId: MediaId(id))
     }
 
-    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaItem {
+    func updateMedia(id: Int64, field: MediaEditableField, value: String) async throws -> MediaRawText {
         let service = try await client.service
         let params = WordPressMediaMapping.makeUpdateParams(field: field, value: value)
         let server = try await service.media().updateMedia(mediaId: MediaId(id), params: params)
-        return WordPressMediaMapping.mapMedia(server)
+        return WordPressMediaMapping.mapRawText(server)
     }
 }
 
 private final class WordPressMediaList: MediaList {
-    private let collection: any MediaMetadataCollectionWithEditContextProtocol
+    private let collection: any MediaMetadataCollectionWithViewContextProtocol
     private let client: WordPressClient
 
-    init(collection: any MediaMetadataCollectionWithEditContextProtocol, client: WordPressClient) {
+    init(collection: any MediaMetadataCollectionWithViewContextProtocol, client: WordPressClient) {
         self.collection = collection
         self.client = client
     }

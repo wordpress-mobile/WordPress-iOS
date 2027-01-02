@@ -93,7 +93,7 @@ struct FakeMediaSiteBackendTests {
 
         #expect(page2 == MediaPageResult(totalItems: 4, hasMorePages: .no))
         #expect(try await list.loadItems().map(\.id) == [1, 2, 3, 4])
-        #expect(try await list.loadItems()[2].media?.rawTitle == "Edited 3")
+        #expect(try await list.loadItems()[2].media?.renderedTitle == "Edited 3")
     }
 
     @Test func loadItemsSupportsPerCallAndPersistentFailureInjection() async throws {
@@ -137,7 +137,7 @@ struct FakeMediaSiteBackendTests {
     }
 
     @Test func updateGateHoldsCallOpenUntilReleased() async throws {
-        let items = [MediaListItem.loaded(.imageFixture(id: 1, rawTitle: "Before"))]
+        let items = [MediaListItem.loaded(.imageFixture(id: 1, renderedTitle: "Before"))]
         let backend = FakeMediaSiteBackend(serverItems: items)
         backend.holdUpdates = true
         defer { backend.releaseAllUpdates() }
@@ -147,7 +147,7 @@ struct FakeMediaSiteBackendTests {
         }
         try await backend.waitForHeldUpdates(count: 1)
         #expect(backend.heldUpdateIDs == [1])
-        #expect(backend.serverItems.first?.media?.rawTitle == "Before")
+        #expect(backend.serverItems.first?.media?.renderedTitle == "Before")
 
         backend.releaseUpdate(id: 1)
         let saved = try await updateTask.value
@@ -184,11 +184,11 @@ struct FakeMediaSiteBackendTests {
 
     @Test func searchListFiltersServerItemsBySearchTextAcrossPages() async throws {
         let items: [MediaListItem] = [
-            .loaded(.imageFixture(id: 1, rawTitle: "Sunset Beach")),
-            .loaded(.imageFixture(id: 2, rawTitle: "Mountain Trail")),
-            .loaded(.imageFixture(id: 3, rawTitle: "Beach House")),
+            .loaded(.imageFixture(id: 1, renderedTitle: "Sunset Beach")),
+            .loaded(.imageFixture(id: 2, renderedTitle: "Mountain Trail")),
+            .loaded(.imageFixture(id: 3, renderedTitle: "Beach House")),
             .placeholder(id: 4),
-            .loaded(.imageFixture(id: 5, rawTitle: "Desert Beach"))
+            .loaded(.imageFixture(id: 5, renderedTitle: "Desert Beach"))
         ]
         let backend = FakeMediaSiteBackend(serverItems: items, pageSize: 2)
         let searchList = try #require(backend.makeList(search: "beach") as? FakeMediaList)
@@ -227,5 +227,70 @@ struct FakeMediaSiteBackendTests {
         list.releaseLoadNextPage()
         _ = try? await page3Task.value
         #expect(list.activePageRequestCount == 0)
+    }
+
+    @Test func fetchRawTextReturnsRawTextWithoutChangingListsOrEmittingChanges() async throws {
+        let item = MediaItem.imageFixture(
+            id: 10,
+            renderedTitle: "Tom &#038; Jerry",
+            renderedCaption: "<p>Rendered caption</p>"
+        )
+        let raw = MediaRawText(
+            rawTitle: "Tom & Jerry",
+            rawCaption: "Raw <b>caption</b>",
+            rawDescription: "Raw description",
+            altText: "Fresh alt"
+        )
+        let backend = FakeMediaSiteBackend(serverItems: [.loaded(item)], rawTextByID: [10: raw])
+        let list = try #require(backend.makeList(search: nil) as? FakeMediaList)
+        _ = try await list.refresh()
+
+        var receivedChange = false
+        let consumer = Task {
+            for await _ in list.changes() {
+                receivedChange = true
+            }
+        }
+        defer { consumer.cancel() }
+        try await waitUntil { list.activeChangeStreamCount == 1 }
+
+        let fetched = try await backend.fetchRawText(id: 10)
+        await Task.yield()
+
+        #expect(fetched == raw)
+        #expect(backend.fetchRawTextCount(for: 10) == 1)
+        #expect(!receivedChange)
+        #expect(try await list.loadItems().first?.media?.renderedTitle == "Tom &#038; Jerry")
+    }
+
+    @Test func fetchRawTextThrowsItemNotFoundWhenRawTextWasNotConfigured() async {
+        let item = MediaItem.imageFixture(id: 12, renderedTitle: "Rendered only")
+        let backend = FakeMediaSiteBackend(serverItems: [.loaded(item)])
+
+        await #expect(throws: FakeMediaBackendError.itemNotFound(12)) {
+            _ = try await backend.fetchRawText(id: 12)
+        }
+    }
+
+    @Test func updateMediaUpdatesRawAndWrapsRenderedCaptionInParagraph() async throws {
+        let item = MediaItem.imageFixture(
+            id: 11,
+            renderedTitle: "Old Title",
+            renderedCaption: "<p>Old Caption</p>",
+            renderedDescription: "<p>Old Description</p>"
+        )
+        let raw = MediaRawText(
+            rawTitle: "Old Title",
+            rawCaption: "Old Caption",
+            rawDescription: "Old Description",
+            altText: "Old Alt"
+        )
+        let backend = FakeMediaSiteBackend(serverItems: [.loaded(item)], rawTextByID: [11: raw])
+
+        let updated = try await backend.updateMedia(id: 11, field: .caption, value: "New <b>caption</b>")
+
+        #expect(updated.rawCaption == "New <b>caption</b>")
+        #expect(backend.rawTextByID[11]?.rawCaption == "New <b>caption</b>")
+        #expect(backend.serverItems.first?.media?.renderedCaption == "<p>New <b>caption</b></p>")
     }
 }

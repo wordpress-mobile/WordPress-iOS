@@ -35,13 +35,4 @@ enum MediaEditableField: Hashable {
         case .altText: return Strings.detailFieldAltTextHint
         }
     }
-
-    func value(in display: MediaDetailDisplayModel) -> String {
-        switch self {
-        case .title: return display.title ?? ""
-        case .caption: return display.caption
-        case .description: return display.description
-        case .altText: return display.altText
-        }
-    }
 }

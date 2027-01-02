@@ -38,6 +38,11 @@ enum MediaShareFilename {
     /// Convenience for callers that already hold a `MediaItem`
     /// (the bulk-share path in `MediaLibraryViewModel.startBulkShare()`).
     static func suggested(for media: MediaItem) -> String {
-        suggested(title: media.rawTitle, slug: media.slug, sourceUrl: media.sourceUrl, id: media.id)
+        suggested(
+            title: MediaPlainText.from(media.renderedTitle),
+            slug: media.slug,
+            sourceUrl: media.sourceUrl,
+            id: media.id
+        )
     }
 }
