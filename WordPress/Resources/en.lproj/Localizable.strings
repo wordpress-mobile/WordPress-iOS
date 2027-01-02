@@ -1092,12 +1092,6 @@
 /* Whether a plugin has enabled automatic updates */
 "Autoupdates" = "Autoupdates";
 
-/* Alert message when something goes wrong with the selected image. */
-"avatarMenu.failedToSetAvatarAlertMessage" = "Unable to load the image. Please choose a different one or try again later.";
-
-/* Title for menu that is shown when you tap your gravatar */
-"avatarMenu.title" = "Update Gravatar";
-
 /* 'This Year' label for average comments per post. */
 "Avg Comments / Post" = "Avg Comments / Post";
 
