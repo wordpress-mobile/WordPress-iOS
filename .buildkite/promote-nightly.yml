@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/buildkite/pipeline-schema/main/schema.json
 ---
 
-# Daily nightly promotion — run by a Buildkite schedule (see docs/testflight-promotion.md).
+# Daily check that submits the first build of a new version to Nightly Beta Testers
+# so Apple's first-of-version Beta App Review clears early (see docs/testflight-promotion.md).
 
 agents:
   queue: mac
@@ -9,13 +10,13 @@ env:
   IMAGE_ID: $IMAGE_ID
 
 steps:
-  - label: ":new_moon: Promote last build of the day to nightly"
+  - label: ":new_moon: Warm up Beta App Review for new version"
     command: ".buildkite/commands/promote-nightly.sh"
     plugins: [$CI_TOOLKIT_PLUGIN]
 
 # Backstop: the lane posts its own failures to Slack, but a setup failure (gems/secrets)
 # under `set -e` aborts before fastlane runs and bypasses that rescue. A build-level failure
-# notification ensures a broken unattended nightly run still reaches the channel.
+# notification ensures a broken unattended run still reaches the channel.
 notify:
   - slack: "#build-and-ship"
     if: build.state == "failed"

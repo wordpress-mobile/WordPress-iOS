@@ -1,7 +1,7 @@
 #!/bin/bash -eu
 
-# Lists the nightly builds, opens the "choose a build" block step, and posts the
-# candidate list to Slack. No build — just gems.
+# Lists the newest trunk builds, opens the "choose a build" block step, and posts the
+# candidate list to Slack. No build, just gems.
 
 echo "--- :rubygems: Setting up Gems"
 install_gems
