@@ -50,9 +50,11 @@ extension BlogDetailsTableViewModel {
 
     private let usesWordPressLayout: Bool
     private let makeCustomPostTypeService: (Blog) -> CustomPostTypeService.SiteMenuService?
+    private let isAuthorizationHeaderBlocked: (Blog) -> Bool
     private var customPostTypesObservation:
         (cacheIdentity: CustomPostTypeService.CacheIdentity, task: Task<Void, Never>)?
     private var credentialChangeObservation: AnyCancellable?
+    private var authorizationHeaderBlockedObservation: AnyCancellable?
 
     init(
         blog: Blog,
@@ -60,12 +62,16 @@ extension BlogDetailsTableViewModel {
         usesWordPressLayout: Bool = AppConfiguration.isWordPress,
         makeCustomPostTypeService: @escaping (Blog) -> CustomPostTypeService.SiteMenuService? =
             CustomPostTypeService.makeForSiteMenu(blog:),
+        isAuthorizationHeaderBlocked: @escaping (Blog) -> Bool = {
+            ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: $0)
+        },
         notificationCenter: NotificationCenter = .default
     ) {
         self.blog = blog
         self.viewController = viewController
         self.usesWordPressLayout = usesWordPressLayout
         self.makeCustomPostTypeService = makeCustomPostTypeService
+        self.isAuthorizationHeaderBlocked = isAuthorizationHeaderBlocked
         super.init()
 
         // A new application password can change how the site is reached. The notification does not
@@ -76,6 +82,13 @@ extension BlogDetailsTableViewModel {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
                 self?.updateCustomPostTypesObservationIfNeeded()
+            }
+        authorizationHeaderBlockedObservation =
+            notificationCenter
+            .publisher(for: ApplicationPasswordRepository.authorizationHeaderBlockedChanged)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.configureTableViewData()
             }
         restartCustomPostTypesObservation()
     }
@@ -105,6 +118,10 @@ extension BlogDetailsTableViewModel {
 
         if blog.isSelfHosted, ExtensiveLogging.enabled {
             newSections.append(Section(rows: [], category: .extensiveLogging))
+        }
+
+        if isAuthorizationHeaderBlocked(blog) {
+            newSections.append(Section(rows: [], category: .authorizationHeaderBlocked))
         }
 
         if blog.isSelfHosted, blog.isXMLRPCDisabled {
@@ -346,6 +363,10 @@ extension BlogDetailsTableViewModel {
             return cell
         case .extensiveLogging:
             let cell = ExtensiveLoggingCell()
+            cell.configure(with: viewController)
+            return cell
+        case .authorizationHeaderBlocked:
+            let cell = AuthorizationHeaderBlockedCell()
             cell.configure(with: viewController)
             return cell
         case .xmlrpcDisabled:
@@ -766,6 +787,7 @@ extension BlogDetailsTableViewModel {
         case reminders
         case domainCredit
         case extensiveLogging
+        case authorizationHeaderBlocked
         case xmlrpcDisabled
         case home
         case general

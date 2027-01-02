@@ -179,6 +179,34 @@ struct BlogDetailsTableViewModelTests {
         #expect(model.selectedRowID == nil)
         #expect(presenter.presentedCount == 0)
     }
+
+    @Test func authorizationHeaderBlockedCardTracksBlockedStateChanges() async {
+        let contextManager = ContextManager.forTesting()
+        let blog = BlogBuilder(contextManager.mainContext).build()
+        let controller = BlogDetailsViewController(blog: blog)
+        let notificationCenter = NotificationCenter()
+        var isBlocked = false
+        let model = BlogDetailsTableViewModel(
+            blog: blog,
+            viewController: controller,
+            makeCustomPostTypeService: { _ in nil },
+            isAuthorizationHeaderBlocked: { _ in isBlocked },
+            notificationCenter: notificationCenter
+        )
+
+        model.configureTableViewData()
+        #expect(!model.sections.contains { $0.category == .authorizationHeaderBlocked })
+
+        isBlocked = true
+        notificationCenter.post(name: ApplicationPasswordRepository.authorizationHeaderBlockedChanged, object: nil)
+        await Task.yield()
+        #expect(model.sections.contains { $0.category == .authorizationHeaderBlocked })
+
+        isBlocked = false
+        notificationCenter.post(name: ApplicationPasswordRepository.authorizationHeaderBlockedChanged, object: nil)
+        await Task.yield()
+        #expect(!model.sections.contains { $0.category == .authorizationHeaderBlocked })
+    }
 }
 
 private final class DefaultDestinationRecorder: BlogDetailsPresentationDelegate {

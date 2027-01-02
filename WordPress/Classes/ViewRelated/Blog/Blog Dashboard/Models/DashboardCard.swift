@@ -15,6 +15,7 @@ enum DashboardCard: String, CaseIterable, Sendable {
     case jetpackInstall
     case prompts
     case extensiveLogging
+    case authorizationHeaderBlocked
     case googleDomains
     case blaze
     case freeToPaidPlansDashboardCard
@@ -45,6 +46,8 @@ enum DashboardCard: String, CaseIterable, Sendable {
             return DashboardDesignCardCell.self
         case .extensiveLogging:
             return DashboardExtensiveLoggingCardCell.self
+        case .authorizationHeaderBlocked:
+            return DashboardAuthorizationHeaderBlockedCardCell.self
         case .jetpackInstall:
             return DashboardJetpackInstallCardCell.self
         case .draftPosts:
@@ -126,6 +129,8 @@ enum DashboardCard: String, CaseIterable, Sendable {
             return DashboardPromptsCardCell.shouldShowCard(for: blog)
         case .extensiveLogging:
             return ExtensiveLogging.enabled
+        case .authorizationHeaderBlocked:
+            return ApplicationPasswordRepository.isAuthorizationHeaderBlocked(for: blog)
         case .ghost:
             return blog.dashboardState.isFirstLoad
         case .failure:
@@ -177,9 +182,10 @@ enum DashboardCard: String, CaseIterable, Sendable {
     /// read directly precisely because it has no such side effects.
     static func newStatsActive(for blog: Blog) -> Bool {
         guard RemoteFeatureFlag.newStats.enabled(),
-              blog.dotComID != nil,
-              let authToken = blog.account?.authToken,
-              !authToken.isEmpty else {
+            blog.dotComID != nil,
+            let authToken = blog.account?.authToken,
+            !authToken.isEmpty
+        else {
             return false
         }
         return true
