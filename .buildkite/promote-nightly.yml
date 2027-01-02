@@ -2,7 +2,7 @@
 ---
 
 # Daily check that submits the first build of a new version to Nightly Beta Testers
-# so Apple's first-of-version Beta App Review clears early (see docs/testflight-promotion.md).
+# so Apple's first-of-version Beta App Review clears early (see docs/release-process.md).
 
 agents:
   queue: mac
