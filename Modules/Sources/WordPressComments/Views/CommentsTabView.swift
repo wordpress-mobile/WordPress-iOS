@@ -90,6 +90,7 @@ struct CommentsTabView: View {
         }
         .sheet(item: $reviewSession) { session in
             context.makeReviewView(session: session)
+                .openCommentLinks(using: context.openURL)
         }
         .task {
             await reloadStaleTabs()

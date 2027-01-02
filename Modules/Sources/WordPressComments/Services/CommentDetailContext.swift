@@ -13,6 +13,7 @@ final class CommentDetailContext {
     let titleResolver: PostTitleResolver
     private let tracker: (any CommentsTracker)?
     let noticePresenter: any NoticePresenting
+    let openURL: @MainActor (URL) -> Void
     private let makeContentRenderer: @MainActor () -> any CommentContentRendering
 
     init(
@@ -23,7 +24,8 @@ final class CommentDetailContext {
         titleResolver: PostTitleResolver,
         tracker: (any CommentsTracker)?,
         noticePresenter: any NoticePresenting,
-        makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering
+        makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering,
+        openURL: @escaping @MainActor (URL) -> Void
     ) {
         self.service = service
         self.siteModerator = CommentsCapabilityResolver(capabilities: capabilities)
@@ -33,6 +35,7 @@ final class CommentDetailContext {
         self.tracker = tracker
         self.noticePresenter = noticePresenter
         self.makeContentRenderer = makeContentRenderer
+        self.openURL = openURL
         self.siteModerator.prefetch()
     }
 
@@ -72,9 +75,7 @@ final class CommentDetailContext {
 
     func makeRenderer() -> any CommentContentRendering {
         let renderer = makeContentRenderer()
-        renderer.onLinkTapped = { url in
-            UIApplication.shared.open(url)
-        }
+        renderer.onLinkTapped = openURL
         return renderer
     }
 }
