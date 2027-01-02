@@ -4,41 +4,6 @@ import WordPressAPIInternal
 import WordPressCore
 import WordPressUI
 
-/// UIKit entry point for the dashboard and the iPad detail column.
-public enum MediaLibraryHostingController {
-    /// The Blog gate and WordPressClient construction live in the app target.
-    /// See `WordPress/Classes/ViewRelated/Media/MediaLibraryRouting.swift`.
-    @MainActor
-    public static func make(
-        client: WordPressClient,
-        tracker: any MediaTracker,
-        uploader: MediaUploader,
-        webPageFactory: any MediaDetailWebPageFactory,
-        shareService: any MediaDetailShareService,
-        noticePresenter: any MediaNoticePresenting,
-        mediaHost: any MediaLibraryMediaHost,
-        videoPressURLSource: any VideoPressURLSource,
-        capabilities: MediaLibraryCapabilities,
-        externalPickerOptions: [ExternalMediaPickerOption] = []
-    ) -> UIViewController {
-        let view = MediaLibraryScreen(
-            client: client,
-            tracker: tracker,
-            uploader: uploader,
-            webPageFactory: webPageFactory,
-            shareService: shareService,
-            noticePresenter: noticePresenter,
-            mediaHost: mediaHost,
-            videoPressURLSource: videoPressURLSource,
-            capabilities: capabilities,
-            externalPickerOptions: externalPickerOptions
-        )
-        let host = UIHostingController(rootView: view)
-        host.navigationItem.largeTitleDisplayMode = .never
-        return host
-    }
-}
-
 /// Media Library destination for a surrounding navigation container.
 /// Use a site-specific view identity when changing the client.
 ///

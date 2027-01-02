@@ -150,10 +150,11 @@ extension BlogDetailsViewController {
         presentationDelegate?.presentBlogDetailsViewController(controller)
     }
 
-    func makeMediaLibraryV2View(from source: BlogDetailsNavigationSource) -> MediaLibraryScreen? {
+    func makeMediaLibraryV2View(from source: BlogDetailsNavigationSource) -> MediaLibraryRouting.DestinationView? {
         MediaLibraryRouting.makeView(
             for: blog,
-            baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source)
+            baseAnalyticsProperties: mediaLibraryV2AnalyticsProperties(from: source),
+            presentingViewController: self
         )
     }
 
