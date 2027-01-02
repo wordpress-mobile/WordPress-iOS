@@ -8,14 +8,14 @@ import WordPressShared
 @MainActor
 final class CommentComposerViewModel: ObservableObject, Identifiable {
     enum Mode: Equatable {
-        case reply(parent: CommentDetail)
+        case reply(parent: CommentDetail, approveParent: Bool = false)
         case edit(comment: CommentDetail)
 
         /// The comment whose draft this composer owns. Only replies keep
         /// drafts (legacy parity); edit mode never touches the store.
         var draftCommentID: Int64? {
             switch self {
-            case .reply(let parent): parent.id
+            case .reply(let parent, _): parent.id
             case .edit: nil
             }
         }
@@ -39,7 +39,7 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
 
     /// What the detail screen shows after the sheet dismisses.
     enum Outcome: Equatable {
-        case replied(notice: String)
+        case replied(notice: String, permissionRevoked: Bool = false)
         case edited
         /// The edited comment no longer exists on the server. The sheet
         /// closes instead of showing an in-sheet error, because the
@@ -93,8 +93,8 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
 
     /// Reply mode only: sending will also approve the pending parent.
     var showsApproveNote: Bool {
-        guard case .reply(let parent) = mode else { return false }
-        return parent.status == .pending
+        guard case .reply(_, let approveParent) = mode else { return false }
+        return approveParent
     }
 
     /// Whether cancelling should ask before discarding: a reply with any
@@ -122,7 +122,7 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
         self.draftStore = draftStore
         self.tracker = tracker
         switch mode {
-        case .reply(let parent):
+        case .reply(let parent, _):
             parentPreview = CommentListItem(detail: parent)
             text = draftStore.loadDraft(commentID: parent.id) ?? ""
         case .edit(let comment):
@@ -143,10 +143,14 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
 
         do {
             switch mode {
-            case .reply(let parent):
-                let outcome = try await coordinator.reply(to: parent, content: trimmedText)
+            case .reply(let parent, let approveParent):
+                let outcome = try await coordinator.reply(
+                    to: parent,
+                    content: trimmedText,
+                    approveParent: approveParent
+                )
                 draftStore.deleteDraft(commentID: parent.id)
-                return .replied(notice: notice(for: outcome))
+                return composerOutcome(for: outcome)
             case .edit(let comment):
                 _ = try await coordinator.editContent(on: comment, newContent: trimmedText)
                 return .edited
@@ -180,25 +184,32 @@ final class CommentComposerViewModel: ObservableObject, Identifiable {
         draftStore.deleteDraft(commentID: id)
     }
 
-    /// Words the post-send notice: a duplicate confirms an earlier send
-    /// already landed, a pending status means the reply itself needs
-    /// moderation, otherwise it posted straight away.
-    private func notice(for outcome: ReplyOutcome) -> String {
-        if outcome.alreadyPosted {
-            return Strings.noticeReplyAlreadyPosted
+    private func composerOutcome(for result: ReplyOutcome) -> Outcome {
+        if case .failed(let permissionRefused) = result.parentApproval {
+            return .replied(notice: Strings.noticeReplyApprovalFailed, permissionRevoked: permissionRefused)
         }
-        if outcome.replyStatus == .pending {
-            return Strings.noticeReplyPending
-        }
-        return Strings.noticeReplySent
+        let notice =
+            switch result.reply {
+            case .duplicate: Strings.noticeReplyAlreadyPosted
+            case .created(.approved): Strings.noticeReplySent
+            case .created(.spam): Strings.noticeReplySpam
+            case .created(.trash): Strings.noticeReplyTrash
+            case .created(.pending), .created(.other): Strings.noticeReplyPending
+            }
+        return .replied(notice: notice)
     }
 
-    /// Only comment_closed gets its own wording; every other failure (a
-    /// duplicate never reaches here, the reply chain absorbs it) shows the
-    /// mode's generic message.
     private func errorText(for error: Error) -> String {
-        if (error as? WpApiError)?.wpErrorCode == .CommentClosed {
+        let apiError = error as? WpApiError
+        if apiError?.wpErrorCode == .CommentClosed {
             return Strings.composerErrorClosed
+        }
+        guard case .reply = mode else { return mode.failureMessage }
+        if apiError?.wpErrorCode == .CommentFlood {
+            return Strings.composerErrorFlood
+        }
+        if apiError?.isPermissionRefusal == true {
+            return Strings.composerErrorReplyPermission
         }
         return mode.failureMessage
     }

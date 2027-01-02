@@ -333,6 +333,18 @@ enum Strings {
         comment: "Error message shown when comments are disabled for the post"
     )
 
+    static let composerErrorFlood = NSLocalizedString(
+        "commentComposer.error.flood",
+        value: "You're replying too quickly. Wait a moment and try again.",
+        comment: "Shown when the site asks the user to wait before replying again"
+    )
+
+    static let composerErrorReplyPermission = NSLocalizedString(
+        "commentComposer.error.replyPermission",
+        value: "You don't have permission to reply to this comment.",
+        comment: "Shown when the site refuses permission to reply"
+    )
+
     static let composerErrorReplyFailed = NSLocalizedString(
         "commentComposer.error.replyFailed",
         value: "Failed to send reply.",
@@ -355,6 +367,24 @@ enum Strings {
         "commentComposer.notice.replyPending",
         value: "Reply submitted for moderation.",
         comment: "Notice shown when a reply is submitted and awaiting moderation"
+    )
+
+    static let noticeReplySpam = NSLocalizedString(
+        "commentComposer.notice.replySpam",
+        value: "Reply was marked as spam.",
+        comment: "Notice after the site marks the submitted reply as spam"
+    )
+
+    static let noticeReplyTrash = NSLocalizedString(
+        "commentComposer.notice.replyTrash",
+        value: "Reply was moved to Trash.",
+        comment: "Notice after the site moves the submitted reply to Trash"
+    )
+
+    static let noticeReplyApprovalFailed = NSLocalizedString(
+        "commentComposer.notice.replyApprovalFailed",
+        value: "Reply sent, but the comment couldn't be approved.",
+        comment: "Notice when the reply was submitted but approval of its parent failed"
     )
 
     static let noticeReplyAlreadyPosted = NSLocalizedString(
