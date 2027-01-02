@@ -8,7 +8,9 @@ public protocol NoticePresenting {
 
 extension NoticePresenting {
     func presentModerationFailure(_ error: Error) {
-        if error as? CommentModerationError == .trashNotSupported {
+        if error as? CommentModerationError == .changedElsewhere {
+            present(title: Strings.changedElsewhere)
+        } else if error as? CommentModerationError == .trashNotSupported {
             present(title: Strings.trashNotSupported)
         } else if (error as? WpApiError)?.isPermissionRefusal == true {
             present(title: Strings.moderationNotPermitted)

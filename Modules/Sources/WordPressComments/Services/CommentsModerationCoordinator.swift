@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import Observation
 import WordPressAPIInternal
 
 /// A moderation action the user can trigger on a comment. Restore covers both
@@ -41,6 +42,8 @@ enum CommentModerationAction: Hashable, Sendable {
 }
 
 enum CommentModerationError: Error {
+    case changedElsewhere
+    case statusReadFailed
     case trashNotSupported
 }
 
@@ -74,6 +77,7 @@ struct ReplyOutcome: Equatable, Sendable {
 ///
 /// Deliberately UI-free so it stays testable off the main-thread UI stack.
 @MainActor
+@Observable
 final class CommentsModerationCoordinator {
     /// Every committed change, in order. List view models apply each event;
     /// detail view models filter on their comment ID.
@@ -90,6 +94,8 @@ final class CommentsModerationCoordinator {
         self.service = service
         self.tracker = tracker
     }
+
+    var inFlightIDs: Set<Int64> { Set(inFlightMutations.keys) }
 
     func isMutating(id: Int64) -> Bool {
         inFlightMutations[id] != nil
@@ -146,7 +152,7 @@ final class CommentsModerationCoordinator {
             return .skipped
         }
         do {
-            let event = try await runModeration(.approve, on: parent)
+            let event = try await runModeration(.approve, id: parent.id, postID: parent.postID)
             return event == .statusChanged(id: parent.id, to: .approved) ? .approved : .failed(permissionRefused: false)
         } catch {
             return .failed(permissionRefused: (error as? WpApiError)?.isPermissionRefusal == true)
@@ -207,10 +213,46 @@ final class CommentsModerationCoordinator {
         _ action: CommentModerationAction,
         on comment: CommentDetail
     ) async throws -> CommentChangeEvent? {
-        guard !isMutating(id: comment.id) else { return nil } // no submitted operation
-        return try await holdingSlot(for: comment.id) { [weak self] in
-            guard let self else { throw CancellationError() }
-            return try await self.runModeration(action, on: comment)
+        try await perform(action, id: comment.id, postID: comment.postID, expectedStatus: nil)
+    }
+
+    /// A row can be stale, so approve and unapprove first read the server
+    /// status and throw `CommentModerationError.changedElsewhere` when it no
+    /// longer matches the row. Restore already reads the status before writing.
+    @discardableResult
+    func perform(_ action: CommentModerationAction, on row: CommentListItem) async throws -> CommentChangeEvent? {
+        let expected = action == .approve || action == .unapprove ? row.status : nil
+        return try await perform(action, id: row.id, postID: row.postID, expectedStatus: expected)
+    }
+
+    private func perform(
+        _ action: CommentModerationAction,
+        id: Int64,
+        postID: Int64,
+        expectedStatus: CommentListItem.Status?
+    ) async throws -> CommentChangeEvent? {
+        guard !isMutating(id: id) else { return nil }
+        return try await holdingSlot(for: id) {
+            if let expectedStatus {
+                try await self.confirmStatus(id: id, is: expectedStatus)
+            }
+            return try await self.runModeration(action, id: id, postID: postID)
+        }
+    }
+
+    private func confirmStatus(id: Int64, is expected: CommentListItem.Status) async throws {
+        let current: CommentListItem.Status
+        do {
+            current = try await service.fetchStatus(id: id)
+        } catch {
+            if (error as? WpApiError)?.isMissingComment == true {
+                events.send(.deleted(id: id))
+            }
+            throw CommentModerationError.statusReadFailed
+        }
+        guard current == expected else {
+            noteExternalStatus(id: id, to: current)
+            throw CommentModerationError.changedElsewhere
         }
     }
 
@@ -249,14 +291,15 @@ final class CommentsModerationCoordinator {
     /// fetches never race an unconfirmed change.
     private func runModeration(
         _ action: CommentModerationAction,
-        on comment: CommentDetail
+        id: Int64,
+        postID: Int64
     ) async throws -> CommentChangeEvent {
         do {
-            let event = try await execute(action, id: comment.id)
-            succeed(action, on: comment, event: event)
+            let event = try await execute(action, id: id)
+            succeed(action, id: id, postID: postID, event: event)
             return event
         } catch {
-            return try await mapFailure(error, action: action, on: comment)
+            return try await mapFailure(error, action: action, id: id, postID: postID)
         }
     }
 
@@ -319,9 +362,9 @@ final class CommentsModerationCoordinator {
 
     /// Emits the single post-success event and fires the action's analytics
     /// event.
-    private func succeed(_ action: CommentModerationAction, on comment: CommentDetail, event: CommentChangeEvent) {
+    private func succeed(_ action: CommentModerationAction, id: Int64, postID: Int64, event: CommentChangeEvent) {
         events.send(event)
-        if let tracked = action.trackedEvent(commentID: comment.id, postID: comment.postID) {
+        if let tracked = action.trackedEvent(commentID: id, postID: postID) {
             tracker?.track(tracked)
         }
     }
@@ -329,11 +372,12 @@ final class CommentsModerationCoordinator {
     private func mapFailure(
         _ originalError: Error,
         action: CommentModerationAction,
-        on comment: CommentDetail
+        id: Int64,
+        postID: Int64
     ) async throws -> CommentChangeEvent {
         let apiError = originalError as? WpApiError
         if apiError?.isMissingComment == true {
-            let event = CommentChangeEvent.deleted(id: comment.id)
+            let event = CommentChangeEvent.deleted(id: id)
             events.send(event)
             if action == .delete { return event }
             throw originalError
@@ -351,21 +395,21 @@ final class CommentsModerationCoordinator {
             // Core also refuses a status update when the requested status holds.
             guard action == .trash || apiError?.wpErrorCode == .CommentFailedEdit else { throw originalError }
             do {
-                status = try await service.fetchStatus(id: comment.id)
+                status = try await service.fetchStatus(id: id)
             } catch {
                 if action == .trash, (error as? WpApiError)?.isMissingComment == true {
-                    events.send(.deleted(id: comment.id))
+                    events.send(.deleted(id: id))
                 }
                 throw originalError
             }
         }
 
         guard action.isConfirmed(by: status) else {
-            noteExternalStatus(id: comment.id, to: status)
+            noteExternalStatus(id: id, to: status)
             throw originalError
         }
-        let event = CommentChangeEvent.statusChanged(id: comment.id, to: status)
-        succeed(action, on: comment, event: event)
+        let event = CommentChangeEvent.statusChanged(id: id, to: status)
+        succeed(action, id: id, postID: postID, event: event)
         return event
     }
 }

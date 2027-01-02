@@ -3,6 +3,7 @@ import SwiftUI
 struct CommentsSearchView: View {
     @ObservedObject var viewModel: CommentsSearchViewModel
     @ObservedObject var titleResolver: PostTitleResolver
+    let context: CommentDetailContext
     let openComment: (CommentListItem) -> Void
 
     var body: some View {
@@ -10,6 +11,9 @@ struct CommentsSearchView: View {
             ForEach(viewModel.items) { item in
                 CommentRowButton(
                     item: item,
+                    context: context,
+                    moderation: viewModel.rowModeration,
+                    permission: viewModel.permission(for: item),
                     titleState: titleResolver.titleState(for: item.postID),
                     showsPendingStatus: true
                 ) {
