@@ -18,6 +18,8 @@ class JetpackUITestCase: XCTestCase {
     /// Where this suite's tests get their data from.
     class var backend: Backend { .live }
 
+    class var extraLaunchArguments: [String] { [] }
+
     /// Whether the app's data is wiped before every test.
     ///
     /// A reset app has to sign in again, which syncs the account's sites and takes a while. Suites
@@ -93,6 +95,7 @@ class JetpackUITestCase: XCTestCase {
         if Self.resetsAppBeforeEachTest || Self.nextTestMustReset || Self.backend != Self.previousBackend {
             app.launchArguments.append("-ui-test-reset-everything")
         }
+        app.launchArguments += Self.extraLaunchArguments
         Self.nextTestMustReset = Self.resetsAppBeforeEachTest
         Self.previousBackend = Self.backend
         XCUIElement.firstCheckDelay = Self.backend == .live ? 1 : 0

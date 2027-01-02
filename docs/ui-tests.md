@@ -58,6 +58,8 @@ Each job runs its suites one after another on one Simulator. `test_without_build
 
 Subclass `JetpackUITestCase`. Its `setUp` launches a freshly reset app signed in to WordPress.com, so every test starts on My Site.
 
+Override `class var extraLaunchArguments: [String]` to append arguments on every launch in a suite. For example, return `["-ff-override-Comments v2", "NO"]` to force legacy Comments, or use `"YES"` to enable Comments v2. Keep the flag key, including the space, in one argument. The override survives the UI test reset because launch arguments live in the defaults argument domain.
+
 Resetting means signing in again, which syncs the account's sites and adds around 20 seconds to a test. A suite whose tests leave the app as they found it can override `resetsAppBeforeEachTest` to return `false`: its tests then relaunch the app still signed in. The app is still reset before the first test of the run, and before the first test that follows a suite that resets, since such a suite is free to leave the app changed.
 
 Keep the default for a suite that changes anything the app stores on the device. `StatsCustomizationTests` does, for example: it switches chart metrics, data types and date ranges, and adds and removes cards, all of which the app remembers.
