@@ -40,7 +40,7 @@ struct CommentDetailViewModelTests {
         let service = FakeCommentsService()
         service.fetchCommentResult = .success(makeDetail(id: 1))
         let capabilities = FakeCommentsCapabilities()
-        capabilities.canModerate = false
+        capabilities.isSiteModerator = false
         let vm = makeVM(service: service, capabilities: capabilities)
 
         await vm.onAppear()
@@ -49,23 +49,24 @@ struct CommentDetailViewModelTests {
         #expect(vm.showsToolbar == false)
     }
 
-    @Test func editContextFallbackHidesToolbar() async {
-        // Capability says canModerate, but the fetch fell back to view context
-        // (hasEditContext == false): a stale, demoted capability. The toolbar
-        // must hide for this screen.
+    @Test func editContextFallbackHidesEditAndLetsTheResponseDecideTheToolbar() async {
+        // The cached site moderator value is stale: the fetch fell back to
+        // view context (hasEditContext == false). Edit hides; the response's
+        // `Allow` header decides the toolbar.
         let service = FakeCommentsService()
-        service.fetchCommentResult = .success(makeDetail(id: 1, editContext: false))
+        service.fetchCommentResult = .success(makeDetail(id: 1, editContext: false, allowHeader: ["GET"]))
         let vm = makeVM(service: service)
 
         await vm.onAppear()
 
         #expect(service.fetchCommentInvocations.last?.allowsEditContext == true)
         #expect(vm.showsToolbar == false)
+        #expect(vm.showsEdit == false)
     }
 
     @Test func toolbarDisabledUntilFetchCompletes() async {
         let service = BlockingCommentsService()
-        let vm = makeVM(service: service)
+        let vm = makeVM(seed: makeItem(id: 1, status: .approved), service: service)
 
         async let appear: Void = vm.onAppear()
         await waitUntil { !service.fetchCommentInvocations.isEmpty }
@@ -261,7 +262,7 @@ struct CommentDetailViewModelTests {
 
         async let appear: Void = vm.onAppear()
         // Let the VM resolve capability and park on the pending-mutation wait.
-        await waitUntil { vm.canModerate != nil }
+        await waitUntil { vm.isSiteModerator != nil }
         await Task.yield()
         #expect(service.fetchCommentInvocations.isEmpty)
 
@@ -579,10 +580,10 @@ struct CommentDetailViewModelTests {
         let otherVM = await makeLoadedVM(status: .custom("draft"))
         #expect(otherVM.canReply == false)
 
-        // A demoted capability hides the toolbar (and so blocks reply)
+        // Without the permission the toolbar hides (and so blocks reply)
         // regardless of the loaded status.
         let cannotModerateCapabilities = FakeCommentsCapabilities()
-        cannotModerateCapabilities.canModerate = false
+        cannotModerateCapabilities.isSiteModerator = false
         let cannotModerateService = FakeCommentsService()
         cannotModerateService.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, editContext: false))
         let cannotModerateVM = makeVM(service: cannotModerateService, capabilities: cannotModerateCapabilities)
@@ -599,7 +600,7 @@ struct CommentDetailViewModelTests {
         let vm = makeVM(
             seed: makeItem(id: 1, status: .approved),
             service: BlockingCommentsService(),
-            resolver: await makeResolvedCapabilities(canModerate: true)
+            resolver: await makeResolvedSiteModerator(isSiteModerator: true)
         )
 
         // No await has run yet: the toolbar, Reply, and Edit already render
@@ -614,7 +615,7 @@ struct CommentDetailViewModelTests {
         let readOnlyVM = makeVM(
             seed: makeItem(id: 1, status: .approved),
             service: BlockingCommentsService(),
-            resolver: await makeResolvedCapabilities(canModerate: false)
+            resolver: await makeResolvedSiteModerator(isSiteModerator: false)
         )
         #expect(!readOnlyVM.showsToolbar)
         #expect(!readOnlyVM.showsReply)
@@ -629,7 +630,7 @@ struct CommentDetailViewModelTests {
         let vm = makeVM(service: service, resolver: resolver)
         await vm.onAppear()
         #expect(capabilities.invocations == 1) // the resolver's, not a second one
-        #expect(vm.canModerate == true)
+        #expect(vm.isSiteModerator == true)
 
         let failing = FakeCommentsCapabilities()
         failing.error = FakeServiceError()
@@ -637,7 +638,7 @@ struct CommentDetailViewModelTests {
         readOnlyService.fetchCommentResult = .success(makeDetail(id: 1))
         let readOnlyVM = makeVM(service: readOnlyService, capabilities: failing)
         await readOnlyVM.onAppear()
-        #expect(readOnlyVM.canModerate == false)
+        #expect(readOnlyVM.isSiteModerator == false)
         #expect(readOnlyService.fetchCommentInvocations.last?.allowsEditContext == false)
     }
 
@@ -737,7 +738,7 @@ struct CommentDetailViewModelTests {
         #expect(otherVM.canEdit == false)
 
         let cannotModerateCapabilities = FakeCommentsCapabilities()
-        cannotModerateCapabilities.canModerate = false
+        cannotModerateCapabilities.isSiteModerator = false
         let cannotModerateService = FakeCommentsService()
         cannotModerateService.fetchCommentResult = .success(makeDetail(id: 1, status: .approved, editContext: false))
         let cannotModerateVM = makeVM(service: cannotModerateService, capabilities: cannotModerateCapabilities)

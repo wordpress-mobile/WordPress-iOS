@@ -87,6 +87,9 @@ final class CommentReviewViewModel: ObservableObject, Identifiable {
                 }
             } catch {
                 noticePresenter.presentModerationFailure(error)
+                // A refusal disables the controls; the comment stays in place
+                // for Skip.
+                detail.noteModerationFailure(error)
             }
             if landed == .pending {
                 noticePresenter.present(title: Strings.moderationFailed)

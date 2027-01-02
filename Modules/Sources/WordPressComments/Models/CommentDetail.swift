@@ -22,6 +22,19 @@ struct CommentDetail: Equatable, Sendable {
     /// False when the fetch fell back to view context (no email/IP; M3 edit
     /// needs content.raw, also unavailable).
     let hasEditContext: Bool
+    /// The comment moderation permission from the `self` link's target hints.
+    let targetHintsPermission: CommentModerationPermission
+    /// The comment moderation permission from the `Allow` header of a
+    /// single-comment fetch. `.unknown` for every other response, which the
+    /// service maps without reading headers.
+    var allowHeaderPermission: CommentModerationPermission = .unknown
+
+    /// The permission this response carries. The header comes first: it is
+    /// on every WordPress version and site type, while the WordPress.com
+    /// Simple single-comment response has no target hints.
+    var permission: CommentModerationPermission {
+        allowHeaderPermission.or(targetHintsPermission)
+    }
 
     init(comment: CommentWithViewContext) {
         self.init(
@@ -38,7 +51,8 @@ struct CommentDetail: Equatable, Sendable {
             link: comment.link,
             date: comment.dateGmt,
             status: CommentListItem.Status(comment.status),
-            hasEditContext: false
+            hasEditContext: false,
+            targetHintsPermission: CommentLinks(additionalFields: comment.additionalFields).moderationPermission
         )
     }
 
@@ -57,7 +71,8 @@ struct CommentDetail: Equatable, Sendable {
             link: comment.link,
             date: comment.dateGmt,
             status: CommentListItem.Status(comment.status),
-            hasEditContext: true
+            hasEditContext: true,
+            targetHintsPermission: CommentLinks(additionalFields: comment.additionalFields).moderationPermission
         )
     }
 
@@ -75,7 +90,8 @@ struct CommentDetail: Equatable, Sendable {
         link: String,
         date: Date?,
         status: CommentListItem.Status,
-        hasEditContext: Bool
+        hasEditContext: Bool,
+        targetHintsPermission: CommentModerationPermission
     ) {
         self.id = id
         self.authorName = authorName.nonEmptyString() ?? Strings.anonymousAuthor
@@ -93,6 +109,7 @@ struct CommentDetail: Equatable, Sendable {
         self.date = date
         self.status = status
         self.hasEditContext = hasEditContext
+        self.targetHintsPermission = targetHintsPermission
     }
 }
 
@@ -108,7 +125,8 @@ extension CommentDetail {
         contentHTML: String =
             "<p>Really appreciate the detailed writeup. This is exactly the kind of review I was hoping to find before committing to the upgrade.</p>",
         contentRaw: String? = "preview raw",
-        hasEditContext: Bool = true
+        hasEditContext: Bool = true,
+        permission: CommentModerationPermission = .held
     ) -> CommentDetail {
         CommentDetail(
             id: id,
@@ -124,7 +142,8 @@ extension CommentDetail {
             link: "https://example.com/?p=10#comment-\(id)",
             date: Date(timeIntervalSince1970: 1_700_000_000),
             status: status,
-            hasEditContext: hasEditContext
+            hasEditContext: hasEditContext,
+            targetHintsPermission: permission
         )
     }
 }

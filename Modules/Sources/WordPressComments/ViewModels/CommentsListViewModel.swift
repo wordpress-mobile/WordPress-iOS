@@ -42,6 +42,9 @@ final class CommentsListViewModel: ObservableObject {
     /// The IDs of `items`, for O(1) membership checks.
     private var seenIDs: Set<Int64> = []
     private var eventSubscription: AnyCancellable?
+    /// The site moderator value, the fallback for rows without a permission
+    /// hint. Nil while unknown or when the list has no resolver.
+    @Published private var isSiteModerator: Bool?
     /// Number of `fetchPage` calls currently awaiting the service, so an
     /// invalidation only bumps `generation` when there is something to discard.
     private var inFlightFetchCount = 0
@@ -71,12 +74,18 @@ final class CommentsListViewModel: ObservableObject {
     /// Whether the Review button shows. Cheaper than `reviewBatch.isEmpty`
     /// for a check that runs on every list render.
     var canReview: Bool {
-        filter == .pending && hasLoaded && items.contains { $0.status == .pending }
+        filter == .pending && hasLoaded && items.contains(where: isReviewable)
     }
 
+    /// The loaded pending comments the user holds the comment moderation
+    /// permission for, so a review never shows a comment it can't act on.
     var reviewBatch: [CommentListItem] {
         guard filter == .pending, hasLoaded else { return [] }
-        return items.filter { $0.status == .pending }
+        return items.filter(isReviewable)
+    }
+
+    private func isReviewable(_ item: CommentListItem) -> Bool {
+        item.status == .pending && item.moderationPermission(isSiteModerator: isSiteModerator) == .held
     }
 
     init(
@@ -84,13 +93,15 @@ final class CommentsListViewModel: ObservableObject {
         service: any CommentsServiceProtocol,
         seedItems: (@MainActor () -> [CommentListItem])? = nil,
         onItemsAppended: (@MainActor ([CommentListItem]) -> Void)? = nil,
-        changeEvents: AnyPublisher<CommentChangeEvent, Never>? = nil
+        changeEvents: AnyPublisher<CommentChangeEvent, Never>? = nil,
+        siteModerator: CommentsCapabilityResolver? = nil
     ) {
         self.filter = filter
         self.service = service
         self.seedItems = seedItems
         self.onItemsAppended = onItemsAppended
         eventSubscription = changeEvents?.sink { [weak self] in self?.apply($0) }
+        siteModerator?.$isSiteModerator.assign(to: &$isSiteModerator)
     }
 
     func onAppear() async {

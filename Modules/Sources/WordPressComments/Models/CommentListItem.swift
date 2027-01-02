@@ -23,6 +23,10 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
     var status: Status
     /// The comment's permalink; nil when the server sends none.
     let link: URL?
+    /// The comment moderation permission the server sent with the row, or
+    /// `.unknown` when it sent none (WordPress older than 6.7). Read
+    /// `moderationPermission(isSiteModerator:)` for the resolved value.
+    let permission: CommentModerationPermission
 
     init(
         id: Int64,
@@ -32,7 +36,8 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         snippet: String,
         date: Date?,
         status: Status,
-        link: URL?
+        link: URL?,
+        permission: CommentModerationPermission = .unknown
     ) {
         self.id = id
         self.authorName = authorName
@@ -42,6 +47,7 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         self.date = date
         self.status = status
         self.link = link
+        self.permission = permission
     }
 
     init(comment: CommentWithViewContext) {
@@ -53,6 +59,7 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
         date = comment.dateGmt
         status = Status(comment.status)
         link = comment.link.nonEmptyString().flatMap { URL(string: $0) }
+        permission = CommentLinks(additionalFields: comment.additionalFields).moderationPermission
     }
 
     /// Row-shaped projection of a fetched detail (parent preview strip,
@@ -66,8 +73,17 @@ struct CommentListItem: Identifiable, Equatable, Sendable {
             snippet: Self.snippet(fromHTML: detail.contentHTML),
             date: detail.date,
             status: detail.status,
-            link: detail.link
+            link: detail.link,
+            permission: detail.permission
         )
+    }
+
+    /// The row's resolved comment moderation permission, the one value Review
+    /// Pending and row actions read: the row's own permission, else the site
+    /// moderator value. A row without a hint counts as not held while that
+    /// value is still loading.
+    func moderationPermission(isSiteModerator: Bool?) -> CommentModerationPermission {
+        permission.or(CommentModerationPermission(isSiteModerator: isSiteModerator))
     }
 
     /// Single-line plain-text preview of comment HTML.

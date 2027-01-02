@@ -4,9 +4,10 @@ import UIKit
 @MainActor
 final class CommentDetailContext {
     private let service: any CommentsServiceProtocol
-    /// Shared by every detail view model, so the capability resolves once
-    /// while the list loads and later screens read it synchronously.
-    private let capabilities: CommentsCapabilityResolver
+    /// Shared by every detail view model and list, so the site moderator
+    /// value resolves once while the list loads and later screens read it
+    /// synchronously.
+    let siteModerator: CommentsCapabilityResolver
     private let coordinator: CommentsModerationCoordinator
     private let draftStore: any CommentDraftStoring
     let titleResolver: PostTitleResolver
@@ -25,23 +26,23 @@ final class CommentDetailContext {
         makeContentRenderer: @escaping @MainActor () -> any CommentContentRendering
     ) {
         self.service = service
-        self.capabilities = CommentsCapabilityResolver(capabilities: capabilities)
+        self.siteModerator = CommentsCapabilityResolver(capabilities: capabilities)
         self.coordinator = coordinator
         self.draftStore = draftStore
         self.titleResolver = titleResolver
         self.tracker = tracker
         self.noticePresenter = noticePresenter
         self.makeContentRenderer = makeContentRenderer
-        self.capabilities.prefetch()
+        self.siteModerator.prefetch()
     }
 
     func makeViewModel(id: Int64, seed: CommentListItem?) -> CommentDetailViewModel {
-        capabilities.prefetch()
+        siteModerator.prefetch()
         return CommentDetailViewModel(
             commentID: id,
             seed: seed,
             service: service,
-            capabilities: capabilities,
+            siteModerator: siteModerator,
             coordinator: coordinator,
             draftStore: draftStore,
             titleResolver: titleResolver,

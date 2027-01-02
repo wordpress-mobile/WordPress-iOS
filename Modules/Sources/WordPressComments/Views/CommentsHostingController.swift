@@ -93,7 +93,8 @@ private final class CommentsContext: ObservableObject {
         listViewModels = CommentsTabView.makeViewModels(
             service: service,
             titleResolver: titleResolver,
-            coordinator: coordinator
+            coordinator: coordinator,
+            siteModerator: detailContext.siteModerator
         )
 
         searchViewModel = CommentsSearchViewModel(

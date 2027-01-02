@@ -5,7 +5,12 @@ import Testing
 struct CommentReviewBatchTests {
     @Test func provisionalSeedCannotEnableReview() async {
         let service = BlockingCommentsService()
-        let list = CommentsListViewModel(filter: .pending, service: service, seedItems: { [makeItem(status: .hold)] })
+        let list = CommentsListViewModel(
+            filter: .pending,
+            service: service,
+            seedItems: { [makeItem(status: .hold)] },
+            siteModerator: await makeResolvedSiteModerator(isSiteModerator: true)
+        )
         #expect(list.reviewBatch.isEmpty)
         let load = Task { await list.onAppear() }
         await waitUntil { service.callCount == 1 }
@@ -31,13 +36,77 @@ struct CommentReviewBatchTests {
         }
     }
 
+    @Test func batchHoldsOnlyCommentsWithPermission() async {
+        let service = FakeCommentsService()
+        service.queuedResults = [
+            .success(
+                makePage(
+                    items: [
+                        makeItem(id: 1, status: .hold, allowedMethods: moderatorMethods),
+                        makeItem(id: 2, status: .hold, allowedMethods: ["GET"]),
+                        makeItem(id: 3, status: .hold)
+                    ],
+                    hasNext: false
+                )
+            )
+        ]
+        let list = CommentsListViewModel(
+            filter: .pending,
+            service: service,
+            siteModerator: await makeResolvedSiteModerator(isSiteModerator: false)
+        )
+        await list.onAppear()
+        #expect(list.canReview)
+        #expect(list.reviewBatch.map(\.id) == [1])
+    }
+
+    @Test func rowsWithoutHintsFollowTheSiteModeratorValue() async {
+        let capabilities = FakeCommentsCapabilities()
+        let resolver = CommentsCapabilityResolver(capabilities: capabilities)
+        let service = FakeCommentsService()
+        service.queuedResults = [
+            .success(makePage(items: [makeItem(id: 1, status: .hold), makeItem(id: 2, status: .hold)], hasNext: false))
+        ]
+        let list = CommentsListViewModel(filter: .pending, service: service, siteModerator: resolver)
+        await list.onAppear()
+        // The site moderator value is still loading.
+        #expect(!list.canReview)
+        #expect(list.reviewBatch.isEmpty)
+
+        _ = await resolver.resolve()
+        #expect(list.canReview)
+        #expect(list.reviewBatch.map(\.id) == [1, 2])
+    }
+
+    @Test func reviewHiddenWhenNoCommentQualifies() async {
+        let service = FakeCommentsService()
+        service.queuedResults = [
+            .success(
+                makePage(
+                    items: [makeItem(id: 1, status: .hold, allowedMethods: ["GET"]), makeItem(id: 2, status: .hold)],
+                    hasNext: false
+                )
+            )
+        ]
+        let list = CommentsListViewModel(
+            filter: .pending,
+            service: service,
+            siteModerator: await makeResolvedSiteModerator(isSiteModerator: false)
+        )
+        await list.onAppear()
+        #expect(list.hasLoaded)
+        #expect(!list.canReview)
+        #expect(list.reviewBatch.isEmpty)
+    }
+
     @Test func batchIncludesLoadedPagesBeyondOneHundredAndIgnoresLaterPaginationAndRefresh() async {
         let service = BlockingCommentsService()
         let coordinator = CommentsModerationCoordinator(service: service)
         let list = CommentsListViewModel(
             filter: .pending,
             service: service,
-            changeEvents: coordinator.events.eraseToAnyPublisher()
+            changeEvents: coordinator.events.eraseToAnyPublisher(),
+            siteModerator: await makeResolvedSiteModerator(isSiteModerator: true)
         )
         let pageOne = (1...100).map { makeItem(id: Int64($0), status: .hold) }
         let pageTwo = (101...150).map { makeItem(id: Int64($0), status: .hold) }

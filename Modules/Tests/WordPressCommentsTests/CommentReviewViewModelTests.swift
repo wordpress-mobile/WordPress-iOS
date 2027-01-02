@@ -89,9 +89,9 @@ struct CommentReviewViewModelTests {
         #expect(service.setStatusInvocations.isEmpty)
     }
 
-    @Test func cannotModerateWithoutEditContext() async {
+    @Test func cannotModerateWhenFetchDeniesPermission() async {
         let service = loadedService()
-        service.fetchCommentResultsByID[1] = .success(makeDetail(status: .hold))
+        service.fetchCommentResultsByID[1] = .success(makeDetail(status: .hold, allowHeader: ["GET"]))
         let session = makeSession(service: service)
         session.perform(.approve, id: 1)
         await session.loadCurrent(id: 1)
@@ -99,6 +99,26 @@ struct CommentReviewViewModelTests {
         #expect(!session.canModerate)
         #expect(service.setStatusInvocations.isEmpty)
         #expect(session.canSkip)
+    }
+
+    @Test func refusedActionShowsPermissionNoticeAndLeavesCommentForSkip() async {
+        let service = loadedService()
+        service.setStatusResult = .failure(WpApiError.stub(code: .CannotEdit, statusCode: 403))
+        let notices = FakeNoticePresenter()
+        let session = makeSession(service: service, notices: notices)
+        await session.loadCurrent(id: 1)
+
+        session.perform(.approve, id: 1)
+        await waitUntil { session.pendingAction == nil }
+
+        #expect(notices.presented == ["You don't have permission to do that."])
+        #expect(session.position == 0)
+        #expect(session.detail?.commentID == 1)
+        #expect(!session.canModerate)
+        #expect(session.canSkip)
+        session.skip(id: 1)
+        #expect(session.skippedCount == 1)
+        #expect(session.detail?.commentID == 2)
     }
 
     @Test func missingAndPreviouslyHandledCommentsAreBypassed() async {

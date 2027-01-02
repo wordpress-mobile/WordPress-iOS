@@ -32,7 +32,9 @@ protocol CommentsServiceProtocol: Sendable {
 
     /// Fetches full comment detail. When `allowsEditContext` is true, tries
     /// edit context first (adds author email/IP) and falls back to view
-    /// context on a 401/403 (stale cached capability after a demotion).
+    /// context on a 401/403 (stale cached capability after a demotion). The
+    /// result carries the response's `Allow` header as
+    /// `allowHeaderPermission`.
     func fetchComment(id: Int64, allowsEditContext: Bool) async throws -> CommentDetail
 
     /// Fetches only the comment's current status. Used for the same-status
@@ -109,10 +111,11 @@ final class CommentsService: CommentsServiceProtocol {
                     commentId: id,
                     params: .init()
                 )
-                return CommentDetail(comment: response.data)
+                var detail = CommentDetail(comment: response.data)
+                detail.allowHeaderPermission = Self.allowHeaderPermission(in: response.headerMap)
+                return detail
             } catch {
-                let statusCode = (error as? WpApiError)?.httpStatusCode
-                guard statusCode == 401 || statusCode == 403 else { throw error }
+                guard (error as? WpApiError)?.isPermissionRefusal == true else { throw error }
                 // Fall through to the view-context retry below.
             }
         }
@@ -120,7 +123,14 @@ final class CommentsService: CommentsServiceProtocol {
             commentId: id,
             params: .init()
         )
-        return CommentDetail(comment: response.data)
+        var detail = CommentDetail(comment: response.data)
+        detail.allowHeaderPermission = Self.allowHeaderPermission(in: response.headerMap)
+        return detail
+    }
+
+    /// wordpress-rs lowercases header names.
+    private static func allowHeaderPermission(in headerMap: WpNetworkHeaderMap) -> CommentModerationPermission {
+        CommentModerationPermission(allowedMethods: headerMap.toMap()["allow"])
     }
 
     func fetchStatus(id: Int64) async throws -> CommentListItem.Status {
@@ -213,6 +223,11 @@ extension WpApiError {
         case .RequestExecutionFailed(let statusCode, _, _, _, _): return statusCode
         default: return nil
         }
+    }
+
+    /// A 401 or 403: the server refused the request for this user.
+    var isPermissionRefusal: Bool {
+        httpStatusCode == 401 || httpStatusCode == 403
     }
 
     var isMissingComment: Bool {
