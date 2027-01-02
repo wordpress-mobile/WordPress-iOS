@@ -10,7 +10,7 @@ import WordPressShared
 /// (`BlogDetailsViewController.showMediaLibrary` and `DashboardQuickActionsCardCell`
 /// `.media` case) use `makeViewController`. Both return nil only when the
 /// `mediaLibraryV2` feature flag is off, so the caller's V1 fall-through is
-/// reached only when the flag is off (or for the QR picker link).
+/// reached only when the flag is off.
 @MainActor
 enum MediaLibraryRouting {
     enum Route: Equatable {
@@ -56,6 +56,7 @@ enum MediaLibraryRouting {
     static func makeViewController(
         for blog: Blog,
         baseAnalyticsProperties: [String: Any],
+        initialAction: MediaLibraryInitialAction? = nil,
         isMediaLibraryV2Enabled: Bool = FeatureFlag.mediaLibraryV2.enabled,
         keychain: any KeychainAccessible = AppKeychain()
     ) -> UIViewController? {
@@ -66,6 +67,7 @@ enum MediaLibraryRouting {
         let view = makeGateView(
             for: blog,
             baseAnalyticsProperties: baseAnalyticsProperties,
+            initialAction: initialAction,
             presenterReference: presenterReference,
             keychain: keychain
         )
@@ -104,6 +106,7 @@ enum MediaLibraryRouting {
     private static func makeGateView(
         for blog: Blog,
         baseAnalyticsProperties: [String: Any],
+        initialAction: MediaLibraryInitialAction? = nil,
         presenterReference: WeakViewControllerReference,
         keychain: any KeychainAccessible
     ) -> DestinationView {
@@ -133,7 +136,8 @@ enum MediaLibraryRouting {
                     mediaHost: dependencies.mediaHost,
                     videoPressURLSource: dependencies.videoPressURLSource,
                     capabilities: dependencies.capabilities,
-                    externalPickerOptions: dependencies.externalPickerOptions
+                    externalPickerOptions: dependencies.externalPickerOptions,
+                    initialAction: initialAction
                 )
             }
         )

@@ -18,6 +18,7 @@ struct MediaLibraryView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var searchText = ""
+    @State private var isSearchPresented = false
     @State private var isAspectRatioMode = AspectRatioPreference.load()
     @State private var activePicker: ActivePicker?
     /// Drives `.fileImporter` directly rather than through `ActivePicker`:
@@ -30,6 +31,19 @@ struct MediaLibraryView: View {
     /// opened event needs its own once-per-screen flag.
     @State private var didTrackOpened = false
     @State private var isPresentingDeleteConfirm = false
+    @StateObject private var presentationReadiness = PresentationReadinessProbe()
+
+    private var isAnyLibrarySheetPresented: Bool {
+        activePicker != nil || isImportingFile || isPresentingUploads
+    }
+
+    private var shouldCancelInitialAction: Bool {
+        isAnyLibrarySheetPresented
+            || openedDetail != nil
+            || viewModel.isSelectionModeActive
+            || isSearchPresented
+            || !searchText.isEmpty
+    }
 
     private enum ActivePicker: Hashable, Identifiable {
         case photoLibrary, takePhoto, takeVideo
@@ -84,6 +98,7 @@ struct MediaLibraryView: View {
             }
         }
         .background(MediaDetailLink(selection: $openedDetail))
+        .background(PresentationReadinessObserver(probe: presentationReadiness).accessibilityHidden(true))
         // The library load/observe tasks live on the always-present container,
         // not inside the `searchText.isEmpty` branch, so toggling search does
         // not tear them down and re-fire a full reload.
@@ -92,8 +107,17 @@ struct MediaLibraryView: View {
             didTrackOpened = true
             tracker.track(.mediaLibraryOpened)
         }
+        .task { await runInitialActionIfNeeded() }
         .task { await viewModel.loadIfNeeded() }
         .task { await viewModel.observe() }
+        .onChange(of: shouldCancelInitialAction) { _, shouldCancel in
+            if shouldCancel {
+                _ = viewModel.takeInitialAction()
+            }
+        }
+        .onDisappear {
+            _ = viewModel.takeInitialAction()
+        }
         .navigationTitle(Strings.title)
         // Search is suppressed entirely in selection mode: leaving it live let
         // the user swap to the search results view while the selection toolbar
@@ -109,13 +133,21 @@ struct MediaLibraryView: View {
         .background {
             if !viewModel.isSelectionModeActive {
                 Color.clear
-                    .searchable(text: $searchText, placement: searchPlacement, prompt: Strings.searchPrompt)
+                    .searchable(
+                        text: $searchText,
+                        isPresented: $isSearchPresented,
+                        placement: searchPlacement,
+                        prompt: Strings.searchPrompt
+                    )
             }
         }
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .onChange(of: viewModel.isSelectionModeActive) { _, isActive in
-            if isActive { searchText = "" }
+            if isActive {
+                searchText = ""
+                isSearchPresented = false
+            }
         }
         .toolbar {
             if viewModel.isSelectionModeActive {
@@ -554,6 +586,58 @@ struct MediaLibraryView: View {
         .accessibilityHidden(true)
     }
 
+    private func runInitialActionIfNeeded() async {
+        let isReady = await waitUntilReadyToPresentSheet()
+        // Taken on every path, so the action is used up even when no picker opens.
+        let action = viewModel.takeInitialAction()
+        guard let action,
+            isReady,
+            !Task.isCancelled,
+            !shouldCancelInitialAction,
+            presentationReadiness.isReadyToPresentSheet
+        else {
+            return
+        }
+        switch action {
+        case .openPhotosPicker:
+            Loggers.mediaLibrary.debug("Initial action ready; opening Photos picker")
+            activePicker = .photoLibrary
+        }
+    }
+
+    private func waitUntilReadyToPresentSheet() async -> Bool {
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: Constants.initialActionReadinessTimeout)
+        var lastBlockingReason: PresentationBlockingReason?
+
+        while viewModel.hasPendingInitialAction,
+            !Task.isCancelled,
+            !shouldCancelInitialAction
+        {
+            guard let reason = presentationReadiness.blockingReason else {
+                return true
+            }
+            if reason != lastBlockingReason {
+                Loggers.mediaLibrary.debug(
+                    "Initial action waiting for sheet readiness: \(reason.logDescription)"
+                )
+                lastBlockingReason = reason
+            }
+            guard clock.now < deadline else {
+                Loggers.mediaLibrary.debug(
+                    "Initial action dropped after readiness timeout (\(lastBlockingReason?.logDescription ?? "unknown"))"
+                )
+                return false
+            }
+            do {
+                try await Task.sleep(for: Constants.initialActionReadinessPollInterval)
+            } catch {
+                return false
+            }
+        }
+        return false
+    }
+
     private func errorView(_ error: Error) -> some View {
         VStack(spacing: 12) {
             Image(systemName: "exclamationmark.triangle")
@@ -571,4 +655,11 @@ struct MediaLibraryView: View {
         }
         .padding()
     }
+}
+
+private enum Constants {
+    /// Maximum wait for push/column transitions and closing sheets to finish
+    /// before dropping a pending initial action.
+    static let initialActionReadinessTimeout: Duration = .seconds(3)
+    static let initialActionReadinessPollInterval: Duration = .milliseconds(50)
 }

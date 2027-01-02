@@ -24,6 +24,7 @@ public struct MediaLibraryScreen: View {
     let videoPressURLSource: any VideoPressURLSource
     let capabilities: MediaLibraryCapabilities
     let externalPickerOptions: [ExternalMediaPickerOption]
+    let initialAction: MediaLibraryInitialAction?
 
     @State private var resolved: Resolved?
     @State private var error: Error?
@@ -63,7 +64,8 @@ public struct MediaLibraryScreen: View {
         mediaHost: any MediaLibraryMediaHost,
         videoPressURLSource: any VideoPressURLSource,
         capabilities: MediaLibraryCapabilities,
-        externalPickerOptions: [ExternalMediaPickerOption] = []
+        externalPickerOptions: [ExternalMediaPickerOption] = [],
+        initialAction: MediaLibraryInitialAction? = nil
     ) {
         self.client = client
         self.tracker = tracker
@@ -75,6 +77,7 @@ public struct MediaLibraryScreen: View {
         self.videoPressURLSource = videoPressURLSource
         self.capabilities = capabilities
         self.externalPickerOptions = externalPickerOptions
+        self.initialAction = initialAction
     }
 
     public var body: some View {
@@ -111,7 +114,8 @@ public struct MediaLibraryScreen: View {
                         noticePresenter: noticePresenter,
                         mediaHost: mediaHost,
                         videoPressURLSource: videoPressURLSource,
-                        capabilities: capabilities
+                        capabilities: capabilities,
+                        initialAction: initialAction
                     ),
                     backend: backend
                 )

@@ -287,7 +287,8 @@ struct MediaLibraryTestFixture {
         pageShiftMonitor: MediaPageShiftMonitor? = nil,
         mediaHost: StubMediaLibraryMediaHost = StubMediaLibraryMediaHost(),
         videoPressURLSource: FakeVideoPressURLSource = FakeVideoPressURLSource(),
-        capabilities: MediaLibraryCapabilities = .allEnabled
+        capabilities: MediaLibraryCapabilities = .allEnabled,
+        initialAction: MediaLibraryInitialAction? = nil
     ) {
         let backend = FakeMediaSiteBackend(serverItems: serverItems, pageSize: pageSize)
         let monitor = pageShiftMonitor ?? MediaPageShiftMonitor()
@@ -305,7 +306,8 @@ struct MediaLibraryTestFixture {
             noticePresenter: noticePresenter,
             mediaHost: mediaHost,
             videoPressURLSource: videoPressURLSource,
-            capabilities: capabilities
+            capabilities: capabilities,
+            initialAction: initialAction
         )
         self.backend = backend
         self.list = backend.lists.last!
